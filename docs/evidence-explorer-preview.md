@@ -201,5 +201,5 @@ hundreds of clients adds vertices, not draw calls; it was checked with four clie
 where a frame took about 2 ms of script, in the Claude desktop browser on Windows
 with the page measured as a background page (no frame timing from a visible GPU
 compositor). The page keeps its own script (`evidence-explorer.js`) while the
-rookery skyline and the domain keep share `scenes.js`; they share the office models
+client street of Home and the domain keep share `scenes.js`; they share the office models
 (`office.js`, with the Kenney models it reads) and the card (`scene-card.js`).

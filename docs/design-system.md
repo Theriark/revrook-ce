@@ -401,8 +401,8 @@ Its parts, in order:
   from the stored reports (`.rv-stat`, `.rv-spark`). The number is a link. The cards
   stand one to a row on a phone, two from 600 px and four from 1280 px, never three
   and one.
-- What moves the score (`#rookery`), the signature of Home: the rookery
-  scene, then the score drivers. Every score is out of a hundred, and
+- What moves the score (`#rookery`), the signature of Home: the client
+  street, then the score drivers. Every score is out of a hundred, and
   `app/ui/drivers.py` splits those hundred points of each client into what it earns
   and what costs it the rest, with the arithmetic of the scoring engine and nothing
   else: a control earns `r x q x f` of its weight, and what it does not earn splits
@@ -733,7 +733,7 @@ edge, measured again when the stage changes shape (a folded rail, a turned phone
 unless a person has moved closer or away. It replaced an estimate from the width of
 the row and the tallest node, which left the depth of a second row out: a keep of
 seven domains in a 21 by 9 stage ran off the foot of the stage at 768 px.
-The stage is 21 by 9 for the rookery, 16 by 9 for the keep from 600 px (its two rows
+The stage is 21 by 9 for the client street, 16 by 9 for the keep from 600 px (its two rows
 seen from above need the height, or the fit steps back until the blocks are a
 quarter smaller) and 16 by 10 on a phone. A drag turns and tilts the yard; the buttons under it turn
 it by a step or reset the view; with the canvas focused (an application, a scene) Left
@@ -1203,7 +1203,7 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
   standing on the foot of the band. Under What moves the score, the keep panel holds the
   gauge (the mean score of every client with evidence; the ring is hidden from assistive
   technology and its number and words are text beside it; a mean that counts a lower
-  bound is drawn in the quiet colour) and the rookery stage. From 1280 px the dashboard
+  bound is drawn in the quiet colour) and the stage of the client street. From 1280 px the dashboard
   is two rows of two columns, 7 to 5: Needs attention beside Score over time, Controls by
   domain beside Recent changes; below that width each part takes the full width.
 - **Scenes.** A stage reads its ground from `--rv-scene-ground` (the keep inside the keep

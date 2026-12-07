@@ -15,10 +15,10 @@ the bars and the tables, with no empty box where the scene would be. When the br
 offers WebGL 2 but then refuses to start it (WebGL switched off or unavailable), the
 stage shows a short note that says so instead of an empty drawing, and **Show the 3D
 view** can try again. Nothing in the
-rookery or the keep turns by itself, and when the system asks for reduced motion every
+client street or the keep turns by itself, and when the system asks for reduced motion every
 move is immediate.
 
-## The rookery on Home
+## The client street on Home
 
 Under **What moves the score**, a keep panel holds the gauge of the mean score on its
 left and the stage on its right. On the stage the clients stand as offices along a
@@ -34,7 +34,7 @@ work. The models are fetched only when the 3D view is shown; if one cannot be lo
 that office is drawn as a plain office built in code (2 to 12 floors for the score)
 and the scene still works.
 
-![The rookery on Home at 1440 px, dark theme](../images/home-1440-dark.png)
+![The client street on Home at 1440 px, dark theme](../images/home-1440-dark.png)
 
 1. Hover over an office, or over its card, to read its name in the line under the stage.
 2. Press an office to choose it: the others step back, its card in the score drivers gets
@@ -74,7 +74,7 @@ each office is small.
 
 ![Home at 768 px (tablet view), dark theme](../images/home-768-dark.png)
 
-![The gauge and the rookery on a phone at 390 px, dark theme](../images/home-390-rookery-dark.png)
+![The gauge and the client street on a phone at 390 px, dark theme](../images/home-390-rookery-dark.png)
 
 ## The domain keep on a client overview
 

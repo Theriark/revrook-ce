@@ -159,7 +159,7 @@
         "image": "ghcr.io/theriark/revrook-ce@sha256:96fcfb92a4e1298a1848b5a9cafa1c6cc85f4a4992bf2b0a62d653c8cf27ea13",
         "evidence": "the Development deployment of that digest; the System page showed build 38da74b76d0d during the session"
       },
-      "browser": "Theriark browser tools (Playwright, Chrome, SwiftShader software WebGL 2), CSS-pixel scale",
+      "browser": "Playwright driving Chrome, with SwiftShader software WebGL 2, CSS-pixel scale",
       "role": "the same administrator test account, signed in by the browser service from its secret names (no password in any frame or log)",
       "captureWindow": "2026-11-12T08:40:12+00:00 to 2026-11-12T08:43:53+00:00 (UTC)",
       "pictures": [

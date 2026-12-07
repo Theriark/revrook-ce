@@ -54,7 +54,7 @@ without their icons, in two or three rows.
 
 ![Home on a phone at 390 px, light theme](../images/home-390.png)
 
-![The gauge and the rookery on a phone at 390 px, light theme](../images/home-390-rookery.png)
+![The gauge and the client street on a phone at 390 px, light theme](../images/home-390-rookery.png)
 
 ## What moves the score
 
