@@ -532,9 +532,42 @@ def test_a_ca_file_is_passed_to_curl(
         assert not turns_tls_off(call), call
 
 
-@pytest.mark.parametrize("code", ["35", "60", "77"])
+OPT_OUT = "{p}_INSECURE=1 to turn the checks off"
+# curl exit code, TLS settings, the hint expected ({p}: prefix, {ca}: the CA file).
+TLS_HINTS = [
+    ("35", "", "Check that {p}_URL is its HTTPS address and port."),
+    ("35", "ca", "Check that {p}_URL is its HTTPS address and port."),
+    ("35", "insecure", "Check that {p}_URL is its HTTPS address and port."),
+    (
+        "60",
+        "",
+        "not trusted (curl exit 60). Set {p}_CA to the CA file (PEM) "
+        "that signed it, or " + OPT_OUT + ".",
+    ),
+    (
+        "60",
+        "ca",
+        "not signed by the CA file '{ca}', or its host name does not match {p}_URL.",
+    ),
+    ("60", "insecure", "Set {p}_CA to the CA file (PEM) that signed it."),
+    (
+        "77",
+        "",
+        "{p}_URL: curl could not load its CA certificates (curl exit 77). "
+        "Set {p}_CA to the CA file (PEM)",
+    ),
+    (
+        "77",
+        "ca",
+        "{p}_CA: curl could not use the CA file '{ca}' (curl exit 77); "
+        "a PEM file is expected.",
+    ),
+]
+
+
+@pytest.mark.parametrize("code,state,hint", TLS_HINTS)
 @pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
-def test_a_certificate_failure_points_to_the_ca_file_or_the_opt_out(
+def test_a_tls_failure_gets_the_hint_of_its_exit_code_and_settings(
     tmp_path: Path,
     script: str,
     prefix: str,
@@ -542,16 +575,24 @@ def test_a_certificate_failure_points_to_the_ca_file_or_the_opt_out(
     env: dict,
     url: str,
     code: str,
+    state: str,
+    hint: str,
 ) -> None:
-    result = invoke(tmp_path, script, answers, {**env, "CURL_EXIT": code})
-    assert result.returncode == int(code)
-    assert (
-        f"{prefix}_URL: the " in result.stderr
-        and f"TLS certificate could not be checked (curl exit {code}). "
-        f"Set {prefix}_CA to the CA file (PEM) that signed it, "
-        f"or {prefix}_INSECURE=1 to turn the checks off."
-        in result.stderr
+    ca = tmp_path / "console ca.pem"
+    ca.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    settings = {
+        "": {},
+        "ca": {f"{prefix}_CA": str(ca)},
+        "insecure": {f"{prefix}_INSECURE": "1"},
+    }
+    result = invoke(
+        tmp_path, script, answers, {**env, **settings[state], "CURL_EXIT": code}
     )
+    assert result.returncode == int(code)
+    assert hint.format(p=prefix, ca=ca) in result.stderr, result.stderr
+    # The opt-out is offered only for an untrusted certificate with no TLS setting.
+    offered = OPT_OUT.format(p=prefix) in result.stderr
+    assert offered == (code == "60" and state == ""), result.stderr
 
 
 @pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)

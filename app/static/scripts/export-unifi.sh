@@ -42,11 +42,24 @@ case "${UNIFI_INSECURE:-}" in
     echo "WARNING: UNIFI_INSECURE=1: TLS certificate checks are OFF; anyone on the network path can read the key and change the answers. Set UNIFI_CA to a CA file instead." >&2 ;;
   *) echo "UNIFI_INSECURE must be 1 (turn TLS certificate checks off) or unset, got '$UNIFI_INSECURE'" >&2; exit 1 ;;
 esac
-get() { # curl 35, 60 and 77: the certificate could not be checked
+get() { # curl 35, 60 and 77 (TLS failures) get a hint that fits the TLS settings
   local rc=0
   curl -fsS ${tls[@]+"${tls[@]}"} -H "X-API-KEY: $UNIFI_API_KEY" "${UNIFI_URL%/}/proxy/network/$1" || rc=$?
   case "$rc" in
-    35|60|77) echo "UNIFI_URL: the console's TLS certificate could not be checked (curl exit $rc). Set UNIFI_CA to the CA file (PEM) that signed it, or UNIFI_INSECURE=1 to turn the checks off." >&2 ;;
+    35) echo "UNIFI_URL: the TLS handshake with the console failed (curl exit 35). Check that UNIFI_URL is its HTTPS address and port." >&2 ;;
+    60)
+      if [[ -n "${UNIFI_CA:-}" ]]; then
+        echo "UNIFI_URL: the console's TLS certificate is not trusted (curl exit 60): it was not signed by the CA file '$UNIFI_CA', or its host name does not match UNIFI_URL." >&2
+      else
+        local off=", or UNIFI_INSECURE=1 to turn the checks off"; [[ -z "${UNIFI_INSECURE:-}" ]] || off=""
+        echo "UNIFI_URL: the console's TLS certificate is not trusted (curl exit 60). Set UNIFI_CA to the CA file (PEM) that signed it$off." >&2
+      fi ;;
+    77)
+      if [[ -n "${UNIFI_CA:-}" ]]; then
+        echo "UNIFI_CA: curl could not use the CA file '$UNIFI_CA' (curl exit 77); a PEM file is expected." >&2
+      else
+        echo "UNIFI_URL: curl could not load its CA certificates (curl exit 77). Set UNIFI_CA to the CA file (PEM) that signed the console's certificate." >&2
+      fi ;;
   esac
   return "$rc"
 }
