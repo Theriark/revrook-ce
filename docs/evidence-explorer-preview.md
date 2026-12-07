@@ -82,9 +82,10 @@ What the ring shows beyond shapes and colours:
   the tiles. They are plain elements in an overlay inside the stage
   (`.rv-explorer-labels`, `aria-hidden="true"`, because the tables carry the same
   facts), written with `textContent`, placed from the camera on every frame drawn,
-  kept inside the stage, hidden when behind the camera or when they would cover a
-  label already placed (the chosen one first, then the nearest clients, then the
-  domains), and faded with their node. They use `--rv-fs-xs`, white on a dark chip.
+  kept inside the stage, hidden when behind the camera or when they would be drawn
+  within 2 px of a name already placed (the chosen one first, then the domains, then
+  the clients nearest first; measured as drawn, with their fractions), and faded
+  with their node. They use `--rv-fs-xs`, white on a dark chip.
 - **Flow.** Small bright dots run along the not protected links, from the client to
   the control, while the Not protected filter shows them; with a node chosen, only
   along its own. Under `prefers-reduced-motion` there are none.

@@ -918,6 +918,13 @@ def test_no_two_names_over_the_ring_ever_overlap_in_the_code() -> None:
     call = "const tops = layoutLabels(labels, width, height, selected || hovered);"
     assert call in place
     assert "document.fonts.ready.then(() => {" in SCRIPT
+    # The names are measured as drawn, with their fractions (offsetWidth rounds
+    # down to a whole pixel, so a 215.39 px chip was laid out as 215 px).
+    measure = body_of("measureLabels")
+    assert "const box = item.element.getBoundingClientRect();" in measure
+    assert "item.width = box.width;" in measure
+    assert "item.height = box.height;" in measure
+    assert "offsetWidth" not in measure and "offsetHeight" not in measure
     # The module only starts in a browser, so Node.js can import its functions.
     assert 'if (typeof document !== "undefined") {\n  main();\n}' in SCRIPT
 
