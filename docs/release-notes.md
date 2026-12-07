@@ -38,6 +38,12 @@ What changed since the candidate of 2026-11-11:
   signing in returns to the page asked for, notes print for every control they were
   written for, a source never imported is counted apart as **Not imported yet**, and
   the problem page answers a malformed address.
+- The fixes of 2026-12-07: the names over the Evidence Explorer's companies ring never
+  overlap while it turns, and the company card of a chosen client never covers that
+  client's name; **Extra DKIM selectors** of the public DNS check no longer fills in
+  selector1 and selector2 (they are always asked, never shown); **Items imported** counts
+  the same items as **Everything imported**; **Who can sign in** leaves out a
+  deactivated account; and the Development seed runs only on the host it is given.
 - The documentation was inspected against the running application before the release.
 
 Known limits:
