@@ -665,6 +665,14 @@ The company card. Choosing an office (a press, or Left and Right on the canvas) 
 card beside it in the stage: the top of the office is projected to the stage with the
 camera and the card stands to its right, or to its left when there is no room, kept
 inside the stage; below 600px of stage width it stands under the stage, full width.
+On the companies ring of the Evidence Explorer the chosen client's name stands over
+that office, so the card keeps 2 px clear of the name as it is drawn (`clearOfName`
+of `scene-card.js`, the card measured as drawn, rounded up): beside the name when the
+card fits there, else under or over it on the side with more room, no taller than
+that room (its content scrolls), which is never less than half the stage less 20 px.
+That card also stands under a stage lower than 480 px (`docksUnder`; a tablet's
+16 by 9 stage is about 360 px high), where the room over or under a name would be
+too small to read it.
 The server draws one `<template id="client-card-{id}">` per client with the macro of
 `_company_card.html` (Home and the companies ring of the Evidence Explorer share it), and
 `app/static/js/scene-card.js`, imported by both scripts with their own version like

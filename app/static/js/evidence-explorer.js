@@ -1113,10 +1113,11 @@ function buildWall(THREE, root, data, options) {
     placeCamera();
     moveFlow(now);
     renderer.render(scene, camera);
+    // The names first: the card then stands clear of the chosen one (REV-398).
+    placeLabels();
     if (card) {
       card.place(camera);
     }
-    placeLabels();
   }
 
   function live() {
@@ -1417,6 +1418,7 @@ function buildWall(THREE, root, data, options) {
         canvas,
         signal,
         keep: tools,
+        avoid: chosenName,
         onKey,
         onClose: (refocus) => (refocus ? leave() : select(null, false)),
       })
@@ -1426,6 +1428,16 @@ function buildWall(THREE, root, data, options) {
   function leave() {
     select(null, false);
     canvas.focus();
+  }
+
+  // The box of the chosen client's name as the overlay draws it (placeLabels), so
+  // the card can stand clear of it; null when no name of it is shown.
+  function chosenName() {
+    const item = labels.find((label) => label.id === selected && label.id);
+    if (!item || item.element.classList.contains("is-hidden")) {
+      return null;
+    }
+    return { left: Math.round(item.left), top: Math.round(item.top), width: item.width, height: item.height };
   }
 
   function select(id, face, keyed = false) {

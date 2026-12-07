@@ -72,8 +72,9 @@ outer ground bands, the hubs of the links and every name inside the stage, and l
 the point the camera looks at until the ring stands in the middle of the stage (equal
 room above and below: about 72 px at 1440 px wide, 65 px at 1920 px, 20 px on a 390 px
 phone, where the names count only by their points sideways and are kept inside the
-stage as they are placed). Below 600 px of stage width the card stands under the
-stage.
+stage as they are placed). Below 600 px of stage width, and below 480 px of stage
+height, the card stands under the stage; elsewhere it keeps 2 px clear of the chosen
+client's name.
 
 What the ring shows beyond shapes and colours:
 

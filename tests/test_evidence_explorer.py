@@ -74,7 +74,8 @@ VENDOR = STATIC_DIR / "vendor/three"
 PINNED = json.loads((VENDOR / "PINNED.json").read_text(encoding="utf-8"))
 SCRIPT_PATH = STATIC_DIR / "js/evidence-explorer.js"
 SCRIPT = SCRIPT_PATH.read_text(encoding="utf-8")
-CARD_SCRIPT = (STATIC_DIR / "js/scene-card.js").read_text(encoding="utf-8")
+CARD_PATH = STATIC_DIR / "js/scene-card.js"
+CARD_SCRIPT = CARD_PATH.read_text(encoding="utf-8")
 CSS = (STATIC_DIR / "css/evidence-explorer.css").read_text(encoding="utf-8")
 TEMPLATE = (ROOT / "app/ui/templates/evidence_explorer.html").read_text(
     encoding="utf-8"
@@ -956,3 +957,116 @@ def test_no_two_names_overlap_at_any_angle_of_the_turning_ring(tmp_path: Path) -
         # The rule still lets names stand: many in each frame, every client seen.
         assert result["mean"] >= 6, result
         assert result["seen"] == 12, result
+
+
+# REV-398: the card of a chosen client opened beside its office, over the client's
+# own name. The probe places a card as sceneCard does (16 px beside the office,
+# centred on it, kept inside the stage) for names all over the 16 by 9 stage at
+# 1440 px (1063 by 598) and on the lowest stage that keeps the card inside (853 by
+# 480), with fractional card heights rounded up as scene-card.js measures them, and
+# prints the smallest drawn room between card and name, whether every card stays
+# inside the stage and how many were cut below half the stage less 20 px. The
+# tablet stages (656 by 369, 639 by 359 with a classic scrollbar) and the phone dock
+# the card under the stage.
+CARD_PROBE = """
+import { clearOfName, docksUnder } from %(url)s;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const stages = [
+  { width: 1063, height: 598 }, { width: 853, height: 480 },
+  { width: 656, height: 369 }, { width: 639, height: 359 }, { width: 310, height: 233 },
+];
+const out = [];
+let seed = 7;
+const random = () => ((seed = (seed * 16807) %% 2147483647) / 2147483647);
+for (const stage of stages) {
+  const docked = docksUnder(stage.width, stage.height, true);
+  let least = Infinity, inside = true, short = 0, moved = 0;
+  for (let n = 0; docked ? false : n < 50000; n++) {
+    const nameWidth = 80 + random() * 150, nameHeight = 20.19;
+    const x = 20 + random() * (stage.width - 40);
+    const y = 30 + random() * (stage.height - 40);
+    const name = {
+      left: Math.round(clamp(x - nameWidth / 2, 4, stage.width - nameWidth - 4)),
+      top: Math.round(clamp(y - nameHeight, 4, stage.height - nameHeight - 4)),
+      width: nameWidth, height: nameHeight,
+    };
+    // The card as drawn has fractions; scene-card.js rounds its box up.
+    const realWide = Math.min(384, stage.width - 16);
+    const realHigh = Math.min(180 + random() * 260 + random(), stage.height - 16);
+    const wide = Math.ceil(realWide), high = Math.ceil(realHigh);
+    const gap = 16;
+    const left = clamp(x + gap + wide > stage.width - 8 ? x - gap - wide : x + gap,
+      8, Math.max(8, stage.width - wide - 8));
+    const top = clamp(y - high / 2, 8, Math.max(8, stage.height - high - 8));
+    const card = { left, top, width: wide, height: high };
+    const clear = clearOfName(card, name, stage.width, stage.height);
+    const drawnHigh = clear.maxHeight === null ? realHigh
+      : Math.min(realHigh, clear.maxHeight);
+    if (clear.left !== left || clear.top !== top) moved += 1;
+    const box = { left: clear.left, top: clear.top, right: clear.left + realWide,
+      bottom: clear.top + drawnHigh };
+    const nr = name.left + name.width, nb = name.top + name.height;
+    least = Math.min(least, Math.max(name.left - box.right, box.left - nr,
+      name.top - box.bottom, box.top - nb));
+    if (box.left < 8 - 1e-9 || box.right > stage.width - 8 + 1e-9 ||
+        box.top < 8 - 1e-9 || box.bottom > stage.height - 8 + 1e-9) inside = false;
+    // A card is never cut below half the stage less 20 px (220 px at 480).
+    if (drawnHigh < Math.min(realHigh, (stage.height - 40) / 2) - 1e-9) short += 1;
+  }
+  out.push({
+    width: stage.width, height: stage.height, docked, least, inside, short, moved,
+  });
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def test_the_card_of_a_chosen_client_stands_clear_of_its_name_in_the_code() -> None:
+    # The names are placed before the card in a frame, and the card stands clear of
+    # the chosen client's name as it is drawn (scene-card.js, clearOfName).
+    render = body_of("render")
+    assert render.index("placeLabels();") < render.index("card.place(camera);")
+    assert "avoid: chosenName," in SCRIPT
+    chosen = body_of("chosenName")
+    assert 'item.element.classList.contains("is-hidden")' in chosen
+    assert "left: Math.round(item.left), top: Math.round(item.top)" in chosen
+    assert "export function clearOfName(card, name, width, height, air = 2) {" in (
+        CARD_SCRIPT
+    )
+    assert "const name = avoid ? avoid() : null;" in CARD_SCRIPT
+    # A card that keeps clear of a name is measured as drawn and docks under a
+    # stage too low for it to stand beside, over or under the name readably.
+    assert "const DOCK_HEIGHT = 480;" in CARD_SCRIPT
+    assert "const docked = docksUnder(width, height, avoid !== null);" in CARD_SCRIPT
+    assert "const box = element.getBoundingClientRect();" in CARD_SCRIPT
+    assert "avoid ? drawnSize(card.element).height : card.element.offsetHeight" in (
+        CARD_SCRIPT
+    )
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed")
+def test_the_card_never_covers_the_chosen_name_at_1440_and_768(tmp_path: Path) -> None:
+    probe = tmp_path / "card.mjs"
+    url = json.dumps(CARD_PATH.resolve().as_uri())
+    probe.write_text(CARD_PROBE % {"url": url}, encoding="utf-8")
+    found = subprocess.run(
+        ["node", str(probe)], capture_output=True, text=True, timeout=60, check=True
+    )
+    results = json.loads(found.stdout)
+    sizes = [(r["width"], r["height"], r["docked"]) for r in results]
+    assert sizes == [
+        (1063, 598, False),
+        (853, 480, False),
+        (656, 369, True),
+        (639, 359, True),
+        (310, 233, True),
+    ]
+    for result in results[:2]:
+        # 50,000 names and cards on each stage: drawn, the card keeps at least 2 px
+        # from the name and stays inside the stage, and is never cut below half the
+        # stage less 20 px (279 px at 598, 220 px at 480).
+        assert result["least"] >= 2 - 1e-9, result
+        assert result["inside"], result
+        assert result["short"] == 0, result
+        # The rule matters: most cards would have met their name.
+        assert result["moved"] > 25000, result
