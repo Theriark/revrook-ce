@@ -255,6 +255,8 @@ def test_no_log_or_summary_line_prints_a_target_host_or_id() -> None:
             if PRINTS.search(line):
                 assert not TARGET_VALUE.search(line), f"{path.name}:{number}: {line}"
     assert 'echo "- Site: the Development site"' in text("ci.yml")
+    deploy = load("ci.yml")["jobs"]["deploy-development"]["steps"][0]
+    assert deploy["name"] == "Require the Development target secrets"
     promote = text("promote-stage.yml")
     assert 'echo "- Site: the Stage site"' in promote
     assert "on the Stage site (health, digest and revision verified)" in promote

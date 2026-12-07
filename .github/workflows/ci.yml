@@ -542,7 +542,7 @@ jobs:
       DEV_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_DEV }}
       DEV_HOST: ${{ secrets.DEV_HOST }}
     steps:
-      - name: Require the Development target variables
+      - name: Require the Development target secrets
         shell: bash
         run: |
           set -euo pipefail
