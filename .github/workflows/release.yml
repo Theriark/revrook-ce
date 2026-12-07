@@ -49,10 +49,10 @@ jobs:
       packages: write
     env:
       IMAGE: ghcr.io/theriark/revrook-ce
-      # Repository variables, not part of this public file; the mode step refuses
-      # to run when one is empty.
-      STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}
-      STAGE_HOST: ${{ vars.STAGE_HOST }}
+      # Repository secrets (masked in the logs), not part of this public file; the
+      # mode step refuses to run when one is empty. No step prints them.
+      STAGE_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_STAGE }}
+      STAGE_HOST: ${{ secrets.STAGE_HOST }}
       DRY_RUN_INPUT: ${{ inputs.dry_run }}
       # In the workspace: runner.temp is not available at job level.
       NOTES: release-notes.md
@@ -76,7 +76,7 @@ jobs:
           }
           for required in STAGE_APPLICATION_ID STAGE_HOST; do
             [[ -n "${!required}" ]] || {
-              echo "::error::${required} is empty: set the repository variables DOKPLOY_APP_ID_STAGE and STAGE_HOST"
+              echo "::error::${required} is empty: set the repository secrets DOKPLOY_APP_ID_STAGE and STAGE_HOST"
               exit 1
             }
           done
@@ -116,7 +116,8 @@ jobs:
             echo "::error::Stage runs '${running}', not an immutable ${IMAGE}@sha256 digest"
             exit 1
           }
-          curl --fail --silent --show-error --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null
+          curl --fail --silent --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null 2>&1 ||
+            { echo "::error::the Stage site did not answer its health check"; exit 1; }
           # The digest is the one CI built once for the stage head, and the image
           # says so itself.
           published="$(docker buildx imagetools inspect "${IMAGE}:sha-${commit}" --format '{{.Manifest.Digest}}')"

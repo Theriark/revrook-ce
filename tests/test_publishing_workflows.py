@@ -215,22 +215,54 @@ def test_promote_prints_the_candidate_and_commit_for_the_gate() -> None:
 def test_promote_deploys_the_registered_stage_application() -> None:
     source = text("promote-stage.yml")
     assert "title: Stage ${{ env.SOURCE_SHA }}" in source
-    # The targets are repository variables, never values in the public file.
-    assert "STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}" in source
-    assert "STAGE_HOST: ${{ vars.STAGE_HOST }}" in source
-    assert "DEV_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_DEV }}" in source
-    assert "DEV_HOST: ${{ vars.DEV_HOST }}" in source
+    # The targets are repository secrets, never values in the public file.
+    assert "STAGE_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_STAGE }}" in source
+    assert "STAGE_HOST: ${{ secrets.STAGE_HOST }}" in source
+    assert "DEV_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_DEV }}" in source
+    assert "DEV_HOST: ${{ secrets.DEV_HOST }}" in source
     assert DEVELOPMENT_JOB in source
     action = (ROOT / ".github/actions/dokploy-deploy/action.yml").read_text("utf-8")
     assert "revrook-ce GitHub Actions run ${GITHUB_RUN_ID}" in action
 
 
 def test_workflows_name_no_internal_host_or_application_id() -> None:
-    # The public files reference the Dokploy targets by variable name only.
+    # The public files reference the Dokploy targets by secret name only.
     for name in ("ci.yml", "promote-stage.yml", "release.yml"):
         source = text(name)
         assert "theriark.dev" not in source
-        assert not re.search(r"APPLICATION_ID: (?!\$\{\{ vars\.)", source)
+        assert "vars.DEV_HOST" not in source and "vars.STAGE_HOST" not in source
+        assert "vars.DOKPLOY_APP_ID" not in source
+        assert not re.search(r"APPLICATION_ID: (?!\$\{\{ secrets\.)", source)
+        assert not re.search(r"_HOST: (?!\$\{\{ secrets\.)", source)
+
+
+# A target value, or a URL built from one, in a printed line.
+TARGET_VALUE = re.compile(
+    r"\$\{\{? ?(?:env\.)?(?:DEV_HOST|STAGE_HOST|DEV_APPLICATION_ID|"
+    r"STAGE_APPLICATION_ID|APP_ID|EXPECTED_HOST|HEALTH_URL)\b"
+)
+PRINTS = re.compile(r"\becho\b|::(?:error|warning|notice)::|\bfail \"|\bprintf\b")
+
+
+def test_no_log_or_summary_line_prints_a_target_host_or_id() -> None:
+    # Secrets are masked in the logs, but the summaries and messages name the
+    # Development or Stage site instead of printing the host, URL or app id.
+    names = ("ci.yml", "promote-stage.yml", "release.yml")
+    files = [WORKFLOWS / name for name in names]
+    files.append(ROOT / ".github/actions/dokploy-deploy/action.yml")
+    for path in files:
+        for number, line in enumerate(path.read_text("utf-8").splitlines(), 1):
+            if PRINTS.search(line):
+                assert not TARGET_VALUE.search(line), f"{path.name}:{number}: {line}"
+    assert 'echo "- Site: the Development site"' in text("ci.yml")
+    promote = text("promote-stage.yml")
+    assert 'echo "- Site: the Stage site"' in promote
+    assert "on the Stage site (health, digest and revision verified)" in promote
+    for name in ("promote-stage.yml", "release.yml"):
+        # The health checks keep curl quiet so no URL reaches the log.
+        for line in text(name).splitlines():
+            if "curl" in line and "/healthz" in line:
+                assert "--show-error" not in line and ">/dev/null 2>&1 ||" in line
 
 
 def test_release_publishes_in_the_standard_order() -> None:
@@ -268,7 +300,7 @@ def test_release_reads_what_stage_runs_and_never_deploys() -> None:
     assert "dokploy-deploy" not in source
     assert "application.update" not in source
     assert "application.deploy" not in source
-    assert "STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}" in source
+    assert "STAGE_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_STAGE }}" in source
     assert "+refs/heads/stage:refs/remotes/origin/stage" in source
     assert "bash .github/scripts/release_tags.sh current" in source
     assert "--verify-tag" in source

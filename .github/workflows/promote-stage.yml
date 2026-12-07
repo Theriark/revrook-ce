@@ -40,12 +40,13 @@ concurrency:
 env:
   IMAGE: ghcr.io/theriark/revrook-ce
   PYTHON_VERSION: "3.12"
-  # The Dokploy application ids and hosts are repository variables, not part of
-  # this public file; the plan job refuses to run when one is empty.
-  DEV_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_DEV }}
-  DEV_HOST: ${{ vars.DEV_HOST }}
-  STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}
-  STAGE_HOST: ${{ vars.STAGE_HOST }}
+  # The Dokploy application ids and hosts are repository secrets (masked in the
+  # logs), not part of this public file; the plan job refuses to run when one is
+  # empty. No step prints them.
+  DEV_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_DEV }}
+  DEV_HOST: ${{ secrets.DEV_HOST }}
+  STAGE_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_STAGE }}
+  STAGE_HOST: ${{ secrets.STAGE_HOST }}
 
 jobs:
   plan:
@@ -89,7 +90,7 @@ jobs:
           }
           for required in DEV_APPLICATION_ID DEV_HOST STAGE_APPLICATION_ID STAGE_HOST; do
             [[ -n "${!required}" ]] || {
-              echo "::error::${required} is empty: set the repository variables DOKPLOY_APP_ID_DEV, DEV_HOST, DOKPLOY_APP_ID_STAGE and STAGE_HOST"
+              echo "::error::${required} is empty: set the repository secrets DOKPLOY_APP_ID_DEV, DEV_HOST, DOKPLOY_APP_ID_STAGE and STAGE_HOST"
               exit 1
             }
           done
@@ -160,7 +161,8 @@ jobs:
             exit 1
           }
           rm -f jobs.tsv
-          curl --fail --silent --show-error --max-time 15 "https://${DEV_HOST}/healthz" >/dev/null
+          curl --fail --silent --max-time 15 "https://${DEV_HOST}/healthz" >/dev/null 2>&1 ||
+            { echo "::error::the Development site did not answer its health check"; exit 1; }
           {
             echo "commit=${commit}"
             echo "digest=${digest}"
@@ -256,7 +258,7 @@ jobs:
             echo "- Test suite: runs on \`${COMMIT}\` before any write"
             echo "- Release candidate: ${rc_line}"
             echo "- GHCR tags on the same digest: \`${RC_TAG#v}\` and \`stage\`"
-            echo "- Stage application: \`${STAGE_IMAGE:-unknown}\` -> \`${IMAGE}@${DIGEST}\` on https://${STAGE_HOST}/ (health, digest and revision verified)"
+            echo "- Stage application: \`${STAGE_IMAGE:-unknown}\` -> \`${IMAGE}@${DIGEST}\` on the Stage site (health, digest and revision verified)"
             echo "- stage branch: \`${STAGE_SHA}\` now, an ancestor of \`${COMMIT}\` (fast-forward possible); this workflow does not move it"
             echo "- For the gate, after a successful run: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${COMMIT}\`"
             if [[ "${DRY_RUN}" == "true" ]]; then
@@ -493,7 +495,8 @@ jobs:
           CF_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null
+          curl --fail --silent --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null 2>&1 ||
+            { echo "::error::the Stage site did not answer its health check"; exit 1; }
           running="$(curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
             --header "CF-Access-Client-Id: ${CF_ID}" \
             --header "CF-Access-Client-Secret: ${CF_SECRET}" \
@@ -529,7 +532,7 @@ jobs:
             echo "- Immutable image: \`${IMAGE}@${DIGEST}\` (no rebuild), also tagged \`${RC_TAG#v}\` and \`stage\`"
             echo "- Release candidate: \`${RC_TAG}\`; Stage run: \`${GITHUB_RUN_ID}\`"
             echo "- Previous Stage image: \`${PREVIOUS:-none}\`"
-            echo "- URL: https://${STAGE_HOST}/"
+            echo "- Site: the Stage site"
             echo "- Branches: none moved by this run"
             echo "- For the gate: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${SOURCE_SHA}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
