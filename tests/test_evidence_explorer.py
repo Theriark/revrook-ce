@@ -13,6 +13,8 @@ icon and its words).
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
@@ -70,7 +72,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = load_library()
 VENDOR = STATIC_DIR / "vendor/three"
 PINNED = json.loads((VENDOR / "PINNED.json").read_text(encoding="utf-8"))
-SCRIPT = (STATIC_DIR / "js/evidence-explorer.js").read_text(encoding="utf-8")
+SCRIPT_PATH = STATIC_DIR / "js/evidence-explorer.js"
+SCRIPT = SCRIPT_PATH.read_text(encoding="utf-8")
 CARD_SCRIPT = (STATIC_DIR / "js/scene-card.js").read_text(encoding="utf-8")
 CSS = (STATIC_DIR / "css/evidence-explorer.css").read_text(encoding="utf-8")
 TEMPLATE = (ROOT / "app/ui/templates/evidence_explorer.html").read_text(
@@ -811,3 +814,133 @@ async def test_the_data_needs_a_signed_in_user(
     assert htmx.status_code == 200 and htmx.headers["HX-Redirect"] == "/login"
     page = await ui_browser.get(PATH)
     assert page.status_code == 303 and page.headers["location"] == "/login"
+
+
+# The ring turned through a full circle in steps of a third of a degree, at the
+# stage of the page at 1440, 768 and 390 px: twelve client chips round the inner
+# ring and eight domain names round the outer one, seen from above at a slant (an
+# ellipse, nearer at the foot), kept inside the stage as placeLabels keeps them.
+# The boxes have fractional sizes, as measured text does, and are checked where the
+# overlay draws them (at whole pixels). For each frame the probe prints the smallest
+# drawn room between two names shown, how many stood and which clients were seen.
+LABEL_PROBE = """
+import { layoutLabels } from %(url)s;
+const stages = [
+  { width: 1112, height: 476, chip: 168, word: 128 },
+  { width: 656, height: 364, chip: 150, word: 120 },
+  { width: 310, height: 233, chip: 96, word: 64 },
+];
+const out = [];
+for (const stage of stages) {
+  const cx = stage.width / 2, cy = stage.height * 0.52;
+  const items = [];
+  for (let k = 0; k < 12; k++) {
+    items.push({
+      id: "client:" + k, domain: false, ring: 0.38, at: (2 * Math.PI * k) / 12,
+      width: stage.chip - (k %% 4) * 12 + 0.3, height: 20.4,
+    });
+  }
+  for (let k = 0; k < 8; k++) {
+    items.push({
+      id: "", domain: true, ring: 0.9, at: (2 * Math.PI * (k + 0.5)) / 8,
+      width: stage.word - (k %% 3) * 14 + 0.65, height: 16.2,
+    });
+  }
+  let least = Infinity, frames = 0, stood = 0;
+  const seen = new Set();
+  for (let step = 0; step < 1080; step++) {
+    const yaw = (2 * Math.PI * step) / 1080;
+    for (const item of items) {
+      const a = item.at + yaw;
+      const x = cx + Math.cos(a) * item.ring * stage.width * 0.42;
+      const y = cy + Math.sin(a) * item.ring * stage.height * 0.36;
+      item.depth = -Math.sin(a) * item.ring;
+      item.behind = false;
+      const right = Math.max(4, stage.width - item.width - 4);
+      const foot = Math.max(4, stage.height - item.height - 4);
+      item.left = Math.min(Math.max(x - item.width / 2, 4), right);
+      item.top = Math.min(Math.max(y - item.height, 4), foot);
+    }
+    const focus = step %% 200 < 20 ? "client:3" : null;
+    const tops = layoutLabels(items, stage.width, stage.height, focus);
+    const boxes = [];
+    items.forEach((item, i) => {
+      if (tops[i] !== null) {
+        // As the overlay draws it: translate(round(left), round(top)), its own size.
+        const left = Math.round(item.left);
+        const top = Math.round(tops[i]);
+        const bottom = top + item.height;
+        boxes.push({ left, top, right: left + item.width, bottom });
+        if (!item.domain) seen.add(item.id);
+        if (top !== tops[i] || top < 4 || bottom > stage.height - 4 + 1) least = -1;
+      }
+    });
+    for (let i = 0; i < boxes.length; i++)
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        const gap = Math.max(
+          b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom);
+        least = Math.min(least, gap);
+      }
+    frames += 1;
+    stood += boxes.length;
+  }
+  out.push({ width: stage.width, least, mean: stood / frames, seen: seen.size });
+}
+// The case found in review: laid out 2.05 px apart, drawn 1.7 px apart before.
+const pair = [
+  { id: "client:a", domain: false, depth: 0, left: 100.5, top: 50, width: 150.3,
+    height: 20 },
+  { id: "client:b", domain: false, depth: 1, left: 252.85, top: 50, width: 150.3,
+    height: 20 },
+];
+const [first, second] = layoutLabels(pair, 600, 200, null);
+const drawn = second === null ? null
+  : Math.round(pair[1].left) - (Math.round(pair[0].left) + pair[0].width);
+out.push({ width: "pair", first, second, drawn });
+console.log(JSON.stringify(out));
+"""
+
+
+def test_no_two_names_over_the_ring_ever_overlap_in_the_code() -> None:
+    # REV-395: the names are placed by one function a test can run, every name
+    # keeps its room from every other (the share of overlap allowed between two
+    # client chips is gone), the clients come nearest first so each comes to the
+    # front in its turn, and the names are measured again once the typeface has
+    # arrived.
+    assert "export function layoutLabels(items, width, height, focus) {" in SCRIPT
+    assert "LABEL_OVERLAP" not in SCRIPT
+    layout = SCRIPT.split("export function layoutLabels(", 1)[1].split("\n}\n", 1)[0]
+    assert "return across <= -LABEL_AIR || down <= -LABEL_AIR;" in layout
+    nearest = "b.item.domain - a.item.domain ||\n        a.item.depth - b.item.depth"
+    assert nearest in layout
+    place = body_of("placeLabels")
+    call = "const tops = layoutLabels(labels, width, height, selected || hovered);"
+    assert call in place
+    assert "document.fonts.ready.then(() => {" in SCRIPT
+    # The module only starts in a browser, so Node.js can import its functions.
+    assert 'if (typeof document !== "undefined") {\n  main();\n}' in SCRIPT
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed")
+def test_no_two_names_overlap_at_any_angle_of_the_turning_ring(tmp_path: Path) -> None:
+    probe = tmp_path / "labels.mjs"
+    url = json.dumps(SCRIPT_PATH.resolve().as_uri())
+    probe.write_text(LABEL_PROBE % {"url": url}, encoding="utf-8")
+    found = subprocess.run(
+        ["node", str(probe)], capture_output=True, text=True, timeout=60, check=True
+    )
+    results = json.loads(found.stdout)
+    *rings, pair = results
+    assert [r["width"] for r in rings] == [1112, 656, 310]
+    # Two chips 2.05 px apart unrounded would be drawn 1.7 px apart: the second
+    # gives way (or is drawn at least 2 px away).
+    assert pair["first"] == 50
+    assert pair["second"] is None or pair["drawn"] >= 2, pair
+    for result in rings:
+        # At every one of the 1080 angles every pair of names shown is drawn at
+        # least LABEL_AIR (2 px) apart, at a whole pixel, inside the stage.
+        assert result["least"] >= 2 - 1e-9, result
+        # The rule still lets names stand: many in each frame, every client seen.
+        assert result["mean"] >= 6, result
+        assert result["seen"] == 12, result

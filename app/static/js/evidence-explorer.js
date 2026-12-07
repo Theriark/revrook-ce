@@ -107,10 +107,9 @@ const FLOW_COLOR = 0xffd6d1;
 const FOCUS_MS = 600;
 const FOCUS_PITCH = 0.82;
 const FOCUS_EDGE = 0.8;
-// A label hides when it covers this share of a label already placed.
-const LABEL_OVERLAP = 0.1;
-// The least room between the names of two domains, in pixels, and the lines a
-// domain's name may step from its place (nearest first) to keep that room.
+// The least room between two names on the ring, in pixels (no name ever touches
+// another), and the lines a domain's name may step from its place (nearest first)
+// to keep that room.
 const LABEL_AIR = 2;
 const LABEL_STEPS = [0, -1, 1, -2, 2];
 // Below this width of the stage, in pixels, a domain goes by its first word.
@@ -183,6 +182,55 @@ function dateWords(iso) {
 
 function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
+}
+
+// Which names over the companies ring stand in this frame, and where (REV-395).
+// `items` are the labels with their box on the stage (`left`, `top`, `width`,
+// `height`, already kept inside it), whether they are behind the camera, their
+// depth and whether they are a domain. The chosen name comes first, then the
+// eight domains (the map of the ring), then the clients nearest first, so while
+// the ring turns every client comes to the front in its turn and two names trade
+// places only where their depths cross. A name is placed only where it keeps LABEL_AIR from
+// every name placed before it, so no two names ever overlap at any angle; a
+// domain may step a line or two first. The room is measured as the overlay draws
+// the names: at whole pixels (placeLabels rounds `left` and `top`) and with each
+// box rounded up, so no two names are ever drawn closer than LABEL_AIR. Returns,
+// in the order of `items`, the top of each name shown (a whole pixel) or null for a
+// name hidden in this frame.
+export function layoutLabels(items, width, height, focus) {
+  const order = items
+    .map((item, index) => ({ item, index }))
+    .sort(
+      (a, b) =>
+        (b.item.id === focus && Boolean(focus)) - (a.item.id === focus && Boolean(focus)) ||
+        b.item.domain - a.item.domain ||
+        a.item.depth - b.item.depth
+    );
+  const placed = [];
+  const tops = items.map(() => null);
+  const clear = (box) =>
+    placed.every((other) => {
+      const across = Math.min(box.left + box.width, other.left + other.width) - Math.max(box.left, other.left);
+      const down = Math.min(box.top + box.height, other.top + other.height) - Math.max(box.top, other.top);
+      return across <= -LABEL_AIR || down <= -LABEL_AIR;
+    });
+  order.forEach(({ item, index }) => {
+    if (item.behind) {
+      return;
+    }
+    const left = Math.round(item.left);
+    const boxWidth = Math.ceil(item.width);
+    const boxHeight = Math.ceil(item.height);
+    const steps = item.domain ? LABEL_STEPS : LABEL_STEPS.slice(0, 1);
+    const top = steps
+      .map((n) => Math.round(clamp(item.top + n * (item.height + LABEL_AIR), 4, Math.max(4, height - item.height - 4))))
+      .find((at) => clear({ left, top: at, width: boxWidth, height: boxHeight }));
+    if (top !== undefined) {
+      tops[index] = top;
+      placed.push({ left, top, width: boxWidth, height: boxHeight });
+    }
+  });
+  return tops;
 }
 
 function easeOut(t) {
@@ -931,11 +979,22 @@ function buildWall(THREE, root, data, options) {
       label(new THREE.Vector3(radius * Math.cos(angle), 0, radius * Math.sin(angle)), "is-domain", sector.name, "", "");
     });
     canvas.after(overlay);
+    // The names are measured once; a typeface that arrives after that makes them
+    // wider than measured, so they are measured again when the fonts are ready.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (overlay && overlay.isConnected) {
+          measured = false;
+          invalidate();
+        }
+      });
+    }
   }
 
-  // Each label at its point, unless it is behind the camera or would cover much of
-  // one already placed: the chosen one first, then the domains, then the clients
-  // nearest first. Sizes are measured once (and again after a resize).
+  // Each label at its point, unless it is behind the camera or would come within
+  // LABEL_AIR of a name already placed (layoutLabels): the chosen one first, then the
+  // domains, then the clients nearest first. Sizes are measured once (and again after
+  // a resize and once the fonts are ready).
   const projected = new THREE.Vector3();
   let measured = false;
 
@@ -1001,31 +1060,15 @@ function buildWall(THREE, root, data, options) {
       item.left = clamp(box.left, 4, Math.max(4, width - item.width - 4));
       item.top = clamp(box.top, 4, Math.max(4, height - item.height - 4));
     });
-    const focus = selected || hovered;
     // The eight domains come before the clients: they are the map of the ring, and
-    // a client that finds no room is one tap away.
-    const order = labels.slice().sort((a, b) => (b.id === focus) - (a.id === focus) || b.domain - a.domain || a.depth - b.depth);
-    const placed = [];
-    const crowdedAt = (item, top) =>
-      placed.some((other) => {
-        const across = Math.min(item.left + item.width, other.left + other.width) - Math.max(item.left, other.left);
-        const down = Math.min(top + item.height, other.top + other.height) - Math.max(top, other.top);
-        // A domain's name is plain words on the floor, with no chip of its own: no
-        // other name may touch it.
-        if (item.domain || other.domain) {
-          return across > -LABEL_AIR && down > -LABEL_AIR;
-        }
-        return across > 0 && down > 0 && across * down > LABEL_OVERLAP * Math.min(item.width * item.height, other.width * other.height);
-      });
-    order.forEach((item) => {
-      // A domain's name steps up or down a line or two before it gives way.
-      const steps = item.domain ? LABEL_STEPS : LABEL_STEPS.slice(0, 1);
-      const top = steps.map((n) => clamp(item.top + n * (item.height + LABEL_AIR), 4, Math.max(4, height - item.height - 4))).find((at) => !crowdedAt(item, at));
-      const show = !item.behind && top !== undefined;
+    // a client that finds no room is one tap away (layoutLabels).
+    const tops = layoutLabels(labels, width, height, selected || hovered);
+    labels.forEach((item, index) => {
+      const top = tops[index];
+      const show = top !== null;
       item.element.classList.toggle("is-hidden", !show);
       if (show) {
         item.top = top;
-        placed.push(item);
         item.element.style.transform = "translate(" + Math.round(item.left) + "px, " + Math.round(item.top) + "px)";
       }
     });
@@ -1922,4 +1965,7 @@ async function main() {
   }
 }
 
-main();
+// The module only starts in a browser, so Node.js can import its functions.
+if (typeof document !== "undefined") {
+  main();
+}

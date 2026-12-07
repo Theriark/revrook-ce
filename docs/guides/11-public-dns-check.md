@@ -24,12 +24,16 @@ ran and its result is stored as evidence**. In the **Sources** table, **Public D
 check** is now current with today's date; in **Everything imported** the run is one
 more item of the source `dns-check`, in the hash chain of the client.
 
-![The card after the run at 1440 px: the message that the result is stored](../images/evidence-1440-dns-check-done.png)
+![The card after the run at 1440 px: the message that the result is stored, over the domain of the client's saved weekly check](../images/evidence-1440-dns-check-done.png)
 
-After a run the card keeps what was asked: the mail domains, and under **Extra DKIM
-selectors** only the selectors you added. Left empty, the field stays empty: the two
-Microsoft 365 selectors, `selector1` and `selector2`, are asked on every run and are
-never kept as extra ones.
+After a run the card does not show what that run asked. It shows the client's saved
+weekly check: the **Mail domains** and the **Extra DKIM selectors** of the last run
+with **Run it again every Monday** ticked, also once that weekly check is switched off.
+A client with no saved weekly check has both fields empty after every run, and a run
+with the box unticked never changes what the card shows. `selector1` and `selector2`
+are asked on every run and are never shown under **Extra DKIM selectors**. In the
+picture, Seed Gaps Ltd (synthetic) has a weekly check saved for `example.com` with no
+extra selector (switched off), so the card shows `example.com` and an empty field.
 
 Only DNS questions about the entered names leave revrook: the domain, `_dmarc.` and
 the `_domainkey` names of the selectors, and the `include:` and `redirect=` targets the
@@ -45,9 +49,9 @@ with the same domains and selectors. The schedule appears on the **System** page
 its last and next run ([7. Settings, System and the glossary](07-settings-system-and-glossary.md#system)),
 and the message after the run says that it runs again every Monday.
 
-To stop it, run the check again with the box unticked: the schedule is switched off
-and the domains stay in the form for the next run. A client with no schedule yet has
-the form empty; one that ran before has its domains filled in.
+To stop it, run the check again with the box unticked: the schedule is switched off,
+and its domains and extra selectors stay in the form for the next run. A client whose
+weekly check was never saved has the form empty after every run.
 
 ## Read the result
 
