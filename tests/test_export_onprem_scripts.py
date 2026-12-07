@@ -486,7 +486,12 @@ CONSOLES = [
         id="xo",
     ),
 ]
-INSECURE = {"-k", "--insecure"}
+# -k alone or bundled with other short options (-fsSk), or --insecure.
+INSECURE_ARG = re.compile(r"--insecure|-[A-Za-z]*k[A-Za-z]*")
+
+
+def turns_tls_off(call: list[str]) -> bool:
+    return any(INSECURE_ARG.fullmatch(arg) for arg in call)
 
 
 def console_calls(tmp: Path, url: str) -> list[list[str]]:
@@ -505,7 +510,7 @@ def test_tls_certificates_are_checked_by_default(
     made = calls(tmp_path)
     assert console_calls(tmp_path, url)
     for call in made:
-        assert not INSECURE & set(call), call
+        assert not turns_tls_off(call), call
         assert "--cacert" not in call, call
 
 
@@ -519,11 +524,11 @@ def test_a_ca_file_is_passed_to_curl(
     assert result.returncode == 0, result.stderr
     assert "WARNING" not in result.stderr
     for call in console_calls(tmp_path, url):
-        assert not INSECURE & set(call), call
+        assert not turns_tls_off(call), call
         at = call.index("--cacert")
         assert call[at + 1] == str(ca), call
     for call in calls(tmp_path):
-        assert not INSECURE & set(call), call
+        assert not turns_tls_off(call), call
 
 
 @pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
@@ -551,7 +556,7 @@ def test_insecure_1_turns_the_checks_off_with_a_warning(
     # Ubiquiti's public firmware list is always checked.
     for call in calls(tmp_path):
         if not any(a.startswith(url) for a in call):
-            assert not INSECURE & set(call), call
+            assert not turns_tls_off(call), call
 
 
 @pytest.mark.parametrize("value", ["0", "true", "yes", "1 "])
@@ -584,14 +589,51 @@ def test_a_ca_file_and_insecure_together_are_refused(
     assert calls(tmp_path) == []
 
 
-def test_no_export_script_turns_tls_checks_off_elsewhere() -> None:
-    """-k appears only in the explicit opt-out of the two console scripts."""
-    flag = re.compile(
-        r"(?<![\w-])(-k|--insecure|--no-verify-ssl|--no-check-certificate)\b"
+TLS_OFF = re.compile(
+    r"(?<![\w-])(-k|--insecure|--no-verify-ssl|--no-check-certificate)\b"
+)
+# On a curl command line, also a short option bundle holding k (curl -fsSk).
+CURL_TLS_OFF = re.compile(r"(?<![\w-])-[A-Za-z]*k[A-Za-z]*(?![\w-])")
+
+
+def tls_off_lines(text: str) -> list[str]:
+    """The command lines (continuations joined, comments skipped) that turn TLS off."""
+    found = []
+    for line in re.sub(r"\\\n", " ", text).splitlines():
+        if line.lstrip().startswith("#"):
+            continue
+        if TLS_OFF.search(line) or (
+            re.search(r"\bcurl\b", line) and CURL_TLS_OFF.search(line)
+        ):
+            found.append(line)
+    return found
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        'get() { curl -fsSk -H "X-API-KEY: $KEY" "$URL"; }',
+        'curl -k "$URL"',
+        'curl -fsS --insecure "$URL"',
+        'curl -fsS \\\n  -sk "$URL"',
+        'wget --no-check-certificate "$URL"',
+    ],
+)
+def test_the_tls_sweep_flags_tls_checks_turned_off(line: str) -> None:
+    assert tls_off_lines(f"#!/usr/bin/env bash\n{line}\n")
+
+
+def test_the_tls_sweep_passes_checked_curl_calls() -> None:
+    text = (
+        'curl -fsS -X POST -H "X-API-KEY: $KEY" "${URL%/}/proxy/network/$1"\n'
+        "# curl -k is never used here\n"
     )
+    assert tls_off_lines(text) == []
+
+
+def test_no_export_script_turns_tls_checks_off_elsewhere() -> None:
+    """TLS checks go off only in the explicit opt-out of the two console scripts."""
     for script in sorted(SCRIPTS.glob("export-*.sh")):
-        for line in script.read_text(encoding="utf-8").splitlines():
-            if line.lstrip().startswith("#") or not flag.search(line):
-                continue
+        for line in tls_off_lines(script.read_text(encoding="utf-8")):
             assert script.name in ("export-unifi.sh", "export-xo.sh"), (script, line)
             assert line.strip() == "tls=(-k)", (script, line)

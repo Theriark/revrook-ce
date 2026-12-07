@@ -83,7 +83,7 @@ jq -r --arg now "$now" --arg released "$released" \
   ($zones[0] | map({key: .id, value: .name}) | from_entries) as $zone
   | ($lists[0] | map({key: .id, value: .items}) | from_entries) as $list
   | (.data | map(select(.type == "udm" or .type == "ugw" or .type == "uxg"))[0]) as $gw
-  | "unifi:" + ($gw.name // "gateway") as $tool
+  | ("unifi:" + ($gw.name // "gateway")) as $tool
   | ($settings[0].data | map({key: .key, value: .}) | from_entries) as $set
   | def ports($filter):
       if $filter == null then ["any"]
