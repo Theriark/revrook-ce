@@ -16,6 +16,43 @@ function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
 }
 
+// Where the card stands so it keeps `air` pixels from a name it must not cover
+// (REV-398: the companies ring of the Evidence Explorer draws the chosen client's
+// name over its office, where the card used to open). `card` is where the card
+// would stand ({ left, top, width, height }), `name` the box of the name as drawn,
+// `width` and `height` the stage. The card stays where it is when it already
+// keeps clear; else it moves beside the name, to the right or the left, at its own
+// height, when it fits there inside the stage (8 px from its edges); else it
+// stands under or over the name, on the side with more room, made no taller than
+// that room (its content scrolls inside it). Returns { left, top, maxHeight },
+// maxHeight null when the card keeps its own.
+export function clearOfName(card, name, width, height, air = 2) {
+  const right = Math.ceil(name.left + name.width);
+  const bottom = Math.ceil(name.top + name.height);
+  const nameLeft = Math.floor(name.left);
+  const nameTop = Math.floor(name.top);
+  const meets = (box) =>
+    box.left < right + air && nameLeft < box.left + box.width + air && box.top < bottom + air && nameTop < box.top + box.height + air;
+  if (!meets(card)) {
+    return { left: card.left, top: card.top, maxHeight: null };
+  }
+  const top = clamp(card.top, 8, Math.max(8, height - card.height - 8));
+  const beside = [right + air, nameLeft - air - card.width].filter((left) => left >= 8 && left + card.width <= width - 8);
+  if (beside.length) {
+    // The side nearer to where the card would have stood.
+    const left = beside.reduce((a, b) => (Math.abs(a - card.left) <= Math.abs(b - card.left) ? a : b));
+    return { left, top, maxHeight: null };
+  }
+  const left = clamp(card.left, 8, Math.max(8, width - card.width - 8));
+  const under = height - 8 - (bottom + air);
+  const over = nameTop - air - 8;
+  if (under >= over) {
+    return { left, top: bottom + air, maxHeight: Math.max(0, under) };
+  }
+  const high = Math.min(card.height, Math.max(0, over));
+  return { left, top: nameTop - air - high, maxHeight: Math.max(0, over) };
+}
+
 // One card at a time for one stage. `onKey` gets the keys pressed in the card
 // (Escape anywhere in it; every key on its heading, where the keyboard lands, so
 // the keys of the scene keep choosing); `onClose(refocus)` is asked to close it:
@@ -25,7 +62,9 @@ function clamp(value, low, high) {
 // `ceiling(camera, from, to)`, when given, is the highest the card may stand over
 // the columns from `from` to `to`, in pixels from the top of the stage (Home's
 // street: the far edge of its ground, above which the stage shows only the band).
-export function sceneCard({ page, stage, canvas, signal, keep = null, ceiling = null, onKey, onClose }) {
+// `avoid()`, when given, returns the box of a name the card must not cover (the
+// chosen client's name on the Explorer's ring) or null (clearOfName).
+export function sceneCard({ page, stage, canvas, signal, keep = null, ceiling = null, avoid = null, onKey, onClose }) {
   let card = null;
 
   function close() {
@@ -68,7 +107,17 @@ export function sceneCard({ page, stage, canvas, signal, keep = null, ceiling = 
     const top = ceiling ? clamp(ceiling(camera, left, left + wide) + 8, 8, height / 2) : 8;
     card.element.style.maxHeight = height - top - 8 + "px";
     const high = card.element.offsetHeight;
-    card.element.style.top = clamp(y - high / 2, top, Math.max(top, height - high - 8)) + "px";
+    const at = clamp(y - high / 2, top, Math.max(top, height - high - 8));
+    card.element.style.top = at + "px";
+    const name = avoid ? avoid() : null;
+    if (name) {
+      const clear = clearOfName({ left, top: at, width: wide, height: high }, name, width, height);
+      card.element.style.left = clear.left + "px";
+      card.element.style.top = clear.top + "px";
+      if (clear.maxHeight !== null) {
+        card.element.style.maxHeight = clear.maxHeight + "px";
+      }
+    }
   }
 
   // The card of the template `id` beside `anchor`; a node without a template has

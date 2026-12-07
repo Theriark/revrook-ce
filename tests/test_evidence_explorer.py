@@ -74,7 +74,8 @@ VENDOR = STATIC_DIR / "vendor/three"
 PINNED = json.loads((VENDOR / "PINNED.json").read_text(encoding="utf-8"))
 SCRIPT_PATH = STATIC_DIR / "js/evidence-explorer.js"
 SCRIPT = SCRIPT_PATH.read_text(encoding="utf-8")
-CARD_SCRIPT = (STATIC_DIR / "js/scene-card.js").read_text(encoding="utf-8")
+CARD_PATH = STATIC_DIR / "js/scene-card.js"
+CARD_SCRIPT = CARD_PATH.read_text(encoding="utf-8")
 CSS = (STATIC_DIR / "css/evidence-explorer.css").read_text(encoding="utf-8")
 TEMPLATE = (ROOT / "app/ui/templates/evidence_explorer.html").read_text(
     encoding="utf-8"
@@ -956,3 +957,87 @@ def test_no_two_names_overlap_at_any_angle_of_the_turning_ring(tmp_path: Path) -
         # The rule still lets names stand: many in each frame, every client seen.
         assert result["mean"] >= 6, result
         assert result["seen"] == 12, result
+
+
+# REV-398: the card of a chosen client opened beside its office, over the client's
+# own name. The probe places a card as sceneCard does (16 px beside the office,
+# centred on it, kept inside the stage) for names all over the 16 by 9 stage of the
+# page at 1440 and 768 px (a phone docks the card under the stage), at sizes the
+# cards and names have, and prints the smallest room left between card and name,
+# whether every card stays inside the stage, and how tall the shortest card is.
+CARD_PROBE = """
+import { clearOfName } from %(url)s;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const stages = [{ width: 1063, height: 598 }, { width: 656, height: 369 }];
+const out = [];
+let seed = 7;
+const random = () => ((seed = (seed * 16807) %% 2147483647) / 2147483647);
+for (const stage of stages) {
+  let least = Infinity, inside = true, shortest = Infinity, moved = 0;
+  for (let n = 0; n < 20000; n++) {
+    const nameWidth = 80 + random() * 150, nameHeight = 20.19;
+    const x = 20 + random() * (stage.width - 40);
+    const y = 30 + random() * (stage.height - 40);
+    const name = {
+      left: Math.round(clamp(x - nameWidth / 2, 4, stage.width - nameWidth - 4)),
+      top: Math.round(clamp(y - nameHeight, 4, stage.height - nameHeight - 4)),
+      width: nameWidth, height: nameHeight,
+    };
+    const wide = Math.min(384, stage.width - 16);
+    const high = Math.min(180 + random() * 260, stage.height - 16);
+    const gap = 16;
+    const left = clamp(x + gap + wide > stage.width - 8 ? x - gap - wide : x + gap,
+      8, Math.max(8, stage.width - wide - 8));
+    const top = clamp(y - high / 2, 8, Math.max(8, stage.height - high - 8));
+    const card = { left, top, width: wide, height: high };
+    const clear = clearOfName(card, name, stage.width, stage.height);
+    const drawnHigh = clear.maxHeight === null ? high : Math.min(high, clear.maxHeight);
+    if (clear.left !== left || clear.top !== top) moved += 1;
+    const box = { left: clear.left, top: clear.top, right: clear.left + wide,
+      bottom: clear.top + drawnHigh };
+    const nr = name.left + name.width, nb = name.top + name.height;
+    least = Math.min(least, Math.max(name.left - box.right, box.left - nr,
+      name.top - box.bottom, box.top - nb));
+    if (box.left < 8 - 1e-9 || box.right > stage.width - 8 + 1e-9 ||
+        box.top < 8 - 1e-9 || box.bottom > stage.height - 8 + 1e-9) inside = false;
+    shortest = Math.min(shortest, drawnHigh);
+  }
+  out.push({ width: stage.width, least, inside, shortest, moved });
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def test_the_card_of_a_chosen_client_stands_clear_of_its_name_in_the_code() -> None:
+    # The names are placed before the card in a frame, and the card stands clear of
+    # the chosen client's name as it is drawn (scene-card.js, clearOfName).
+    render = body_of("render")
+    assert render.index("placeLabels();") < render.index("card.place(camera);")
+    assert "avoid: chosenName," in SCRIPT
+    chosen = body_of("chosenName")
+    assert 'item.element.classList.contains("is-hidden")' in chosen
+    assert "left: Math.round(item.left), top: Math.round(item.top)" in chosen
+    assert "export function clearOfName(card, name, width, height, air = 2) {" in (
+        CARD_SCRIPT
+    )
+    assert "const name = avoid ? avoid() : null;" in CARD_SCRIPT
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed")
+def test_the_card_never_covers_the_chosen_name_at_1440_and_768(tmp_path: Path) -> None:
+    probe = tmp_path / "card.mjs"
+    url = json.dumps(CARD_PATH.resolve().as_uri())
+    probe.write_text(CARD_PROBE % {"url": url}, encoding="utf-8")
+    found = subprocess.run(
+        ["node", str(probe)], capture_output=True, text=True, timeout=60, check=True
+    )
+    results = json.loads(found.stdout)
+    assert [r["width"] for r in results] == [1063, 656]
+    for result in results:
+        # 20,000 names and cards on each stage: the card keeps at least 2 px from
+        # the name and stays inside the stage, and is never made unusably short.
+        assert result["least"] >= 2 - 1e-9, result
+        assert result["inside"], result
+        assert result["shortest"] >= 90, result
+        # The rule matters: most cards would have met their name.
+        assert result["moved"] > 10000, result

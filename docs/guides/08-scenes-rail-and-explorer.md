@@ -169,7 +169,9 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
    clients and then the controls, **Enter** opens the chosen one, **Escape** closes the
    card, **[** and **]** turn the ring, **+** and **-** move closer and away, **Home**
    resets the view. **Turn left**, **Turn right**, **Reset view** and **Turn by itself**
-   work as on the wall. On a phone the card stands under the stage.
+   work as on the wall. The card never covers the chosen client's name: it stands
+   beside the name, or under or over it when the stage is too narrow beside it. On a
+   phone the card stands under the stage.
 5. Under the scene, **Companies** and **Controls across the companies** carry the same
    numbers as text: each client's score and its controls per status, each control's
    clients per status. **Show in scene** on a row chooses that office or tile.
