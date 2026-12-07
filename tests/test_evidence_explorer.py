@@ -925,6 +925,11 @@ def test_no_two_names_over_the_ring_ever_overlap_in_the_code() -> None:
     assert "item.width = box.width;" in measure
     assert "item.height = box.height;" in measure
     assert "offsetWidth" not in measure and "offsetHeight" not in measure
+    # The chosen name's ring is drawn inside its box, never past the measured size.
+    chosen = CSS.split(".rv-explorer-label.is-chosen {", 1)[1].split("}", 1)[0]
+    assert "outline: 2px solid var(--rv-white);" in chosen
+    assert "outline-offset: -2px;" in chosen
+    assert "box-shadow" not in chosen or "inset" in chosen
     # The module only starts in a browser, so Node.js can import its functions.
     assert 'if (typeof document !== "undefined") {\n  main();\n}' in SCRIPT
 

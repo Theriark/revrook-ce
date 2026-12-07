@@ -140,8 +140,11 @@
   opacity: 0.85;
 }
 
+/* The ring of the chosen name is drawn inside its box, so it never reaches past
+   the size layoutLabels keeps 2 px from its neighbours */
 .rv-explorer-label.is-chosen {
   outline: 2px solid var(--rv-white);
+  outline-offset: -2px;
 }
 
 .rv-explorer-label.is-faded {
