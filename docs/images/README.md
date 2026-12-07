@@ -12,9 +12,10 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
+| 2026-12-07, 22:33 to 22:35 UTC | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` | `evidence-1440.png`, `evidence-explorer-768.png` and `system-1440.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:30 to 16:46 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 40: every other picture of guides 2, 4, 8, 9 and 11, and `system-1440.png` |
-| 2026-11-28 | `4bac427` and `686cfc8` | `evidence-1440.png` and `profile-editor-preview-1440.png` |
+| 2026-12-07, 16:30 to 16:46 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 38: every other picture of guides 2, 4, 8, 9 and 11 |
+| 2026-11-28 | `686cfc8` | `profile-editor-preview-1440.png` |
 | 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, the four pictures of the rendered review and `report-preview-1440.png` |
 | 2026-11-13, 22:40 to 22:45 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 13 |
 
@@ -30,8 +31,8 @@ companies ring is taken at an angle where no two names overlap, the evidence wal
 **Turn by itself** (motion was not reduced), the DNS card is taken with only the mail
 domain typed, and the company card of Home is pictured as the stage draws it (its top,
 with the rest reached by scrolling the card). `system-1440.png` was captured in the same
-session, because its list of clients to delete named the test client deleted before it;
-it shows `revrook 27.0.0, build ec65799cc7a5, role all`.
+session, because its list of clients to delete named the test client deleted before it,
+and taken again at 22:33 (see below).
 
 The evidence of the twelve clients was imported on 2026-11-13, so on 2026-12-07 most
 exports are expired and every client has too little evidence for a score: the scenes
@@ -49,6 +50,15 @@ so the card of Seed Gaps Ltd (synthetic), whose weekly check is saved for
 `example.com` with no extra selector, shows that domain and an empty **Extra DKIM
 selectors**. For it the public DNS check of Seed Gaps was run twice more for
 `example.com`, with the weekly box unticked; the weekly check stays switched off.
+
+At 22:33 UTC the same day three pictures were taken again on the Development
+deployment of `55c214d` (the merge of pull request #166), with the same twelve clients
+and Settings back to "Sample MSP" with no logo: `evidence-1440.png`, because **Items
+imported** now counts the same items as **Everything imported** (58, pull request
+#161); `evidence-explorer-768.png`, because no two names over the companies ring are
+drawn within 2 px any more (pull requests #162 and #164; the frame was taken when the
+closest two stood 3.81 px apart, measured in the page); and `system-1440.png`, which
+shows `revrook 27.0.0, build 55c214d7161f, role all`. Nothing was changed for them.
 
 ### The set of 2026-11-13
 

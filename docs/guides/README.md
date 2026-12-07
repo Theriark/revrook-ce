@@ -5,16 +5,16 @@ in the order a new installation meets them. Every picture is a live capture of t
 Development site, with the 3D view shown and the synthetic test data of that
 installation (see the [capture manifest](../images/README.md)):
 
-- every picture of guides 2, 4, 8, 9 and 11, and the picture of System in guide 7, was
-  taken in one session on 2026-12-07 on commit `ec65799c`, so each of those guides
-  shows one data set (twelve clients); the DNS card after the run (guide 11) was taken
-  again later that day on commit `15d10a93`, once the card stopped showing the two
-  Microsoft 365 selectors among the extra ones;
+- every picture of guides 2, 4, 8, 9 and 11 was taken in one session on 2026-12-07 on
+  commit `ec65799c`, so each of those guides shows one data set (twelve clients); later
+  that day the DNS card after the run (guide 11) was taken again on commit `15d10a93`,
+  and the companies ring at 768 px (guide 8), the picture of System (guide 7) and the
+  evidence page (guide 3) on commit `55c214d7`, with the same twelve clients;
 - the other pictures were taken on 2026-11-13 on commit `0f705cac` (the merge of pull
   request #135), except the picture of Settings and the four pictures of the rendered
   report (2026-11-14, commit `56e697d4`), the picture of Preview and export
-  (2026-11-14, commit `fd6e0f95`), and the evidence page and the profile editor after
-  reading a file (2026-11-28, commits `4bac4270` and `686cfc86`).
+  (2026-11-14, commit `fd6e0f95`), and the profile editor after reading a file
+  (2026-11-28, commit `686cfc86`).
 
 Pictures at 1440 px are the desktop view; pictures at 768 px and 390 px are labelled as
 tablet and phone views in their captions. The pictures
