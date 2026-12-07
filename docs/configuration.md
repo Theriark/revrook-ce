@@ -54,8 +54,8 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
   refused with a `dev seed: refused` log line and the application starts as usual.
   `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value because no host is
   written in this repository; set it in Dokploy on the Development application alone, to
-  the host part of that application's `BASE_URL`. Stage is never seeded: its
-  `DEV_SEED_HOST` stays empty, and the seed refuses any host but localhost and the one
+  the host part of that application's `BASE_URL`. Stage is never seeded: it gets no
+  DEV_SEED variables, and the seed refuses any host but localhost and the one
   `DEV_SEED_HOST` names. The setup adds only
   variables that are missing, so a value already set is kept; after the Development
   application is made again from the file, set it again or no account is seeded.
