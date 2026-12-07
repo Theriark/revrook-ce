@@ -60,7 +60,7 @@ from helpers import (
     upload,
     users_csv,
 )
-from repo_files import ROOT, source_files
+from repo_files import ROOT, source_files, text_files
 from ui_helpers import app_answers, make_report, route_app, seed_client, sign_in
 
 DOCUMENT = ROOT / "docs" / "security-review.md"
@@ -98,6 +98,9 @@ SECRET_PATTERNS = [
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
 ]
+# A mailbox of the company that runs the Development site (REV-396). The repository is
+# public and a test account never uses a real mailbox: example.test names only.
+COMPANY_ADDRESS = re.compile(r"@(?:[a-z0-9-]+\.)*theriark\.com\b", re.IGNORECASE)
 TEST_REFERENCE = re.compile(r"`(tests/[A-Za-z0-9_./-]+\.py)(?:::([A-Za-z0-9_]+))?`")
 
 
@@ -470,6 +473,17 @@ def test_no_file_of_the_repository_holds_a_secret_that_looks_real() -> None:
         for pattern in SECRET_PATTERNS:
             if pattern.search(text):
                 hits.append(f"{path.relative_to(ROOT).as_posix()}: {pattern.pattern}")
+    assert hits == []
+
+
+def test_no_file_of_the_repository_names_a_company_mailbox() -> None:
+    # Every text file, whatever its suffix (scripts, pictures, LICENSE, NOTICE).
+    hits = []
+    for path in text_files():
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for number, line in enumerate(text.splitlines(), start=1):
+            if COMPANY_ADDRESS.search(line):
+                hits.append(f"{path.relative_to(ROOT).as_posix()}:{number}")
     assert hits == []
 
 

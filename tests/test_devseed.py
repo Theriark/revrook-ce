@@ -1,5 +1,6 @@
 """The Development test accounts (app/devseed.py): synthetic names and passwords."""
 
+import json
 import logging
 from dataclasses import replace
 from datetime import UTC, datetime
@@ -14,6 +15,7 @@ from app import cli, devseed
 from app.models import AppUser
 from app.settings import Settings
 from helpers import audit_baseline, audit_since, login
+from repo_files import ROOT
 
 ONE = "itmanager.synthetic@example.test"
 TWO = "info.synthetic@example.test"
@@ -114,6 +116,27 @@ def test_without_a_valid_dev_seed_host_only_localhost_may_be_seeded(
 def test_no_development_host_is_written_in_the_code() -> None:
     source = (Path(devseed.__file__)).read_text(encoding="utf-8")
     assert "theriark.dev" not in source.lower()
+
+
+def test_the_development_deployment_seeds_example_test_names_only() -> None:
+    # deploy/dokploy.json is public: its seed accounts are reserved test names, each
+    # with its password variable generated and its browser entry (REV-396). A seed
+    # account is not the first-run administrator (revrook-admin, browser label admin).
+    deployment = json.loads((ROOT / "deploy" / "dokploy.json").read_text("utf-8"))
+    env = {entry["name"]: entry for entry in deployment["env"]}
+    names = devseed.configured_accounts(
+        {"DEV_SEED_ACCOUNTS": env["DEV_SEED_ACCOUNTS"]["value"]}
+    )
+    assert names
+    assert all(name.endswith("@example.test") for name in names)
+    assert all(name.split("@", 1)[0] != "revrook-admin" for name in names)
+    browser = {entry["email"]: entry for entry in deployment["browserAccounts"]}
+    assert set(browser) == set(names)
+    assert all(entry["label"] != "admin" for entry in browser.values())
+    for name in names:
+        variable = devseed.password_variable(name)
+        assert env[variable]["kind"] == "token24"
+        assert browser[name]["passwordEnv"] == variable
 
 
 def test_the_password_variable_follows_the_part_before_the_at_sign() -> None:
