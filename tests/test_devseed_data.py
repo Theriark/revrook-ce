@@ -29,7 +29,7 @@ from ui_helpers import sign_in
 LIBRARY = load_library()
 NAMES = tuple(client.name for client in devseed.DEMO_CLIENTS)
 TIDY, GAPS, STALE, EMPTY = NAMES
-DEV_URL = "https://ce-dev-revrook.theriark.dev"
+DEV_URL = "https://ce-dev-sample.theriark.dev"
 UNREACHABLE = "postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook"
 
 
@@ -192,7 +192,7 @@ def test_the_data_follows_the_same_environment_rules_as_the_accounts(
     settings: Settings, caplog: pytest.LogCaptureFixture
 ) -> None:
     caplog.set_level(logging.INFO)
-    stage_url = "https://ce-stg-revrook.theriark.dev"
+    stage_url = "https://ce-stg-sample.theriark.dev"
     elsewhere = replace(settings, base_url=stage_url, database_url=UNREACHABLE)
     devseed.run_dev_seed(elsewhere, {"DEV_SEED": "1"})
     assert "dev seed: refused" in caplog.text and "failed" not in caplog.text

@@ -537,9 +537,21 @@ jobs:
     env:
       IMAGE: ghcr.io/theriark/revrook-ce
       SOURCE_SHA: ${{ github.sha }}
-      DEV_APPLICATION_ID: zsYpMEYIAGHbJQZuh_1RT
-      DEV_HOST: ce-dev-revrook.theriark.dev
+      # Repository secrets (masked in the logs), not part of this public file; checked
+      # before the build. No step prints them.
+      DEV_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_DEV }}
+      DEV_HOST: ${{ secrets.DEV_HOST }}
     steps:
+      - name: Require the Development target secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for required in DEV_APPLICATION_ID DEV_HOST; do
+            [[ -n "${!required}" ]] || {
+              echo "::error::${required} is empty: set the repository secrets DOKPLOY_APP_ID_DEV and DEV_HOST"
+              exit 1
+            }
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}
@@ -597,7 +609,7 @@ jobs:
             echo "- Source commit: \`${SOURCE_SHA}\`"
             echo "- Immutable image: \`${IMAGE}@${DIGEST}\`"
             echo "- Previous image (rollback target): \`${PREVIOUS:-none}\`"
-            echo "- URL: https://${DEV_HOST}/"
+            echo "- Site: the Development site"
             echo "- Promote to Stage with Promote - Stage (source_sha above). Roll back by running it with an earlier approved digest."
           } >> "${GITHUB_STEP_SUMMARY}"
 

@@ -229,20 +229,20 @@ runs:
           RESTORING=1
           local configured created
           settle
-          configured="$(current_image)" || { echo "::warning::restore skipped: cannot read the configured image; reconcile ${APP_ID} manually (previous image ${PREVIOUS})"; return 0; }
+          configured="$(current_image)" || { echo "::warning::restore skipped: cannot read the configured image; reconcile the target application manually (previous image ${PREVIOUS})"; return 0; }
           if [[ "${configured}" == "${PREVIOUS}" ]]; then
             echo "::notice::configured image is already the previous image; nothing to restore"
             return 0
           fi
           created="$(deployments_json | new_records | jq 'length')" ||
-            { echo "::warning::restore skipped: cannot read deployment records; reconcile ${APP_ID} manually (configured ${configured}, previous ${PREVIOUS})"; return 0; }
+            { echo "::warning::restore skipped: cannot read deployment records; reconcile the target application manually (configured ${configured}, previous ${PREVIOUS})"; return 0; }
           if [[ "${created}" == "0" ]]; then
             echo "::warning::no new deployment was created; reverting the configured image only: ${PREVIOUS}"
             post_update "${PREVIOUS}" || echo "::warning::revert failed; configured image is ${configured}, running image is still ${PREVIOUS}"
           else
             echo "::warning::restoring previous image ${PREVIOUS} (${created} new deployment record(s) exist)"
             { post_update "${PREVIOUS}" && post_deploy "Automatic restore after failed run ${GITHUB_RUN_ID}"; } ||
-              echo "::warning::restore request failed; reconcile ${APP_ID} manually (previous image ${PREVIOUS})"
+              echo "::warning::restore request failed; reconcile the target application manually (previous image ${PREVIOUS})"
           fi
         }
         fail() { echo "::error::$*"; restore; exit 1; }
@@ -252,7 +252,7 @@ runs:
         domains="$(api_get domain.byApplicationId --data-urlencode "applicationId=${APP_ID}")" ||
           { echo "::error::cannot read domains of the Dokploy application"; exit 1; }
         jq -e --arg h "${EXPECTED_HOST}" 'type == "array" and any(.[]; .host == $h)' <<<"${domains}" >/dev/null ||
-          { echo "::error::Dokploy application ${APP_ID} is not attached to ${EXPECTED_HOST}; refusing to deploy"; exit 1; }
+          { echo "::error::the Dokploy application is not attached to the expected domain; refusing to deploy"; exit 1; }
         app="$(app_json)" || { echo "::error::cannot read the Dokploy application"; exit 1; }
         [[ "$(jq -r '.applicationId // empty' <<<"${app}")" == "${APP_ID}" ]] ||
           { echo "::error::Dokploy returned a different application id"; exit 1; }
@@ -261,7 +261,7 @@ runs:
         PREVIOUS="$(jq -r '.dockerImage // empty' <<<"${app}")"
         echo "previous_image=${PREVIOUS}" >> "${GITHUB_OUTPUT}"
         before="$(deployment_ids)" || { echo "::error::cannot list Dokploy deployments"; exit 1; }
-        echo "Target ${EXPECTED_HOST} (${APP_ID}); previous image: ${PREVIOUS:-none}; requested: ${IMAGE}"
+        echo "Target: the given application (domain and id verified); previous image: ${PREVIOUS:-none}; requested: ${IMAGE}"
 
         # 3. Update, then deploy, each exactly once. A failed write is reconciled
         #    by reading state after an idle reset, never replayed.
@@ -322,9 +322,9 @@ runs:
           fi
           sleep 5
         done
-        ((ok >= 2)) || fail "${HEALTH_URL} did not return two healthy responses for ${EXPECTED_REVISION:-the requested image}"
+        ((ok >= 2)) || fail "the health URL did not return two healthy responses for ${EXPECTED_REVISION:-the requested image}"
         if [[ -n "${EXPECTED_REVISION}" && -z "${seen_rev:-}" ]]; then
-          echo "::notice::The application does not report its revision on ${HEALTH_URL}; identity is proven by the Dokploy deployment and the exact image digest only."
+          echo "::notice::The application does not report its revision on its health URL; identity is proven by the Dokploy deployment and the exact image digest only."
         fi
 
         # 6. Final confirmation of the exact digest.
@@ -333,8 +333,8 @@ runs:
         {
           echo "### Dokploy deployment verified"
           echo
-          echo "- Target: \`${EXPECTED_HOST}\` (application \`${APP_ID}\`)"
+          echo "- Target: the given Dokploy application (domain and application id verified)"
           echo "- Image: \`${IMAGE}\`"
           echo "- Previous image (rollback target): \`${PREVIOUS:-none}\`"
-          echo "- Health: two consecutive HTTP 200 from \`${HEALTH_URL}\`"
+          echo "- Health: two consecutive HTTP 200 from the health URL"
         } >> "${GITHUB_STEP_SUMMARY}"
