@@ -11,6 +11,24 @@
 // Below this stage width the card docks under the scene instead of standing
 // beside its node.
 const DOCK_WIDTH = 600;
+// A card that must keep clear of a name (the companies ring of the Evidence
+// Explorer) also docks under a stage lower than this, where the room over or under
+// a name in the middle of the stage would cut the card below (DOCK_HEIGHT - 40) / 2
+// = 220 px; a tablet's 16 by 9 stage is about 360 px high. Home keeps its own rule.
+const DOCK_HEIGHT = 480;
+
+// Whether the card docks under a stage of this size: always on a narrow stage (a
+// phone), and on a low one too when it must keep clear of a name.
+export function docksUnder(width, height, keepsClear) {
+  return width < DOCK_WIDTH || (keepsClear && height < DOCK_HEIGHT);
+}
+
+// The box of an element as drawn, rounded up to whole pixels (offsetWidth and
+// offsetHeight round to the nearest pixel, up to half a pixel short of it).
+function drawnSize(element) {
+  const box = element.getBoundingClientRect();
+  return { width: Math.ceil(box.width), height: Math.ceil(box.height) };
+}
 
 function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
@@ -82,7 +100,7 @@ export function sceneCard({ page, stage, canvas, signal, keep = null, ceiling = 
     }
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    const docked = width < DOCK_WIDTH;
+    const docked = docksUnder(width, height, avoid !== null);
     card.element.classList.toggle("is-docked", docked);
     if (docked) {
       card.element.style.left = "";
@@ -99,14 +117,16 @@ export function sceneCard({ page, stage, canvas, signal, keep = null, ceiling = 
     const point = card.anchor.clone().project(camera);
     const x = ((point.x + 1) / 2) * width;
     const y = ((1 - point.y) / 2) * height;
-    const wide = card.element.offsetWidth;
+    // A card that keeps clear of a name is measured as drawn, so the room it keeps
+    // is not half a pixel short (Home keeps its own measure).
+    const wide = avoid ? drawnSize(card.element).width : card.element.offsetWidth;
     const gap = 16;
     const left = clamp(x + gap + wide > width - 8 ? x - gap - wide : x + gap, 8, Math.max(8, width - wide - 8));
     card.element.style.left = left + "px";
     // Under the ceiling; content that does not fit scrolls inside the card.
     const top = ceiling ? clamp(ceiling(camera, left, left + wide) + 8, 8, height / 2) : 8;
     card.element.style.maxHeight = height - top - 8 + "px";
-    const high = card.element.offsetHeight;
+    const high = avoid ? drawnSize(card.element).height : card.element.offsetHeight;
     const at = clamp(y - high / 2, top, Math.max(top, height - high - 8));
     card.element.style.top = at + "px";
     const name = avoid ? avoid() : null;
