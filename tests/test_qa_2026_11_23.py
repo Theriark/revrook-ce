@@ -90,11 +90,14 @@ def test_on_a_phone_a_domain_of_the_ring_goes_by_its_first_word() -> None:
 
 
 def test_no_name_touches_a_domain_and_a_domain_steps_before_it_gives_way() -> None:
-    place = body_of("placeLabels")
+    # The names are placed by layoutLabels (REV-395), which placeLabels calls.
+    assert "layoutLabels(labels, width, height" in body_of("placeLabels")
+    place = EXPLORER.split("export function layoutLabels(", 1)[1].split("\n}\n", 1)[0]
     # The domains first, so the eight names of the map always find their place.
-    assert "b.domain - a.domain" in place
-    assert "if (item.domain || other.domain) {" in place
-    assert "return across > -LABEL_AIR && down > -LABEL_AIR;" in place
+    assert "b.item.domain - a.item.domain" in place
+    # No name touches another (since REV-395 this holds for every name, not only
+    # around a domain).
+    assert "return across <= -LABEL_AIR || down <= -LABEL_AIR;" in place
     assert "const steps = item.domain ? LABEL_STEPS : LABEL_STEPS.slice(0, 1);" in place
     assert "const LABEL_STEPS = [0, -1, 1, -2, 2];" in EXPLORER
     # A stepped name is still kept inside the stage.
