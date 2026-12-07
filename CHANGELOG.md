@@ -116,6 +116,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Fixed
 
+- **Who can sign in** under Settings, Users and mappings, no longer lists a deactivated account: it cannot sign in, so it is left out. A Development test account that can sign in keeps its marking.
 - The names over the **companies ring** of the Evidence Explorer no longer overlap while the ring turns (by itself or by hand): two client chips could cover each other by up to a tenth of the smaller one, and the names were measured before the typeface had arrived. Now no name is drawn where it would touch another (2 px apart at least), the clients come nearest first so each comes to the front in its turn, and the names are measured as drawn (with their fractions of a pixel) and again once the fonts are ready (`layoutLabels` in `app/static/js/evidence-explorer.js`, tested over a full turn at 1440, 768 and 390 px).
 - **Extra DKIM selectors** of the public DNS check: left empty, the field stays empty after a run. Before, the evidence page filled it with `selector1, selector2`, the two Microsoft 365 selectors that are asked on every run, and a later run saved them as extra selectors. Only the selectors you add are kept now, and a schedule saved earlier shows only those ([guide 11](docs/guides/11-public-dns-check.md)).
 - **Items imported** in the verdict band of the evidence page counts the same items as **Everything imported (N items)**: an internal test source is no longer counted in one and left out of the other ([guide 3](docs/guides/03-import-evidence.md)).
