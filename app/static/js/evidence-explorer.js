@@ -985,9 +985,10 @@ function buildWall(THREE, root, data, options) {
     }
   }
 
-  // Each label at its point, unless it is behind the camera or would cover much of
-  // one already placed: the chosen one first, then the domains, then the clients
-  // nearest first. Sizes are measured once (and again after a resize).
+  // Each label at its point, unless it is behind the camera or would come within
+  // LABEL_AIR of a name already placed (layoutLabels): the chosen one first, then the
+  // domains, then the clients nearest first. Sizes are measured once (and again after
+  // a resize and once the fonts are ready).
   const projected = new THREE.Vector3();
   let measured = false;
 
