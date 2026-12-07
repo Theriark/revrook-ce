@@ -998,11 +998,16 @@ function buildWall(THREE, root, data, options) {
   const projected = new THREE.Vector3();
   let measured = false;
 
+  // The box as it is drawn, with its fractions: offsetWidth rounds to a whole
+  // pixel and can be up to half a pixel smaller than the chip (215 for 215.39), and
+  // layoutLabels rounds the box up from these. The labels carry only a translate,
+  // so the rectangle is their own size.
   function measureLabels() {
     if (!measured) {
       labels.forEach((item) => {
-        item.width = item.element.offsetWidth;
-        item.height = item.element.offsetHeight;
+        const box = item.element.getBoundingClientRect();
+        item.width = box.width;
+        item.height = box.height;
       });
       measured = labels.every((item) => item.width > 0);
     }
