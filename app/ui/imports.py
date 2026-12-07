@@ -26,7 +26,7 @@ from app.checks.dnscheck import (
     MAX_DOMAINS,
     MAX_SELECTORS,
     clean_domains,
-    clean_selectors,
+    extra_selectors,
 )
 from app.dns_service import look_up_dns, require_client, store_dns_check
 from app.evidence.assurance import Assurance
@@ -398,7 +398,7 @@ async def dns_check_post(request: Request, client_id: RowId) -> Response:
         try:
             config = {
                 "domains": list(clean_domains(domains)),
-                "selectors": list(clean_selectors(selectors)),
+                "selectors": list(extra_selectors(selectors)),
                 "providers": [],
             }
         except ValueError as error:

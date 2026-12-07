@@ -96,7 +96,8 @@ Open the client and its tab **Evidence and imports**.
 
 - The verdict band: the state of the client's evidence as one pill, with the sources,
   the current ones, the ones to refresh (an expired or stale export), the ones **Not
-  imported yet** and the items imported.
+  imported yet** and **Items imported**: every evidence item of the client, each run of
+  the public DNS check included, the same items **Everything imported** lists below.
 - **Refresh these exports**: a numbered list in the order to work in, the oldest export
   first, then the sources never imported. A stale or expired export says to export it
   again; a source never imported says **Not imported yet** and asks for its first export.
@@ -109,8 +110,9 @@ Open the client and its tab **Evidence and imports**.
   35 days of the store, so this page and the checklist agree. An export that is out of
   date counts for less, and for nothing at twice its age
   ([scoring engine](../scoring-engine.md)).
-- **Everything imported**: folded under **Everything imported (N items)**; open it for
-  every evidence item, newest first, with its type, capture date, state, revisions and
+- **Everything imported**: folded under **Everything imported (N items)**, N being the
+  same number as **Items imported** in the verdict band; open it for every evidence
+  item, newest first, with its type, capture date, state, revisions and
   size. A revision is a later import of the same export.
 - **Open in Evidence Explorer (preview)**, at the top of the page, opens the explorer
   on this client ([8. The Evidence Explorer](08-scenes-rail-and-explorer.md#the-evidence-explorer)).

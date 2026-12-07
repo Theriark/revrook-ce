@@ -17,6 +17,7 @@ from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.audit import add_audit_event
+from app.checks.dnscheck import DEFAULT_SELECTORS
 from app.checks.library import Control
 from app.checks.model import ControlResult
 from app.clients import create_client
@@ -812,7 +813,13 @@ async def evidence_page(request: Request, client_id: RowId, done: str = "") -> R
             # The domains of the weekly check, so the next run starts from them.
             "dns": {
                 "domains": ", ".join(config.get("domains", [])),
-                "selectors": ", ".join(config.get("selectors", [])),
+                # Only what was added: the two defaults are checked on every run, and
+                # a schedule saved before they were left out still holds them.
+                "selectors": ", ".join(
+                    name
+                    for name in config.get("selectors", [])
+                    if name not in DEFAULT_SELECTORS
+                ),
                 "weekly": schedule is not None and schedule.enabled,
             },
         }

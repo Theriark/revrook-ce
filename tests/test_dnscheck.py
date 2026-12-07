@@ -544,6 +544,15 @@ def test_selectors_start_with_selector1_and_selector2_and_are_deduplicated() -> 
     assert chosen == ("selector1", "selector2", "google", "k1")
 
 
+def test_the_extra_selectors_leave_out_selector1_and_selector2() -> None:
+    assert dnscheck.extra_selectors([]) == ()
+    assert dnscheck.extra_selectors(["selector1", "Selector2"]) == ()
+    chosen = dnscheck.extra_selectors(["Google", "selector1", "k1", "google"])
+    assert chosen == ("google", "k1")
+    with pytest.raises(ValueError, match="not a valid DKIM selector"):
+        dnscheck.extra_selectors(["bad selector"])
+
+
 @pytest.mark.parametrize(
     "text", ["", "bad selector", "a..b", ".a", "a.", "a/b", "x" * 64, "a@b"]
 )

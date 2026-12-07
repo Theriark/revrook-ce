@@ -318,6 +318,21 @@ def test_a_source_that_is_not_wanted_is_still_listed_when_it_was_imported() -> N
     assert refresh_list(rows) == []
 
 
+def test_the_items_count_is_the_set_everything_imported_lists() -> None:
+    views = [
+        export_view("device-inventory", 2, Freshness.CURRENT),
+        export_view("dns-check", 3, Freshness.CURRENT),
+        export_view("reference-csv", 4, Freshness.CURRENT),
+    ]
+    facts = evidence_facts(source_rows(views, ["device-inventory", "dns-check"]), views)
+    # A DNS check result is listed and counted; the internal test source is neither.
+    assert facts.items == 2
+    only_internal = [export_view("reference-csv", 4, Freshness.CURRENT)]
+    nothing = evidence_facts(source_rows(only_internal, []), only_internal)
+    assert nothing.items == 0
+    assert nothing.label.text == "No evidence yet"
+
+
 def test_the_evidence_verdict_counts_the_sources_and_names_the_worst_state() -> None:
     views = [
         export_view("device-inventory", 2, Freshness.CURRENT),

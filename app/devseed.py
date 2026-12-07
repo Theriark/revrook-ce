@@ -68,7 +68,13 @@ MAX_ACCOUNTS = 10
 # sign-in name may be an address (the sign-in form takes any text).
 ACCOUNT_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._@+-]{2,63}$")
 PASSWORD_PATTERN = re.compile(r"^[A-Za-z0-9._+-]{12,64}$")
-DEVELOPMENT_HOST = re.compile(r"^ce-dev-[a-z0-9-]+\.theriark\.dev$")
+# The one host besides localhost that may be seeded: the host of the Development
+# site, given by the deployment (never written in the code).
+HOST_VARIABLE = "DEV_SEED_HOST"
+HOST_PATTERN = re.compile(
+    r"^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+    r"(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+)
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 
@@ -86,12 +92,33 @@ def seed_enabled(env: Mapping[str, str]) -> bool:
     return env.get(ENABLE_VARIABLE, "").strip() == "1"
 
 
-def environment_problem(base_url: str) -> str | None:
-    """Why this deployment must not be seeded, or None for Development or local."""
+def allowed_host(env: Mapping[str, str]) -> str | None:
+    """The host DEV_SEED_HOST names, or None when it is unset or not a host name.
+
+    It must be a full host name (letters, digits, hyphens and dots, at least one
+    dot): no scheme, port, path or wildcard, so it matches exactly one site.
+    """
+    host = env.get(HOST_VARIABLE, "").strip().lower()
+    return host if HOST_PATTERN.match(host) else None
+
+
+def environment_problem(base_url: str, env: Mapping[str, str]) -> str | None:
+    """Why this deployment must not be seeded, or None for Development or local.
+
+    A localhost address may always be seeded. Any other address only when its
+    host is exactly the host DEV_SEED_HOST names; unset, only localhost is.
+    """
     host = (urlparse(base_url).hostname or "").lower()
-    if host in LOCAL_HOSTS or DEVELOPMENT_HOST.match(host):
+    if host in LOCAL_HOSTS:
         return None
-    return "BASE_URL is not a Development address"
+    allowed = allowed_host(env)
+    if allowed is None:
+        if env.get(HOST_VARIABLE, "").strip():
+            return f"{HOST_VARIABLE} is not a host name"
+        return f"BASE_URL is not localhost and {HOST_VARIABLE} is not set"
+    if host != allowed:
+        return f"the host of BASE_URL is not the host {HOST_VARIABLE} names"
+    return None
 
 
 def password_variable(name: str) -> str:
@@ -217,7 +244,7 @@ def run_dev_seed(settings: Settings, env: Mapping[str, str] | None = None) -> No
     source = os.environ if env is None else env
     if not seed_enabled(source):
         return
-    problem = environment_problem(settings.base_url)
+    problem = environment_problem(settings.base_url, source)
     if problem is not None:
         logger.error("dev seed: refused, %s", problem)
         return
