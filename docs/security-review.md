@@ -123,7 +123,8 @@ metrics token stay out of the representation of the settings, and a bad environm
 reported by variable name without repeating a value; an API token and a password exist
 only as hashes in the database, and the audit trail holds the 12-character prefix of a
 token and nothing more; no file of the repository holds a token, a private key or a
-cloud key that looks real; `HEARTBEAT_URL` is never logged; the metrics token is
+cloud key that looks real, or a company mailbox (a test account uses an
+`example.test` name); `HEARTBEAT_URL` is never logged; the metrics token is
 compared in constant time and the path answers 404 without it.
 
 **Result:** sound after documentation. Recorded as Low: `scripts/restore_check.sh`

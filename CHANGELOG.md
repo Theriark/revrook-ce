@@ -6,6 +6,10 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- The Development seed account of `deploy/dokploy.json` is the reserved test name `revrook-admin@example.test` (password in `DEV_SEED_PASSWORD_REVROOK_ADMIN`) instead of a real mailbox; a test keeps company mailboxes out of the repository (REV-396).
+
 ## [27.0.0] - 2026-12-07
 
 ### Added
