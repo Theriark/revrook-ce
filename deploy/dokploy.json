@@ -8,10 +8,10 @@
     {"name": "BASE_URL", "kind": "base_url"},
     {"name": "ROLE", "kind": "literal", "value": "all"},
     {"name": "DEV_SEED", "kind": "literal", "value": "1"},
-    {"name": "DEV_SEED_ACCOUNTS", "kind": "literal", "value": "revrook-admin@example.test"},
-    {"name": "DEV_SEED_PASSWORD_REVROOK_ADMIN", "kind": "token24"}
+    {"name": "DEV_SEED_ACCOUNTS", "kind": "literal", "value": "seed-admin@example.test"},
+    {"name": "DEV_SEED_PASSWORD_SEED_ADMIN", "kind": "token24"}
   ],
   "browserAccounts": [
-    {"email": "revrook-admin@example.test", "label": "admin", "passwordEnv": "DEV_SEED_PASSWORD_REVROOK_ADMIN"}
+    {"email": "seed-admin@example.test", "label": "seed", "passwordEnv": "DEV_SEED_PASSWORD_SEED_ADMIN"}
   ]
 }

@@ -6,7 +6,7 @@ the web role creates the accounts named in DEV_SEED_ACCOUNTS (a comma-separated
 list of sign-in names) at start-up, once each. The password of each comes from
 the environment at run time, from DEV_SEED_PASSWORD_<NAME>, where NAME is the
 part of the sign-in name before any "@" in capitals, with every other character
-turned into "_" (revrook-admin@example.test is DEV_SEED_PASSWORD_REVROOK_ADMIN). A
+turned into "_" (seed-admin@example.test is DEV_SEED_PASSWORD_SEED_ADMIN). A
 password is never in the code, the logs, the audit trail or the documentation,
 and this module never prints one.
 

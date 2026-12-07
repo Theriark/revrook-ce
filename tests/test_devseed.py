@@ -120,7 +120,8 @@ def test_no_development_host_is_written_in_the_code() -> None:
 
 def test_the_development_deployment_seeds_example_test_names_only() -> None:
     # deploy/dokploy.json is public: its seed accounts are reserved test names, each
-    # with its password variable generated and its browser entry (REV-396).
+    # with its password variable generated and its browser entry (REV-396). A seed
+    # account is not the first-run administrator (revrook-admin, browser label admin).
     deployment = json.loads((ROOT / "deploy" / "dokploy.json").read_text("utf-8"))
     env = {entry["name"]: entry for entry in deployment["env"]}
     names = devseed.configured_accounts(
@@ -128,8 +129,10 @@ def test_the_development_deployment_seeds_example_test_names_only() -> None:
     )
     assert names
     assert all(name.endswith("@example.test") for name in names)
+    assert all(name.split("@", 1)[0] != "revrook-admin" for name in names)
     browser = {entry["email"]: entry for entry in deployment["browserAccounts"]}
     assert set(browser) == set(names)
+    assert all(entry["label"] != "admin" for entry in browser.values())
     for name in names:
         variable = devseed.password_variable(name)
         assert env[variable]["kind"] == "token24"
