@@ -45,7 +45,14 @@ case "${XO_INSECURE:-}" in
     echo "WARNING: XO_INSECURE=1: TLS certificate checks are OFF; anyone on the network path can read the token and change the answers. Set XO_CA to a CA file instead." >&2 ;;
   *) echo "XO_INSECURE must be 1 (turn TLS certificate checks off) or unset, got '$XO_INSECURE'" >&2; exit 1 ;;
 esac
-get() { curl -fsS ${tls[@]+"${tls[@]}"} -b "authenticationToken=$XO_TOKEN" "${XO_URL%/}/rest/v0/$1"; }
+get() { # curl 35, 60 and 77: the certificate could not be checked
+  local rc=0
+  curl -fsS ${tls[@]+"${tls[@]}"} -b "authenticationToken=$XO_TOKEN" "${XO_URL%/}/rest/v0/$1" || rc=$?
+  case "$rc" in
+    35|60|77) echo "XO_URL: the XO TLS certificate could not be checked (curl exit $rc). Set XO_CA to the CA file (PEM) that signed it, or XO_INSECURE=1 to turn the checks off." >&2 ;;
+  esac
+  return "$rc"
+}
 get "backup-jobs?fields=id,name,type,mode,remotes,settings,vms" >"$work/jobs.json"
 get "schedules?fields=id,jobId,cron,enabled" >"$work/schedules.json"
 get "backup-logs?fields=jobId,status,start,end" >"$work/logs.json"

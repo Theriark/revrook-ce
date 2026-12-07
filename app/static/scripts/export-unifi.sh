@@ -42,7 +42,14 @@ case "${UNIFI_INSECURE:-}" in
     echo "WARNING: UNIFI_INSECURE=1: TLS certificate checks are OFF; anyone on the network path can read the key and change the answers. Set UNIFI_CA to a CA file instead." >&2 ;;
   *) echo "UNIFI_INSECURE must be 1 (turn TLS certificate checks off) or unset, got '$UNIFI_INSECURE'" >&2; exit 1 ;;
 esac
-get() { curl -fsS ${tls[@]+"${tls[@]}"} -H "X-API-KEY: $UNIFI_API_KEY" "${UNIFI_URL%/}/proxy/network/$1"; }
+get() { # curl 35, 60 and 77: the certificate could not be checked
+  local rc=0
+  curl -fsS ${tls[@]+"${tls[@]}"} -H "X-API-KEY: $UNIFI_API_KEY" "${UNIFI_URL%/}/proxy/network/$1" || rc=$?
+  case "$rc" in
+    35|60|77) echo "UNIFI_URL: the console's TLS certificate could not be checked (curl exit $rc). Set UNIFI_CA to the CA file (PEM) that signed it, or UNIFI_INSECURE=1 to turn the checks off." >&2 ;;
+  esac
+  return "$rc"
+}
 
 get "integration/v1/sites" >"$work/sites.json"
 site=$(jq -r --arg name "${UNIFI_SITE:-}" \

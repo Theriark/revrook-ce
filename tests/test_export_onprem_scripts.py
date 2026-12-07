@@ -23,6 +23,7 @@ BASH = shutil.which("bash")
 STAMP = re.compile(r",\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 FAKE_CURL = """#!/usr/bin/env bash
 printf '%s\\n' "$@" -- >>"$CURL_LOG"
+if [[ -n "${CURL_EXIT:-}" ]]; then exit "$CURL_EXIT"; fi
 for arg in "$@"; do case "$arg" in http*) url="$arg" ;; esac; done
 for f in "$ANSWERS"/*.match; do
   if [[ "$url" == *"$(cat "$f")"* ]]; then cat "${f%.match}.json"; exit 0; fi
@@ -529,6 +530,37 @@ def test_a_ca_file_is_passed_to_curl(
         assert call[at + 1] == str(ca), call
     for call in calls(tmp_path):
         assert not turns_tls_off(call), call
+
+
+@pytest.mark.parametrize("code", ["35", "60", "77"])
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_a_certificate_failure_points_to_the_ca_file_or_the_opt_out(
+    tmp_path: Path,
+    script: str,
+    prefix: str,
+    answers: list,
+    env: dict,
+    url: str,
+    code: str,
+) -> None:
+    result = invoke(tmp_path, script, answers, {**env, "CURL_EXIT": code})
+    assert result.returncode == int(code)
+    assert (
+        f"{prefix}_URL: the " in result.stderr
+        and f"TLS certificate could not be checked (curl exit {code}). "
+        f"Set {prefix}_CA to the CA file (PEM) that signed it, "
+        f"or {prefix}_INSECURE=1 to turn the checks off."
+        in result.stderr
+    )
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_another_curl_failure_gets_no_certificate_hint(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    result = invoke(tmp_path, script, answers, {**env, "CURL_EXIT": "22"})
+    assert result.returncode == 22
+    assert "TLS certificate" not in result.stderr
 
 
 @pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)

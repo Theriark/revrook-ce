@@ -54,7 +54,7 @@ No workflow runs on a push to a feature branch (`feat/**`, `feature/**`, `fix/**
 |---|-------|-----------|----|
 | 1 | ruff check and format | `pyproject.toml` exists | always runs |
 | 2 | mypy | `pyproject.toml` exists | always runs |
-| 3 | pytest, PostgreSQL 16, as four parallel shards (`TEST_SHARD=i/4` in `tests/conftest.py`: every 4th collected test, each shard with its own database); fails if any test is skipped or a shard runs none. The job `coverage` combines the four shards' data: coverage 80 percent overall, 95 percent core packages (aggregate, nested subpackages included) | `pyproject.toml` exists | always runs |
+| 3 | pytest, PostgreSQL 16, as four parallel shards (`TEST_SHARD=i/4` in `tests/conftest.py`: every 4th collected test, each shard with its own database); fails if any test is skipped or a shard runs none. Shard 1 also runs the jq-based export script tests with jq 1.7.1 (official binary, sha256 pinned). The job `coverage` combines the four shards' data: coverage 80 percent overall, 95 percent core packages (aggregate, nested subpackages included) | `pyproject.toml` exists | always runs |
 | 4 | alembic up, check, down, up | `alembic.ini` exists | always runs |
 | 5 | pip-audit, fails on any known vulnerability (exceptions in `.pip-audit-exceptions`) | `pyproject.toml` exists | always runs |
 | 6 | licence audit and psycopg grep | `tools/licence_audit.py` exists | always runs |
