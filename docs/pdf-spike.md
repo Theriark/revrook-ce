@@ -2,8 +2,8 @@
 
 ## Decision of 2026-11-14: a headless Chromium prints the report
 
-**revrook makes the PDF of a report itself.** The founder decided it on 2026-11-14,
-with the two facts below in front of him. The page **Preview and export** offers
+**revrook makes the PDF of a report itself.** This was decided on 2026-11-14, with the
+two facts below on the table. The page **Preview and export** offers
 **Download PDF** for each report.
 
 - **How.** `app/reports/pdf.py` hands the HTML file of the report (the bytes the preview
@@ -42,7 +42,7 @@ with the two facts below in front of him. The page **Preview and export** offers
 | Tagged PDF | Yes: a structure tree and `MarkInfo` | `tests/test_report_pdf.py` |
 | A script in the file | Does not run | the same test: a planted script would leave one sheet |
 | Inside the container (read-only root, `/tmp` as tmpfs, uid 10001) | A report prints | the compose smoke test, `scripts/e2e/phase_00.sh`; on the Development site the two reports of a seeded client came down as PDFs of 14 and 15 A4 sheets, set in the typeface of the report |
-| Image size increase | **785 MB on disk** (335 MB to 1.12 GB) and **223 MB to download** (78.6 MB to 301.7 MB), in one layer that every later version shares, so a host pays it once. The browser is 230 MB, its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser with its GPU off never uses, are 196 MB. This is over the 250 MB the plan of phase 8 allowed and over the 250 to 300 MB the decision was taken with; the founder was told the same day | the image of `fd6e0f9` on the Development host (`docker image ls`, `dpkg-query` inside it) and its manifest in the registry, 2026-11-14 |
+| Image size increase | **785 MB on disk** (335 MB to 1.12 GB) and **223 MB to download** (78.6 MB to 301.7 MB), in one layer that every later version shares, so a host pays it once. The browser is 230 MB, its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser with its GPU off never uses, are 196 MB. This is over the 250 MB the plan of phase 8 allowed and over the 250 to 300 MB the decision was taken with; the maintainers were told the same day | the image of `fd6e0f9` on the Development site (`docker image ls`, `dpkg-query` inside it) and its manifest in the registry, 2026-11-14 |
 | Peak memory of a print | **Not measured** | |
 
 The licences are recorded in [licences.md](licences.md#system-packages-of-the-image).
@@ -70,7 +70,7 @@ answer it.
 | Gate | Needed | Result | Evidence |
 | --- | --- | --- | --- |
 | Licences read from the primary file (WeasyPrint, Pango and the other OS libraries, the font) | Each one read, each permissive, or LGPL as a dynamically linked OS package with notices | **Not assessed: not read** | The licence texts of WeasyPrint, Pango and the other libraries it loads, and of Noto Sans, were not opened. The tool that reads a web page was refused to this role (no permission was granted), and the GitHub read grant of this task covered `Theriark/revrook-ce` only. Nothing is assumed from memory: a licence that was not read is not recorded as permissive or as anything else. |
-| A bundled font with its `OFL.txt` in the repository | Noto Sans regular and bold (SIL OFL 1.1) committed with the licence file | **Not assessed** | A font is a binary file. The tools the crew has write plain text one commit at a time (`push_files`); `brand_assets` copies only the product's own Nextcloud brand folder. A TTF cannot be committed by this role, and a font installed by the operating system (the spike below uses `fonts-noto-core`) is not the bundled font the plan names. |
+| A bundled font with its `OFL.txt` in the repository | Noto Sans regular and bold (SIL OFL 1.1) committed with the licence file | **Not assessed** | A font is a binary file, and the tools used for the spike committed plain text only, so no TTF was committed; a font installed by the operating system (the spike below uses `fonts-noto-core`) is not the bundled font the plan names. |
 | Image size increase | Under 250 MB | Not measured in a recorded run | `scripts/pdf-spike/measure.sh` (opt-in, see below) |
 | Peak RAM during a 10-page report | Under 400 MB | Not measured in a recorded run | the same script |
 | Render time | Under 30 seconds | Not measured in a recorded run | the same script |

@@ -13,53 +13,53 @@ released, and writing it authorises none of that.
 
 ## Update of 2026-10-28 (application build `2e6b540e`, documented and captured from `ab870e4d`)
 
-Read on 2026-10-27 and 2026-10-28 from the deployment receipt of the Development
-environment, before and after each of the three capture sessions of the screenshots of
+Read on 2026-10-27 and 2026-10-28 from the deployment record of the Development
+site, before and after each of the three capture sessions of the screenshots of
 the [guides](guides/README.md); each pair of reads gave the same facts. Later
 documentation-only commits are deployed on top with the same application code; the
-deployed head is read from the deployment receipt and the package manifest.
+deployed head is read from the revision label of the running image.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86), which adds one style rule (the links of a chosen client row let its tint through) to commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84, image `sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a`, CI run 40449848051, Dokploy deployment `aPd-602wN_fXPbHuzopgJ`, deployed 2026-10-27T04:41:02Z), which adds style rules only to commit `d0a2e9fe8c769bb3fdb8ee884a3c16199dcc57a5` (merge of pull request #83, image `sha256:91c6b72cb44ddd4aba33b1c04c0b2b27283311ebab5f752eba92faa5b67183ef`, CI run 40337009384, Dokploy deployment `l4TQ87N-4OEwvBzVw-XR5`, deployed 2026-10-26T14:27:34Z). The pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that application build; it changes documentation only, so it runs the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b`, CI run 40671216666, Dokploy deployment `Om7IcLYGTMyOP2eIlEGmZ`, deployed 2026-10-28T10:37:26Z on the Development host, the revision label of the image checked against the commit |
+| Application build documented and captured | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86), which adds one style rule (the links of a chosen client row let its tint through) to commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84, image `sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a`, deployed 2026-10-27T04:41:02Z), which adds style rules only to commit `d0a2e9fe8c769bb3fdb8ee884a3c16199dcc57a5` (merge of pull request #83, image `sha256:91c6b72cb44ddd4aba33b1c04c0b2b27283311ebab5f752eba92faa5b67183ef`, deployed 2026-10-26T14:27:34Z). The pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that application build; it changes documentation only, so it runs the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b`, deployed 2026-10-28T10:37:26Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | 45 pictures taken on `d0a2e9fe` on 2026-10-27 between 01:56 and 02:32 Europe/Lisbon (UTC+00:00, so the same as UTC); 5 that showed a layout finding fixed by pull request #84 taken again on `f6fc7085` between 04:53 and 05:02; the 4 that show chosen rows taken again on `ab870e4d` on 2026-10-28 between 10:51 and 10:53; the 2 of the sign-in page kept after a byte-for-byte comparison with a fresh capture ([capture manifest](images/README.md)) |
 | Browser acceptance of that build | the revamp was checked live by its authors and tested independently on its own heads (pull requests #76 to #84); independent documentation QA follows this documentation |
 | Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`), `v27.0.0-rc.3` (commit `bf22681a`) and `v27.0.0-rc.4` (commit `8aa84591`) exist as annotated tags made by the `prepare-rc` job; none names this candidate. The tag of this candidate is minted by that job after the independent review of this documentation, not by this page |
-| Documentation package | the review copy in Nextcloud under the product folder, `Documentation/<label>/`, with its own `manifest.json`; its label is set by the release crew and recorded in that manifest, not on this page |
+| Documentation package | a review copy of the documentation with its own `manifest.json`, kept outside the repository; its label is recorded in that manifest, not on this page |
 
 ## Update of 2026-10-25 (application build documented and captured, `b4634182`)
 
-Read on 2026-10-25 from the deployment receipt of the Development environment, before
+Read on 2026-10-25 from the deployment record of the Development site, before
 and after the screenshots of the [guides](guides/README.md) were captured again; both
 reads gave the same facts. Later documentation-only commits are deployed on top with the
-same application code; the deployed head is read from the deployment receipt and the
-package manifest.
+same application code; the deployed head is read from the revision label of the running
+image.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e` (merge of pull request #74), image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5`, CI run 40184907364, Dokploy deployment `ogG86UI70qyy2DI07CqAu`, deployed 2026-10-25T10:45:58Z on the Development host, the revision label of the image checked against the commit |
+| Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e` (merge of pull request #74), image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5`, deployed 2026-10-25T10:45:58Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | the same commit and image: 53 pictures taken on 2026-10-25 between 11:03 and 11:43 Europe/Lisbon (UTC+00:00 after that morning's clock change, so the same as UTC), after that deployment and before any later one; the 2 of the sign-in page kept after a byte-for-byte comparison with a fresh capture; 1 picture of the profile editor kept from the set of 2026-10-24 and marked so ([capture manifest](images/README.md)) |
 | Browser acceptance of that build | the live acceptance of the changed flows by their author on the same commit and image; independent documentation QA follows this documentation |
 | Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`) and `v27.0.0-rc.3` (commit `bf22681a`) exist as annotated tags made by the `prepare-rc` job; none names this candidate. The tag of this candidate is minted by that job after the independent review of this documentation, not by this page |
-| Documentation package | the review copy in Nextcloud under the product folder, `Documentation/<label>/`, with its own `manifest.json`; its label is set by the release crew and recorded in that manifest, not on this page |
+| Documentation package | a review copy of the documentation with its own `manifest.json`, kept outside the repository; its label is recorded in that manifest, not on this page |
 
 ## Update of 2026-10-24 (application build documented and captured, `314d239c`)
 
 This section is history: the candidate of 2026-10-24.
 
-Read on 2026-10-24 from the deployment receipt of the Development environment, before
+Read on 2026-10-24 from the deployment record of the Development site, before
 and after the screenshots of the [guides](guides/README.md) were captured again; both
 reads gave the same facts. Later documentation-only commits are deployed on top with the
-same application code; the deployed head is read from the deployment receipt and the
-package manifest.
+same application code; the deployed head is read from the revision label of the running
+image.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523` (merge of pull request #62), image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6`, CI run 40079874064, Dokploy deployment `MygUWlGK_ouH3Bd-moY7T`, deployed 2026-10-24T09:11:03Z on the Development host, the revision label of the image checked against the commit |
+| Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523` (merge of pull request #62), image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6`, deployed 2026-10-24T09:11:03Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | the same commit and image: all 44 pictures were taken on 2026-10-24 between 11:01 and 11:10 Europe/Lisbon (10:01 to 10:10 UTC), after that deployment and before any later one ([capture manifest](images/README.md)) |
 | Browser acceptance of that build | passed on the same commit and image before the captures |
 | Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`) and `v27.0.0-rc.2` (commit `742c2663`) exist as annotated tags made by the `prepare-rc` job; neither names this candidate. The tag of this candidate is minted by that job after the independent review of this documentation, not by this page |
-| Documentation package | the review copy in Nextcloud under the product folder, `Documentation/<label>/`, with its own `manifest.json`; its label is set by the release crew and recorded in that manifest, not on this page |
+| Documentation package | a review copy of the documentation with its own `manifest.json`, kept outside the repository; its label is recorded in that manifest, not on this page |
 
 Everything below this section is kept as it was written, as the history of earlier
 readings.
@@ -75,14 +75,14 @@ are recorded here and must not be confused:
 
 | Fact | Commit | Image digest | How it was read |
 | --- | --- | --- | --- |
-| Capture-time facts (this reading, the screenshots of the [guides](guides/README.md) and their [capture manifest](images/README.md)) | `c41125fd4d2676e7bbed7e1bc5aee14c39c8bdac` | `sha256:d7be83099de1fd230c5997461b28e785348d69b57fe24dce710df268c9a13333` | the pages of the Development site linked the stylesheets with the version query of this commit; the digest is the one the registry returned for the tag `sha-c41125fd...` on that day. Four pictures (Settings, the preview page and the two of the rendered review) were captured again between 20:31 and 20:33 Europe/Lisbon while the deployed candidate below was running; the manifest marks them with its commit and digest, read from the receipt |
-| Deployed Development candidate (later the same day) | `f143e3db58fced1d8c993fe891174a8bb6f12873` | `sha256:b5d6faed26e29c9137851f6fcbc45aa892a96788baec97ceebb7527dd923e2a0` | the deployment receipt of the Development environment (CI run 39601882209, deployed 2026-10-21T12:55:26Z); re-read on 2026-10-21 |
+| Capture-time facts (this reading, the screenshots of the [guides](guides/README.md) and their [capture manifest](images/README.md)) | `c41125fd4d2676e7bbed7e1bc5aee14c39c8bdac` | `sha256:d7be83099de1fd230c5997461b28e785348d69b57fe24dce710df268c9a13333` | the pages of the Development site linked the stylesheets with the version query of this commit; the digest is the one the registry returned for the tag `sha-c41125fd...` on that day. Four pictures (Settings, the preview page and the two of the rendered review) were captured again between 20:31 and 20:33 Europe/Lisbon while the deployed candidate below was running; the manifest marks them with its commit and digest |
+| Deployed Development candidate (later the same day) | `f143e3db58fced1d8c993fe891174a8bb6f12873` | `sha256:b5d6faed26e29c9137851f6fcbc45aa892a96788baec97ceebb7527dd923e2a0` | the deployment record of the Development site (deployed 2026-10-21T12:55:26Z); re-read on 2026-10-21 |
 
 The capture-time commit and digest are what the site ran when the pictures were taken.
 The deployed candidate is a later `development` commit with its own image; the two are
 different identities and no match between them is claimed. The documentation commits
 merged after the candidate have no CI push run and no image of their own in the
-deployment receipt (observed; the cause is not verified here), so nothing was
+deployment record (observed; the cause is not verified here), so nothing was
 redeployed for them. The commit and the digest that become the first release
 candidate are fixed only when the release candidate step runs, and are read then, not
 from this page. The findings below stand; what changed since the first reading:
@@ -94,14 +94,14 @@ from this page. The findings below stand; what changed since the first reading:
 - The release path now has a release candidate step, on `development`: after the
   Development checks, the complete documentation set
   ([release-notes.md](release-notes.md), the [guides](guides/README.md) and the capture
-  manifest of the screenshots), the Nextcloud copy of that set and its independent
+  manifest of the screenshots), a review copy of that set and its independent
   review, the `prepare-rc` job of `ci.yml` creates an annotated tag
   `v27.<minor>.<patch>-rc.<n>` and a GitHub prerelease for the exact tested commit and
   image, without deploying Stage or publishing a stable version; `promote-stage.yml`
   consumes that tag and `finalize-release.yml` turns it into the stable tag (the
   "Release workflow check" below and [ci-cd.md](ci-cd.md)). No such tag exists in the
-  repository (checked on 2026-10-21): the labels `v27.0.0-rc.<n>` name the review
-  folders of the documentation package in Nextcloud, not tags, and none of these three
+  repository (checked on 2026-10-21): the labels `v27.0.0-rc.<n>` name review
+  copies of the documentation, not tags, and none of these three
   workflows has been executed. Stage promotion and the stable release stay separate
   decisions with their own approval.
 - The known limits of the candidate are listed in [release-notes.md](release-notes.md):
@@ -143,7 +143,7 @@ identifiers that the control file maps, transcribed from the catalog at the reco
 commit, and its fidelity to the catalog is not re-checked here. CIS, ISO/IEC 27001,
 Cyber Essentials and NIS2 have no pinned source and need a person to read the
 publisher's page ([mapping-verification.md](mapping-verification.md)). The plan says the
-crew marks the rows it confirmed. This phase built the command and the register and
+maintainers mark the rows they confirmed. This phase built the command and the register and
 marked no row, because a row is marked by someone who has read the source against the
 control. Whether a first release waits for some verified rows is a decision for the
 maintainers, and `verify-mappings --strict` is the gate if they want one.

@@ -1,4 +1,4 @@
-# Sign-in and security design (phase 1)
+# Sign-in and security design
 
 What the code does today. Everything here has a test; the file names say where.
 
@@ -148,8 +148,8 @@ stopped after it, at most one at a time, by a signed-in person only.
   1 MiB the same way (`app/limits.py`).
 - N2, accepted (low): account existence can be learned from the lockout (a known
   account answers as locked after five failures, an unknown name never does). The
-  installation has a handful of accounts that the MSP created itself, so the name is
-  not a secret; see `docs/security-review.md`.
+  installation has one account, which the MSP created itself, so the name is not a
+  secret; see `docs/security-review.md`.
 - N3, fixed in phase 11: at most four sign-ins are checked at once per process; the
   others get 429 with `Retry-After: 5` and nothing is checked or written
   (`app/ratelimit.py`, `app/ui/auth.py`).

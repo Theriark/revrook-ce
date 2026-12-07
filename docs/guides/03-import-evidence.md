@@ -52,8 +52,7 @@ carry the change there ([6. Reports and exports](06-reports-and-exports.md)).
 
 **Supported exports**, under the form, lists every source a file can feed and
 what kind of file each one is (CSV, or JSON from Microsoft Graph), with the **Microsoft 365 export script** button in
-its head. The internal reference user list that the tests use
-is not offered: no page, list or report shows it.
+its head.
 
 ![Import evidence on a phone at 390 px](../images/imports-390.png)
 
@@ -93,7 +92,7 @@ matching.
 
 Open the client and its tab **Evidence and imports**.
 
-![Evidence and imports at 1440 px, right after the import above](../images/evidence-1440.png)
+![Evidence and imports of a client at 1440 px, some of its exports expired](../images/evidence-1440.png)
 
 - The verdict band: the state of the client's evidence as one pill, with the sources,
   the current ones, the ones to refresh (an expired or stale export), the ones **Not

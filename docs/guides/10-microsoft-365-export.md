@@ -6,7 +6,7 @@ policies, the directory roles and the Exchange Online settings. Instead of expor
 each by hand, one read-only PowerShell run writes all six files into a folder, ready
 to drop on **Import evidence** ([3. Import evidence](03-import-evidence.md)). What
 each file holds and which controls read it is in
-[importers](../importers.md#the-five-microsoft-sources).
+[importers](../importers.md#the-five-microsoft-sources) (the five Graph files) and [importers](../importers.md#exchange-export-prefix-exchange) (the Exchange Online settings CSV).
 
 The script is `app/static/scripts/export-m365.ps1` in the repository, and every
 installation serves it at `/static/scripts/export-m365.ps1`; the button **Microsoft 365

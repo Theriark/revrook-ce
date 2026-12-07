@@ -30,10 +30,9 @@ The [quick start](docs/quick-start.md) takes you from nothing to an exported qua
 
 ## What it looks like
 
-Live captures taken on 2026-11-13 on the Development site, running commit
-`0f705cace6f1d91c950693a2f1d67552904a2744` (the merge of pull request #135), with the 3D
-view shown and the synthetic test data of that installation only
-([capture manifest](docs/images/README.md)).
+Live captures of the Development site, with the 3D view shown and the synthetic test
+data of that installation only: the import result was taken on 2026-11-13, the other
+pictures on 2026-12-07 ([capture manifest](docs/images/README.md)).
 
 **Home**: the title and the one primary action on the page, the four stat cards as one
 ledger, **Needs attention** beside the score over time, and under **What moves the
@@ -76,13 +75,14 @@ control tiles; for one client, which evidence exports feed which controls.
 
 ### On a phone
 
-The same pages at 390 px: the navigation is a strip under the brand that scrolls
-sideways, with a cue at its edge, and every card and table row takes the whole width
+The same pages at 390 px: the navigation wraps onto three rows under the brand, the
+tabs of a client are a strip that scrolls sideways with a cue at its edge, and every
+card and table row takes the whole width
 ([guide 2](docs/guides/02-clients-and-home.md)).
 
 ![Home on a phone at 390 px, light theme](docs/images/home-390.png)
 
-![The gauge and the rookery on a phone at 390 px, light theme](docs/images/home-390-rookery.png)
+![The gauge and the client street on a phone at 390 px, light theme](docs/images/home-390-rookery.png)
 
 ## Documentation
 

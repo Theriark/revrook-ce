@@ -9,7 +9,7 @@ which controls, and where the evidence behind a status is stale or missing. A li
 made before the companies ring, with a client, opens exactly what it did; the page
 without one used to show the first client and now shows the ring. It began as an
 experiment on the
-Development installation to judge a scene drawn in the browser; after the founder
+Development installation to judge a scene drawn in the browser; after the maintainers
 saw it, the same direction was taken to Home and the client overview
 ([design-system.md](design-system.md), Scenes), and the page is now an optional view
 of the interface. It is not part of any report, it stores nothing, and it loads
@@ -201,5 +201,5 @@ hundreds of clients adds vertices, not draw calls; it was checked with four clie
 where a frame took about 2 ms of script, in the Claude desktop browser on Windows
 with the page measured as a background page (no frame timing from a visible GPU
 compositor). The page keeps its own script (`evidence-explorer.js`) while the
-rookery skyline and the domain keep share `scenes.js`; they share the office models
+client street of Home and the domain keep share `scenes.js`; they share the office models
 (`office.js`, with the Kenney models it reads) and the card (`scene-card.js`).

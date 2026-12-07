@@ -15,10 +15,10 @@ the bars and the tables, with no empty box where the scene would be. When the br
 offers WebGL 2 but then refuses to start it (WebGL switched off or unavailable), the
 stage shows a short note that says so instead of an empty drawing, and **Show the 3D
 view** can try again. Nothing in the
-rookery or the keep turns by itself, and when the system asks for reduced motion every
+client street or the keep turns by itself, and when the system asks for reduced motion every
 move is immediate.
 
-## The rookery on Home
+## The client street on Home
 
 Under **What moves the score**, a keep panel holds the gauge of the mean score on its
 left and the stage on its right. On the stage the clients stand as offices along a
@@ -34,7 +34,7 @@ work. The models are fetched only when the 3D view is shown; if one cannot be lo
 that office is drawn as a plain office built in code (2 to 12 floors for the score)
 and the scene still works.
 
-![The rookery on Home at 1440 px, dark theme](../images/home-1440-dark.png)
+![The client street on Home at 1440 px, dark theme](../images/home-1440-dark.png)
 
 1. Hover over an office, or over its card, to read its name in the line under the stage.
 2. Press an office to choose it: the others step back, its card in the score drivers gets
@@ -60,11 +60,13 @@ and **Evidence**. Choosing another office moves the card. Close it with its **x*
 button, **Escape**, a press anywhere outside it, **Reset view** or **Hide the 3D view**.
 When you choose with the keyboard the focus moves to the name on the card: **Left**,
 **Right** and **Enter** still work from there, Tab reaches its links, and **Escape**
-gives the focus back to the stage. On a stage narrower than 600 px (a phone) the card
-stands under the stage. The ring of every client against every control is in the
+gives the focus back to the stage. A card taller than the stage scrolls inside it: at
+1440 px the card of a client with three controls to fix shows its name, score and
+**Needs work** first, and its exports to refresh and buttons below them. On a stage
+narrower than 600 px (a phone) the card stands under the stage. The ring of every client against every control is in the
 [Evidence Explorer](#the-evidence-explorer).
 
-![A client chosen with the keyboard at 1440 px, dark theme](../images/home-1440-rook-chosen-dark.png)
+![A client chosen with the keyboard at 1440 px, dark theme: the top of its company card, which scrolls inside the stage](../images/home-1440-rook-chosen-dark.png)
 
 On a tablet the gauge stands above the stage, which spans the panel, and the cards
 stand two to a row; on a phone the row of offices is fitted to the width of the stage, so
@@ -72,14 +74,14 @@ each office is small.
 
 ![Home at 768 px (tablet view), dark theme](../images/home-768-dark.png)
 
-![The gauge and the rookery on a phone at 390 px, dark theme](../images/home-390-rookery-dark.png)
+![The gauge and the client street on a phone at 390 px, dark theme](../images/home-390-rookery-dark.png)
 
 ## The domain keep on a client overview
 
 In **Coverage by domain** of a client overview, one block stands for each domain of the
 control library, as wide as its weight in the score and built of its controls in
 layers: protected at the foot, then needs attention, then not protected, and not
-checked as wire, in the colours of the bars under it. A heavy domain with red layers
+checked as glass, in the colours of the bars under it. A heavy domain with red layers
 stands out at once.
 
 1. Hover over a block, or over its bar, to read it in the line under the stage.
