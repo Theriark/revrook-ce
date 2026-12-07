@@ -52,10 +52,11 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
   `DEV_SEED_HOST` (a bare host name such as `dev.example.test`: no scheme, port, path or
   wildcard). With `DEV_SEED_HOST` unset, only localhost is seeded; any other address is
   refused with a `dev seed: refused` log line and the application starts as usual.
-  `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, because the same
-  file makes the Stage application, which must never be seeded, and a host is never
-  written in the repository. On the Development application the operator sets it in
-  Dokploy to the host part of that application's `BASE_URL`. The setup adds only
+  `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value because no host is
+  written in this repository; set it in Dokploy on the Development application alone, to
+  the host part of that application's `BASE_URL`. Stage is never seeded: its
+  `DEV_SEED_HOST` stays empty, and the seed refuses any host but localhost and the one
+  `DEV_SEED_HOST` names. The setup adds only
   variables that are missing, so a value already set is kept; after the Development
   application is made again from the file, set it again or no account is seeded.
 

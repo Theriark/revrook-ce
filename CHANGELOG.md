@@ -6,10 +6,6 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
-### Changed
-
-- `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, so a Development application made again from the file carries the variable the Development seed needs; the operator sets it there to the host part of `BASE_URL` ([configuration](docs/configuration.md)).
-
 ## [27.0.0] - 2026-12-07
 
 ### Added
@@ -40,6 +36,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Changed
 
+- `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, so a Development application made again from the file carries the variable the Development seed needs; set it in Dokploy on that application to the host part of its `BASE_URL` ([configuration](docs/configuration.md)).
 - The Development site's test account is the reserved test name `seed-admin@example.test`, an account of its own beside the first-run administrator, and a test keeps company mailboxes out of every text file of the repository.
 - **Preview and export** draws its paper sheet as the report now is: the dark head of the cover with your logo, your business, the client and the period, the score dial with its band, and the controls by status as one bar above their counts. The card of the reports says that **Download PDF** gives the same report as a PDF file, ready to send.
 - The **reports** look like a document: a cover with a dark head (your business, the report, the client, the period) and, on the quarterly review, the score as a dial with its band; a summary with its three figures in one row and the controls by status as one bar; findings that say which evidence they are read from; a new section, **What could not be checked**, that lists the evidence the unchecked controls wait for; a mark for each domain. An empty roadmap or plan is no longer printed. On a screen a section is as tall as what it holds; printed, short sections follow one another instead of each taking a sheet, every sheet carries its number and the colours print without the background option ([docs/reports.md](docs/reports.md)).

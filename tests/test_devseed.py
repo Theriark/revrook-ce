@@ -142,9 +142,9 @@ def test_the_development_deployment_seeds_example_test_names_only() -> None:
 def test_the_deployment_declares_the_seed_host_without_a_value() -> None:
     # The seed is refused on any host but localhost unless DEV_SEED_HOST names it, so
     # an application made again from deploy/dokploy.json must carry the variable. The
-    # file is public and makes Stage as well as Development: the value stays empty
-    # here (seed refused) and the operator sets it on Development alone, to the host
-    # part of BASE_URL.
+    # file is public, so no host is written in it: the value stays empty here (seed
+    # refused) and is set in Dokploy on Development alone, to the host part of
+    # BASE_URL.
     text = (ROOT / "deploy" / "dokploy.json").read_text("utf-8")
     env = {entry["name"]: entry for entry in json.loads(text)["env"]}
     entry = env["DEV_SEED_HOST"]
