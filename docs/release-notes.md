@@ -18,10 +18,26 @@ What changed since the candidate of 2026-11-11:
 - The redesigned report: a cover with your logo, a score dial, and findings that say
   what was checked and the usual next step.
 - Your logo in Settings and on the cover of a report.
-- The interface revamp: the Inter typeface, motion, light and dark themes, the folded
-  side menu, the Evidence Explorer and the clients filters and bulk actions.
+- The **Account** page: display name, picture, password and theme.
+- The interface revamp: the Inter typeface, motion, one top bar with the theme button
+  and the account menu, Home's street of offices with a company card per client, and
+  the companies ring of the Evidence Explorer.
+- **Export scripts** for AWS, Google Cloud, Cloudflare, UniFi, Checkmk and Xen
+  Orchestra, which write the files Import evidence reads
+  ([guide 12](guides/12-cloud-exports.md)). The UniFi and Xen Orchestra scripts check
+  the TLS certificate of the console by default (`UNIFI_CA` or `XO_CA` for a
+  self-signed one, `UNIFI_INSECURE=1` or `XO_INSECURE=1` to turn the check off).
+- Several tools per source: the device, backup and network exports take an optional
+  `tool` column and count the newest file of each tool together; every CSV source takes
+  an optional `exported_at` column that dates the file itself.
+- `PC-DEV-03` (no operating system past vendor support) can be decided:
+  `data/lifecycle.yaml` ships the end-of-support dates of Windows and Ubuntu LTS.
 - The fixes of the Stage QA of 2026-11-23 (the theme button, the Evidence Explorer
   names at phone width, the sources table at tablet width) and the account menu.
+- The fixes of the readiness check of 2026-11-28: a duplicate client name is refused,
+  signing in returns to the page asked for, notes print for every control they were
+  written for, a source never imported is counted apart as **Not imported yet**, and
+  the problem page answers a malformed address.
 - The documentation was inspected against the running application before the release.
 
 Known limits:
@@ -40,7 +56,7 @@ Known limits:
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `99aaf21b26a93a54b6db1aa5534e602c6e2e8541` (merge of pull request #90), image `ghcr.io/theriark/revrook-ce@sha256:6bd4e84cbbabccfd8b96ad5f44e9ed714262412bb81cceb61fdedb9c75967e6c` (deployment receipt of the Development environment: CI run 43090547270, Dokploy deployment `74dTjv4AG-H9fHJgQ009u`, deployed 2026-11-11T20:01:55Z, read before the captures and verified against the image's revision label). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the deployment receipt and the package manifest. |
+| Application build documented and captured | commit `99aaf21b26a93a54b6db1aa5534e602c6e2e8541` (merge of pull request #90), image `ghcr.io/theriark/revrook-ce@sha256:6bd4e84cbbabccfd8b96ad5f44e9ed714262412bb81cceb61fdedb9c75967e6c` (deployed to the Development site at 2026-11-11T20:01:55Z, read before the captures and verified against the image's revision label). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Version shown | `27.0.0.dev0`, with the build commit beside it on the System page |
 | Screenshot capture source | the same commit and image: every picture of the set, the two of the sign-in page included, was captured on 2026-11-11 between 20:28 and 20:49 Europe/Lisbon (UTC+00:00, so the same as UTC) in one browser session; 62 pictures, 6 of them new for the import page and the DNS check ([capture manifest](images/README.md)) |
 | Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
@@ -65,7 +81,7 @@ lists each of them.
 
 ### Known limits of this candidate
 
-The limits 1 to 8 and 10 to 13 of the earlier candidates below still hold. In addition:
+The limits 1 to 8 and 10 to 13 of the earlier candidates below still held for this candidate. Since then limit 3, no PDF export, was closed on 2026-11-14 by **Download PDF**, and limit 4, the copyright holder, on 2026-11-27. In addition:
 
 14. **The Microsoft 365 export script is documented, not pictured.** It runs on the
     MSP's own machine against a tenant; the documentation set has no tenant, so guide 10
@@ -81,9 +97,9 @@ This section is history: the candidate of 2026-10-27.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `d0a2e9fe8c769bb3fdb8ee884a3c16199dcc57a5` (merge of pull request #83), image `ghcr.io/theriark/revrook-ce@sha256:91c6b72cb44ddd4aba33b1c04c0b2b27283311ebab5f752eba92faa5b67183ef` (deployment receipt of the Development environment: CI run 40337009384, Dokploy deployment `l4TQ87N-4OEwvBzVw-XR5`, deployed 2026-10-26T14:27:34Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the deployment receipt and the package manifest. |
-| Layout fixes on top | commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84), image `ghcr.io/theriark/revrook-ce@sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a` (CI run 40449848051, Dokploy deployment `aPd-602wN_fXPbHuzopgJ`, deployed 2026-10-27T04:41:02Z): style rules only, fixing the five layout findings of the first capture |
-| Chosen-row fix on top | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86): one style rule, the links of a chosen client row let its tint through. Its pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that build; documentation only, so the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b` (CI run 40671216666, Dokploy deployment `Om7IcLYGTMyOP2eIlEGmZ`, deployed 2026-10-28T10:37:26Z) |
+| Application build documented and captured | commit `d0a2e9fe8c769bb3fdb8ee884a3c16199dcc57a5` (merge of pull request #83), image `ghcr.io/theriark/revrook-ce@sha256:91c6b72cb44ddd4aba33b1c04c0b2b27283311ebab5f752eba92faa5b67183ef` (deployed to the Development site at 2026-10-26T14:27:34Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
+| Layout fixes on top | commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84), image `ghcr.io/theriark/revrook-ce@sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a` (deployed at 2026-10-27T04:41:02Z): style rules only, fixing the five layout findings of the first capture |
+| Chosen-row fix on top | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86): one style rule, the links of a chosen client row let its tint through. Its pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that build; documentation only, so the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b` (deployed at 2026-10-28T10:37:26Z) |
 | Screenshot capture source | every picture of a signed-in page was captured again, and the set of 56 holds them as the manifest counts them: 45 taken on 2026-10-27 between 01:56 and 02:32 Europe/Lisbon (UTC+00:00, so the same as UTC) on `d0a2e9fe`, the picture of the profile editor after reading a file included; 5 that showed a layout finding taken between 04:53 and 05:02 on `f6fc7085`; the 4 that show chosen rows taken on 2026-10-28 between 10:51 and 10:53 on `ab870e4d`; the two of the sign-in page were compared byte for byte with a fresh capture and kept ([capture manifest](images/README.md)) |
 | Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
 | Documentation | the [guides](guides/README.md) and the README preview, every picture taken from the revamped interface |
@@ -122,7 +138,7 @@ This section is history: the candidate of 2026-10-25.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e`, image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5` (deployment receipt of the Development environment: CI run 40184907364, Dokploy deployment `ogG86UI70qyy2DI07CqAu`, deployed 2026-10-25T10:45:58Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the deployment receipt and the package manifest. |
+| Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e`, image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5` (deployed to the Development site at 2026-10-25T10:45:58Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Screenshot capture source | the same commit and image: every picture of a signed-in page but one was captured again on 2026-10-25, between 11:03 and 11:43 Europe/Lisbon (UTC+00:00 after that morning's clock change), and the two of the sign-in page were compared byte for byte with a fresh capture; the picture of the profile editor after reading a file is still the one of 2026-10-24, without the top bar ([capture manifest](images/README.md#known-limits-of-this-set)) |
 | Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1`, `v27.0.0-rc.2` and `v27.0.0-rc.3` name earlier candidates |
 | Documentation | the [guides](guides/README.md), with the new [guide 9](guides/09-top-bar-filters-and-bulk-actions.md) for the top bar, the filters in use and the bulk actions, and the README preview |
@@ -160,7 +176,7 @@ This section is history: the candidate of 2026-10-24.
 
 | Fact | Value |
 | --- | --- |
-| Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523`, image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6` (deployment receipt of the Development environment: CI run 40079874064, deployed 2026-10-24T09:11:03Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the deployment receipt and the package manifest. |
+| Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523`, image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6` (deployed to the Development site at 2026-10-24T09:11:03Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Screenshot capture source | the same commit and image: every picture of the guides was captured again on 2026-10-24, 11:01 to 11:10 Europe/Lisbon ([capture manifest](images/README.md)) |
 | Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` and `v27.0.0-rc.2` name earlier candidates |
 | Documentation | the [guides](guides/README.md), with the new [guide 8](guides/08-scenes-rail-and-explorer.md) for the scenes, the folded rail, the theme switch and the Evidence Explorer, and the README preview |
@@ -201,9 +217,9 @@ day.
 
 | Fact | Value |
 | --- | --- |
-| Deployed Development candidate on 2026-10-21 | commit `f143e3db58fced1d8c993fe891174a8bb6f12873`, image `ghcr.io/theriark/revrook-ce@sha256:b5d6faed26e29c9137851f6fcbc45aa892a96788baec97ceebb7527dd923e2a0` (the deployment receipt of the Development environment: CI run 39601882209, deployed 2026-10-21T12:55:26Z, re-read on 2026-10-21) |
-| Screenshot capture source | commit `c41125fd4d2676e7bbed7e1bc5aee14c39c8bdac`, image `sha256:d7be83099de1fd230c5997461b28e785348d69b57fe24dce710df268c9a13333`: what the Development site ran when the pictures of the guides were taken, earlier the same day. A different identity from the deployed candidate; no match between the two is claimed ([release-candidate.md](release-candidate.md)). Four pictures (Settings, the preview page and the two of the rendered quarterly review) were captured again later that day while the deployed candidate was running; the capture manifest marks them with its commit and digest, read from the receipt |
-| Release candidate label | No tag exists in the repository (checked on 2026-10-21). The planned form is `v27.<minor>.<patch>-rc.<n>`, minted by the automatic candidate step; the labels `v27.0.0-rc.<n>` used so far name the review folders of the documentation package in Nextcloud, not tags |
+| Deployed Development candidate on 2026-10-21 | commit `f143e3db58fced1d8c993fe891174a8bb6f12873`, image `ghcr.io/theriark/revrook-ce@sha256:b5d6faed26e29c9137851f6fcbc45aa892a96788baec97ceebb7527dd923e2a0` (deployed to the Development site at 2026-10-21T12:55:26Z, re-read on 2026-10-21) |
+| Screenshot capture source | commit `c41125fd4d2676e7bbed7e1bc5aee14c39c8bdac`, image `sha256:d7be83099de1fd230c5997461b28e785348d69b57fe24dce710df268c9a13333`: what the Development site ran when the pictures of the guides were taken, earlier the same day. A different identity from the deployed candidate; no match between the two is claimed ([release-candidate.md](release-candidate.md)). Four pictures (Settings, the preview page and the two of the rendered quarterly review) were captured again later that day while the deployed candidate was running; the capture manifest marks them with its commit and digest |
+| Release candidate label | No tag exists in the repository (checked on 2026-10-21). The planned form is `v27.<minor>.<patch>-rc.<n>`, minted by the automatic candidate step; the labels `v27.0.0-rc.<n>` used so far named review copies of the documentation, not tags |
 | Documentation | The [guides](guides/README.md) with the live screenshots of the Development site and their [capture manifest](images/README.md) |
 
 ### What the candidate holds

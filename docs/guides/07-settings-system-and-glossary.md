@@ -25,11 +25,10 @@ is saved on the installation pictured.
   only after a person has checked it against its source. None is shown until then
   ([mapping verification](../mapping-verification.md)).
 
-The picture stops above the weights of the domains and **Users and mappings**. On the
-shared Development installation that card also lists a second sign-in account created
-by the Development seed (`DEV_SEED_ACCOUNTS` in `deploy/dokploy.json`), marked
-**Development test account** so nobody takes it for a second administrator; its
-address is kept out of every picture ([capture manifest](../images/README.md)).
+The picture stops above the weights of the domains and **Users and mappings**. On a
+test installation seeded with extra sign-in accounts, that card also lists each of them
+marked **Development test account**, so nobody takes it for a second administrator; an
+installation of your own has only its administrator.
 
 ## System
 

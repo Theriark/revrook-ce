@@ -1,15 +1,21 @@
 # Guides
 
 Step-by-step tutorials for every flow of the revrook Community Edition web interface,
-in the order a new installation meets them. Every picture is a live capture, taken on
-2026-11-13, of the Development site running commit `0f705cace6f1d91c950693a2f1d67552904a2744`
-(the merge of pull request #135), with the 3D view shown and the synthetic test data of
-that installation (see the [capture manifest](../images/README.md)); the picture of
-Settings, the four pictures of the rendered report and the picture of Preview and export
-were taken again on 2026-11-14, on commits `56e697d4` and `fd6e0f95`, the top of Home
-at 768 px on 2026-11-27, and the picture of System at 1440 px on 2026-11-28 on the
-Development build `47a578414e65` of version 27.0.0. Pictures at 1440 px are the desktop view; pictures at 768 px and 390 px are
-labelled as tablet and phone views in their captions. The pictures
+in the order a new installation meets them. Every picture is a live capture of the
+Development site, with the 3D view shown and the synthetic test data of that
+installation (see the [capture manifest](../images/README.md)):
+
+- every picture of guides 2, 4, 8, 9 and 11, and the picture of System in guide 7, was
+  taken in one session on 2026-12-07 on commit `ec65799c`, so each of those guides
+  shows one data set (twelve clients);
+- the other pictures were taken on 2026-11-13 on commit `0f705cac` (the merge of pull
+  request #135), except the picture of Settings and the four pictures of the rendered
+  report (2026-11-14, commit `56e697d4`), the picture of Preview and export
+  (2026-11-14, commit `fd6e0f95`), and the evidence page and the profile editor after
+  reading a file (2026-11-28, commits `4bac4270` and `686cfc86`).
+
+Pictures at 1440 px are the desktop view; pictures at 768 px and 390 px are labelled as
+tablet and phone views in their captions. The pictures
 are in [docs/images](../images/README.md) with a capture manifest (file, SHA-256, page,
 viewport, theme, capture time and the guide that uses each). What the output is, and is
 not, is in the [README](../../README.md): a configuration evidence summary, not a

@@ -1,15 +1,47 @@
 # Screenshots of the web interface
 
 The pictures the [guides](../guides/README.md) and the [README](../../README.md) use.
-Every one is a live capture of the Development site of revrook CE,
-`https://ce-dev-revrook.theriark.dev`, running commit
-`0f705cace6f1d91c950693a2f1d67552904a2744` (the merge of pull request #135), signed in as
-the test administrator `revrook-admin`, with the synthetic test data of that
-installation only. No picture is a mock-up or was edited, and none holds a credential,
-a real person or a real customer. Pull requests #149 and #150, which came after the
-captures, changed no pictured frame, so the set stands for the first release, 27.0.0.
+Every one is a live capture of the Development site of revrook CE, signed in as the test
+administrator `revrook-admin`, with the synthetic test data of that installation only.
+No picture is a mock-up or was edited, and none holds a credential, a real person or a
+real customer.
 
 ## The current set
+
+The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
+
+| Date | Commit | Pictures |
+| --- | --- | --- |
+| 2026-12-07, 16:30 to 16:46 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 41: every picture of guides 2, 4, 8, 9 and 11, and `system-1440.png` |
+| 2026-11-28 | `4bac427` and `686cfc8` | `evidence-1440.png` and `profile-editor-preview-1440.png` |
+| 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, the four pictures of the rendered review and `report-preview-1440.png` |
+| 2026-11-13, 22:40 to 22:45 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 13 |
+
+### The pictures of 2026-12-07
+
+On 2026-12-07 every picture of guides 2, 4, 8, 9 and 11 was captured again in one
+browser session, so that each of those guides shows one data set: the twelve clients
+of the installation as they were that day. Before the session the test client "QA run
+2026-11-23 (synthetic)" was deleted, so the installation holds the twelve clients of
+every other picture (the four Seed clients and eight Mock clients). The session also
+fixed what the documentation QA of 2026-12-07 found in the earlier pictures: the
+companies ring is taken at an angle where no two names overlap, the evidence wall shows
+**Turn by itself** (motion was not reduced), the DNS card is taken with only the mail
+domain typed, and the company card of Home is pictured as the stage draws it (its top,
+with the rest reached by scrolling the card). `system-1440.png` was captured in the same
+session, because its list of clients to delete named the test client deleted before it;
+it shows `revrook 27.0.0, build ec65799cc7a5, role all`.
+
+The evidence of the twelve clients was imported on 2026-11-13, so on 2026-12-07 most
+exports are expired and every client has too little evidence for a score: the scenes
+show offices in scaffolding and the gauge a lower bound (23.7). The pictures show that
+state as it was. Changes made for the session: the test client above was deleted; three
+clients were chosen and the Make reports and Delete dialogs closed with Cancel; the
+control drawer was opened; the 3D view was hidden once and shown again and the rail
+folded and unfolded with their own buttons; and, last, the public DNS check of Seed
+Gaps Ltd (synthetic) was run once for `example.com` with the weekly box unticked.
+
+### The set of 2026-11-13
 
 On 2026-11-13, between 22:40 and 22:45 UTC, all 62 pictures were captured again,
 because pull requests #127 to #135 revamped the interface in place after the set of
@@ -19,26 +51,21 @@ and the top bar still, lists and arcs that arrive); the attention list read as t
 the clients table fitted to the wider typeface; on the client overview, **How fresh is
 the evidence?** and **Recent changes** in a column beside **Coverage by domain**; and one
 page frame, so nothing shifts between two pages. Every picture keeps its file name, its
-window, its theme and its rail state. Two changed frame: `client-overview-1440.png` and
-`client-overview-1440-rail-folded-dark.png` were a window that ended above Recent
-changes and are now the whole page, because that section now stands beside the domain
-keep and a window that ends above it would cut the keep off.
+window, its theme and its rail state. Thirteen of them are still the pictures of that
+day.
 
 This set was taken on a deployment, with the 3D view shown on every page that has a
 scene. One picture, `home-1440-scenes-hidden-dark.png`, shows the stage closed on
-purpose: guide 8 explains **Show the 3D view** with it. The browser ran on the
-operator's Windows computer, with a hardware GPU, and reached the site over its public
-address.
+purpose: guide 8 explains **Show the 3D view** with it. The browser drew the scenes with
+a hardware GPU and reached the site over its public address.
 
 | Fact | Value |
 | --- | --- |
 | Commit | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) |
 | Image | `ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94` |
-| CI run | 43516815094 (the push of the commit to `development`) |
-| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the later build, see the next row) |
-| Version shown | `27.0.0.dev0` on the System page, with the build commit beside it; `system-1440.png` was taken again on 2026-11-28 on the Development build of version 27.0.0 and shows `revrook 27.0.0, build 47a578414e65`, and `home-768.png` was taken again the same day at the top of Home |
+| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-07, see above) |
+| Version shown | `27.0.0.dev0` on the System page, with the build commit beside it |
 | Browser | Playwright for Python driving the installed Chrome 157, headless, CSS-pixel scale |
-| Renderer | `ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 SUPER (0x00001E81) Direct3D11 vs_5_0 ps_5_0, D3D11)`, a hardware GPU |
 | Account | `revrook-admin`, signed in with a session cookie made on the Development server; no password typed |
 
 `MANIFEST.json` in this folder is the capture manifest (schema 4): for every picture its
@@ -71,8 +98,8 @@ What is pictured:
 - **Every other flow**: the score drivers and the score over time on Home; the filters
   in use, the selection with the Make reports and Delete dialogs on the clients list,
   and the selection on a phone; the checklist and its tools at 1440, 768 and 390 px; the
-  control drawer and the page of a control; the evidence page right after the import of
-  the guide; the integrity check; the profile editor before and after reading and
+  control drawer and the page of a control; the evidence page of a client; the integrity
+  check; the profile editor before and after reading and
   mapping a synthetic leavers file; the exceptions register, the report builder, the
   preview, the rendered review on a screen and on a phone, the export history; the
   settings, the system page with its version, build, worker and schedules, the glossary,
@@ -89,8 +116,7 @@ of each picture.
 
 On 2026-11-14 at 04:16 UTC five pictures were captured again, on the Development
 deployment of `56e697d499efc101c1013079f32b0594c5fc97e4` (the merge of pull request #139, image
-`sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671`, CI run
-43555212041): `settings-1440.png` and the four pictures of the rendered review
+`sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671`): `settings-1440.png` and the four pictures of the rendered review
 (`report-preview-file-1440.png`, `report-preview-file-full-1440.png`,
 `report-preview-file-390.png`, `report-preview-file-390-table.png`). Pull requests
 #137 to #139 gave the reports the look of a document (a cover with a dark head and
@@ -107,15 +133,13 @@ picture shows), and the theme of the test account was switched to Light and back
 
 At 16:17 UTC the same day a sixth picture followed, `report-preview-1440.png`, on the
 Development deployment of `af35cfa59234ffafd435deaeecc0058fb2ab18de` (the merge of pull request
-#141, image `sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783`,
-CI run 43613972418): the page **Preview and export** of report 18 of Seed Tidy Ltd
+#141, image `sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783`): the page **Preview and export** of report 18 of Seed Tidy Ltd
 (synthetic), whose paper sheet is now drawn as the file is. Only the theme of the test
 account was switched for it, and put back.
 
 At 19:20 UTC the same picture was taken once more, on the Development deployment of
 `fd6e0f95f75868d7e38b3261241a61e59377279c` (the merge of pull request #144, image
-`sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72`, CI run
-43630759319): the card of the reports now offers **Download PDF** beside Preview.
+`sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72`): the card of the reports now offers **Download PDF** beside Preview.
 
 ## Kept out of the pictures
 
@@ -123,7 +147,7 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 pictures: Home and Settings are pictured in a window that ends above them, because on
 the shared Development installation they can name a seeded sign-in account with a
 real-domain mailbox. **Recent changes** of the client overview is pictured: on Seed Gaps
-Ltd (synthetic) its ten entries are the imports made for this set by `revrook-admin`.
+Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and a
 ticket-style identifier; none was found. The one address in a picture is
 `reminders@example.test` in the reminder field of Settings, a reserved test domain.
@@ -154,12 +178,14 @@ was switched for the dark and the light pictures and put back to dark, as it was
 - The scenes start hidden. `home-1440-scenes-hidden-dark.png` is Home as it opens; every
   other picture of a scene shows it after **Show the 3D view** was pressed, a choice the
   browser keeps for Home, the client overview and the Evidence Explorer together.
-- The Development installation holds twelve clients: the four Seed clients and eight
-  Mock clients, whose evidence is the synthetic export packs of the Mock Platform. Ten
-  have a score (Seed Gaps 18.8 today and 16.0 at its last report, Seed Tidy 72.3, the
-  Mock clients from 15.2 to 65.8) and two have evidence too thin for one (Seed Empty and
-  Seed Stale, drawn in scaffolding with a lower bound); the pictures show that state as
-  it was.
+- The Development installation holds twelve clients in every picture: the four Seed
+  clients and eight Mock clients, whose evidence is the synthetic export packs of the
+  Mock Platform. In the pictures of 2026-11-13 ten have a score (Seed Gaps 18.8 and 16.0
+  at its last report, Seed Tidy 72.3, the Mock clients from 15.2 to 65.8) and two have
+  evidence too thin for one (Seed Empty and Seed Stale, drawn in scaffolding with a
+  lower bound). In the pictures of 2026-12-07 the same evidence has aged, so every
+  client has too little evidence for a score and is drawn in scaffolding with a lower
+  bound (the gauge reads 23.7). Each picture shows the state of its day.
 - The business name of the installation pictured is "Sample MSP", a made-up name, so
   the report pictures print it and the preview says the report is ready to export. Seed
   Tidy has one open exception and one kept export. 26 test clients were deleted on this
@@ -175,7 +201,8 @@ was switched for the dark and the light pictures and put back to dark, as it was
 ## Known limits of this set
 
 - The Development installation is shared test data: its clients, scores and dates are
-  those of 2026-11-13 and change as tests go on.
+  those of the day of each picture (2026-12-07 for guides 2, 4, 8, 9 and 11) and change
+  as tests go on.
 - The scenes were drawn by a hardware GPU in headless Chrome; no phone or touch screen.
 - A still picture does not show motion: each one is the page at rest, after its
   entrance.
@@ -199,6 +226,5 @@ set of 2026-10-25 (taken on `b4634182`, schema 4), the set of 2026-10-24 (taken 
 `f143e3db` and `6247addf`, schema 3). The pictures replaced here are kept byte for byte
 in git at the base commit of this set
 (`git show 0f705cace6f1d91c950693a2f1d67552904a2744:docs/images/<file>`),
-with their manifest, and in the earlier review packages in Nextcloud
-(`Documentation/` of the product folder), which are left untouched. Each replaced
+with their manifest. Each replaced
 picture keeps the hash of its predecessor in the manifest.

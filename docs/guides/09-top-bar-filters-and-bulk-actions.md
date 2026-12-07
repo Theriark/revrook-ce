@@ -51,9 +51,11 @@ whole page (it shows a mixed state when only some rows are chosen). A chosen row
 tinted as well as ticked. Below 1024 px the box sits in the top corner of each card.
 
 As soon as one client is chosen, a bar sticks to the foot of the window with the count
-in words and four buttons. Every action is one the application already has, run one
-client after another, so a refusal for one client never stops the others; the result
-is a card above the bar that stays until **Dismiss** or the next action.
+in words and four buttons: **Make reports**, **Download as CSV**, **Delete** and
+**Clear the selection**, which unticks every row and hides the bar. Every action is one
+the application already has, run one client after another, so a refusal for one client
+never stops the others; the result is a card above the bar that stays until
+**Dismiss** or the next action.
 
 ![Three clients chosen, with the bar at the foot of the window, at 1440 px](../images/clients-1440-selected.png)
 
