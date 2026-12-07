@@ -40,10 +40,12 @@ concurrency:
 env:
   IMAGE: ghcr.io/theriark/revrook-ce
   PYTHON_VERSION: "3.12"
-  DEV_APPLICATION_ID: zsYpMEYIAGHbJQZuh_1RT
-  DEV_HOST: ce-dev-revrook.theriark.dev
-  STAGE_APPLICATION_ID: 7QVBrkTn6rzEcICxV9GTj
-  STAGE_HOST: ce-stg-revrook.theriark.dev
+  # The Dokploy application ids and hosts are repository variables, not part of
+  # this public file; the plan job refuses to run when one is empty.
+  DEV_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_DEV }}
+  DEV_HOST: ${{ vars.DEV_HOST }}
+  STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}
+  STAGE_HOST: ${{ vars.STAGE_HOST }}
 
 jobs:
   plan:
@@ -85,6 +87,12 @@ jobs:
             echo "::error::Promote - Stage runs from development, got ${GITHUB_REF}"
             exit 1
           }
+          for required in DEV_APPLICATION_ID DEV_HOST STAGE_APPLICATION_ID STAGE_HOST; do
+            [[ -n "${!required}" ]] || {
+              echo "::error::${required} is empty: set the repository variables DOKPLOY_APP_ID_DEV, DEV_HOST, DOKPLOY_APP_ID_STAGE and STAGE_HOST"
+              exit 1
+            }
+          done
           echo "dry_run=${DRY_RUN_INPUT}" >> "${GITHUB_OUTPUT}"
 
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3

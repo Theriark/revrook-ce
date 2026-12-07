@@ -215,12 +215,22 @@ def test_promote_prints_the_candidate_and_commit_for_the_gate() -> None:
 def test_promote_deploys_the_registered_stage_application() -> None:
     source = text("promote-stage.yml")
     assert "title: Stage ${{ env.SOURCE_SHA }}" in source
-    assert "STAGE_APPLICATION_ID: 7QVBrkTn6rzEcICxV9GTj" in source
-    assert "STAGE_HOST: ce-stg-revrook.theriark.dev" in source
-    assert "DEV_APPLICATION_ID: zsYpMEYIAGHbJQZuh_1RT" in source
+    # The targets are repository variables, never values in the public file.
+    assert "STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}" in source
+    assert "STAGE_HOST: ${{ vars.STAGE_HOST }}" in source
+    assert "DEV_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_DEV }}" in source
+    assert "DEV_HOST: ${{ vars.DEV_HOST }}" in source
     assert DEVELOPMENT_JOB in source
     action = (ROOT / ".github/actions/dokploy-deploy/action.yml").read_text("utf-8")
     assert "revrook-ce GitHub Actions run ${GITHUB_RUN_ID}" in action
+
+
+def test_workflows_name_no_internal_host_or_application_id() -> None:
+    # The public files reference the Dokploy targets by variable name only.
+    for name in ("ci.yml", "promote-stage.yml", "release.yml"):
+        source = text(name)
+        assert "theriark.dev" not in source
+        assert not re.search(r"APPLICATION_ID: (?!\$\{\{ vars\.)", source)
 
 
 def test_release_publishes_in_the_standard_order() -> None:
@@ -258,7 +268,7 @@ def test_release_reads_what_stage_runs_and_never_deploys() -> None:
     assert "dokploy-deploy" not in source
     assert "application.update" not in source
     assert "application.deploy" not in source
-    assert "STAGE_APPLICATION_ID: 7QVBrkTn6rzEcICxV9GTj" in source
+    assert "STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}" in source
     assert "+refs/heads/stage:refs/remotes/origin/stage" in source
     assert "bash .github/scripts/release_tags.sh current" in source
     assert "--verify-tag" in source

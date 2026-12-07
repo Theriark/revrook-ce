@@ -537,9 +537,20 @@ jobs:
     env:
       IMAGE: ghcr.io/theriark/revrook-ce
       SOURCE_SHA: ${{ github.sha }}
-      DEV_APPLICATION_ID: zsYpMEYIAGHbJQZuh_1RT
-      DEV_HOST: ce-dev-revrook.theriark.dev
+      # Repository variables, not part of this public file; checked before the build.
+      DEV_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_DEV }}
+      DEV_HOST: ${{ vars.DEV_HOST }}
     steps:
+      - name: Require the Development target variables
+        shell: bash
+        run: |
+          set -euo pipefail
+          for required in DEV_APPLICATION_ID DEV_HOST; do
+            [[ -n "${!required}" ]] || {
+              echo "::error::${required} is empty: set the repository variables DOKPLOY_APP_ID_DEV and DEV_HOST"
+              exit 1
+            }
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.sha }}

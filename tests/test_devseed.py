@@ -20,7 +20,7 @@ ACCOUNTS = f"{ONE},{TWO}"
 PASSWORD_ONE = "Seed-Alpha.0123456789"
 PASSWORD_TWO = "Seed-Bravo+9876543210"
 NEW_PASSWORD_ONE = "Seed-Charlie.5555555555"
-DEV_URL = "https://ce-dev-revrook.theriark.dev"
+DEV_URL = "https://ce-dev-sample.theriark.dev"
 
 
 def seed_env(**extra: str) -> dict[str, str]:
@@ -68,11 +68,11 @@ def test_development_and_local_addresses_may_be_seeded(base_url: str) -> None:
 @pytest.mark.parametrize(
     "base_url",
     [
-        "https://ce-stg-revrook.theriark.dev",
+        "https://ce-stg-sample.theriark.dev",
         "https://revrook.example.test",
-        "https://ce-dev-revrook.theriark.dev.example.test",
-        "https://evil-ce-dev-revrook.theriark.dev",
-        "https://example.test/ce-dev-revrook.theriark.dev",
+        "https://ce-dev-sample.theriark.dev.example.test",
+        "https://evil-ce-dev-sample.theriark.dev",
+        "https://example.test/ce-dev-sample.theriark.dev",
         "",
     ],
 )
@@ -229,7 +229,7 @@ def test_a_disabled_seed_does_nothing(
 
 @pytest.mark.parametrize(
     "base_url",
-    ["https://ce-stg-revrook.theriark.dev", "https://revrook.example.test"],
+    ["https://ce-stg-sample.theriark.dev", "https://revrook.example.test"],
 )
 def test_the_seed_refuses_to_run_outside_development(
     settings: Settings, base_url: str, caplog: pytest.LogCaptureFixture

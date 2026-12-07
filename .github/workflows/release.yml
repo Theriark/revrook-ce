@@ -49,8 +49,10 @@ jobs:
       packages: write
     env:
       IMAGE: ghcr.io/theriark/revrook-ce
-      STAGE_APPLICATION_ID: 7QVBrkTn6rzEcICxV9GTj
-      STAGE_HOST: ce-stg-revrook.theriark.dev
+      # Repository variables, not part of this public file; the mode step refuses
+      # to run when one is empty.
+      STAGE_APPLICATION_ID: ${{ vars.DOKPLOY_APP_ID_STAGE }}
+      STAGE_HOST: ${{ vars.STAGE_HOST }}
       DRY_RUN_INPUT: ${{ inputs.dry_run }}
       # In the workspace: runner.temp is not available at job level.
       NOTES: release-notes.md
@@ -72,6 +74,12 @@ jobs:
             echo "::error::Release runs from development, got ${GITHUB_REF}"
             exit 1
           }
+          for required in STAGE_APPLICATION_ID STAGE_HOST; do
+            [[ -n "${!required}" ]] || {
+              echo "::error::${required} is empty: set the repository variables DOKPLOY_APP_ID_STAGE and STAGE_HOST"
+              exit 1
+            }
+          done
           echo "dry_run=${DRY_RUN_INPUT}" >> "${GITHUB_OUTPUT}"
 
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
