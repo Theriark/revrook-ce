@@ -7,7 +7,9 @@ installation (see the [capture manifest](../images/README.md)):
 
 - every picture of guides 2, 4, 8, 9 and 11, and the picture of System in guide 7, was
   taken in one session on 2026-12-07 on commit `ec65799c`, so each of those guides
-  shows one data set (twelve clients);
+  shows one data set (twelve clients); the DNS card after the run (guide 11) was taken
+  again later that day on commit `15d10a93`, once the card kept its extra selectors
+  as typed;
 - the other pictures were taken on 2026-11-13 on commit `0f705cac` (the merge of pull
   request #135), except the picture of Settings and the four pictures of the rendered
   report (2026-11-14, commit `56e697d4`), the picture of Preview and export

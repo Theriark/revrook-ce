@@ -698,7 +698,10 @@ returns to the whole ring. Small dots flow from client to control along the show
 protected links, never under reduced motion. Each client's name and score stand over its
 roof and each domain's name on its sector, in an `aria-hidden` overlay of plain elements
 (`.rv-explorer-labels`, `--rv-fs-xs`) placed from the camera, hidden behind it or when
-crowded: words over a scene are allowed only like this, repeating what the tables say.
+crowded: no name is drawn where it would come within 2 px of another, at any angle of
+the turning ring (the chosen name first, then the domains, then the clients nearest
+first; `layoutLabels`). Words over a scene are allowed only like this, repeating what
+the tables say.
 The materials reflect an environment map built in code (`PMREMGenerator.fromScene` of a
 few bright panels), not protected tiles glow with an additive canvas-gradient sprite,
 and fog and a CSS vignette soften the rim. Four `aria-pressed` filter
