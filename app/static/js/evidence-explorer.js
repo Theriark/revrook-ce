@@ -192,8 +192,11 @@ function clamp(value, low, high) {
 // the ring turns every client comes to the front in its turn and two names trade
 // places only where their depths cross. A name is placed only where it keeps LABEL_AIR from
 // every name placed before it, so no two names ever overlap at any angle; a
-// domain may step a line or two first. Returns, in the order of `items`, the top
-// of each name shown or null for a name hidden in this frame.
+// domain may step a line or two first. The room is measured as the overlay draws
+// the names: at whole pixels (placeLabels rounds `left` and `top`) and with each
+// box rounded up, so no two names are ever drawn closer than LABEL_AIR. Returns,
+// in the order of `items`, the top of each name shown (a whole pixel) or null for a
+// name hidden in this frame.
 export function layoutLabels(items, width, height, focus) {
   const order = items
     .map((item, index) => ({ item, index }))
@@ -205,23 +208,26 @@ export function layoutLabels(items, width, height, focus) {
     );
   const placed = [];
   const tops = items.map(() => null);
-  const clear = (item, top) =>
+  const clear = (box) =>
     placed.every((other) => {
-      const across = Math.min(item.left + item.width, other.left + other.width) - Math.max(item.left, other.left);
-      const down = Math.min(top + item.height, other.top + other.height) - Math.max(top, other.top);
+      const across = Math.min(box.left + box.width, other.left + other.width) - Math.max(box.left, other.left);
+      const down = Math.min(box.top + box.height, other.top + other.height) - Math.max(box.top, other.top);
       return across <= -LABEL_AIR || down <= -LABEL_AIR;
     });
   order.forEach(({ item, index }) => {
     if (item.behind) {
       return;
     }
+    const left = Math.round(item.left);
+    const boxWidth = Math.ceil(item.width);
+    const boxHeight = Math.ceil(item.height);
     const steps = item.domain ? LABEL_STEPS : LABEL_STEPS.slice(0, 1);
     const top = steps
-      .map((n) => clamp(item.top + n * (item.height + LABEL_AIR), 4, Math.max(4, height - item.height - 4)))
-      .find((at) => clear(item, at));
+      .map((n) => Math.round(clamp(item.top + n * (item.height + LABEL_AIR), 4, Math.max(4, height - item.height - 4))))
+      .find((at) => clear({ left, top: at, width: boxWidth, height: boxHeight }));
     if (top !== undefined) {
       tops[index] = top;
-      placed.push({ left: item.left, top, width: item.width, height: item.height });
+      placed.push({ left, top, width: boxWidth, height: boxHeight });
     }
   });
   return tops;

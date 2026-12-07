@@ -820,8 +820,9 @@ async def test_the_data_needs_a_signed_in_user(
 # stage of the page at 1440, 768 and 390 px: twelve client chips round the inner
 # ring and eight domain names round the outer one, seen from above at a slant (an
 # ellipse, nearer at the foot), kept inside the stage as placeLabels keeps them.
-# For each frame the probe prints the smallest room between two names shown, how
-# many stood and which clients were seen at all.
+# The boxes have fractional sizes, as measured text does, and are checked where the
+# overlay draws them (at whole pixels). For each frame the probe prints the smallest
+# drawn room between two names shown, how many stood and which clients were seen.
 LABEL_PROBE = """
 import { layoutLabels } from %(url)s;
 const stages = [
@@ -836,13 +837,13 @@ for (const stage of stages) {
   for (let k = 0; k < 12; k++) {
     items.push({
       id: "client:" + k, domain: false, ring: 0.38, at: (2 * Math.PI * k) / 12,
-      width: stage.chip - (k %% 4) * 12, height: 20,
+      width: stage.chip - (k %% 4) * 12 + 0.3, height: 20.4,
     });
   }
   for (let k = 0; k < 8; k++) {
     items.push({
       id: "", domain: true, ring: 0.9, at: (2 * Math.PI * (k + 0.5)) / 8,
-      width: stage.word - (k %% 3) * 14, height: 16,
+      width: stage.word - (k %% 3) * 14 + 0.65, height: 16.2,
     });
   }
   let least = Infinity, frames = 0, stood = 0;
@@ -865,11 +866,13 @@ for (const stage of stages) {
     const boxes = [];
     items.forEach((item, i) => {
       if (tops[i] !== null) {
-        const bottom = tops[i] + item.height;
-        const right = item.left + item.width;
-        boxes.push({ left: item.left, top: tops[i], right, bottom });
+        // As the overlay draws it: translate(round(left), round(top)), its own size.
+        const left = Math.round(item.left);
+        const top = Math.round(tops[i]);
+        const bottom = top + item.height;
+        boxes.push({ left, top, right: left + item.width, bottom });
         if (!item.domain) seen.add(item.id);
-        if (tops[i] < 4 - 1e-9 || bottom > stage.height - 4 + 1e-9) least = -1;
+        if (top !== tops[i] || top < 4 || bottom > stage.height - 4 + 1) least = -1;
       }
     });
     for (let i = 0; i < boxes.length; i++)
@@ -884,6 +887,17 @@ for (const stage of stages) {
   }
   out.push({ width: stage.width, least, mean: stood / frames, seen: seen.size });
 }
+// The case found in review: laid out 2.05 px apart, drawn 1.7 px apart before.
+const pair = [
+  { id: "client:a", domain: false, depth: 0, left: 100.5, top: 50, width: 150.3,
+    height: 20 },
+  { id: "client:b", domain: false, depth: 1, left: 252.85, top: 50, width: 150.3,
+    height: 20 },
+];
+const [first, second] = layoutLabels(pair, 600, 200, null);
+const drawn = second === null ? null
+  : Math.round(pair[1].left) - (Math.round(pair[0].left) + pair[0].width);
+out.push({ width: "pair", first, second, drawn });
 console.log(JSON.stringify(out));
 """
 
@@ -917,10 +931,15 @@ def test_no_two_names_overlap_at_any_angle_of_the_turning_ring(tmp_path: Path) -
         ["node", str(probe)], capture_output=True, text=True, timeout=60, check=True
     )
     results = json.loads(found.stdout)
-    assert [r["width"] for r in results] == [1112, 656, 310]
-    for result in results:
-        # At every one of the 1080 angles every pair of names shown keeps at least
-        # LABEL_AIR (2 px) apart, and every name stays inside the stage.
+    *rings, pair = results
+    assert [r["width"] for r in rings] == [1112, 656, 310]
+    # Two chips 2.05 px apart unrounded would be drawn 1.7 px apart: the second
+    # gives way (or is drawn at least 2 px away).
+    assert pair["first"] == 50
+    assert pair["second"] is None or pair["drawn"] >= 2, pair
+    for result in rings:
+        # At every one of the 1080 angles every pair of names shown is drawn at
+        # least LABEL_AIR (2 px) apart, at a whole pixel, inside the stage.
         assert result["least"] >= 2 - 1e-9, result
         # The rule still lets names stand: many in each frame, every client seen.
         assert result["mean"] >= 6, result
