@@ -143,7 +143,7 @@ identifiers that the control file maps, transcribed from the catalog at the reco
 commit, and its fidelity to the catalog is not re-checked here. CIS, ISO/IEC 27001,
 Cyber Essentials and NIS2 have no pinned source and need a person to read the
 publisher's page ([mapping-verification.md](mapping-verification.md)). The plan says the
-crew marks the rows it confirmed. This phase built the command and the register and
+maintainers mark the rows they confirmed. This phase built the command and the register and
 marked no row, because a row is marked by someone who has read the source against the
 control. Whether a first release waits for some verified rows is a decision for the
 maintainers, and `verify-mappings --strict` is the gate if they want one.

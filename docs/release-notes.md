@@ -262,6 +262,6 @@ These are visible in the product and in the documentation; none is hidden by a l
 ### Before a first release
 
 The steps are listed in [release-candidate.md](release-candidate.md#before-a-first-release):
-the founders' authorisation, the decision on verified mapping rows, the version guard
+the maintainers' authorisation, the decision on verified mapping rows, the version guard
 and the production deployment step, the protected `production` environment, the
 licence page and the version number.

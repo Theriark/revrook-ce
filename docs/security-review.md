@@ -1,6 +1,6 @@
 # Security review (phase 11)
 
-The checklist of the plan, run by the development crew on revrook CE as it stands after
+The checklist of the plan, run by the maintainers on revrook CE as it stands after
 phase 10: authentication, CSRF, uploads, formula injection, XSS, secrets,
 pseudonymisation, retention, rate limits and resource limits. Each item says what was
 checked, the result, what was fixed or recorded, and the test that keeps it true. A test
@@ -12,7 +12,7 @@ limits in `docs/operations.md`.
 automated tests that start the real application against PostgreSQL, with synthetic data.
 **What it is not.** It is not a penetration test, not an audit by an outside party and
 not a certification; nothing in revrook claims one. Human product QA is separate and
-stays with the founders.
+is done by the maintainers.
 
 Severity: High (a stranger can read or change data, or take over an account), Medium (a
 signed-in user or a burst of requests can stop the service, or a control is missing
@@ -284,4 +284,4 @@ request through a real uvicorn socket.
 Live deployment settings (TLS, the reverse proxy, the host, backups of a real
 installation), dependencies beyond what `pip-audit` and the licence audit check in CI,
 and anything that needs a real tenant or customer data. Those belong to the people who
-deploy revrook, and to the product QA that the founders do.
+deploy revrook, and to the product QA that the maintainers do.
