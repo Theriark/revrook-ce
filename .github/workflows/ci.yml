@@ -10,8 +10,8 @@ name: CI
 
 # How CI is started: a push to a feature branch never runs this workflow. For pull
 # requests the ONLY trigger is the label event, and a run does anything only for
-# the label "ci-go", which the CI request broker sets (one request per commit, at
-# most one per pull request every 3 minutes and 12 a day). A push to development
+# the label "ci-go", added after a commit is pushed (removed and added again for a
+# new commit). A push to development
 # (a merge) runs the gate and then the deploy-development job. workflow_dispatch
 # with mode=ci runs the gate by hand; mode=lock runs ONLY the lock job. Release
 # candidates are tagged by Promote - Stage.
@@ -217,6 +217,24 @@ jobs:
               print("::error::this shard ran no test")
               sys.exit(1)
           PY
+      - if: matrix.shard == 1
+        shell: bash
+        env:
+          # jq 1.7.1 (official release binary): Ubuntu 24.04, Debian 12/13 and RHEL 9
+          # ship jq 1.6 or 1.7.1, which parse some expressions differently from the
+          # runner's jq; the export scripts run on those machines.
+          JQ_URL: https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
+          JQ_SHA256: 5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/jq-1.7.1"
+          curl -fsSL -o "${RUNNER_TEMP}/jq-1.7.1/jq" "${JQ_URL}"
+          echo "${JQ_SHA256}  ${RUNNER_TEMP}/jq-1.7.1/jq" | sha256sum -c -
+          chmod +x "${RUNNER_TEMP}/jq-1.7.1/jq"
+          export PATH="${RUNNER_TEMP}/jq-1.7.1:${PATH}"
+          [[ "$(jq --version)" == "jq-1.7.1" ]] || { echo "::error::jq 1.7.1 is not first on PATH"; exit 1; }
+          # The jq-based export script tests, all of them (no shard), with jq 1.7.1.
+          TEST_SHARD= pytest -q tests/test_export_onprem_scripts.py tests/test_export_cloudflare_script.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage-shard-${{ matrix.shard }}
@@ -663,5 +681,5 @@ jobs:
             echo
             echo "- Branch: \`${BRANCH}\`"
             echo "- New head: \`${NEW_SHA}\`"
-            echo "- CI was NOT started. Request one run for this head with the CI request broker (label \`ci-go\`)."
+            echo "- CI was NOT started. Start it for this head by adding the label \`ci-go\` (remove and add it again if it is already there)."
           } >> "${GITHUB_STEP_SUMMARY}"

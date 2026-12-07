@@ -12,7 +12,24 @@ own command-line tool. It only lists and describes; nothing in the account is ch
 and no password, key or token is written. The scripts are in `app/static/scripts` in
 the repository, and every installation serves them under `/static/scripts/`.
 
-Every script needs `bash` and `awk` (Linux, macOS, or Git Bash and WSL on Windows).
+Every script runs in `bash` (Linux, macOS, or Git Bash and WSL on Windows). The
+other tools each one needs:
+
+| Script | Needs besides `bash` |
+| --- | --- |
+| `export-aws.sh` | `awk` and AWS CLI v2 |
+| `export-gcp.sh` | `awk` and the Google Cloud CLI |
+| `export-cloudflare.sh` | `awk`, `curl` and `jq` |
+| `export-unifi.sh`, `export-checkmk.sh`, `export-xo.sh` | `curl` and `jq` |
+
+To get a script onto the machine, download it from your installation and make it
+executable (or run it with `bash` instead):
+
+```bash
+curl -fsSO https://revrook.example.com/static/scripts/export-aws.sh
+chmod +x export-aws.sh       # then ./export-aws.sh ...
+bash export-aws.sh ...       # or this, without chmod
+```
 
 ## AWS: `export-aws.sh`
 
@@ -92,7 +109,7 @@ hostname is open.
 Three more scripts read the tools many MSPs already run on site. They need `bash`,
 `curl` and `jq`, and a key of the tool; they send read requests only and write the key
 nowhere. A UniFi API key and an XO token have the rights of the account that creates
-them, so give them an expiry; the Checkmk user gets the read-only role.
+them, so give them an expiry; the Checkmk user gets the built-in **Guest user** role.
 
 ### UniFi: `export-unifi.sh`
 
@@ -102,6 +119,22 @@ API Key**):
 ```bash
 UNIFI_URL=https://192.168.1.1 UNIFI_API_KEY=... ./export-unifi.sh ./contoso-2026-11
 ```
+
+The script checks the console's TLS certificate, like any other HTTPS site. A console
+with its own self-signed certificate fails that check: set `UNIFI_CA` to a CA file
+(PEM) that signed the console's certificate, whose name must match the address in
+`UNIFI_URL`. The script stops when the file is missing or cannot be read.
+
+```bash
+UNIFI_URL=https://gw.contoso.lan UNIFI_CA=./contoso-ca.pem UNIFI_API_KEY=... ./export-unifi.sh ./contoso-2026-11
+```
+
+Only when no such file can be had, `UNIFI_INSECURE=1` turns the certificate checks
+off for the console (only the value `1` counts; any other value stops the script, and
+it cannot be combined with `UNIFI_CA`). The script then prints
+`WARNING: UNIFI_INSECURE=1: TLS certificate checks are OFF ...`: anyone on the network
+path between you and the console could read the API key and change the answers. Ubiquiti's
+public firmware list is always checked.
 
 | File | What it holds |
 | --- | --- |
@@ -132,6 +165,13 @@ An authentication token (user menu > **Authentication tokens > New token**):
 ```bash
 XO_URL=https://xo.example XO_TOKEN=... XO_NAME_SEPARATOR=' | ' ./export-xo.sh ./contoso-2026-11
 ```
+
+As with UniFi, the script checks the TLS certificate of Xen Orchestra. For a
+self-signed certificate set `XO_CA` to a CA file (PEM) that signed it (the script stops
+when the file is missing or cannot be read). Only when no such file can be had,
+`XO_INSECURE=1` (exactly `1`, not together with `XO_CA`) turns the checks off, and the
+script prints `WARNING: XO_INSECURE=1: TLS certificate checks are OFF ...`: anyone on the
+network path could read the token and change the answers.
 
 | File | What it holds |
 | --- | --- |
