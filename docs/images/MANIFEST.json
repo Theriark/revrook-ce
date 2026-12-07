@@ -771,7 +771,7 @@
   },
   "recapture20261207b": {
     "date": "2026-12-07",
-    "reason": "REV-393: the public DNS check no longer keeps selector1 and selector2 as extra selectors (pull request #161), and the card after a run shows the client's saved weekly check (its domains and extra selectors), never what a run without the weekly box asked; the picture of the card after the run was taken again to show it",
+    "reason": "The public DNS check no longer keeps selector1 and selector2 as extra selectors (pull request #161), and the card after a run shows the client's saved weekly check (its domains and extra selectors), never what a run without the weekly box asked; the picture of the card after the run was taken again to show it",
     "candidate": {
       "source": "development 15d10a9, the Development deployment",
       "commit": "15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec",
@@ -790,7 +790,7 @@
   },
   "recapture20261207c": {
     "date": "2026-12-07",
-    "reason": "the Gate 2 readiness check of 2026-12-07 on 55c214d found three pictures behind the application: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 (REV-394) made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 (REV-395) keep 2 px apart; system-1440.png showed the build of ec65799",
+    "reason": "the Gate 2 readiness check of 2026-12-07 on 55c214d found three pictures behind the application: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
     "candidate": {
       "source": "development 55c214d, the Development deployment",
       "commit": "55c214d7161ffbcad72dc0416e0b09c4c73ee63c",
