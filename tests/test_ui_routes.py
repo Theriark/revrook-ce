@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 from app.checks.library import load_library
 from app.evidence.service import EvidenceContext
 from app.models import (
+    AppUser,
     Client,
     EvidenceItem,
     ExceptionRecord,
@@ -25,6 +26,7 @@ from app.models import (
     Setting,
     Snapshot,
 )
+from app.security import hash_password
 from helpers import NOW, create_admin, get_csrf
 from ui_helpers import (
     NAME,
@@ -384,6 +386,46 @@ async def test_the_settings_page_saves_the_msp_name(
     page = await ui_browser.get("/settings")
     assert 'value="Good MSP"' in page.text
     assert (await ui_browser.get("/glossary")).status_code == 200
+
+
+async def test_who_can_sign_in_leaves_out_deactivated_accounts(
+    ui_browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    await sign_in(ui_browser, db_engine)
+    async with async_sessionmaker(db_engine)() as session, session.begin():
+        session.add_all(
+            [
+                AppUser(
+                    username="tester.synthetic@example.test",
+                    password_hash=hash_password("Seed-Alpha.0123456789"),
+                ),
+                AppUser(
+                    username="retired-3@example.test",
+                    password_hash=hash_password("Seed-Bravo.0123456789"),
+                    is_active=False,
+                ),
+            ]
+        )
+    monkeypatch.setenv("DEV_SEED", "1")
+    monkeypatch.setenv(
+        "DEV_SEED_ACCOUNTS",
+        "tester.synthetic@example.test,retired-3@example.test",
+    )
+    page = await ui_browser.get("/settings")
+    assert page.status_code == 200
+    users = re.search(r'<ul id="users" class="rv-users">(.*?)</ul>', page.text, re.S)
+    assert users is not None
+    listed = users.group(1)
+    assert "admin" in listed
+    # A Development test account that can sign in keeps its marking.
+    assert (
+        "tester.synthetic@example.test "
+        '<span class="rv-cell-note">Development test account</span>'
+    ) in listed
+    # A deactivated account cannot sign in, so it is not listed at all.
+    assert "retired-3@example.test" not in page.text
 
 
 async def test_a_client_name_with_a_control_character_is_refused(

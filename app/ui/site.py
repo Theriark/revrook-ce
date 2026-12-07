@@ -56,7 +56,13 @@ async def settings_response(
         stored = await get_msp_name(session)
         stored_reminder = await get_reminder_recipient(session)
         logo = await get_logo(session)
-        found = await session.execute(select(AppUser.username).order_by(AppUser.id))
+        # "Who can sign in": a deactivated account cannot (app/auth.py), so it is
+        # left out of the list.
+        found = await session.execute(
+            select(AppUser.username)
+            .where(AppUser.is_active.is_(True))
+            .order_by(AppUser.id)
+        )
         usernames = list(found.scalars())
     settings: Settings = request.app.state.settings
     library = library_of(request)
