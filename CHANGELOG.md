@@ -160,6 +160,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Security
 
+- The UniFi and Xen Orchestra export scripts now check the TLS certificate of the console by default. For a self-signed certificate, set `UNIFI_CA` or `XO_CA` to its CA file; `UNIFI_INSECURE=1` or `XO_INSECURE=1` turns the checks off and prints a warning ([guide 12](docs/guides/12-cloud-exports.md#the-office-unifi-checkmk-and-xen-orchestra)).
 - `dnspython` (the public DNS check) is pinned at 2.9.2 in both lock files: 2.9.0 has CVE-2026-128089, which the vulnerability check of the merge gate refuses.
 - `opentelemetry-api` (a dependency of FastAPI) is pinned at 1.45.2 in both lock files: 1.45.1 has CVE-2026-126360, which the vulnerability check of the merge gate refuses.
 - The security checklist of phase 11 was run and is in [docs/security-review.md](docs/security-review.md): no finding of High or Medium severity is open. Fixed: parallel sign-ins could use up the database connections, request bodies other than uploads had no size cap and the data export was built whole in memory.

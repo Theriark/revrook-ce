@@ -22,6 +22,7 @@ BY_CODE = {adapter.source_code: adapter for adapter in ADAPTERS}
 BASH = shutil.which("bash")
 STAMP = re.compile(r",\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 FAKE_CURL = """#!/usr/bin/env bash
+printf '%s\\n' "$@" -- >>"$CURL_LOG"
 for arg in "$@"; do case "$arg" in http*) url="$arg" ;; esac; done
 for f in "$ANSWERS"/*.match; do
   if [[ "$url" == *"$(cat "$f")"* ]]; then cat "${f%.match}.json"; exit 0; fi
@@ -30,7 +31,10 @@ echo "unexpected request: $url" >&2; exit 22
 """
 
 
-def run(tmp: Path, script: str, answers: list[tuple[str, object]], env: dict) -> Path:
+def invoke(
+    tmp: Path, script: str, answers: list[tuple[str, object]], env: dict
+) -> subprocess.CompletedProcess[str]:
+    """Runs a script against the fake curl; each call's arguments go to tmp/curl.log."""
     if BASH is None or shutil.which("jq") is None:
         pytest.skip("bash and jq are needed")
     folder = tmp / "answers"
@@ -42,17 +46,32 @@ def run(tmp: Path, script: str, answers: list[tuple[str, object]], env: dict) ->
     fake.parent.mkdir()
     fake.write_text(FAKE_CURL, encoding="utf-8", newline="\n")
     fake.chmod(0o755)
-    out = tmp / "out"
+    (tmp / "curl.log").touch()
     path = f"{fake.parent}{os.pathsep}{os.environ['PATH']}"
-    environ = {**os.environ, **env, "PATH": path, "ANSWERS": folder.as_posix()}
-    subprocess.run(
-        [BASH, (SCRIPTS / script).as_posix(), out.as_posix()],
-        check=True,
+    environ = {
+        **os.environ,
+        **env,
+        "PATH": path,
+        "ANSWERS": folder.as_posix(),
+        "CURL_LOG": (tmp / "curl.log").as_posix(),
+    }
+    return subprocess.run(
+        [BASH, (SCRIPTS / script).as_posix(), (tmp / "out").as_posix()],
         env=environ,
         capture_output=True,
         text=True,
     )
-    return out
+
+
+def run(tmp: Path, script: str, answers: list[tuple[str, object]], env: dict) -> Path:
+    invoke(tmp, script, answers, env).check_returncode()
+    return tmp / "out"
+
+
+def calls(tmp: Path) -> list[list[str]]:
+    """The arguments of each curl call the script made."""
+    text = (tmp / "curl.log").read_text(encoding="utf-8")
+    return [x.split("\n") for x in text.removesuffix("--\n").split("\n--\n") if x]
 
 
 def lines(file: Path) -> list[str]:
@@ -445,3 +464,134 @@ def test_the_scripts_only_read(script: str) -> None:
         # Checkmk's list endpoints take their query by POST (they change nothing).
         if " -X " in line:
             assert script == "export-checkmk.sh" and " -X POST " in line
+
+
+# The two scripts that reach a console on the client's own network. Their calls to it
+# check its TLS certificate unless the operator turns the checks off by name.
+CONSOLES = [
+    pytest.param(
+        "export-unifi.sh",
+        "UNIFI",
+        UNIFI,
+        {"UNIFI_URL": "https://gw.example", "UNIFI_API_KEY": "test-key"},
+        "https://gw.example/",
+        id="unifi",
+    ),
+    pytest.param(
+        "export-xo.sh",
+        "XO",
+        XO,
+        {"XO_URL": "https://xo.example", "XO_TOKEN": "test-token"},
+        "https://xo.example/",
+        id="xo",
+    ),
+]
+INSECURE = {"-k", "--insecure"}
+
+
+def console_calls(tmp: Path, url: str) -> list[list[str]]:
+    made = calls(tmp)
+    assert made and all(any(a.startswith("http") for a in c) for c in made)
+    return [c for c in made if any(a.startswith(url) for a in c)]
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_tls_certificates_are_checked_by_default(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    result = invoke(tmp_path, script, answers, env)
+    assert result.returncode == 0, result.stderr
+    assert "WARNING" not in result.stderr
+    made = calls(tmp_path)
+    assert console_calls(tmp_path, url)
+    for call in made:
+        assert not INSECURE & set(call), call
+        assert "--cacert" not in call, call
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_a_ca_file_is_passed_to_curl(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    ca = tmp_path / "console ca.pem"
+    ca.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    result = invoke(tmp_path, script, answers, {**env, f"{prefix}_CA": str(ca)})
+    assert result.returncode == 0, result.stderr
+    assert "WARNING" not in result.stderr
+    for call in console_calls(tmp_path, url):
+        assert not INSECURE & set(call), call
+        at = call.index("--cacert")
+        assert call[at + 1] == str(ca), call
+    for call in calls(tmp_path):
+        assert not INSECURE & set(call), call
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_a_missing_ca_file_stops_the_script(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    missing = tmp_path / "nowhere.pem"
+    result = invoke(tmp_path, script, answers, {**env, f"{prefix}_CA": str(missing)})
+    assert result.returncode != 0
+    assert f"{prefix}_CA: cannot read the CA file '{missing}'" in result.stderr
+    assert calls(tmp_path) == []
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_insecure_1_turns_the_checks_off_with_a_warning(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    result = invoke(tmp_path, script, answers, {**env, f"{prefix}_INSECURE": "1"})
+    assert result.returncode == 0, result.stderr
+    assert (
+        f"WARNING: {prefix}_INSECURE=1: TLS certificate checks are OFF" in result.stderr
+    )
+    for call in console_calls(tmp_path, url):
+        assert "-k" in call, call
+    # Ubiquiti's public firmware list is always checked.
+    for call in calls(tmp_path):
+        if not any(a.startswith(url) for a in call):
+            assert not INSECURE & set(call), call
+
+
+@pytest.mark.parametrize("value", ["0", "true", "yes", "1 "])
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_insecure_takes_only_1(
+    tmp_path: Path,
+    script: str,
+    prefix: str,
+    answers: list,
+    env: dict,
+    url: str,
+    value: str,
+) -> None:
+    result = invoke(tmp_path, script, answers, {**env, f"{prefix}_INSECURE": value})
+    assert result.returncode != 0
+    assert f"{prefix}_INSECURE must be 1" in result.stderr
+    assert calls(tmp_path) == []
+
+
+@pytest.mark.parametrize("script,prefix,answers,env,url", CONSOLES)
+def test_a_ca_file_and_insecure_together_are_refused(
+    tmp_path: Path, script: str, prefix: str, answers: list, env: dict, url: str
+) -> None:
+    ca = tmp_path / "ca.pem"
+    ca.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    both = {**env, f"{prefix}_CA": str(ca), f"{prefix}_INSECURE": "1"}
+    result = invoke(tmp_path, script, answers, both)
+    assert result.returncode != 0
+    assert f"set {prefix}_CA or {prefix}_INSECURE=1, not both" in result.stderr
+    assert calls(tmp_path) == []
+
+
+def test_no_export_script_turns_tls_checks_off_elsewhere() -> None:
+    """-k appears only in the explicit opt-out of the two console scripts."""
+    flag = re.compile(
+        r"(?<![\w-])(-k|--insecure|--no-verify-ssl|--no-check-certificate)\b"
+    )
+    for script in sorted(SCRIPTS.glob("export-*.sh")):
+        for line in script.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith("#") or not flag.search(line):
+                continue
+            assert script.name in ("export-unifi.sh", "export-xo.sh"), (script, line)
+            assert line.strip() == "tls=(-k)", (script, line)

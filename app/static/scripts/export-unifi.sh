@@ -27,8 +27,22 @@ out=${1:?usage: export-unifi.sh OUTPUT_FOLDER   (UNIFI_URL and UNIFI_API_KEY mus
 mkdir -p "$out"
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-# shortcut: -k accepts the console's own self-signed certificate; set UNIFI_CA to a CA file to verify it.
-get() { curl -fsS ${UNIFI_CA:+--cacert "$UNIFI_CA"} ${UNIFI_CA:-"-k"} -H "X-API-KEY: $UNIFI_API_KEY" "${UNIFI_URL%/}/proxy/network/$1"; }
+# TLS certificates are checked. UNIFI_CA names a CA file (PEM) that signed the console's
+# certificate; UNIFI_INSECURE=1 (exactly 1) turns the checks off, with a warning.
+tls=()
+if [[ -n "${UNIFI_CA:-}" ]]; then
+  [[ -f "$UNIFI_CA" && -r "$UNIFI_CA" ]] || { echo "UNIFI_CA: cannot read the CA file '$UNIFI_CA'" >&2; exit 1; }
+  tls=(--cacert "$UNIFI_CA")
+fi
+case "${UNIFI_INSECURE:-}" in
+  "") ;;
+  1)
+    [[ -z "${UNIFI_CA:-}" ]] || { echo "set UNIFI_CA or UNIFI_INSECURE=1, not both" >&2; exit 1; }
+    tls=(-k)
+    echo "WARNING: UNIFI_INSECURE=1: TLS certificate checks are OFF; anyone on the network path can read the key and change the answers. Set UNIFI_CA to a CA file instead." >&2 ;;
+  *) echo "UNIFI_INSECURE must be 1 (turn TLS certificate checks off) or unset, got '$UNIFI_INSECURE'" >&2; exit 1 ;;
+esac
+get() { curl -fsS ${tls[@]+"${tls[@]}"} -H "X-API-KEY: $UNIFI_API_KEY" "${UNIFI_URL%/}/proxy/network/$1"; }
 
 get "integration/v1/sites" >"$work/sites.json"
 site=$(jq -r --arg name "${UNIFI_SITE:-}" \

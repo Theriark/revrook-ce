@@ -30,8 +30,22 @@ out=${1:?usage: export-xo.sh OUTPUT_FOLDER   (XO_URL and XO_TOKEN must be set)}
 mkdir -p "$out"
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-# shortcut: -k accepts a self-signed XO certificate; set XO_CA to a CA file to verify it.
-get() { curl -fsS ${XO_CA:+--cacert "$XO_CA"} ${XO_CA:-"-k"} -b "authenticationToken=$XO_TOKEN" "${XO_URL%/}/rest/v0/$1"; }
+# TLS certificates are checked. XO_CA names a CA file (PEM) that signed the XO
+# certificate; XO_INSECURE=1 (exactly 1) turns the checks off, with a warning.
+tls=()
+if [[ -n "${XO_CA:-}" ]]; then
+  [[ -f "$XO_CA" && -r "$XO_CA" ]] || { echo "XO_CA: cannot read the CA file '$XO_CA'" >&2; exit 1; }
+  tls=(--cacert "$XO_CA")
+fi
+case "${XO_INSECURE:-}" in
+  "") ;;
+  1)
+    [[ -z "${XO_CA:-}" ]] || { echo "set XO_CA or XO_INSECURE=1, not both" >&2; exit 1; }
+    tls=(-k)
+    echo "WARNING: XO_INSECURE=1: TLS certificate checks are OFF; anyone on the network path can read the token and change the answers. Set XO_CA to a CA file instead." >&2 ;;
+  *) echo "XO_INSECURE must be 1 (turn TLS certificate checks off) or unset, got '$XO_INSECURE'" >&2; exit 1 ;;
+esac
+get() { curl -fsS ${tls[@]+"${tls[@]}"} -b "authenticationToken=$XO_TOKEN" "${XO_URL%/}/rest/v0/$1"; }
 get "backup-jobs?fields=id,name,type,mode,remotes,settings,vms" >"$work/jobs.json"
 get "schedules?fields=id,jobId,cron,enabled" >"$work/schedules.json"
 get "backup-logs?fields=jobId,status,start,end" >"$work/logs.json"
