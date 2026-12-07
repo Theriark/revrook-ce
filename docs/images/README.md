@@ -154,8 +154,8 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 
 **Recent changes** on Home and **Users and mappings** in Settings stay out of the
 pictures: Home and Settings are pictured in a window that ends above them, because on
-the shared Development installation they can name a seeded sign-in account with a
-real-domain mailbox. **Recent changes** of the client overview is pictured: on Seed Gaps
+the shared Development installation they can name its test accounts besides
+`revrook-admin` (such as `seed-admin@example.test`). **Recent changes** of the client overview is pictured: on Seed Gaps
 Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and a
 ticket-style identifier; none was found. The one address in a picture is

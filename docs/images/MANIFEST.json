@@ -57,7 +57,7 @@
     "excluded": [
       {
         "what": "Recent changes on Home",
-        "why": "Home is pictured with a window that ends above the section, because on this shared installation it can name a sign-in account with a real-domain mailbox"
+        "why": "Home is pictured with a window that ends above the section, because on this shared installation it can name its test accounts besides revrook-admin (such as seed-admin@example.test)"
       },
       {
         "what": "Users and mappings in Settings",
