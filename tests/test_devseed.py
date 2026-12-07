@@ -139,6 +139,20 @@ def test_the_development_deployment_seeds_example_test_names_only() -> None:
         assert browser[name]["passwordEnv"] == variable
 
 
+def test_the_deployment_declares_the_seed_host_without_a_value() -> None:
+    # The seed is refused on any host but localhost unless DEV_SEED_HOST names it, so
+    # an application made again from deploy/dokploy.json must carry the variable. The
+    # file is public and makes Stage as well as Development: the value stays empty
+    # here (seed refused) and the operator sets it on Development alone, to the host
+    # part of BASE_URL.
+    text = (ROOT / "deploy" / "dokploy.json").read_text("utf-8")
+    env = {entry["name"]: entry for entry in json.loads(text)["env"]}
+    entry = env["DEV_SEED_HOST"]
+    assert entry == {"name": "DEV_SEED_HOST", "kind": "literal", "value": ""}
+    assert devseed.allowed_host({"DEV_SEED_HOST": entry["value"]}) is None
+    assert "theriark.dev" not in text.lower()
+
+
 def test_the_password_variable_follows_the_part_before_the_at_sign() -> None:
     assert devseed.password_variable("itmanager@example.test") == (
         "DEV_SEED_PASSWORD_ITMANAGER"

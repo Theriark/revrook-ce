@@ -6,6 +6,10 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, so a Development application made again from the file carries the variable the Development seed needs; the operator sets it there to the host part of `BASE_URL` ([configuration](docs/configuration.md)).
+
 ## [27.0.0] - 2026-12-07
 
 ### Added
