@@ -221,6 +221,16 @@ def clean_selectors(selectors: Sequence[str]) -> tuple[str, ...]:
     return chosen
 
 
+def extra_selectors(selectors: Sequence[str]) -> tuple[str, ...]:
+    """The selectors the user added to selector1 and selector2, cleaned.
+
+    The two defaults are checked on every run (`clean_selectors`), so they are never
+    kept as extra ones: a form left empty stays empty on the next visit.
+    """
+    chosen = clean_selectors(selectors)
+    return tuple(item for item in chosen if item not in DEFAULT_SELECTORS)
+
+
 def clean_providers(providers: Sequence[str]) -> tuple[str, ...]:
     """The include names that count as the mail provider (Microsoft 365 and more)."""
     supplied = [normalise_host(item) for item in providers]

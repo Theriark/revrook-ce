@@ -233,6 +233,75 @@ async def test_the_dns_check_runs_from_the_evidence_page_and_keeps_its_schedule(
     assert kept is not None and kept.enabled is False
 
 
+async def test_empty_extra_selectors_stay_empty_after_a_dns_check(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    resolver = resolver_for(GOOD_DNS)
+    web.state.dns_resolver = resolver
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN, "selectors": "", "weekly": "on"},
+    )
+    assert answer.status_code == 303
+    # selector1 and selector2 are still asked on every run.
+    assert f"selector1._domainkey.{DOMAIN}" in resolver.names()
+    assert f"selector2._domainkey.{DOMAIN}" in resolver.names()
+    async with async_sessionmaker(db_engine)() as session:
+        rows = (await session.execute(select(Schedule))).scalars().all()
+    (schedule,) = [row for row in rows if row.client_id == client_id]
+    assert schedule.config["selectors"] == []
+    shown = await browser.get(answer.headers["location"])
+    assert 'name="selectors" type="text" maxlength="4000" value=""' in shown.text
+    # The DNS result is one item in both counts of the page (REV-394).
+    assert "<dt>Items imported</dt><dd>1</dd>" in shown.text
+    assert "Everything imported (1 items)" in shown.text
+    # An added selector is kept on its own, and a default typed in is left out.
+    again = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={
+            "csrf_token": csrf,
+            "domains": DOMAIN,
+            "selectors": "selector1, google",
+            "weekly": "on",
+        },
+    )
+    assert again.status_code == 303
+    async with async_sessionmaker(db_engine)() as session:
+        kept = await session.get(Schedule, schedule.id)
+    assert kept is not None and kept.config["selectors"] == ["google"]
+    shown = await browser.get(again.headers["location"])
+    assert 'maxlength="4000" value="google"' in shown.text
+
+
+async def test_a_schedule_saved_with_the_defaults_shows_only_the_extra_selectors(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    web.state.dns_resolver = resolver_for(GOOD_DNS)
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN, "weekly": "on"},
+    )
+    assert answer.status_code == 303
+    # A schedule stored before this fix held selector1 and selector2 as well.
+    async with async_sessionmaker(db_engine)() as session, session.begin():
+        rows = (await session.execute(select(Schedule))).scalars().all()
+        (schedule,) = [row for row in rows if row.client_id == client_id]
+        schedule.config = {
+            **schedule.config,
+            "selectors": ["selector1", "selector2", "k1"],
+        }
+    shown = await browser.get(f"/clients/{client_id}/evidence")
+    assert 'maxlength="4000" value="k1"' in shown.text
+
+
 async def test_a_bad_mail_domain_is_refused_before_any_lookup(
     web: FastAPI,
     browser: httpx.AsyncClient,

@@ -42,13 +42,16 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
 
 - `REVROOK_REVISION` is set by the image build to the commit the image was built from,
   and the System page shows it. Do not set it by hand.
-- `DEV_SEED`, `DEV_SEED_ACCOUNTS`, `DEV_SEED_DATA` and `DEV_SEED_PASSWORD_<NAME>` are for
+- `DEV_SEED`, `DEV_SEED_ACCOUNTS`, `DEV_SEED_DATA`, `DEV_SEED_PASSWORD_<NAME>` and `DEV_SEED_HOST` are for
   the Development site only: **never set them on a real installation.** With `DEV_SEED=1`
   the web process creates the sign-in accounts named in `DEV_SEED_ACCOUNTS`, with the
   passwords in `DEV_SEED_PASSWORD_<NAME>`, and synthetic test data unless
-  `DEV_SEED_DATA=0` (`app/devseed.py`). Its only guard is the address: it runs when
-  `BASE_URL` is a localhost address or a `ce-dev-` Development site, and compose sets
-  `BASE_URL` to `http://localhost:8080` unless you change it.
+  `DEV_SEED_DATA=0` (`app/devseed.py`). Its guard is the address: it runs when the host
+  of `BASE_URL` is a localhost address (compose sets `BASE_URL` to
+  `http://localhost:8080` unless you change it), or exactly the host named in
+  `DEV_SEED_HOST` (a bare host name such as `dev.example.test`: no scheme, port, path or
+  wildcard). With `DEV_SEED_HOST` unset, only localhost is seeded; any other address is
+  refused with a `dev seed: refused` log line and the application starts as usual.
 
 ## Where to set them
 

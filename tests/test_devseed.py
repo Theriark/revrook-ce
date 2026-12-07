@@ -3,6 +3,7 @@
 import logging
 from dataclasses import replace
 from datetime import UTC, datetime
+from pathlib import Path
 
 import httpx
 import pytest
@@ -20,7 +21,8 @@ ACCOUNTS = f"{ONE},{TWO}"
 PASSWORD_ONE = "Seed-Alpha.0123456789"
 PASSWORD_TWO = "Seed-Bravo+9876543210"
 NEW_PASSWORD_ONE = "Seed-Charlie.5555555555"
-DEV_URL = "https://ce-dev-sample.theriark.dev"
+DEV_HOST = "dev.example.test"
+DEV_URL = f"https://{DEV_HOST}"
 
 
 def seed_env(**extra: str) -> dict[str, str]:
@@ -29,6 +31,7 @@ def seed_env(**extra: str) -> dict[str, str]:
         "DEV_SEED_ACCOUNTS": ACCOUNTS,
         "DEV_SEED_PASSWORD_ITMANAGER_SYNTHETIC": PASSWORD_ONE,
         "DEV_SEED_PASSWORD_INFO_SYNTHETIC": PASSWORD_TWO,
+        "DEV_SEED_HOST": DEV_HOST,
         **extra,
     }
 
@@ -53,33 +56,64 @@ def test_the_seed_is_off_unless_dev_seed_is_one() -> None:
 
 
 @pytest.mark.parametrize(
-    "base_url",
+    ("base_url", "env"),
     [
-        DEV_URL,
-        "http://localhost:8080",
-        "http://127.0.0.1:8080",
-        "http://[::1]:8080",
+        (DEV_URL, {"DEV_SEED_HOST": DEV_HOST}),
+        (DEV_URL, {"DEV_SEED_HOST": " Dev.Example.Test "}),
+        ("https://DEV.example.test:8443/path", {"DEV_SEED_HOST": DEV_HOST}),
+        ("http://localhost:8080", {}),
+        ("http://127.0.0.1:8080", {}),
+        ("http://[::1]:8080", {}),
+        ("http://localhost:8080", {"DEV_SEED_HOST": DEV_HOST}),
     ],
 )
-def test_development_and_local_addresses_may_be_seeded(base_url: str) -> None:
-    assert devseed.environment_problem(base_url) is None
+def test_the_named_development_host_and_local_addresses_may_be_seeded(
+    base_url: str, env: dict[str, str]
+) -> None:
+    assert devseed.environment_problem(base_url, env) is None
 
 
 @pytest.mark.parametrize(
     "base_url",
     [
-        "https://ce-stg-sample.theriark.dev",
+        "https://stage.example.test",
         "https://revrook.example.test",
-        "https://ce-dev-sample.theriark.dev.example.test",
-        "https://evil-ce-dev-sample.theriark.dev",
-        "https://example.test/ce-dev-sample.theriark.dev",
+        "https://dev.example.test.evil.example",
+        "https://evil-dev.example.test",
+        "https://sub.dev.example.test",
+        "https://example.test/dev.example.test",
         "",
     ],
 )
-def test_stage_production_and_look_alike_addresses_are_refused(
-    base_url: str,
+def test_any_other_address_is_refused(base_url: str) -> None:
+    assert devseed.environment_problem(base_url, {"DEV_SEED_HOST": DEV_HOST})
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "",
+        "   ",
+        "*.example.test",
+        "https://dev.example.test",
+        "dev.example.test:443",
+        "dev.example.test/",
+        "example",
+        "-dev.example.test",
+        "dev..example.test",
+    ],
+)
+def test_without_a_valid_dev_seed_host_only_localhost_may_be_seeded(
+    value: str,
 ) -> None:
-    assert devseed.environment_problem(base_url) is not None
+    env = {"DEV_SEED_HOST": value}
+    assert devseed.environment_problem(DEV_URL, env)
+    assert devseed.environment_problem("http://localhost:8080", env) is None
+
+
+def test_no_development_host_is_written_in_the_code() -> None:
+    source = (Path(devseed.__file__)).read_text(encoding="utf-8")
+    assert "theriark.dev" not in source.lower()
 
 
 def test_the_password_variable_follows_the_part_before_the_at_sign() -> None:
@@ -229,7 +263,7 @@ def test_a_disabled_seed_does_nothing(
 
 @pytest.mark.parametrize(
     "base_url",
-    ["https://ce-stg-sample.theriark.dev", "https://revrook.example.test"],
+    ["https://stage.example.test", "https://revrook.example.test"],
 )
 def test_the_seed_refuses_to_run_outside_development(
     settings: Settings, base_url: str, caplog: pytest.LogCaptureFixture
@@ -242,6 +276,24 @@ def test_the_seed_refuses_to_run_outside_development(
     )
     devseed.run_dev_seed(elsewhere, seed_env())
     assert "dev seed: refused" in caplog.text
+    assert "failed" not in caplog.text
+    assert PASSWORD_ONE not in caplog.text
+
+
+def test_without_dev_seed_host_the_development_site_is_skipped_with_a_log_line(
+    settings: Settings, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.INFO)
+    development = replace(
+        settings,
+        base_url=DEV_URL,
+        database_url="postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook",
+    )
+    env = seed_env()
+    del env["DEV_SEED_HOST"]
+    devseed.run_dev_seed(development, env)
+    assert "dev seed: refused" in caplog.text
+    assert "DEV_SEED_HOST is not set" in caplog.text
     assert "failed" not in caplog.text
     assert PASSWORD_ONE not in caplog.text
 

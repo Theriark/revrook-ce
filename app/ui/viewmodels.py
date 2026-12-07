@@ -453,11 +453,14 @@ def evidence_facts(
     the pill is not protected and says how many of each. A client without any item
     has no evidence yet. Nothing is scored here: the states come from the rows.
     """
+    # The items a person sees, the same set as "Everything imported" lists (an
+    # internal test source is neither listed nor counted), so the two numbers agree.
+    shown = [view for view in views if is_shown(view.source_code)]
     to_refresh = [row for row in rows if row.refresh is not None]
     stale = sum(1 for row in to_refresh if row.state == STALE)
     expired = sum(1 for row in to_refresh if row.state == EXPIRED)
     missing = sum(1 for row in to_refresh if row.state == MISSING)
-    if not views:
+    if not shown:
         label = NO_EVIDENCE
     elif not to_refresh:
         label = ALL_CURRENT
@@ -480,5 +483,5 @@ def evidence_facts(
         current=len(rows) - len(to_refresh),
         to_refresh=stale + expired,
         not_imported=missing,
-        items=len(views),
+        items=len(shown),
     )

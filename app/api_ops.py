@@ -35,7 +35,7 @@ from app.checks.dnscheck import (
     MAX_SELECTORS,
     clean_domains,
     clean_providers,
-    clean_selectors,
+    extra_selectors,
 )
 from app.dataexport import build_export, file_size
 from app.evidence.errors import ClientNotFoundError, EvidenceError
@@ -100,7 +100,7 @@ def _config(body: ScheduleCreate) -> dict[str, list[str]]:
     try:
         return {
             "domains": list(clean_domains(body.domains)),
-            "selectors": list(clean_selectors(body.selectors)),
+            "selectors": list(extra_selectors(body.selectors)),
             "providers": list(clean_providers(body.providers)),
         }
     except ValueError as error:

@@ -27,9 +27,9 @@ more item of the source `dns-check`, in the hash chain of the client.
 ![The card after the run at 1440 px: the message that the result is stored](../images/evidence-1440-dns-check-done.png)
 
 After a run the card keeps what was asked: the mail domains, and under **Extra DKIM
-selectors** every selector the check asked, `selector1` and `selector2` included.
-Leave them as they are, or clear the field: the two Microsoft 365 selectors are asked
-either way.
+selectors** only the selectors you added. Left empty, the field stays empty: the two
+Microsoft 365 selectors, `selector1` and `selector2`, are asked on every run and are
+never kept as extra ones.
 
 Only DNS questions about the entered names leave revrook: the domain, `_dmarc.` and
 the `_domainkey` names of the selectors, and the `include:` and `redirect=` targets the
