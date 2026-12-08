@@ -1,6 +1,6 @@
 /*
  * revrook scenes (docs/design-system.md, Scenes). One ES module for every scene of
- * the interface outside the Evidence Explorer: the rookery skyline of Home and the
+ * the interface outside the Evidence Explorer: the client street of Home and the
  * domain keep of a client overview. Same origin, no eval, nothing from outside:
  * three.js r186 is vendored in /static/vendor/three (hashes in PINNED.json) and is
  * imported only on a page that carries a scene and only after the browser has
@@ -201,10 +201,10 @@ function disposeObject(object) {
 
 // --- the readers: what each scene is made of, read from the page -----------------
 
-// The rookery skyline: one rook per client card of Home. Its height is the score,
-// a client whose evidence is too thin is a wire rook (the dashed ring of its card),
-// a client without evidence is a footprint, and a notch at its foot stands for
-// every control that needs work.
+// The client street: one office per client card of Home, the model of its score's
+// band; a client whose evidence is too thin is in scaffolding (the dashed outline
+// of its bar), a client without evidence is an empty lot, and a red window stands
+// for every control that needs work.
 function readRookery(list) {
   const items = Array.from(list.querySelectorAll("[data-client]"));
   return items.map((element, index) => {

@@ -1,5 +1,5 @@
 /*
- * revrook scenes (docs/design-system.md, Scenes): the rookery skyline of Home and
+ * revrook scenes (docs/design-system.md, Scenes): the client street of Home and
  * the domain keep of a client overview, drawn by app/static/js/scenes.js. Loaded
  * on every page after revrook.css with the same tokens: no colour literal, no
  * image, nothing external. A stage is the one surface with a colour of its own in

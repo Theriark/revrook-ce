@@ -1,6 +1,6 @@
 """The scenes of the interface (docs/design-system.md, Scenes) and the rail fold.
 
-The rookery skyline of Home and the domain keep of a client overview are drawn by
+The client street of Home and the domain keep of a client overview are drawn by
 one shared module from the data attributes of the cards and the bars already on the
 page; these tests check what the browser is given (the module, its stylesheet, the
 stage macro and the attributes), that the shell links them with the asset version,

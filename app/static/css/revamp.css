@@ -11,8 +11,8 @@
  * band is dark in both themes, so inside it the roles take their dark values (the
  * same values the dark theme of revrook.css uses, which reach 4.5 to 1 on it);
  * every rule in the band keeps reading var(--rv-text) on var(--rv-surface).
- * On Home the band holds the portfolio gauge and the rookery skyline side by side,
- * the stat ledger overlaps its foot, and the dashboard follows in two columns.
+ * On Home the keep panel holds the portfolio gauge and the client street side by side,
+ * between the two rows of the dashboard.
  */
 
 :root {
@@ -330,7 +330,7 @@ span.rv-status-not-applicable {
 /* ---------- Home: the gauge and the rookery in the keep ---------- */
 
 /* The keep panel of Home: the band again, as a card, with the gauge of every
-   client on the left and the rookery skyline on the right */
+   client on the left and the client street on the right */
 .rv-keep-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
