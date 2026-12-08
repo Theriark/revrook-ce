@@ -51,7 +51,7 @@ def test_unbuilt_commands_exit_nonzero_with_a_reason(
     command: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert cli.main([command]) == 2
-    assert "not available until phase" in capsys.readouterr().err
+    assert "not available in this release" in capsys.readouterr().err
 
 
 def test_migrate_brings_the_schema_to_the_newest_revision(

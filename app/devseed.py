@@ -13,13 +13,13 @@ and this module never prints one.
 Community Edition has one role, so every seeded account is an ordinary CE
 account (the same administrator role as the first-run one). No role is invented.
 
-The seed refuses to run unless BASE_URL names a Development host or this
-machine, so a copy of the settings on Stage or production does nothing.
+The seed refuses to run unless BASE_URL is localhost or the host DEV_SEED_HOST
+names, so a copy of the settings on Stage or production does nothing.
 
 It also makes synthetic clients with evidence from every source of the product
 (app/devdata.py), so each page can be tried from the interface: DEV_SEED_DATA=0
 turns that part off. A client is made once, by its name; a client that exists is
-left as it is (delete it on the Settings page and restart to make it again). The
+left as it is (delete it on the System page and restart to make it again). The
 files are invented, hold no password or real name, and are never real data.
 """
 

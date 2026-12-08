@@ -27,6 +27,7 @@ from app.models import (
     Snapshot,
 )
 from app.security import hash_password
+from app.snapshots import MAX_LISTED
 from helpers import NOW, create_admin, get_csrf
 from ui_helpers import (
     NAME,
@@ -524,6 +525,8 @@ async def test_the_draft_notes_are_saved_for_the_client_and_refuse_bad_text(
     assert details.status_code == 200 and "Saved at" in details.text
     builder = await ui_browser.get(f"/clients/{client_id}/reports")
     assert "Roll out MFA" in builder.text and 'value="Sam"' in builder.text
+    # The list of reports made before says how many it shows (MAX_LISTED).
+    assert f"The {MAX_LISTED} newest reports of this client" in builder.text
     bad = await ui_browser.post(
         f"/clients/{client_id}/reports/details",
         data={"plan": "Bad\x07line"},

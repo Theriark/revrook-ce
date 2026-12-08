@@ -49,6 +49,7 @@ from app.reports.view import ReportContext, ReportError, ReportView, iso_date
 from app.scoring.snapshot import SnapshotError, parse_snapshot
 from app.security import with_no_transform
 from app.snapshots import (
+    MAX_LISTED,
     earlier_bytes,
     list_snapshots,
     load_observed,
@@ -254,6 +255,7 @@ async def builder_page(
             "plan_text": "\n".join(draft.plan),
             "topics": topics,
             "snapshots": lines,
+            "snapshots_listed": MAX_LISTED,
             "saved_at": draft.saved_at,
             "message": DETAILS_SAVED if saved == "1" else None,
             **history,
