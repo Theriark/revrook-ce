@@ -3,7 +3,7 @@
   "schemaNote": "Schema 4 (introduced with pull request #63 and kept by every recapture since): one capture set, taken on one candidate; fields common to every picture are given once at the top. Schema 3 and earlier, with several capture identities, are history (see history).",
   "product": "revrook-ce",
   "repository": "Theriark/revrook-ce",
-  "documentationRevision": "feat/revrook-ce-gate3-docs, branched from development at 102918854d5dd4c566415296b0ce498502ba327c (the merge of pull request #168): the 62 pictures as docs/images/README.md lists them (38 of 2026-12-07 on ec65799, one on 15d10a9 and three on 55c214d, one of 2026-11-28 on 686cfc8, six of 2026-11-14 on 56e697d and fd6e0f9, 13 of 2026-11-13 on 0f705ca). History: the set of 2026-11-13 and 2026-11-14 was first recorded on docs/report-page-picture-pdf, branched from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
+  "documentationRevision": "the branch of pull request #169, from development at 102918854d5dd4c566415296b0ce498502ba327c (the merge of pull request #168): the 62 pictures as docs/images/README.md lists them (38 of 2026-12-07 on ec65799, one on 15d10a9 and three on 55c214d, one of 2026-11-28 on 686cfc8, six of 2026-11-14 on 56e697d and fd6e0f9, 13 of 2026-11-13 on 0f705ca). History: the set of 2026-11-13 and 2026-11-14 was first recorded on docs/report-page-picture-pdf, branched from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
   "candidate": {
     "source": "development 0f705ca, the Development deployment",
     "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
@@ -790,7 +790,7 @@
   },
   "recapture20261207c": {
     "date": "2026-12-07",
-    "reason": "the Gate 2 readiness check of 2026-12-07 on 55c214d found three pictures behind the application: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
+    "reason": "the readiness check of 2026-12-07 on 55c214d found three pictures behind the application: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
     "candidate": {
       "source": "development 55c214d, the Development deployment",
       "commit": "55c214d7161ffbcad72dc0416e0b09c4c73ee63c",
