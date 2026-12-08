@@ -1,10 +1,10 @@
-# The control library and the check engine (phase 5)
+# The control library and the check engine
 
-`data/controls.yaml` is ruleset PC-RULES v0.1: the 51 controls of rnd-report-3
-section 3.4, in 8 domains (weights 22, 14, 10, 12, 16, 6, 8, 12, adding up to 100),
+`data/controls.yaml` is ruleset PC-RULES v0.1: the 51 controls of the scoring
+design, in 8 domains (weights 22, 14, 10, 12, 16, 6, 8, 12, adding up to 100),
 with 3 gate controls (PC-ACC-01, PC-ACC-02, PC-BCK-01) and 8 manual-only controls.
 The wording, tests, weights and thresholds are our own, uncalibrated design
-choices. Part 1 loads and validates the file; part 2 (below) evaluates a control
+choices. The library loads and validates the file; the check engine (below) evaluates a control
 from stored facts.
 
 ## What a control carries
@@ -24,8 +24,8 @@ from stored facts.
 | `mappings` | external framework identifiers, identifiers only, each with `verified: false` |
 
 `field_map` says which importer column carries each field, and `unavailable` lists
-the fields no CE importer reads, with the reason. `tests/control_fields.yaml` (phase
-4) must stay equal to the list derived from this file; `tests/test_control_fields.py`
+the fields no CE importer reads, with the reason. `tests/control_fields.yaml`
+must stay equal to the list derived from this file; `tests/test_control_fields.py`
 fails on any difference and on an orphan field.
 
 ## Validation
@@ -42,8 +42,8 @@ python -m app.cli verify-controls
 ```
 
 loads the file and the NIST datasets (it needs no database and no keys) and prints
-the counts. It exits non-zero unless the library has the numbers of rnd-report-3
-section 3.4 (51 controls, 8 domains whose weights add up to 100, 3 gates and 8
+the counts. It exits non-zero unless the library has the numbers of the scoring
+design (51 controls, 8 domains whose weights add up to 100, 3 gates and 8
 manual-only controls), the check engine has a rule for exactly the controls that
 are measured from facts and the file gives each rule exactly the parameters it
 reads, and every NIST name has a mapping row and the other way round. The
@@ -60,9 +60,7 @@ clock and no network, so the same evidence always gives the same results.
 
 Of the 51 controls, 8 are manual-only, 36 are measured from facts by a rule and 7
 are `automatic_unavailable` (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03,
-PC-END-05, PC-GOV-06): 43 are evaluated from evidence, which is the number of
-phase-plan-3. (The ticket text says 48 automatic controls; the control file and
-phase-plan-3 give 43, and the vectors follow the file.)
+PC-END-05, PC-GOV-06): 43 are evaluated from evidence.
 
 ### One result per control
 
@@ -104,7 +102,7 @@ order:
 
 A result is stale when the age of its evidence is past the maximum age of the
 control (automatic or manual, from the file). The underlying status is kept; the
-scoring engine of phase 6 decays it.
+scoring engine decays it ([scoring-engine.md](scoring-engine.md)).
 
 ### Quality, the 0.9 cap and attestations
 
@@ -126,7 +124,7 @@ before the pack date. **It never changes a status, never raises a score and neve
 counts as evidence**: a failed control with an exception is still a failed control,
 and the exception tells the reader that someone accepted it and when to look again.
 A closed exception is not passed to the engine. `exception_problems` says what an
-entry lacks before it is saved. The register screens are phase 9.
+entry lacks before it is saved. The register is the page **Exceptions** of each client.
 
 ### Vectors
 
@@ -170,26 +168,26 @@ and licence, and a row in `LICENSES-CONTENT.md`. Only the identifiers the file m
 to are included. A NIST name is shown only for a verified row, with the credit
 (`app.checks.reference.credit_lines`).
 
-## Open points for R&D
+## Open points for the maintainers
 
 - Where the report names one freshness age for an automatic control (for example F7)
   it does not name the manual age; the file leaves it empty.
 - `PC-ACC-07` and `PC-BCK-02` are marked `automatic_unavailable` because their
   measure needs a field no CE importer reads (guest sign-in activity and the
-  invitation setting; the licensed mailbox and site counts). R&D should confirm.
+  invitation setting; the licensed mailbox and site counts). The maintainers should confirm.
 - `PC-END-03` needs `R.threats` and `PC-END-05` needs `R.installed_software`; no
   importer yields them and none was invented. Both are unknown with
-  `licence_or_scope` until R&D decides whether to add an importer. The reason on the
+  `licence_or_scope` until the maintainers decide whether to add an importer. The reason on the
   *field* `R.installed_software` is `shipped_list` (it would be compared with a table
   we ship) while the reason on the *control* is `licence_or_scope` (no importer): the
-  two describe different things, rnd-report-3 section 3.4 names neither word, and the
-  current behaviour is kept. Question for R&D: should the control carry the field's
+  two describe different things, the scoring design names neither word, and the
+  current behaviour is kept. Question for the maintainers: should the control carry the field's
   reason?
 - `PC-BCK-01` (a GATE) lists the licensed mailboxes `G.licensedMailboxes` among its
   fields, which no CE importer reads, and is not flagged unavailable. The engine
   reads the servers of the RMM inventory as the in-scope assets and leaves mailboxes
-  out; the GATE can therefore pass without any mailbox being backed up. rnd-report-3
-  says "in-scope assets from R servers and G licensed mailboxes". Question for R&D:
+  out; the GATE can therefore pass without any mailbox being backed up. The scoring
+  design says "in-scope assets from R servers and G licensed mailboxes". Question for the maintainers:
   keep servers only in CE, or make the control unknown until the mailbox count is
   imported?
 - `PC-LOG-02` reads no import field: it reads our own versioned log-retention table
@@ -206,21 +204,21 @@ to are included. A NIST name is shown only for a verified row, with the credit
   Education and paid Extended Security Updates are recorded as exceptions. macOS,
   Debian and Red Hat are not in the table (no dates, or version numbers that would
   match each other), so their devices count as not in the table.
-- PC-EML-01 to 03 read the facts of our own DNS check (phase 7), in the shape
+- PC-EML-01 to 03 read the facts of our own DNS check, in the shape
   documented in `app/checks/email.py`. A client that has never been checked has
-  these three controls unknown with `licence_or_scope`. Phase 7 stores a check as
+  these three controls unknown with `licence_or_scope`. The check stores its result as
   evidence of the source `dns-check` (`app/dns_service.py`); a lookup that timed out
   or failed is stored as `lookup_failed` with its reason and the controls are then
   unknown with `lookup_failed`, never a fail. See `docs/dns-check.md`.
 
-## Known gaps (not fixed in phase 5)
+## Known gaps
 
 - A naive `Evidence.as_of` (no time zone) raises `TypeError` when it is compared
   with a capture time, which is always timezone aware. Whoever builds the evidence
-  must pass an aware `as_of`; the phase 6 scoring step builds it and is the place
+  must pass an aware `as_of`; the scoring step builds it and is the place
   to reject a naive one with a clear error.
 - The reason and the reviewer of a not-applicable decision (`NaReview`) have no
-  length limit and the reason is copied into `result.detail`. Phase 8 escapes it when
+  length limit and the reason is copied into `result.detail`. The report escapes it when
   it renders HTML (Jinja2 autoescape; `tests/test_reports.py` prints a hostile reason
   and finds it as text) and its completeness check refuses a reason, a reviewer or a
   second reviewer longer than 2000 characters before a report is exported.

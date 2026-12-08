@@ -144,7 +144,8 @@ const WORDS = {
   lost: "The browser paused its drawing (the graphics context was lost). It resumes by itself when it can; the tables below are unchanged.",
   empty: "There is nothing to draw yet: this client has no evidence source and no control.",
   closed: "The 3D view is off. The tables below show the same facts.",
-  off: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as a wall.",
+  off: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as the evidence wall.",
+  offCompanies: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as the companies ring.",
 };
 
 // The choice of the scenes of every page (app/static/js/scenes.js, HIDE_KEY).
@@ -1877,7 +1878,7 @@ async function main() {
     });
   }
   if (!scenesShown()) {
-    setState("note", WORDS.off);
+    setState("note", companies ? WORDS.offCompanies : WORDS.off);
     root.setAttribute("data-explorer", "off");
     return;
   }

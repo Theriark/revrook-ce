@@ -45,7 +45,7 @@ themes, `tests/test_theme.py` the recorded values and the switch.
 | `--rv-text` | charcoal | `#e6e7ec` | Text on the surface and the canvas; chart lines and the quote rule |
 | `--rv-text-secondary` | `#5a5e6b` | `#aab0bd` | Secondary text, on the surface only; the border of a field |
 | `--rv-surface` | white | `#1e2028` | The page and every surface that carries status text |
-| `--rv-canvas` | `#f4f3ef` | `#272a34` | Table headers, code, the footer, the import area, toolbars and bands |
+| `--rv-canvas` | `#f4f3ef` | `#272a34` | Table headers, code, the import area and toolbars |
 | `--rv-line` | `#e4e2db` | `#3a3e4b` | Borders and dividers |
 | `--rv-line-strong` | stone | `#4d5261` | Decoration only: dashed borders, the underline of a link, the track of the busy indicator; never the boundary of a control or a graphic that carries meaning (2.09 to 1 on the dark surface) |
 | `--rv-mark-edge` | `rgba(255, 254, 245, 0.7)` | same | The thin edge round the rook mark of the brand lockup (no tile): the cream of the approved logo files, so the black head stays apart from a dark rail or the sign-in panel |
@@ -56,7 +56,7 @@ themes, `tests/test_theme.py` the recorded values and the switch.
 | `--rv-ink` | charcoal | `#5563dc` | A pressed or hovered control with white words: button hover, the selected chip, the skip link, step numbers |
 | `--rv-link` | accent | `#8b97f2` | Links and words in the accent |
 | `--rv-primary` | accent | `#8b97f2` | Marks and lines in the accent: the current-page mark, sparklines, checkboxes, the violet rule of the sheet |
-| `--rv-score` | charcoal | `#e6e7ec` | A score and its charts: the posture ring arc, the Home gauge arc, the earned share of the score drivers and the active sparkline mark. One colour per meaning: the indigo stays for links and buttons. The keep band (dark in both themes) sets it to `#e6e7ec`, the report sheet to charcoal; the arc reaches 3 to 1 on its track in both themes |
+| `--rv-score` | charcoal | `#e6e7ec` | A score and its charts: the posture ring arc, the Home gauge arc, the earned share of the score drivers and the active sparkline mark. One colour per meaning: the indigo stays for links and buttons. The keep panel and the scene cards (`.rv-keep`, dark in both themes) set it to `#e6e7ec`, the report sheet to charcoal; the arc reaches 3 to 1 on its track in both themes |
 | `--rv-accent-deep` | `#3a47b5` | `#aeb7f6` | Links on hover |
 | `--rv-accent-tint` | `#eceefa` | `#2b3050` | The import area while a file is dragged over it |
 | `--rv-focus` | charcoal | `#ffffff` | The focus ring (white on the rail in both themes) |
@@ -134,12 +134,11 @@ kept their light values on the dark roles (found in the rendered check of the ch
 on Development). The second mapping has Pico's rank and comes later, so the roles win
 whatever the theme; `base.html` always names one.
 
-The switch (`_theme.html`) is a form of three real buttons, Light, Dark and System,
-with the sun, moon and monitor icons; the pressed one carries `aria-pressed="true"`.
-It sits in the rail above the sign-out button (its words alone from 1024 px: three
-icons beside three words did not fit the 248 px rail, so `revrook-retest.css` hides the
-icons there; below 1024 px the bar shows the icons alone) and beside the edition badge
-on the signed-out pages, with the icons alone. A button posts
+On the signed-in pages the switch is one icon button in the top bar (`_topbar.html`,
+the sun or the moon) that posts the other theme. On the signed-out pages it is a form
+of three real buttons (`_theme.html`), Light, Dark and System, with the sun, moon and
+monitor icons, beside the edition badge; the pressed one carries `aria-pressed="true"`.
+A button posts
 the form to `/theme` (`app/ui/site.py`); with script, `revrook.js` applies the theme
 the moment the button is pressed and htmx posts the form with nothing swapped (the
 server answers 204), and without script the page comes back in the new theme. The
@@ -190,7 +189,7 @@ that keyboard focus scrolls into view stops 48 px clear of the edge (`scroll-pad
 Below 1024 px the navigation no longer scrolls: its links wrap onto more rows (at
 768 px eight links needed 1178 px, and the edge fell between two links, so the fade
 gave no cue; at 390 px the strip cut "Import evid..."), and below 600 px its links drop
-their icons and take 8 px by 10 px of padding, so the seven fit in two or three rows.
+their icons and take 8 px by 10 px of padding, so the eight fit in two or three rows.
 The client tabs wrap from 600 px; below that they still scroll, with a chevron beside
 the fade that goes with it (pull request #83, `revamp.css`).
 The rules of this follow-up are in `app/static/css/revrook-retest.css`, loaded after
@@ -261,9 +260,9 @@ evidence page also links that client's evidence wall in the Evidence Explorer ("
 Evidence Explorer (preview)", `?client_id=`).
 
 The rail fold (`_rail.html`). From 1024 px one button at the top of the rail folds it
-to its icons: a 72 px rail with the mark, one icon per link, the stacked icons of the
-theme switch and the sign-out icon, so a wide table, a chart or a scene gets the
-room. The words of every link, the user and the sign-out button stay in the page for
+to its icons: a 72 px rail with the mark and one icon per link, so a wide table, a chart or a
+scene gets the room (the theme switch and the account menu are in the top bar). The
+words of every link stay in the page for
 assistive technology (hidden the way the `rv-sr-only` heading is), each icon carries
 its words as a tooltip (`title`, drawn by the server when the rail comes back folded
 and set by `revrook.js` the moment it folds), the current page keeps its mark and the
@@ -298,9 +297,10 @@ images, which is why the control icons of Pico (select arrow, date picker, check
 mark) were blank. The stylesheet switches every Pico icon variable off and shows the
 native controls instead, with `accent-color` for checkboxes and radios.
 
-Static files and caches. The two stylesheets and the two scripts are linked with a
+Static files and caches. The stylesheets and scripts of the shell are linked with a
 version query: `?v=` followed by `asset_version()` of `app/ui/brand.py`, a 12-character
-digest of the four files read once at start-up. A browser, and any cache in front of
+digest of the files of `ASSET_FILES` (the stylesheets, the scripts and the city models
+the scenes load), read once at start-up. A browser, and any cache in front of
 the installation, keeps a static file for hours; with the digest in the address a new
 version of a file has a new address, so a page is never shown with the stylesheet of
 the release before it. The brand files are not versioned: they are copies of the
@@ -396,39 +396,12 @@ says something a report would not say.
 Its parts, in order:
 
 - Four stat cards: clients, controls protected, controls that need work, exports to
-  refresh. Each shows the number, its context, the change against the last stored
-  report of every client that has one, and a sparkline of the last twelve weeks drawn
-  from the stored reports (`.rv-stat`, `.rv-spark`). The number is a link. The cards
+  refresh. Each shows the number and its context; controls protected and controls
+  that need work also show the change against the last stored report of every client
+  that has one, and the first three a sparkline of the last twelve weeks drawn from
+  the stored reports (`.rv-stat`, `.rv-spark`). The number is a link. The cards
   stand one to a row on a phone, two from 600 px and four from 1280 px, never three
   and one.
-- What moves the score (`#rookery`), the signature of Home: the client
-  street, then the score drivers. Every score is out of a hundred, and
-  `app/ui/drivers.py` splits those hundred points of each client into what it earns
-  and what costs it the rest, with the arithmetic of the scoring engine and nothing
-  else: a control earns `r x q x f` of its weight, and what it does not earn splits
-  without a remainder into its status (not protected, partly met, not checked), the
-  type of its evidence (a manual artefact or an attestation counts for less) and the
-  age of its evidence; a gate control that caps the score adds the points the cap
-  holds back. The sums are exact fractions, so earned and lost add up to a hundred.
-  The summary card (`#drivers-summary`) gives the mean over the clients with
-  evidence in one sentence ("the most points go to ..."), a 24 px bar and the legend,
-  each driver with what it means (each item of the legend is a grid with
-  `align-content: start`, so its name and words stay at the top of the row whatever
-  the length of its neighbour's words). Under it one card per client (`ul.rv-drivers`, the
-  list the scene reads its rooks from, with the same data attributes): the name, the
-  score and the band, a 12 px bar, the driver that costs the most in words, the gate
-  control that holds the score with a link to it, and the three controls that cost
-  the most points, each opening the control drawer. "Show the numbers"
-  (`#drivers-data`) holds every point in a table. A bar (`_drivers.html`, the `bar`
-  macro, `app/static/css/drivers.css`) is an image whose label is every number in
-  words: solid fills are a status, lighter fills the evidence, a dashed box the gate
-  cap, so no driver is told by its colour alone. A client whose evidence is too thin
-  has a dashed outline round its bar and "at least" before its score, the words of a
-  lower bound, and a summary whose mean counts such a client says that the mean is a
-  lower bound too; a client without evidence has no bar and the way to import one; when
-  no client has evidence the summary is an empty state that says so. This replaced
-  the ring per client, which showed the same number as the rook above it and nothing
-  of why.
 - Needs attention (`.rv-attention`): the eight most urgent controls across every
   client, gate controls first, then what is not protected, by weight. Every row is the
   status pill, the control, the client and the reason beyond the status (old evidence,
@@ -447,14 +420,44 @@ Its parts, in order:
   `app/ui/dashboard.py`, the `score_chart` macro of `_chart.html`): the wide drawing
   of 640 units, and below 600 px a narrow one of 320 units whose labels keep their
   size on a phone, with the clients named in a legend (`ul.rv-chart-legend`) under
-  it. The range is a row of real submit buttons (`form.rv-range`, `?days=`). Controls
-  by domain (`.rv-domains`): one stacked bar per domain across the whole card with
+  it. The range is a row of real submit buttons (`form.rv-range`, `?days=`).
+  From 1280 px Needs attention and Score over time share the first row, 7 to 5,
+  stretched to one height; below that width each takes the full width.
+- What moves the score (`#rookery`), the signature of Home: the client
+  street, then the score drivers. Every score is out of a hundred, and
+  `app/ui/drivers.py` splits those hundred points of each client into what it earns
+  and what costs it the rest, with the arithmetic of the scoring engine and nothing
+  else: a control earns `r x q x f` of its weight, and what it does not earn splits
+  without a remainder into its status (not protected, partly met, not checked), the
+  type of its evidence (a manual artefact or an attestation counts for less) and the
+  age of its evidence; a gate control that caps the score adds the points the cap
+  holds back. The sums are exact fractions, so earned and lost add up to a hundred.
+  The summary, folded under "How the score works" (`details#drivers-summary`), gives the mean over the clients with
+  evidence in one sentence ("the most points go to ..."), a 24 px bar and the legend,
+  each driver with what it means (each item of the legend is a grid with
+  `align-content: start`, so its name and words stay at the top of the row whatever
+  the length of its neighbour's words). Under it one card per client (`ul.rv-drivers`, the
+  list the scene reads its offices from, with the same data attributes): the name, the
+  score and the band, a 12 px bar, the driver that costs the most in words, the gate
+  control that holds the score with a link to it, and the three controls that cost
+  the most points, each opening the control drawer. "Show the numbers"
+  (`#drivers-data`) holds every point in a table. A bar (`_drivers.html`, the `bar`
+  macro, `app/static/css/drivers.css`) is an image whose label is every number in
+  words: solid fills are a status, lighter fills the evidence, a dashed box the gate
+  cap, so no driver is told by its colour alone. A client whose evidence is too thin
+  has a dashed outline round its bar and "at least" before its score, the words of a
+  lower bound, and a summary whose mean counts such a client says that the mean is a
+  lower bound too; a client without evidence has no bar and the way to import one; when
+  no client has evidence the summary is an empty state that says so. This replaced
+  the ring per client, which showed the same number as the office above it and nothing
+  of why.
+- Controls by domain (`.rv-domains`): one stacked bar per domain across the whole card with
   the domain and its protected share above it, each segment a link to its row of the
   numbers, a legend of status pills, and every count in a table folded under "Show
   the numbers" (`details.rv-chart-data`, the same fold as the chart; the table sits
-  in `div.rv-table-scroll` so a narrow phone scrolls the table, never the page). The
-  two cards sit side by side from 1024 px, each at its own height (stretched to the
-  taller one, the chart stood over an empty third of its card).
+  in `div.rv-table-scroll` so a narrow phone scrolls the table, never the page).
+  From 1280 px it stands beside Recent changes, 7 to 5; below that width each takes
+  the full width.
 - Recent changes (`.rv-timeline`): the newest audit entries that changed a client,
   its evidence or its reports, with who did it and when (the exact time on hover).
 
@@ -657,7 +660,7 @@ geometries and colormaps included (their copies on the graphics card; the next m
 uploads them again from the copy read once). Pointing at
 an office, or at its card, names it in the hover line; a press chooses it, marks its
 card with the violet rail and writes its facts in the detail line; Enter opens the
-client. While every client is only a footprint the detail line says so and what to
+client. While every client is an empty lot the detail line says so and what to
 do (import its exports); with no client at all the stage is put away and Home keeps its
 own empty state.
 
@@ -738,7 +741,7 @@ offices likewise, so a row never runs so wide that every node is small.
 
 How a scene answers. The home view fits every node to the stage: `framingDistance`
 in `scenes.js` takes the eight corners of every node (its plinth, its layers, its
-wire top; `Box3` of the node) and finds the nearest distance at which each corner is
+glass top; `Box3` of the node) and finds the nearest distance at which each corner is
 inside the view, in its width and in its height, with six percent of air at each
 edge, measured again when the stage changes shape (a folded rail, a turned phone)
 unless a person has moved closer or away. It replaced an estimate from the width of
@@ -746,12 +749,14 @@ the row and the tallest node, which left the depth of a second row out: a keep o
 seven domains in a 21 by 9 stage ran off the foot of the stage at 768 px.
 The stage is 21 by 9 for the client street, 16 by 9 for the keep from 600 px (its two rows
 seen from above need the height, or the fit steps back until the blocks are a
-quarter smaller) and 16 by 10 on a phone. A drag turns and tilts the yard; the buttons under it turn
+quarter smaller) and 16 by 10 on a phone. A drag turns and tilts the scene; the buttons under it turn
 it by a step or reset the view; with the canvas focused (an application, a scene) Left
-and Right choose the next node and lean the yard a little towards it (never so far
+and Right choose the next node and lean the scene a little towards it (never so far
 that the row lines up behind it), the brackets turn it, plus and minus move closer and
 away, Home resets, Enter opens the chosen node and Escape clears it. Nothing turns by
-itself in any scene; under
+itself on Home or the client overview (the Evidence Explorer turns by itself
+from the start unless reduced motion is asked for, and **Turn by itself** stops or
+starts it); under
 `prefers-reduced-motion` every move is immediate, also when the setting changes
 while the page is open. Frames are drawn only when something changed, never while
 the page is hidden or the stage is out of view; leaving the page disposes every
@@ -767,7 +772,7 @@ offers next, so it carries no pressed state as well; the detail and the tools go
 the scene, the cards and the bars stay. A lost graphics context stops the drawing with a note and resumes when
 the browser restores it, with the ground read again from the stylesheet (a restored
 context starts with a black clear colour, pull request #82); a library that cannot be loaded leaves a note on the stage.
-The ground is the brand charcoal in both themes, the same dark surface as the rail;
+The ground is dark in both themes (`--rv-scene-ground`: the keep colour inside the keep panel, the brand charcoal elsewhere);
 the colours on it are the dark-theme status values of `revrook.css`, which reach 4.5
 to 1 on that ground. `tests/test_scenes.py` pins the module, the stylesheet, the
 macro, the attributes and the routes.
@@ -861,12 +866,11 @@ a list that scrolls clips what is drawn outside it, and the focus ring of a fiel
 client is a card at the end of the page, and the primary action of the page header
 leads to it.
 
-The overview. The client header (`_client_nav.html`) gives the way back to the list,
-the name, two actions (review the flagged controls, prepare a report for the period)
-and the tabs. Under it the period toolbar (`form.rv-period`), then:
+The overview. The client header (`_client_nav.html`) gives the name, the actions
+of the page (review the flagged controls, prepare a report for the period) and the
+tabs; the breadcrumb of the top bar is the way back to the list. Under it the period toolbar (`form.rv-period`), then:
 
-- Where the client stands (`#posture`): a large posture ring (`.rv-ring-large`, the
-  same drawing as Home at 144 px) with the band, four facts (evidence coverage,
+- Where the client stands (`#posture`): a large posture ring (`.rv-ring-large`, 144 px) with the band, four facts (evidence coverage,
   controls that need work, exports to refresh, the movement since the last report;
   a fifth, not imported yet, between the last two when a source was never imported)
   and the three summary sentences of the report (`#summary`). A client whose
@@ -1062,7 +1066,7 @@ align left and an empty cell is dropped.
 
 ## Exceptions and reports
 
-The last six kinds of page: the exceptions register (`exceptions.html`), the report
+The remaining pages: the exceptions register (`exceptions.html`), the report
 builder (`reports.html`), the report page (`report.html`), the export history
 (`exports.html`), the settings and the glossary (`settings.html`, `glossary.html`,
 `app/ui/site.py`), the system page (`system.html`, `app/ui/system.py`) and the
@@ -1204,14 +1208,14 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
   `--rv-rail-quiet`, `--rv-rail-hover`, `--rv-rail-current`), so the same rules draw a stone
   rail with a white pill for the page in use in the light theme, and the darkest surface
   in the dark one. The wordmark keeps rev in the ink and rook in the link colour.
-- **The band.** `.rv-page-header`, the client tabs (`.rv-tabs-strip`) and the problem page,
-  when they open the content, take back its padding and stand on `--rv-keep` (the brand
-  charcoal; near-black in the dark theme). Inside the band the roles take their dark
-  values, so every rule that reads text on surface draws on the charcoal. The first 14 px
-  of its background is a row of merlons with the page showing through the gaps: a
-  decoration of the band that tells nothing.
+- **The band.** The charcoal band under the page header, with its row of merlons, left
+  with the shell of 2026-11-12: the page title stands on the page itself with no band and
+  no battlement, and the client tabs sit under it on a hairline. `--rv-keep` (the brand
+  charcoal; near-black in the dark theme) now grounds the keep panel of Home and the scene
+  cards (`.rv-keep`), where the roles take their dark values, and the card round the
+  sheet of Preview and export (`.rv-sheet-band`).
 - **Home.** The stat cards are one ledger (columns with hairlines, 40 px tabular figures)
-  standing on the foot of the band. Under What moves the score, the keep panel holds the
+  standing under the page header. Under What moves the score, the keep panel holds the
   gauge (the mean score of every client with evidence; the ring is hidden from assistive
   technology and its number and words are text beside it; a mean that counts a lower
   bound is drawn in the quiet colour) and the stage of the client street. From 1280 px the dashboard
@@ -1219,7 +1223,7 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
   domain beside Recent changes; below that width each part takes the full width.
 - **Scenes.** A stage reads its ground from `--rv-scene-ground` (the keep inside the keep
   panel, the brand charcoal elsewhere); a cool rim light from behind and a fog on the far
-  side of the yard give the rooks depth. Nothing else about the scenes changed.
+  side of the scene give the offices depth. Nothing else about the scenes changed.
 - **Chips and tables.** A status badge is a soft fill of its status (`--rv-tint-*`) with
   the words in the status colour; a table head sits on the canvas and a row lights on
   hover where the pointer can hover.
@@ -1229,11 +1233,8 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
   and source letters, is folded under it. Below 768 px a card puts its short cells two
   to a line, and the imported items and the explorer controls show their first twelve
   rows with a link that makes the table the target and shows every row (no script).
-- **The edges of the band.** In the dark theme each merlon has a 2 px crest of a lighter
-  shade (`--rv-keep-crest`; the band itself in the light theme), so the battlement reads
-  on a near-black page. Beyond 1448 px the content, the top bar and the footer stand in
-  the middle of the page column, and the band and the tabs reach both of its edges; the
-  column clips what lies past them. A folded rule shows a triangle drawn with borders,
+- **The edges of the page.** Beyond 1448 px the content and the top bar stand in the
+  middle of the page column; the column clips what lies past them. A folded rule shows a triangle drawn with borders,
   turned down when it is open (Pico's marker is an image the content security policy
   blocks). On a phone the facts of a checklist control run as short lines, the label
   beside its value and the status chip without one.
@@ -1256,8 +1257,8 @@ The pages after the client overview have their own layout on the same layer (pul
 - **Reports.** The builder is three steps joined by a rail. From 1280 px the reports
   made before and the score over time stand beside the steps, each kept report a row of
   two lines so its period stays whole; the column does not stick, so a long list scrolls
-  with the page. The preview is paper in both themes, a white sheet in the keep with the
-  battlement for its edge; inside it the roles, and the Pico colours that read them,
+  with the page. The preview is paper in both themes, a white sheet on a charcoal
+  card; inside it the roles, and the Pico colours that read them,
   take their light values.
 - **Export history.** A ledger of the kept files; under each SHA-256 its first eight
   characters stand as the seal of the row, to compare by eye with the copy a client

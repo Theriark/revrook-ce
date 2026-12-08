@@ -32,9 +32,9 @@ What changed since the candidate of 2026-11-11:
   an optional `exported_at` column that dates the file itself.
 - `PC-DEV-03` (no operating system past vendor support) can be decided:
   `data/lifecycle.yaml` ships the end-of-support dates of Windows and Ubuntu LTS.
-- The fixes of the Stage QA of 2026-11-23 (the theme button, the Evidence Explorer
+- The fixes of 2026-11-23 (the theme button, the Evidence Explorer
   names at phone width, the sources table at tablet width) and the account menu.
-- The fixes of the readiness check of 2026-11-28: a duplicate client name is refused,
+- The fixes of 2026-11-28: a duplicate client name is refused,
   signing in returns to the page asked for, notes print for every control they were
   written for, a source never imported is counted apart as **Not imported yet**, and
   the problem page answers a malformed address.
@@ -51,12 +51,16 @@ Known limits:
 1. **The mapping rows are unverified.** None of the 321 rows to outside frameworks is
    verified, so no report prints an outside identifier
    ([mapping-verification.md](mapping-verification.md)).
-2. **No importer for `PC-END-03` and `PC-END-05`.** Both stay Not checked
-   ([controls.md](controls.md#open-points-for-rd)).
+2. **Seven controls have no importer.** `PC-ACC-06`, `PC-ACC-07`, `PC-BCK-02`,
+   `PC-DEV-06`, `PC-END-03`, `PC-END-05` and `PC-GOV-06` read fields no Community
+   Edition importer provides: they are Not checked unless a person records manual
+   evidence for them ([controls.md](controls.md#the-check-engine)).
 3. **One account, no recovery command.** The Community Edition has one administrator,
    made on the first-run page. There is no command to add an account or reset a lost
    password; keep the password in a password manager.
-4. **Branch protection on the repository** has not been set.
+4. **No page for API tokens.** The web interface cannot list or revoke an API token
+   ([security.md](security.md#api-tokens)).
+5. **Branch protection on the repository** has not been set.
 
 ## Candidate of 2026-11-11
 
@@ -249,7 +253,7 @@ These are visible in the product and in the documentation; none is hidden by a l
    ([mapping-verification.md](mapping-verification.md)).
 2. **No importer for `PC-END-03` and `PC-END-05`.** They need the threat list and the
    installed software of a device, which no Community Edition importer reads; both are
-   Not checked until an importer exists ([controls.md](controls.md#open-points-for-rd),
+   Not checked until an importer exists ([controls.md](controls.md#open-points-for-the-maintainers),
    [importers.md](importers.md#fields-no-ce-importer-reads)).
 3. **No PDF export.** Both reports are one HTML file with a print stylesheet; print it to
    PDF from the browser ([pdf-spike.md](pdf-spike.md)). Closed on 2026-11-14: the
@@ -267,7 +271,7 @@ These are visible in the product and in the documentation; none is hidden by a l
 
 ### Before a first release
 
-The steps are listed in [release-candidate.md](release-candidate.md#before-a-first-release):
+The steps are listed in [release-candidate.md](release-candidate.md#how-the-first-release-was-made):
 the maintainers' authorisation, the decision on verified mapping rows, the version guard
 and the production deployment step, the protected `production` environment, the
 licence page and the version number.

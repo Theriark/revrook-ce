@@ -3,7 +3,7 @@
  * revrook.css and revrook-retest.css. Every chart is still the server's SVG
  * and its table; these rules draw what app/static/js/charts.js adds on top (the
  * tooltip, the pressed range, the series toggles, the focus of a mark) and the
- * two charts that are new (the age of each export, the clients by band). Role
+ * chart that is new (the age of each export). Role
  * tokens of revrook.css only, so both themes are served by the same rules, and
  * every rule that sets a text colour also sets its background, as there
  * (tests/test_charts.py checks each pair in both themes). A status is never

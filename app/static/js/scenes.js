@@ -1,6 +1,6 @@
 /*
  * revrook scenes (docs/design-system.md, Scenes). One ES module for every scene of
- * the interface outside the Evidence Explorer: the rookery skyline of Home and the
+ * the interface outside the Evidence Explorer: the client street of Home and the
  * domain keep of a client overview. Same origin, no eval, nothing from outside:
  * three.js r186 is vendored in /static/vendor/three (hashes in PINNED.json) and is
  * imported only on a page that carries a scene and only after the browser has
@@ -201,10 +201,10 @@ function disposeObject(object) {
 
 // --- the readers: what each scene is made of, read from the page -----------------
 
-// The rookery skyline: one rook per client card of Home. Its height is the score,
-// a client whose evidence is too thin is a wire rook (the dashed ring of its card),
-// a client without evidence is a footprint, and a notch at its foot stands for
-// every control that needs work.
+// The client street: one office per client card of Home, the model of its score's
+// band; a client whose evidence is too thin is in scaffolding (the dashed outline
+// of its bar), a client without evidence is an empty lot, and a red window stands
+// for every control that needs work.
 function readRookery(list) {
   const items = Array.from(list.querySelectorAll("[data-client]"));
   return items.map((element, index) => {
@@ -253,9 +253,10 @@ function readRookery(list) {
   });
 }
 
-// The domain keep: one block per domain of the coverage card. Its footprint is
-// the weight of the domain in the score, its layers are the controls by status,
-// bottom up: protected, needs attention, not protected, and not checked as wire.
+// The domain keep: one block per domain of the coverage card. Its base is the
+// weight of the domain in the score, its layers are the controls by status,
+// bottom up: protected, needs attention, not protected, and not checked as a glass
+// layer with an outline.
 function readKeep(list) {
   const items = Array.from(list.querySelectorAll("[data-code]"));
   const heaviest = Math.max(1, ...items.map((element) => number(element, "weight")));
@@ -349,7 +350,7 @@ function buildBlock(THREE, entry, x, z) {
 }
 
 // Where every node stands: a row along a shallow arc, two rows when there are many
-// (more than six blocks, more than eight rooks), so a row never runs so wide that
+// (more than six blocks, more than eight offices), so a row never runs so wide that
 // every node is small, and the nearest never hides the one behind it.
 function rowOf(count, limit) {
   return count > limit ? Math.ceil(count / 2) : count;
@@ -425,7 +426,7 @@ function buildScene(THREE, root, options) {
   const list = page.getElementById(root.getAttribute("data-scene-for") || "");
   const entries = list ? READERS[kind](list) : [];
   // What the detail line says while nothing is chosen: the hint of the page, or,
-  // when every client is only a footprint, what to do so a rook stands here.
+  // when every client is an empty lot, what to do so an office rises here.
   const idle = entries.length && entries.every((entry) => entry.footprint) ? WORDS.footprints : root.getAttribute("data-scene-hint") || "";
   const controller = new AbortController();
   const signal = controller.signal;
@@ -460,7 +461,7 @@ function buildScene(THREE, root, options) {
   const view = { yaw: home.yaw, pitch: home.pitch, distance: home.distance };
 
   // The home distance fits every node to the stage at the home view: the nearest
-  // distance at which no corner of any node (its plinth, its layers, its wire top)
+  // distance at which no corner of any node (its plinth, its layers, its glass top)
   // falls outside the view, for the shape the stage has now (framingDistance).
   const corners = [];
   function fitDistance() {
@@ -483,14 +484,14 @@ function buildScene(THREE, root, options) {
   sun.shadow.camera.near = 1;
   sun.shadow.camera.far = 30;
   scene.add(sun);
-  // Depth: a cool rim light from behind the yard picks out the battlements, and
-  // the far side of the yard fades into the ground colour.
+  // Depth: a cool rim light from behind the scene picks out the roofs, and the
+  // far side of the scene fades into the ground colour.
   const rim = new THREE.DirectionalLight(ACCENT, 0.9);
   rim.position.set(-5, 4, -8);
   scene.add(rim);
   scene.fog = new THREE.Fog(ground, home.distance * 0.9, home.distance * 2.4);
 
-  // The ground: a wide disc, and a thin ring as the edge of the yard.
+  // The ground: a wide disc, and a thin ring as the edge of the scene.
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(span * 0.9 + 1.5, 72),
     new THREE.MeshStandardMaterial({ color: ground, roughness: 1 })
@@ -726,7 +727,7 @@ function buildScene(THREE, root, options) {
       card.close();
     }
     if (node && face) {
-      // The yard leans a little towards the chosen node and no further: a turn to
+      // The scene leans a little towards the chosen node and no further: a turn to
       // face it squarely would line the row up behind it and hide the others.
       const lean = Math.atan2(node.group.position.x - target.x, Math.max(home.distance, 1));
       turnTo(home.yaw + clamp(lean, -TURN_STEP, TURN_STEP));
@@ -787,7 +788,7 @@ function buildScene(THREE, root, options) {
     }
   }
 
-  // Pointer: a drag turns and tilts the yard, a short press picks a node.
+  // Pointer: a drag turns and tilts the scene, a short press picks a node.
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let press = null;
@@ -912,7 +913,7 @@ function buildScene(THREE, root, options) {
     { signal }
   );
   // A restored context is a new one: three.js rebuilds its state on it with the
-  // default clear colour, black, so the sky stood black over the redrawn yard
+  // default clear colour, black, so the sky stood black over the redrawn scene
   // (THE-1401). Its listener runs first (it was added with the renderer); this
   // one gives the stage its ground again from the stylesheet, which also redraws.
   canvas.addEventListener(
@@ -946,7 +947,7 @@ function buildScene(THREE, root, options) {
   const sizer = new ResizeObserver(() => resize());
   sizer.observe(stage);
 
-  // A theme switch changes the band in place (revrook.js sets data-theme; the
+  // A theme switch changes the ground in place (revrook.js sets data-theme; the
   // System theme follows the colour scheme of the device): the scene takes the
   // new ground for its clear colour, its fog, its sky light and its floor.
   function applyGround() {

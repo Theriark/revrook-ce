@@ -47,7 +47,7 @@ from app.worker import serve
 
 PORT = 8080
 STUBS = {
-    "make-fixtures": "not available until phase 3 (synthetic fixtures)",
+    "make-fixtures": "not available in this release (synthetic fixtures)",
 }
 CONSISTENCY_NOTE = (
     "  a consistency check with the pinned names extract, not a comparison with "

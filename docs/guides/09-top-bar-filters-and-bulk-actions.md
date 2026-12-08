@@ -2,8 +2,9 @@
 
 Three tools for working across clients: the top bar of every signed-in page, the chips
 that show and remove the filters of the clients list, and the bulk actions that make a
-report for, download or delete several clients at once. Each works without script; the
-script adds the keyboard shortcut, the focus moves and the selection. How they are built
+report for, download or delete several clients at once. The top bar and the filter
+chips work without script; the bulk actions need it. The script also adds the **/**
+shortcut and the focus moves. How they are built
 is in the [design system](../design-system.md#the-shell).
 
 ## The top bar
@@ -19,7 +20,7 @@ Every signed-in page opens with the top bar, above the page header.
 - **Search clients** on the right searches the clients by name and opens the clients
   list with what you typed. From anywhere outside a field, press **/** to put the
   cursor in it (from 1024 px the key is shown inside the field), type part of a name and
-  press Enter or **Search**.
+  press Enter.
 - Below 768 px the search takes its own row under the breadcrumb, and a long client
   name wraps instead of being cut.
 

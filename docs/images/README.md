@@ -12,12 +12,12 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
-| 2026-12-07, 22:33 to 22:35 UTC | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` | `evidence-1440.png`, `evidence-explorer-768.png` and `system-1440.png` |
+| 2026-12-07, 22:33 to 22:34 UTC | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` | `evidence-1440.png`, `evidence-explorer-768.png` and `system-1440.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:30 to 16:46 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 38: every other picture of guides 2, 4, 8, 9 and 11 |
+| 2026-12-07, 16:30 to 16:42 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 38: every other picture of guides 2, 4, 8, 9 and 11 |
 | 2026-11-28 | `686cfc8` | `profile-editor-preview-1440.png` |
 | 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, the four pictures of the rendered review and `report-preview-1440.png` |
-| 2026-11-13, 22:40 to 22:45 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 13 |
+| 2026-11-13, 22:40 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 13 |
 
 ### The pictures of 2026-12-07
 
@@ -62,7 +62,7 @@ shows `revrook 27.0.0, build 55c214d7161f, role all`. Nothing was changed for th
 
 ### The set of 2026-11-13
 
-On 2026-11-13, between 22:40 and 22:45 UTC, all 62 pictures were captured again,
+On 2026-11-13, between 22:40 and 22:44 UTC, all 62 pictures were captured again,
 because pull requests #127 to #135 revamped the interface in place after the set of
 `544b166`: Inter, shipped with the installation, as the typeface of every page and of
 the exported reports; the 28 px page title; motion (a page change that keeps the rail
@@ -144,7 +144,7 @@ step, a section for what could not be checked, a mark for each domain) and Setti
 a block for the logo of the business. The review pictured is now the one of Seed Gaps
 Ltd (synthetic), report 20, a client with open findings, so that the findings are
 seen; the pictures of the report builder, of Preview and export and of the export
-history still show Seed Tidy Ltd (synthetic). The other 57 pictures are those of
+history still show Seed Tidy Ltd (synthetic). The other 57 pictures were then those of
 2026-11-13, byte for byte. For these five, two reports of Seed Gaps were made on
 Development that day (19 and 20), a made-up test logo was uploaded on Settings and
 removed again while pull request #138 was checked (no logo is saved there, as the
@@ -168,12 +168,12 @@ the shared Development installation they can name its test accounts besides
 `revrook-admin` (such as `seed-admin@example.test`). **Recent changes** of the client overview is pictured: on Seed Gaps
 Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and a
-ticket-style identifier; none was found. The one address in a picture is
+issue-tracker key; none was found. The one address in a picture is
 `reminders@example.test` in the reminder field of Settings, a reserved test domain.
 The **Export history** of Seed Gaps Ltd (synthetic) stays out too: one of its rows names a
 seeded sign-in account.
 
-Changes made for the captures. **Prepared by** of Seed Tidy Ltd (synthetic) was written
+Changes made for the captures of 2026-11-13. **Prepared by** of Seed Tidy Ltd (synthetic) was written
 as `revrook-admin` and two reports were made for it; the newer one is the report
 pictured. The eleven synthetic exports of the Development seed's gaps and tidy profiles
 were written again by the seed's own builders and imported for Seed Gaps Ltd (synthetic)

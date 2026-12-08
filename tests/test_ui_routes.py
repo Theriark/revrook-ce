@@ -354,13 +354,13 @@ async def test_page_render_stays_under_half_a_second_with_100_clients(
     runner = os.environ.get("RUNNER_NAME", "local")
     slowest = max(timings.items(), key=lambda item: item[1])
     line = (
-        f"phase 9, 100 clients, 105 evidence items: slowest page {slowest[0]} "
+        f"page render, 100 clients, 105 evidence items: slowest page {slowest[0]} "
         f"{slowest[1]:.3f} s on {runner}"
     )
     with capsys.disabled():
         print(f"\n{line}")
         for path, seconds in timings.items():
-            print(f"phase 9 page time {path} {seconds:.3f} s")
+            print(f"page render time {path} {seconds:.3f} s")
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::notice title=Page render time::{line}")
     for path, seconds in timings.items():
@@ -524,6 +524,9 @@ async def test_the_draft_notes_are_saved_for_the_client_and_refuse_bad_text(
     assert details.status_code == 200 and "Saved at" in details.text
     builder = await ui_browser.get(f"/clients/{client_id}/reports")
     assert "Roll out MFA" in builder.text and 'value="Sam"' in builder.text
+    # No report yet: the empty state speaks, and the list has no count to give.
+    assert 'id="snapshots-empty"' in builder.text
+    assert 'id="made-before-note"' not in builder.text
     bad = await ui_browser.post(
         f"/clients/{client_id}/reports/details",
         data={"plan": "Bad\x07line"},

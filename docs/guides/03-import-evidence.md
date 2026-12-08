@@ -13,7 +13,7 @@ client ([11. The public DNS check](11-public-dns-check.md)), and the six Microso
 files are written for you by a script ([10. Export Microsoft 365 with the
 script](10-microsoft-365-export.md)) and then dropped on this page like any other.
 
-## The import page, in three steps
+## The import page
 
 Open **Import evidence** in the Evidence group of the rail, or press **Import
 evidence** on the evidence page of a client, which opens the page on that client.
@@ -32,7 +32,7 @@ evidence** on the evidence page of a client, which opens the page on that client
    its `@odata.context`. When two sources fit a file, the one that finds the most of
    its columns wins; a tie is not guessed, and the file is refused with the names of
    the sources, to be imported from the profile editor.
-3. **Read the result.** Every recognised file is stored on its own, as an import
+3. Read the result, **N of M files imported**. Every recognised file is stored on its own, as an import
    through the API would store it, so a file that is refused (a duplicate, a missing
    column, columns that match no source) stops none of the others. The table names
    each file, its source, what happened to it, the facts stored and the rows refused.
@@ -51,7 +51,7 @@ on the clients list and on Home comes from the newest report, so make a report t
 carry the change there ([6. Reports and exports](06-reports-and-exports.md)).
 
 **Supported exports**, under the form, lists every source a file can feed and
-what kind of file each one is (CSV, or JSON from Microsoft Graph), with the **Microsoft 365 export script** button in
+what kind of file each one is (CSV, JSON from Microsoft Graph, or either), with the **Microsoft 365 export script** button in
 its head.
 
 ![Import evidence on a phone at 390 px](../images/imports-390.png)

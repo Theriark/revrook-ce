@@ -16,11 +16,12 @@ Under it the title of the page, one line on what it is for and its one primary a
 
 From top to bottom:
 
-1. Four stat cards in one ledger standing on the foot of the band: clients, controls
-   protected, controls that need work and exports to refresh (an expired or stale
-   export; a source that has never been imported is not counted there, and the note
-   of the card names it apart as not imported yet), each with the change since the
-   last reports and a sparkline of its weeks.
+1. Four stat cards in one strip under the page title: clients, controls protected,
+   controls that need work and exports to refresh (an expired or stale export; a
+   source that has never been imported is not counted there, and the note of the card
+   names it apart as not imported yet). Controls protected and controls that need work
+   show the change since the last reports, and the first three a sparkline of their
+   weeks.
 2. **Needs attention**: the gate controls first, then what is not protected, by weight,
    across all clients. **Open** shows the control in a drawer over the page
    ([4. The checklist](04-checklist-and-control-notes.md#the-drawer-and-the-page-of-a-control)).
@@ -31,7 +32,7 @@ From top to bottom:
    Point at a mark, or reach it with Tab and the arrow keys, for its exact values; a
    mark opens that report. The name of each client stands at the end of its line, tied
    to it by a short leader when names are moved apart so they do not overlap.
-4. **What moves the score**: a keep panel with the gauge of the mean score of every
+4. **What moves the score**: a dark panel with the gauge of the mean score of every
    client with evidence (in the quiet colour, and called a lower bound, when it counts
    a client whose evidence is too thin) beside the stage of the client street, one
    office per client as tall as its score, which opens with **Show the 3D view** and is
@@ -79,7 +80,7 @@ scoring engine, so the parts add up to a hundred exactly and nothing is estimate
    controls that cost the most points, each opening the control drawer. A client whose
    evidence is too thin has a dashed outline round its bar and **at least** before its
    score; a client without evidence has no bar and a link to import its exports.
-4. **Show the numbers** holds every point of every client in a table.
+4. **Show the numbers** holds every point of every client with evidence in a table, to one decimal.
 
 ![How the score works opened, over the score drivers, at 1440 px, dark theme](../images/home-1440-drivers-dark.png)
 
@@ -117,8 +118,8 @@ client opens its overview.
   / key goes to it) and the chips **All clients**, **Needs work**, **No report yet** and
   **No evidence yet** filter the list; the headings sort it; **Comfortable** and
   **Compact** change the density. Fifty clients make a page.
-- Every filter in use is a chip under **Filtered by**; press its cross to remove it, or
-  **Clear all filters**.
+- Every filter in use is a chip under **Filtered by**; press its cross to remove it, or,
+  with two or more in use, **Clear all filters**.
 - With script, a select box on every row chooses clients for **Make reports**,
   **Download as CSV** and **Delete** in a bar at the foot of the window
   ([9. Bulk actions](09-top-bar-filters-and-bulk-actions.md#bulk-actions-on-the-clients-list)).
@@ -137,10 +138,10 @@ client opens its overview.
 
 ## The overview of a client
 
-The overview opens on the keep: the name of the client under the link back to
-**Clients**, the two actions **Review flagged controls** and **Prepare a report**, and
+The overview opens with the name of the client (the breadcrumb above it leads back to
+**Clients**), the two actions **Review flagged controls** and **Prepare a report**, and
 the tabs **Overview**, **Checklist**, **Evidence and imports**, **Exceptions**,
-**Reports** and **Export history** at the foot of the band. On a phone the tabs are a
+**Reports** and **Export history** on a line under the name. On a phone the tabs are a
 strip that scrolls sideways, with a chevron at its edge while more tabs lie beyond it.
 
 ![The overview of a client at 1440 px, light theme](../images/client-overview-1440.png)

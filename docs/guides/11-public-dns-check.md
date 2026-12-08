@@ -61,7 +61,7 @@ Exchange export and at least one selector record, and `PC-EML-03` takes the wors
 DMARC state of the domains. A lookup that failed (a timeout, a resolver that does not
 answer) is stored as unknown, never as a fail, so a bad run cannot turn a pass into a
 fail; the newest run is the one that counts. The **Evidence Explorer** draws the DNS
-check as a pillar of its own, joined to the three mail controls
+check as a block of its own, joined to the three mail controls
 ([8. Scenes, the folded rail and the Evidence Explorer](08-scenes-rail-and-explorer.md#the-evidence-explorer)).
 
 The same check runs through the API (`POST /api/v1/clients/{id}/dns-check`) and as a

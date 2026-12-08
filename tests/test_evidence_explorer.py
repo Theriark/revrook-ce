@@ -1070,3 +1070,12 @@ def test_the_card_never_covers_the_chosen_name_at_1440_and_768(tmp_path: Path) -
         assert result["short"] == 0, result
         # The rule matters: most cards would have met their name.
         assert result["moved"] > 25000, result
+
+
+def test_the_off_note_names_the_scene_of_its_view() -> None:
+    # The note while the 3D view is off names the scene the button would draw, in
+    # the words the page uses: the companies ring or the evidence wall of a client.
+    assert "draws them as the evidence wall." in SCRIPT
+    assert "draws them as the companies ring." in SCRIPT
+    assert 'setState("note", companies ? WORDS.offCompanies : WORDS.off);' in SCRIPT
+    assert "as a wall." not in SCRIPT

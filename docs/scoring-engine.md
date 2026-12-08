@@ -1,9 +1,9 @@
-# The scoring engine and snapshots (phase 6)
+# The scoring engine and snapshots
 
 `app/scoring` turns the results of the check engine into the score of one client at
 one date. It is pure (no clock, database or network) and exact: every value is a
 `fractions.Fraction`, there is no float in the engine and a test fails if one
-appears. The model is section 3.5 of rnd-report-3. What the check engine hands over,
+appears. The model is the scoring model of the ruleset's design. What the check engine hands over,
 and the sensitivity result for the weights, are in [scoring.md](scoring.md).
 
 | Part | Rule |
@@ -57,22 +57,22 @@ separately so that better evidence is not mistaken for better security.
 
 ## The vectors and the properties
 
-`tests/scoring_vectors/clients.json` holds clients A, B and C of phase-plan-3 and
+`tests/scoring_vectors/clients.json` holds the worked clients A, B and C and
 `tests/test_scoring_vectors.py` checks them within 0.05 together with the seven edge
 vectors. The hand vectors were reproduced without bending the engine: A scores 89.5
 (best case 90.5, coverage 97 of 98), B 45.7 (best case 69.0, coverage 70 of 99) and C
-86.6 capped to 49.0 by PC-ACC-02. Two readings had to be made where the plan is silent
+86.6 capped to 49.0 by PC-ACC-02. Two readings had to be made where the scoring design is silent
 and are recorded in the file: the statuses of the LOG and GOV controls of client B (the
-plan gives only their earned weight, 3.0 and 3.4, and the best-case domain scores), and
+design gives only their earned weight, 3.0 and 3.4, and the best-case domain scores), and
 that a stale control counts as missing evidence in the best case whatever its status.
-These vectors are hand-computed. The independent recomputation (the Test Engineer's)
+These vectors are hand-computed. The independent recomputation
 is `tests/independent/recompute_vectors.py`: it does not import the app, types
-the scoring model again from the plan with its own control table and checks that table
+the scoring model again from the scoring design with its own control table and checks that table
 against `data/controls.yaml` (the control file wins). Run it with
 `python3 -m unittest tests/independent/recompute_vectors.py`.
 
-`tests/test_scoring_properties.py` checks the six properties of rnd-report-3 section
-3.5 over 600 random cases each (adding or refreshing evidence never lowers a score;
+`tests/test_scoring_properties.py` checks the six properties of the scoring model
+over 600 random cases each (adding or refreshing evidence never lowers a score;
 unknown scores 0 and removing evidence never raises S; stale decays to 0 by 2M;
 manual-only controls reach at most 0.9 of their weight; gates cap the headline; S is a
 lower bound and U an upper bound of every completion, and deleting a random 20 percent
@@ -81,7 +81,7 @@ cases are drawn with `random.Random` and a fixed seed.
 
 ## Limits
 
-- The reason of a not-applicable decision is not escaped here; the reports of phase 8
+- The reason of a not-applicable decision is not escaped here; the reports
   escape every text they print (`docs/reports.md`, tested with a hostile reason).
 - Freshness is measured from the evidence time to the pack date in exact time, so a
   control can be stale for less than a day (`age_days` of the check engine is whole

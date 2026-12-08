@@ -1,7 +1,7 @@
-# Security review (phase 11)
+# Security review
 
-The checklist of the plan, run by the maintainers on revrook CE as it stands after
-phase 10: authentication, CSRF, uploads, formula injection, XSS, secrets,
+The security checklist, run by the maintainers on revrook CE before the first
+release: authentication, CSRF, uploads, formula injection, XSS, secrets,
 pseudonymisation, retention, rate limits and resource limits. Each item says what was
 checked, the result, what was fixed or recorded, and the test that keeps it true. A test
 is named as `file::function` so that `tests/test_security_review.py` can check that it
@@ -16,7 +16,7 @@ is done by the maintainers.
 
 Severity: High (a stranger can read or change data, or take over an account), Medium (a
 signed-in user or a burst of requests can stop the service, or a control is missing
-that the plan requires), Low (a weakness that needs access or luck, or a limit that is
+that the security checklist requires), Low (a weakness that needs access or luck, or a limit that is
 known and stated). The result of the review is the table of findings at the end: **no
 finding of High or Medium severity is open.**
 
@@ -38,7 +38,7 @@ others get 429 with `Retry-After: 5` and nothing is checked or written. Recorded
 Low: a signed cookie cannot be revoked before it expires (no session table; HttpOnly,
 12 hours); an attacker who knows the administrator name can lock that account for five
 minutes at a time (the cost of the lockout); an account name can be told from the
-lockout (N2, the installation holds a few accounts that the MSP made itself).
+lockout (N2, the installation holds one administrator account, made on its first run).
 
 **Test:** `tests/test_security_review.py::test_every_api_route_refuses_a_token_that_is_not_valid`
 (every API route is read from the application and called with a wrong token),
@@ -91,7 +91,7 @@ file is kept only when `RAW_RETENTION_DAYS` is above zero.
 **Checked:** a text cell of the data export that starts with `=`, `+`, `-`, `@`, a tab
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
 export holds no free text typed by a person; text kept in a fact has the same
-protection since phase 3; a number is never changed.
+protection; a number is never changed.
 
 **Result:** sound. No finding.
 
@@ -251,8 +251,8 @@ request through a real uvicorn socket.
 
 ## Accepted exceptions
 
-- **N2, P11-4, P11-5.** revrook CE has one organisation and a few accounts that the MSP
-  made itself; the names are not secret, the cookie lasts 12 hours and is HttpOnly, and
+- **N2, P11-4, P11-5.** revrook CE has one organisation and one administrator account,
+  made on its first run; the names are not secret, the cookie lasts 12 hours and is HttpOnly, and
   a lockout that can be repeated is the price of a lockout that cannot be skipped. A
   server-side session table and a lockout per address belong with the roles and single
   sign-on of the later edition.
@@ -271,8 +271,8 @@ request through a real uvicorn socket.
   plugin and the class of an error it raises and drops the error itself from the
   chain, but an `ExtensionError` that a plugin raises on its own is the plugin's text
   and is shown. Install only plugins you trust.
-- **P11-14, P11-15.** Noted by the code review of phase 11 part 1. The export is
-  work that needs a sign-in, on an installation with a handful of users; its size is
+- **P11-14, P11-15.** Noted by the code review of the security checklist. The export is
+  work that needs a sign-in, on an installation with one administrator account; its size is
   capped at 256 MiB of CSV text, which bounds both the disk the file can use
   until the garbage collector closes it and the time a write can block the loop. A
   streaming writer on a worker thread would remove both and is not needed at this size.

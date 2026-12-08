@@ -1,4 +1,4 @@
-# Importers (phases 3 and 4)
+# Importers
 
 An importer turns one export into facts: counts and flags. It never stores a
 personal identifier. It names the identifier (a user, a device) and the evidence
@@ -7,9 +7,10 @@ store replaces it with the client's pseudonym before anything is written
 `docs/security.md`.
 
 Source codes: `entra-registration`, `secure-score`, `intune-devices`,
-`conditional-access`, `directory-roles` (phase 3), `reference-csv` (phase 2, used
-to prove the pipeline) and, from phase 4, `device-inventory`, `backup-export`,
-`network-export`, `training-csv`, `leavers-csv` and `exchange-export`.
+`conditional-access`, `directory-roles` (the Microsoft sources), `reference-csv`
+(used only to prove the pipeline) and the six generic sources `device-inventory`,
+`backup-export`, `network-export`, `training-csv`, `leavers-csv` and
+`exchange-export`.
 
 ## How a file is read
 
@@ -18,7 +19,7 @@ to prove the pipeline) and, from phase 4, `device-inventory`, `backup-export`,
 2. A file that starts with `{` or `[` is JSON; anything else is CSV. The kind of
    source is never taken from the file name. A CSV is matched to the contract by
    its header: case, spaces and punctuation are ignored, and a `_loc` suffix (a
-   localised Intune column) is ignored. The six phase 4 sources are CSV only; a
+   localised Intune column) is ignored. The six generic sources are CSV only; a
    JSON file sent to one of them is refused.
 3. A required column or field that is missing refuses the file and names it, for
    example `The file is missing the column User principal name.` When exactly one
@@ -68,14 +69,14 @@ makes its evidence younger or older:
   be up to 24 hours older than the real event;
 - a date later than the capture time is kept as written. It means the capture time
   or the clock of the tool is wrong. How the check engine treats such an age (below
-  zero) is not decided by the plan; it is an open point for part 2 and R&D.
+  zero) is not decided yet; it is an open point for the maintainers.
 
 ### Text that looks like an email address (carry-over N3)
 
 A short text field (a course name, an antivirus product) that contains something
 like an email address is not kept: the row is rejected with `<column> must not
-contain an email address`, and the rest of the file is imported. Before phase 4 the
-evidence store refused the whole upload for it. Identifier columns (the user, the
+contain an email address`, and the rest of the file is imported (the evidence store no
+longer refuses the whole upload for it). Identifier columns (the user, the
 device, the mailbox, the domain) are not text fields: they are replaced by
 pseudonyms and may contain an at sign.
 
@@ -87,11 +88,11 @@ the tables below). `POST /api/v1/clients/{id}/import-profiles` saves one
 (`name`, `source_code`, `mapping`) for a client; an upload names it with the form
 field `profile_id`. A mapping wins over name matching, applies to CSV only, and
 belongs to one client and one source (`app/importers/profiles.py`). It works for
-all eleven CSV sources, the six of phase 4 included.
+all eleven CSV sources, the six generic sources included.
 
 ### The profile editor page
 
-`/imports/profile-editor` (signed in, phase 4 part 2) builds a mapping for one of
+`/imports/profile-editor` (signed in) builds a mapping for one of
 the six generic sources in the browser:
 
 1. Choose the client, the source and the vendor file, and read it.
@@ -183,8 +184,8 @@ each tool on its own (`app/evidence/tools.py`).
 
 ## The five Microsoft sources
 
-Fields and columns marked **INFERRED** are not in the phase plan's list for the
-source (`phase-plan-3`, phase 3). They follow the Microsoft Graph names or a
+Fields and columns marked **INFERRED** are not in the design list of fields for
+the source. They follow the Microsoft Graph names or a
 sensible convention, and no control depends on them yet. Fixtures use them
 because the adapters accept them.
 
@@ -280,7 +281,7 @@ service principal) is counted in `non_user_members`. Facts: `roles.assignment`
 Summary: `assignments`, `roles`, `users`, `global_admins` (people, not
 assignments), `non_user_members`, `input_format` (`graph-json` or `manual-csv`).
 
-## The six generic and administrative sources (phase 4)
+## The six generic and administrative sources
 
 These are contracts of our own for exports that no vendor shares a format for: an
 MSP maps the export of its RMM, backup or network product onto them with a saved
@@ -311,7 +312,7 @@ for any other word); free text is cut to 100 characters, never starts like a
 spreadsheet formula, and a text that looks like an email address rejects the row.
 Counts accept at most 18 digits.
 
-The columns marked **INFERRED** have no counterpart in `rnd-report-3` section 3.4:
+The columns marked **INFERRED** have no counterpart in the scoring design:
 they are our choice of name or accepted word list, and no control depends on them.
 
 ### `device-inventory` (prefix `inventory`)
@@ -423,8 +424,8 @@ space separates words):
   internet (PC-NET-02) cannot pass on a rule it did not understand. `rules_any_source`
   counts the `any` rules only.
 
-Carry-over of phase 4: before phase 5 only the exact words of the list were `any`
-and every other text, a list with `0.0.0.0/0` in it included, was `restricted`.
+Fixed before 27.0.0: earlier, only the exact words of the list were `any` and every
+other text, a list with `0.0.0.0/0` in it included, was `restricted`.
 
 Facts: `network.device`, `network.rule`, `network.ssid`. Summary: `devices`,
 `perimeter_devices`, `wan_admin_enabled`, `default_credentials`,
@@ -481,7 +482,7 @@ Facts: `exchange.dkim`, `exchange.policy`, `exchange.mailbox`, `exchange.audit`,
 `alert_risky_sign_in_enabled`, `alert_acknowledged_newest`,
 `unread_columns_present`.
 
-## The public DNS check (phase 7)
+## The public DNS check
 
 `dns-check` (prefix `dns`) is the one source that is not a file: the application asks
 the public DNS for the mail domains the MSP enters (`app/checks/dnscheck.py`) and
@@ -497,13 +498,12 @@ the evidence page of the client (`POST /clients/{id}/dns-check`), once, or every
 Monday at 05:00 UTC as a `dns-check` schedule of the worker that keeps the domains
 entered; running it again without the weekly box switches that schedule off.
 
-## The fields of the 51 controls (phase 4)
+## The fields of the 51 controls
 
-`tests/control_fields.yaml` lists, for each control of ruleset PC-RULES v0.1
-(`rnd-report-3` section 3.4), the fields its rule names, and the one adapter and
+`tests/control_fields.yaml` lists, for each control of ruleset PC-RULES v0.1, the fields its rule names, and the one adapter and
 one column that carries each. `tests/test_control_fields.py` fails when a field has
 no column, has a column in more than one adapter, names a column that no longer
-exists, or is read by no control. Phase 5 must keep the list equal to
+exists, or is read by no control. The list is kept equal to
 `data/controls.yaml`.
 
 ### Fields no CE importer reads
@@ -527,11 +527,11 @@ known gap from an orphan.
 | `G.licensedMailboxes` | `licence_or_scope` | The licence listing is not among the five Microsoft exports. |
 | `R.threats` | `licence_or_scope` | Depends on the antivirus product; not part of the common device contract. |
 | `R.installed_software` | `shipped_list` | Compared with a table we ship and version; no importer carries it. |
-| `D.spf` | `dnscheck` | Comes from the public DNS check of phase 7 (source `dns-check`, see above), not from a file. |
-| `D.dkim_selectors` | `dnscheck` | Comes from the public DNS check of phase 7 (source `dns-check`), not from a file. |
-| `D.dmarc` | `dnscheck` | Comes from the public DNS check of phase 7 (source `dns-check`), not from a file. |
+| `D.spf` | `dnscheck` | Comes from the public DNS check (source `dns-check`, see above), not from a file. |
+| `D.dkim_selectors` | `dnscheck` | Comes from the public DNS check (source `dns-check`), not from a file. |
+| `D.dmarc` | `dnscheck` | Comes from the public DNS check (source `dns-check`), not from a file. |
 
-A field of the table above that a later phase adds an importer for moves into the
+A field of the table above that a later change adds an importer for moves into the
 `fields` section of `tests/control_fields.yaml` in the same change.
 
 ## Synthetic fixtures
@@ -543,7 +543,7 @@ domain is `fixture.example.invalid`), the same seed gives the same bytes, and on
 the standard library is used. `variant_fixtures()` adds the other shapes (the Entra
 CSV, Intune JSON, an empty policy list, the administrator CSV) for the tests.
 
-`tools/make_generic_fixtures.py` does the same for the six sources of phase 4:
+`tools/make_generic_fixtures.py` does the same for the six generic sources:
 deterministic and seeded, synthetic only, with a manifest of the expected counts and
 of the values that must never be read (serial numbers, client names, vendor
 placeholders). `scripts/e2e/phase_04.sh`, called by `tests/e2e/run.sh`, imports

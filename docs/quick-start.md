@@ -19,13 +19,13 @@ repository. What the output is, and is not, is in the
 ## 1. Get the code and start it
 
 ```bash
-git clone --branch development https://github.com/Theriark/revrook-ce
+git clone --branch v27.0.0 https://github.com/Theriark/revrook-ce
 cd revrook-ce
 cp .env.example .env
 docker compose up --build --wait
 ```
 
-Until a release exists the code is on the `development` branch. `.env.example` holds
+The release is the tag `v27.0.0`; the `development` branch holds the changes made after it. `.env.example` holds
 throwaway keys that are fine for this page and never for a real installation
 ([install.md](install.md) shows how to make your own). The first build takes a few
 minutes; `--wait` returns when the database, the web role and the worker are healthy.
@@ -64,7 +64,7 @@ Open the client page that the script printed. The **Overview** shows where the c
 stands: the score, the controls by status, the score of each domain and how fresh each
 export is. The **Checklist** lists the 51 controls with a status that is always an icon
 and words, never a colour alone. **Evidence and imports** lists what was imported and
-which export to refresh next. The **Glossary** in the top bar explains the words. How a
+which export to refresh next. The **Glossary**, in the account menu of the top bar, explains the words. How a
 score is made is in [scoring.md](scoring.md).
 
 ## 5. Make and export the report

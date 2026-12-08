@@ -1,4 +1,4 @@
-# Development guide (phase 0)
+# Development guide
 
 ## Dependency locks (hashes)
 

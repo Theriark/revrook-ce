@@ -2,7 +2,7 @@
 
 A stored band the scoring model does not know is left out of the bands of the
 clients list instead of raising, and the list says how many clients that leaves out
-of the bars so the bars never silently disagree with the total. The score history of
+of the band counts so they never silently disagree with the total. The score history of
 a client says in words when the cap on the reports it reads leaves older ones out of
 the chart, and says nothing when no report is left out.
 """
