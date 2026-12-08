@@ -1,9 +1,8 @@
 # Scoring: what the check engine hands on, and the sensitivity result
 
 The scoring engine itself (freshness, gate caps, coverage, bounds, bands, snapshots)
-is phase 6 and is described in [scoring-engine.md](scoring-engine.md). This page
-records what the check engine hands to it and the result of the sensitivity harness,
-which belongs to phase 5.
+is described in [scoring-engine.md](scoring-engine.md). This page records what the
+check engine hands to it and the result of the sensitivity harness.
 
 ## What the check engine hands over
 
@@ -31,7 +30,7 @@ uncalibrated design choices:
    2 to 1 or 3) change the ranking? The answer is the Spearman correlation of each
    perturbed score with the published one.
 
-The pre-registered thresholds (rnd-report-3 section 8, phase-plan-3) are 0.90 for
+The pre-registered thresholds (rnd-report-3 section 8) are 0.90 for
 both. The clients are twelve synthetic sets of evidence drawn from a fixed seed
 (20261018); every result comes from the real check engine run on a stored vector, and
 each client has its own overall level and its own level per domain so that the weights
@@ -55,7 +54,7 @@ Threshold against equal weights: met. Threshold under perturbation: met.
   synthetic clients, the ranking does not depend on whether a control counts 3, 2 or
   1. The result is deterministic: the same seed gives the same numbers.
 - It does not calibrate anything. The clients are synthetic, twelve is few, and the
-  raw score leaves out freshness and gates (phase 6). The other thresholds of the
+  raw score leaves out freshness and gates (the scoring engine adds them). The other thresholds of the
   pre-registered experiment (two security-aware reviewers ranking real export sets,
   agreement of at least 0.70) need people and real or anonymised exports and have
   not been run.

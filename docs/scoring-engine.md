@@ -57,17 +57,17 @@ separately so that better evidence is not mistaken for better security.
 
 ## The vectors and the properties
 
-`tests/scoring_vectors/clients.json` holds clients A, B and C of phase-plan-3 and
+`tests/scoring_vectors/clients.json` holds the worked clients A, B and C and
 `tests/test_scoring_vectors.py` checks them within 0.05 together with the seven edge
 vectors. The hand vectors were reproduced without bending the engine: A scores 89.5
 (best case 90.5, coverage 97 of 98), B 45.7 (best case 69.0, coverage 70 of 99) and C
-86.6 capped to 49.0 by PC-ACC-02. Two readings had to be made where the plan is silent
+86.6 capped to 49.0 by PC-ACC-02. Two readings had to be made where the scoring design is silent
 and are recorded in the file: the statuses of the LOG and GOV controls of client B (the
-plan gives only their earned weight, 3.0 and 3.4, and the best-case domain scores), and
+design gives only their earned weight, 3.0 and 3.4, and the best-case domain scores), and
 that a stale control counts as missing evidence in the best case whatever its status.
 These vectors are hand-computed. The independent recomputation
 is `tests/independent/recompute_vectors.py`: it does not import the app, types
-the scoring model again from the plan with its own control table and checks that table
+the scoring model again from the scoring design with its own control table and checks that table
 against `data/controls.yaml` (the control file wins). Run it with
 `python3 -m unittest tests/independent/recompute_vectors.py`.
 
@@ -81,7 +81,7 @@ cases are drawn with `random.Random` and a fixed seed.
 
 ## Limits
 
-- The reason of a not-applicable decision is not escaped here; the reports of phase 8
+- The reason of a not-applicable decision is not escaped here; the reports
   escape every text they print (`docs/reports.md`, tested with a hostile reason).
 - Freshness is measured from the evidence time to the pack date in exact time, so a
   control can be stale for less than a day (`age_days` of the check engine is whole

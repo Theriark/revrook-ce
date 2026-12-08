@@ -354,13 +354,13 @@ async def test_page_render_stays_under_half_a_second_with_100_clients(
     runner = os.environ.get("RUNNER_NAME", "local")
     slowest = max(timings.items(), key=lambda item: item[1])
     line = (
-        f"phase 9, 100 clients, 105 evidence items: slowest page {slowest[0]} "
+        f"page render, 100 clients, 105 evidence items: slowest page {slowest[0]} "
         f"{slowest[1]:.3f} s on {runner}"
     )
     with capsys.disabled():
         print(f"\n{line}")
         for path, seconds in timings.items():
-            print(f"phase 9 page time {path} {seconds:.3f} s")
+            print(f"page render time {path} {seconds:.3f} s")
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::notice title=Page render time::{line}")
     for path, seconds in timings.items():

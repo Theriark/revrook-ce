@@ -1,6 +1,6 @@
 # CI/CD flow
 
-The application exists since phase 0, so `STRICT` is `"true"`: every check runs and a skipped check fails the gate (see below). GitHub Actions itself builds, publishes and deploys, using the deployment model of the two reference repositories: one image built once, the immutable digest deployed to Dokploy.
+The application is in the repository, so `STRICT` is `"true"`: every check runs and a skipped check fails the gate (see below). GitHub Actions itself builds, publishes and deploys, using the deployment model of the two reference repositories: one image built once, the immutable digest deployed to Dokploy.
 
 **Development deployment is switched on by a repository variable.** The job `deploy-development` runs only when the repository variable `DEPLOY_DEVELOPMENT_ENABLED` is `true`; unset, a merge into `development` runs the gate and deploys nothing and pushes no image. The variable cannot be read from the repository files. The Development site is deployed by this job after every merge into `development`, so on this repository it is set; a repository admin set it once the Development prerequisites were in place (host capacity, the database, environment and volume, the GHCR package with Dokploy pull access). Setting the variable is a human action; no workflow sets it.
 
@@ -66,7 +66,7 @@ No workflow runs on a push to a feature branch (`feat/**`, `feature/**`, `fix/**
 
 ### STRICT
 
-`STRICT` is a literal `"true"` or `"false"` in the `env` block of `ci.yml`. It is `"true"` since phase 0, which added the application and every file the checks need (`requirements*.txt`, `alembic.ini`, `tools/licence_audit.py`, `LICENSES-CONTENT.md`, `Dockerfile`, `docker-compose.yml`). The `"false"` behaviour below is kept for reference and for a repository that starts without an application.
+`STRICT` is a literal `"true"` or `"false"` in the `env` block of `ci.yml`. It is `"true"` since the first commit of the application, which added every file the checks need (`requirements*.txt`, `alembic.ini`, `tools/licence_audit.py`, `LICENSES-CONTENT.md`, `Dockerfile`, `docker-compose.yml`). The `"false"` behaviour below is kept for reference and for a repository that starts without an application.
 
 - `false`: a skipped check is reported as `skipped`, never a pass. `detect` fails if any application file already exists (tripwire), so the application cannot land while strict is off, and deleting one input cannot switch its check off.
 - `true`: every check runs; a missing input makes its check fail. The `Merge gate summary` job fails on any result other than `success` for `detect` and checks 1 to 9, including an all-skipped run. Docs-only pull requests also run every check (no docs exemption).

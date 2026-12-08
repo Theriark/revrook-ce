@@ -73,7 +73,7 @@ DISABLE TRIGGER`. The guarantee therefore holds against the application, not
 against whoever owns the tables: run the application with a role that does not
 own them when that matters.
 
-## Evidence files and retention (phases 2 and 3)
+## Evidence files and retention
 
 - A raw export is kept only while `RAW_RETENTION_DAYS` is above zero (default 0:
   gone as soon as it is parsed). A manual artefact is always kept. Files are
@@ -85,14 +85,14 @@ own them when that matters.
   file that no row points to; it holds only what the client uploaded and goes
   when the client is deleted.
 - `purge_expired_raw` (`app/evidence/retention.py`) deletes raw files whose
-  retention date has passed. Since phase 10 the `retention-purge` schedule of the
+  retention date has passed. The `retention-purge` schedule of the
   worker calls it every night (03:30 UTC), together with the removal of packs past
   `PACK_RETENTION_MONTHS`; every removal is an audit event (see `docs/operations.md`).
 - The capture time and the expiry given with an upload must lie between the year
   2000 and the year 2199, and a capture time found inside a file must also not be
   in the future.
 
-## Importers (phase 3)
+## Importers
 
 An importer reads a file the MSP exported from a tool. The file is untrusted.
 
@@ -144,14 +144,14 @@ stopped after it, at most one at a time, by a signed-in person only.
 - Internal server errors (500) are produced outside the middleware stack and do
   not carry the security headers.
 - Evidence uploads are capped (`IMPORT_MAX_BYTES`, refused before the body is
-  read) and since phase 11 every other POST, PUT, PATCH and DELETE body is capped at
+  read) and every other POST, PUT, PATCH and DELETE body is capped at
   1 MiB the same way (`app/limits.py`).
 - N2, accepted (low): account existence can be learned from the lockout (a known
   account answers as locked after five failures, an unknown name never does). The
   installation has one account, which the MSP created itself, so the name is not a
   secret; see `docs/security-review.md`.
-- N3, fixed in phase 11: at most four sign-ins are checked at once per process; the
+- N3, fixed before 27.0.0: at most four sign-ins are checked at once per process; the
   others get 429 with `Retry-After: 5` and nothing is checked or written
   (`app/ratelimit.py`, `app/ui/auth.py`).
-- N5, fixed in phase 11: only a request under `/api/` skips the CSRF check with a
+- N5, fixed before 27.0.0: only a request under `/api/` skips the CSRF check with a
   Bearer header.

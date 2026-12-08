@@ -1,4 +1,4 @@
-# PDF: the decision of 2026-11-14 and the spike of phase 8
+# PDF: the decision of 2026-11-14 and the earlier spike
 
 ## Decision of 2026-11-14: a headless Chromium prints the report
 
@@ -42,12 +42,12 @@ two facts below on the table. The page **Preview and export** offers
 | Tagged PDF | Yes: a structure tree and `MarkInfo` | `tests/test_report_pdf.py` |
 | A script in the file | Does not run | the same test: a planted script would leave one sheet |
 | Inside the container (read-only root, `/tmp` as tmpfs, uid 10001) | A report prints | the compose smoke test, `scripts/e2e/phase_00.sh`; on the Development site the two reports of a seeded client came down as PDFs of 14 and 15 A4 sheets, set in the typeface of the report |
-| Image size increase | **785 MB on disk** (335 MB to 1.12 GB) and **223 MB to download** (78.6 MB to 301.7 MB), in one layer that every later version shares, so a host pays it once. The browser is 230 MB, its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser with its GPU off never uses, are 196 MB. This is over the 250 MB the plan of phase 8 allowed and over the 250 to 300 MB the decision was taken with; the maintainers were told the same day | the image of `fd6e0f9` on the Development site (`docker image ls`, `dpkg-query` inside it) and its manifest in the registry, 2026-11-14 |
+| Image size increase | **785 MB on disk** (335 MB to 1.12 GB) and **223 MB to download** (78.6 MB to 301.7 MB), in one layer that every later version shares, so a host pays it once. The browser is 230 MB, its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser with its GPU off never uses, are 196 MB. This is over the 250 MB the PDF design allowed and over the 250 to 300 MB the decision was taken with; the maintainers were told the same day | the image of `fd6e0f9` on the Development site (`docker image ls`, `dpkg-query` inside it) and its manifest in the registry, 2026-11-14 |
 | Peak memory of a print | **Not measured** | |
 
 The licences are recorded in [licences.md](licences.md#system-packages-of-the-image).
 
-## The spike of phase 8, as it was recorded
+## The earlier spike, as it was recorded
 
 What follows is the record of the spike as it stood before that decision. It is kept
 because it says what was and was not assessed about WeasyPrint.
@@ -143,5 +143,5 @@ edition; the licence and font gates would still need to be assessed.
    is licensed that way would need an explicit exception or a different library.
 2. A way to commit the font binary, or the decision to depend on a font package.
 3. If WeasyPrint fails on a licence, evaluate ReportLab (BSD-3-Clause, to be read) with
-   tagged-PDF support as the plan says.
+   tagged-PDF support, as the PDF design asks.
 4. The measurements, from a run of the opt-in script.

@@ -1,7 +1,7 @@
 # Security review
 
-The checklist of the plan, run by the maintainers on revrook CE as it stands after
-phase 10: authentication, CSRF, uploads, formula injection, XSS, secrets,
+The security checklist, run by the maintainers on revrook CE before the first
+release: authentication, CSRF, uploads, formula injection, XSS, secrets,
 pseudonymisation, retention, rate limits and resource limits. Each item says what was
 checked, the result, what was fixed or recorded, and the test that keeps it true. A test
 is named as `file::function` so that `tests/test_security_review.py` can check that it
@@ -16,7 +16,7 @@ is done by the maintainers.
 
 Severity: High (a stranger can read or change data, or take over an account), Medium (a
 signed-in user or a burst of requests can stop the service, or a control is missing
-that the plan requires), Low (a weakness that needs access or luck, or a limit that is
+that the security checklist requires), Low (a weakness that needs access or luck, or a limit that is
 known and stated). The result of the review is the table of findings at the end: **no
 finding of High or Medium severity is open.**
 
@@ -91,7 +91,7 @@ file is kept only when `RAW_RETENTION_DAYS` is above zero.
 **Checked:** a text cell of the data export that starts with `=`, `+`, `-`, `@`, a tab
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
 export holds no free text typed by a person; text kept in a fact has the same
-protection since phase 3; a number is never changed.
+protection; a number is never changed.
 
 **Result:** sound. No finding.
 

@@ -1,11 +1,11 @@
 # Testing notes
 
 How to run the tests is in `docs/development.md`. This page records what the page
-tests of phase 9 measure and how.
+tests measure and how.
 
 ## Page render time
 
-Acceptance check 5 of phase 9: a page renders in under 500 ms of server time with
+The performance check: a page renders in under 500 ms of server time with
 100 clients.
 
 What is measured. `tests/test_ui_routes.py::test_page_render_stays_under_half_a_second_with_100_clients`
@@ -27,8 +27,8 @@ with the PostgreSQL 16 service container of the workflow.
 Where the number is. The test prints, in the log of that job:
 
 ```text
-phase 9, 100 clients, 105 evidence items: slowest page <path> <seconds> s on <runner name>
-phase 9 page time <path> <seconds> s        (one line for each page)
+page render, 100 clients, 105 evidence items: slowest page <path> <seconds> s on <runner name>
+page render time <path> <seconds> s        (one line for each page)
 ```
 
 and, on GitHub Actions, the same first line as a notice annotation titled
@@ -38,13 +38,13 @@ named run:
 
 | Run | Machine | Slowest page with 100 clients |
 | --- | --- | --- |
-| Not yet recorded | GitHub-hosted `ubuntu-latest` runner, PostgreSQL 16 service container | The delivery report of each phase names the run whose log it was read from |
+| Not yet recorded | GitHub-hosted `ubuntu-latest` runner, PostgreSQL 16 service container | A number is added here with the run whose log it was read from |
 
 A slower machine needs a looser limit, not a change of the check.
 
 ## Structure of the pages and reports (no axe)
 
-Acceptance check 6 of phase 9 asks for contrast plus axe or html5lib. axe-core needs
+The accessibility check asks for contrast plus axe or html5lib. axe-core needs
 a browser and html5lib is not in the development lock, so neither is run. A new
 dependency was not added for this: `tests/html_structure.py` reads each page with
 `html.parser` of the standard library and lists what is wrong.
@@ -62,7 +62,8 @@ What it checks, on every page:
 
 Where it runs (`tests/test_phase9_part2.py`):
 
-- every phase 9 page, read from the routes of the application, plus the home page,
+- every page of the page modules (Home, the clients, the Explorer, the reports, the
+  site pages and System), read from the routes of the application, plus the home page,
   the evidence integrity page, the profile editor and the 404 page, signed in, for a
   client with normal data and a client whose name, notes, plan, owners, exception
   and MSP name are HTML markup; the preview and the download of the review and the
@@ -74,11 +75,11 @@ Where it runs (`tests/test_phase9_part2.py`):
 What it does not check: colour contrast (`tests/test_brand_contrast.py` and
 `tests/test_report_contrast.py` do), the order of the headings, focus order, how a
 screen reader announces a page, and anything a browser decides when it lays out the
-page. Those need a browser and are left to the human QA of the phase.
+page. Those need a browser and are left to human QA before a release.
 
 ## What the page tests cover
 
-- every page and every state-changing route of phase 9, read from the routes of the
+- every page and every state-changing route of those page modules, read from the routes of the
   application, answers someone who is not signed in with a redirect to the sign-in
   page, and a post without the CSRF token with 403;
 - a client goes from the period picker to an exported review through the pages

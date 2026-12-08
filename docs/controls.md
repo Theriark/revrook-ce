@@ -24,8 +24,8 @@ from stored facts.
 | `mappings` | external framework identifiers, identifiers only, each with `verified: false` |
 
 `field_map` says which importer column carries each field, and `unavailable` lists
-the fields no CE importer reads, with the reason. `tests/control_fields.yaml` (phase
-4) must stay equal to the list derived from this file; `tests/test_control_fields.py`
+the fields no CE importer reads, with the reason. `tests/control_fields.yaml`
+must stay equal to the list derived from this file; `tests/test_control_fields.py`
 fails on any difference and on an orphan field.
 
 ## Validation
@@ -102,7 +102,7 @@ order:
 
 A result is stale when the age of its evidence is past the maximum age of the
 control (automatic or manual, from the file). The underlying status is kept; the
-scoring engine of phase 6 decays it.
+scoring engine decays it ([scoring-engine.md](scoring-engine.md)).
 
 ### Quality, the 0.9 cap and attestations
 
@@ -124,7 +124,7 @@ before the pack date. **It never changes a status, never raises a score and neve
 counts as evidence**: a failed control with an exception is still a failed control,
 and the exception tells the reader that someone accepted it and when to look again.
 A closed exception is not passed to the engine. `exception_problems` says what an
-entry lacks before it is saved. The register screens are phase 9.
+entry lacks before it is saved. The register is the page **Exceptions** of each client.
 
 ### Vectors
 
@@ -204,9 +204,9 @@ to are included. A NIST name is shown only for a verified row, with the credit
   Education and paid Extended Security Updates are recorded as exceptions. macOS,
   Debian and Red Hat are not in the table (no dates, or version numbers that would
   match each other), so their devices count as not in the table.
-- PC-EML-01 to 03 read the facts of our own DNS check (phase 7), in the shape
+- PC-EML-01 to 03 read the facts of our own DNS check, in the shape
   documented in `app/checks/email.py`. A client that has never been checked has
-  these three controls unknown with `licence_or_scope`. Phase 7 stores a check as
+  these three controls unknown with `licence_or_scope`. The check stores its result as
   evidence of the source `dns-check` (`app/dns_service.py`); a lookup that timed out
   or failed is stored as `lookup_failed` with its reason and the controls are then
   unknown with `lookup_failed`, never a fail. See `docs/dns-check.md`.
@@ -215,10 +215,10 @@ to are included. A NIST name is shown only for a verified row, with the credit
 
 - A naive `Evidence.as_of` (no time zone) raises `TypeError` when it is compared
   with a capture time, which is always timezone aware. Whoever builds the evidence
-  must pass an aware `as_of`; the phase 6 scoring step builds it and is the place
+  must pass an aware `as_of`; the scoring step builds it and is the place
   to reject a naive one with a clear error.
 - The reason and the reviewer of a not-applicable decision (`NaReview`) have no
-  length limit and the reason is copied into `result.detail`. Phase 8 escapes it when
+  length limit and the reason is copied into `result.detail`. The report escapes it when
   it renders HTML (Jinja2 autoescape; `tests/test_reports.py` prints a hostile reason
   and finds it as text) and its completeness check refuses a reason, a reviewer or a
   second reviewer longer than 2000 characters before a report is exported.
