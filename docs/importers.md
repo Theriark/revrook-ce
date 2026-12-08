@@ -312,7 +312,7 @@ for any other word); free text is cut to 100 characters, never starts like a
 spreadsheet formula, and a text that looks like an email address rejects the row.
 Counts accept at most 18 digits.
 
-The columns marked **INFERRED** have no counterpart in `rnd-report-3` section 3.4:
+The columns marked **INFERRED** have no counterpart in the scoring design:
 they are our choice of name or accepted word list, and no control depends on them.
 
 ### `device-inventory` (prefix `inventory`)
@@ -500,8 +500,7 @@ entered; running it again without the weekly box switches that schedule off.
 
 ## The fields of the 51 controls
 
-`tests/control_fields.yaml` lists, for each control of ruleset PC-RULES v0.1
-(`rnd-report-3` section 3.4), the fields its rule names, and the one adapter and
+`tests/control_fields.yaml` lists, for each control of ruleset PC-RULES v0.1, the fields its rule names, and the one adapter and
 one column that carries each. `tests/test_control_fields.py` fails when a field has
 no column, has a column in more than one adapter, names a column that no longer
 exists, or is read by no control. The list is kept equal to

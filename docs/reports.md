@@ -97,7 +97,7 @@ row in the export history: the export stays the HTML file and its hash.
 
 ## The disclaimer and the brand
 
-The disclaimer of rnd-report-3 section 3.8 (`app/reports/disclaimer.py`) is in the footer
+The disclaimer of the scoring design (`app/reports/disclaimer.py`) is in the footer
 of every section of the report (each is one `.page` of the HTML) and in full on the
 last page, with the line "Generated with revrook". A section that is longer than one printed sheet has its footer at its end
 only, so a middle sheet of a long section does not carry the disclaimer; every

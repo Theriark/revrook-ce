@@ -30,7 +30,7 @@ uncalibrated design choices:
    2 to 1 or 3) change the ranking? The answer is the Spearman correlation of each
    perturbed score with the published one.
 
-The pre-registered thresholds (rnd-report-3 section 8) are 0.90 for
+The pre-registered thresholds of the scoring design are 0.90 for
 both. The clients are twelve synthetic sets of evidence drawn from a fixed seed
 (20261018); every result comes from the real check engine run on a stored vector, and
 each client has its own overall level and its own level per domain so that the weights

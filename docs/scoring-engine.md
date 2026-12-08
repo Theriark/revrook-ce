@@ -3,7 +3,7 @@
 `app/scoring` turns the results of the check engine into the score of one client at
 one date. It is pure (no clock, database or network) and exact: every value is a
 `fractions.Fraction`, there is no float in the engine and a test fails if one
-appears. The model is section 3.5 of rnd-report-3. What the check engine hands over,
+appears. The model is the scoring model of the ruleset's design. What the check engine hands over,
 and the sensitivity result for the weights, are in [scoring.md](scoring.md).
 
 | Part | Rule |
@@ -71,8 +71,8 @@ the scoring model again from the scoring design with its own control table and c
 against `data/controls.yaml` (the control file wins). Run it with
 `python3 -m unittest tests/independent/recompute_vectors.py`.
 
-`tests/test_scoring_properties.py` checks the six properties of rnd-report-3 section
-3.5 over 600 random cases each (adding or refreshing evidence never lowers a score;
+`tests/test_scoring_properties.py` checks the six properties of the scoring model
+over 600 random cases each (adding or refreshing evidence never lowers a score;
 unknown scores 0 and removing evidence never raises S; stale decays to 0 by 2M;
 manual-only controls reach at most 0.9 of their weight; gates cap the headline; S is a
 lower bound and U an upper bound of every completion, and deleting a random 20 percent

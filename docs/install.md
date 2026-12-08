@@ -48,7 +48,7 @@ echo "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"
 
 The last three commands print the three lines you need, once, on your own terminal. Copy
 each one over the `SECRET_KEY=`, `FERNET_KEY=` or `POSTGRES_PASSWORD=` line of `.env` with an editor (do not
-paste them into a shared terminal log or a ticket), then close that terminal or clear
+paste them into a shared terminal log or a support request), then close that terminal or clear
 it.
 
 - `SECRET_KEY` signs the session cookie. At least 16 characters.

@@ -253,7 +253,7 @@ These are visible in the product and in the documentation; none is hidden by a l
    ([mapping-verification.md](mapping-verification.md)).
 2. **No importer for `PC-END-03` and `PC-END-05`.** They need the threat list and the
    installed software of a device, which no Community Edition importer reads; both are
-   Not checked until an importer exists ([controls.md](controls.md#open-points-for-rd),
+   Not checked until an importer exists ([controls.md](controls.md#open-points-for-the-maintainers),
    [importers.md](importers.md#fields-no-ce-importer-reads)).
 3. **No PDF export.** Both reports are one HTML file with a print stylesheet; print it to
    PDF from the browser ([pdf-spike.md](pdf-spike.md)). Closed on 2026-11-14: the

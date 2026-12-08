@@ -116,9 +116,9 @@ from this page. The findings below stand; what changed since the first reading:
 - There is no Production deployment for the Community Edition: the release is the
   stable tag, the image tag and the GitHub Release.
 
-## Acceptance checks of the first release
+## Checks of the first release
 
-| # | Check of the plan | State | Where to see it |
+| # | Check | State | Where to see it |
 | --- | --- | --- | --- |
 | 1 | A new user follows the quick start and exports a demo quarterly review in under ten minutes | Run by the compose smoke test on every change, which fails at ten minutes; the log of the run prints the seconds | [quick-start.md](quick-start.md), `scripts/e2e/phase_11.sh` |
 | 2 | No open high or medium security finding | The findings table of the review lists every finding; every finding of Medium severity is fixed and the accepted ones are Low or Info | [security-review.md](security-review.md) |
@@ -140,7 +140,7 @@ comparison with the full NIST catalog: the extract holds the 32 CSF and 26 SP 80
 identifiers that the control file maps, transcribed from the catalog at the recorded
 commit, and its fidelity to the catalog is not re-checked here. CIS, ISO/IEC 27001,
 Cyber Essentials and NIS2 have no pinned source and need a person to read the
-publisher's page ([mapping-verification.md](mapping-verification.md)). The plan says the
+publisher's page ([mapping-verification.md](mapping-verification.md)). The design says the
 maintainers mark the rows they confirmed. The command and the register exist and no row
 is marked, because a row is marked by someone who has read the source against the
 control. 27.0.0 is released with every row unverified; `verify-mappings --strict` is

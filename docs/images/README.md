@@ -168,7 +168,7 @@ the shared Development installation they can name its test accounts besides
 `revrook-admin` (such as `seed-admin@example.test`). **Recent changes** of the client overview is pictured: on Seed Gaps
 Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and a
-ticket-style identifier; none was found. The one address in a picture is
+issue-tracker key; none was found. The one address in a picture is
 `reminders@example.test` in the reminder field of Settings, a reserved test domain.
 The **Export history** of Seed Gaps Ltd (synthetic) stays out too: one of its rows names a
 seeded sign-in account.

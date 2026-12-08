@@ -87,7 +87,7 @@ under their own licences before this section existed; it is not recorded here.
 | hypothesis | property tests (development only) | Not added yet. LICENSE file not read. |
 | WeasyPrint, Pango and the other libraries a PDF needs, Noto Sans | the PDF spike | **Not added, and not read.** The PDF gates were not assessed (see `docs/pdf-spike.md`): their licence files were not opened and the font could not be committed at the time, so CE ships HTML with a print stylesheet and none of them is a dependency. Since 2026-11-14 a PDF is printed by the browser of the image instead (see above), so none of them is planned. An opt-in script (`RUN_PDF_SPIKE=1`, not run by CI) builds a throwaway image that installs some of them only to measure size, memory and time; it is never shipped. |
 
-## Open licence decision for R&D: httpx pulls in certifi (MPL-2.0)
+## Open licence decision for the maintainers: httpx pulls in certifi (MPL-2.0)
 
 httpx depends on certifi, whose licence is MPL-2.0. The allow-list permits
 MPL-2.0 only for development packages, so httpx cannot be a runtime dependency

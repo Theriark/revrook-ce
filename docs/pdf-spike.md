@@ -56,21 +56,21 @@ Question: can the Community Edition ship PDF reports made by WeasyPrint, with a 
 Noto Sans font, inside the `python:3.12-slim` image?
 
 **Decision at the time: CE ships HTML with a print stylesheet only, and the PDF code is not
-in this repository.** The plan says that if any gate fails, CE ships HTML with print CSS
-only, the PDF code is not merged, and this page records the evidence so that R&D can
+in this repository.** The PDF design says that if any gate fails, CE ships HTML with print CSS
+only, the PDF code is not merged, and this page records the evidence so that the maintainers can
 decide the PDF path for a later edition (ReportLab). No gate was shown to fail. Two gates
-could not be assessed by this work package (see the table) and the other four were never
+could not be assessed by the spike (see the table) and the other four were never
 measured in a run whose numbers are recorded, so every gate is **not assessed**. HTML only
 is the safe shipping format while that is so. Whether a gate that was not assessed counts
-as failed is a question for R&D, and so is who reads the licences; this document does not
+as failed is a question for the maintainers, and so is who reads the licences; this document does not
 answer it.
 
 ## The gates
 
 | Gate | Needed | Result | Evidence |
 | --- | --- | --- | --- |
-| Licences read from the primary file (WeasyPrint, Pango and the other OS libraries, the font) | Each one read, each permissive, or LGPL as a dynamically linked OS package with notices | **Not assessed: not read** | The licence texts of WeasyPrint, Pango and the other libraries it loads, and of Noto Sans, were not opened. The tool that reads a web page was refused to this role (no permission was granted), and the GitHub read grant of this task covered `Theriark/revrook-ce` only. Nothing is assumed from memory: a licence that was not read is not recorded as permissive or as anything else. |
-| A bundled font with its `OFL.txt` in the repository | Noto Sans regular and bold (SIL OFL 1.1) committed with the licence file | **Not assessed** | A font is a binary file, and the tools used for the spike committed plain text only, so no TTF was committed; a font installed by the operating system (the spike below uses `fonts-noto-core`) is not the bundled font the plan names. |
+| Licences read from the primary file (WeasyPrint, Pango and the other OS libraries, the font) | Each one read, each permissive, or LGPL as a dynamically linked OS package with notices | **Not assessed: not read** | The licence texts of WeasyPrint, Pango and the other libraries it loads, and of Noto Sans, were not opened. The spike had no way to read a web page, and its GitHub access covered `Theriark/revrook-ce` only. Nothing is assumed from memory: a licence that was not read is not recorded as permissive or as anything else. |
+| A bundled font with its `OFL.txt` in the repository | Noto Sans regular and bold (SIL OFL 1.1) committed with the licence file | **Not assessed** | A font is a binary file, and the tools used for the spike committed plain text only, so no TTF was committed; a font installed by the operating system (the spike below uses `fonts-noto-core`) is not the bundled font the PDF design names. |
 | Image size increase | Under 250 MB | Not measured in a recorded run | `scripts/pdf-spike/measure.sh` (opt-in, see below) |
 | Peak RAM during a 10-page report | Under 400 MB | Not measured in a recorded run | the same script |
 | Render time | Under 30 seconds | Not measured in a recorded run | the same script |
@@ -134,7 +134,7 @@ edition; the licence and font gates would still need to be assessed.
   is not written: the PDF is the report printed by a browser, and
   `tests/test_report_pdf.py` checks it.
 
-## What R&D needs to decide for a later edition
+## What the maintainers need to decide for a later edition
 
 1. Whether a gate that was not assessed counts as failed, and who reads the primary
    licence files (WeasyPrint, Pango, HarfBuzz and the other libraries it loads, and the
