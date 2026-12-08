@@ -251,7 +251,7 @@ def test_an_export_captured_today_and_one_without_a_window() -> None:
     assert isinstance(free, AgeBar)
 
 
-# --- the clients by band --------------------------------------------------------------
+# --- the band counts ------------------------------------------------------------------
 
 
 def card(number: int, name: str, report: object = None) -> ClientCard:

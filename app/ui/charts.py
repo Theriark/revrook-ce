@@ -182,7 +182,8 @@ def age_bars(rows: Sequence[SourceRow], now: datetime) -> list[AgeBar]:
 @dataclass(frozen=True)
 class BandCount:
     """One band of the scoring model across the list: how many clients sit in it
-    at their last report, and the length of its bar against the fullest band."""
+    at their last report (its chip on the clients list), and its share against the
+    fullest band (`width`)."""
 
     key: str
     name: str
@@ -198,8 +199,8 @@ class BandCount:
 
 
 class BandCounts(list[BandCount]):
-    """The bars of the clients list, in order, and `unclassified`: how many clients
-    sit in a band the model does not know, so no bar holds them."""
+    """The bands of the clients list, in order, and `unclassified`: how many clients
+    sit in a band the model does not know, so no chip counts them."""
 
     unclassified: int = 0
 
@@ -207,9 +208,9 @@ class BandCounts(list[BandCount]):
 def band_counts(cards: Sequence[ClientCard]) -> BandCounts:
     """Every band of the model in its order, then the clients without a report.
 
-    A stored band the model does not know (a report of another ruleset) has no bar
-    and no filter to open, so it is left out of the bars and counted in
-    `unclassified` for the note under them; the client stays in the list.
+    A stored band the model does not know (a report of another ruleset) has no chip
+    and no filter to open, so it is left out of the bands and counted in
+    `unclassified` for the note beside the chips; the client stays in the list.
     """
     found = dict.fromkeys((*BAND_KEYS, NO_REPORT_KEY), 0)
     for card in cards:
@@ -230,8 +231,8 @@ def band_counts(cards: Sequence[ClientCard]) -> BandCounts:
 def unclassified_count(cards: Sequence[ClientCard]) -> int:
     """The clients whose last report is in a band the model does not know.
 
-    No bar counts them, so without this the bars add up to fewer clients than the
-    list holds and nothing says why.
+    No chip counts them, so without this the band counts add up to fewer clients
+    than the list holds and nothing says why.
     """
     known = {*BAND_KEYS, NO_REPORT_KEY}
     return sum(

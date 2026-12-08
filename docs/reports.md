@@ -1,4 +1,4 @@
-# Reports (phase 8)
+# Reports
 
 Two reports are built from a stored snapshot (`app/scoring/snapshot.py`): the quarterly
 security review (QBR) and the cyber insurance evidence pack. The shipping format is HTML

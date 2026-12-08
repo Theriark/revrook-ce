@@ -1,4 +1,4 @@
-# Importers (phases 3 and 4)
+# Importers
 
 An importer turns one export into facts: counts and flags. It never stores a
 personal identifier. It names the identifier (a user, a device) and the evidence

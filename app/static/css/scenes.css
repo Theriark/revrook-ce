@@ -92,7 +92,7 @@
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  /* A vertical swipe still scrolls the page; a sideways drag turns the yard */
+  /* A vertical swipe still scrolls the page; a sideways drag turns the scene */
   touch-action: pan-y pinch-zoom;
   cursor: grab;
 }

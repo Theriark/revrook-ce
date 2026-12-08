@@ -60,8 +60,7 @@ clock and no network, so the same evidence always gives the same results.
 
 Of the 51 controls, 8 are manual-only, 36 are measured from facts by a rule and 7
 are `automatic_unavailable` (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03,
-PC-END-05, PC-GOV-06): 43 are evaluated from evidence, which is the number of
-phase-plan-3.
+PC-END-05, PC-GOV-06): 43 are evaluated from evidence.
 
 ### One result per control
 

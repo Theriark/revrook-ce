@@ -1,4 +1,4 @@
-# Testing notes (phase 9)
+# Testing notes
 
 How to run the tests is in `docs/development.md`. This page records what the page
 tests of phase 9 measure and how.

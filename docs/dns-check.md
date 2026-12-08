@@ -1,4 +1,4 @@
-# Public DNS check (phase 7)
+# Public DNS check
 
 The DNS check reads the public SPF, DKIM and DMARC records of the mail domains an
 MSP enters for a client, and stores the result as evidence. It feeds the controls

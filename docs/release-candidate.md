@@ -126,7 +126,7 @@ from this page. The findings below stand; what changed since the first reading:
 | 4 | The same image digest is deployed to Development and promoted to Stage in a dry run | Done: since 2026-11-11 every candidate is promoted by `Promote - Stage`, which deploys the digest Development runs to Stage without a rebuild | [ci-cd.md](ci-cd.md) |
 | 5 | The README states that scores are uncalibrated, that mappings are unverified unless marked and that nothing is a certification | Done; `tests/test_docs.py` fails if a statement is removed | [README](../README.md) |
 
-The plan also asks for an upgrade test from the previous tag. 27.0.0 is the first
+An upgrade test from the previous tag needs a previous release. 27.0.0 is the first
 release, so there is no earlier release to upgrade from: `tests/test_upgrade.py`
 upgrades a database from each earlier schema revision instead
 ([upgrade.md](upgrade.md)), and a test from `v27.0.0` starts with the next release.

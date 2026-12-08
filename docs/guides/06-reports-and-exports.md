@@ -31,7 +31,7 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
    within 30 seconds opens the report the first press made instead of storing another.
 
 The three steps are joined by a line down their left side. **Reports made before**
-lists the 20 newest reports of this client, the newest first, with its period and pack date;
+lists up to the 20 newest reports of this client, the newest first, with its period and pack date;
 **Preview and export** opens each from the snapshot it was made from. From 1280 px it
 stands beside the steps. **Score over time**, under them, draws the score of this client
 at every report made before (90 days, a year or all reports); a point opens that

@@ -3,7 +3,7 @@
   "schemaNote": "Schema 4 (introduced with pull request #63 and kept by every recapture since): one capture set, taken on one candidate; fields common to every picture are given once at the top. Schema 3 and earlier, with several capture identities, are history (see history).",
   "product": "revrook-ce",
   "repository": "Theriark/revrook-ce",
-  "documentationRevision": "docs/report-page-picture-pdf, branched from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144): the set of 2026-11-13, with six pictures captured again on 2026-11-14 on Development (Settings and the four pictures of the rendered review on 56e697d, the page Preview and export on fd6e0f9, after an earlier one on af35cfa)",
+  "documentationRevision": "feat/revrook-ce-gate3-docs, branched from development at 102918854d5dd4c566415296b0ce498502ba327c (the merge of pull request #168): the 62 pictures as docs/images/README.md lists them (38 of 2026-12-07 on ec65799, one on 15d10a9 and three on 55c214d, one of 2026-11-28 on 686cfc8, six of 2026-11-14 on 56e697d and fd6e0f9, 13 of 2026-11-13 on 0f705ca). History: the set of 2026-11-13 and 2026-11-14 was first recorded on docs/report-page-picture-pdf, branched from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
   "candidate": {
     "source": "development 0f705ca, the Development deployment",
     "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
@@ -44,7 +44,7 @@
       ]
     }
   },
-  "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the next v27.<minor>.<patch>-rc.<n> tag; v27.0.0-rc.1 to v27.0.0-rc.10 name earlier candidates (rc.10 is this application commit, 0f705cac, with the earlier pictures)",
+  "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the candidate tag (v27.<minor>.<patch>-rc.<n>) and Release the release tag v27.0.0. History: v27.0.0-rc.1 to v27.0.0-rc.10 name earlier candidates; rc.10 was application commit 0f705cac, with the pictures of 2026-11-13",
   "applicationVersionShown": "27.0.0, build 55c214d7161f on the System page as pictured on 2026-12-07 at 22:33 (system-1440.png); 27.0.0.dev0, build 0f705cace6f1 for the set of 2026-11-13; build 56e697d499ef for the five pictures of 2026-11-14; build af35cfa59234 for report-preview-1440.png; build fd6e0f95f758 for the second report-preview-1440.png of 2026-11-14; build 686cfc8 for profile-editor-preview-1440.png of 2026-11-28; build ec65799cc7a5 (27.0.0) for the 38 current pictures of 2026-12-07 16:30 to 16:42; build 15d10a9 for evidence-1440-dns-check-done.png",
   "environment": "Development: the Development deployment of revrook CE (web and worker in one process, role all) with the installation's own PostgreSQL and its synthetic test data; reached over its public address",
   "role": "administrator: revrook-admin (user id 1), the test administrator of the Development seed, signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py; no password was typed anywhere and none is in any frame",

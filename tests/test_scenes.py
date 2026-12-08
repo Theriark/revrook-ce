@@ -72,7 +72,7 @@ REQUIRED_IN_SCRIPT = (
     # A stage with nothing to draw, or a browser without WebGL 2, is put away.
     'setAttribute("data-scene-state", "unavailable")',
     "putAway(every.filter((root) => !hasNodes(root)))",
-    # The home view fits the row to the stage; a chosen node leans the yard, never
+    # The home view fits the row to the stage; a chosen node leans the scene, never
     # turns it to face the node squarely.
     "function fitDistance()",
     "home.distance = fitDistance();",
@@ -124,7 +124,7 @@ def test_the_scene_module_has_every_fallback_and_nothing_from_outside() -> None:
     # Only footprints: the detail line says what to do, not the hover hint.
     assert "entries.every((entry) => entry.footprint) ? WORDS.footprints" in SCRIPT
     assert "Import an export and its office rises here." in SCRIPT
-    # The yard never turns to face a node squarely, which lined the row up behind it.
+    # The scene never turns to face a node squarely, which lined the row up behind it.
     assert "turnTo(Math.atan2(" not in SCRIPT
     # Nothing turns by itself: the only motion answers a person, and is immediate
     # under the reduced-motion setting, also when it changes while the page is open.

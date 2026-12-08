@@ -1,4 +1,4 @@
-# The scoring engine and snapshots (phase 6)
+# The scoring engine and snapshots
 
 `app/scoring` turns the results of the check engine into the score of one client at
 one date. It is pure (no clock, database or network) and exact: every value is a

@@ -4,13 +4,13 @@
  * without touching revrook.css. Tokens only: no colour literal outside the token
  * blocks, no image, nothing external.
  *
- * The idea is the rook as a keep. The rail is the quiet ground (stone in the light
- * theme, the darkest surface in the dark one), and every page opens with the keep:
- * a charcoal band whose top edge is the battlement of the revrook mark, carrying
- * the title, the purpose and the one primary action, and the tabs of a client. The
- * band is dark in both themes, so inside it the roles take their dark values (the
- * same values the dark theme of revrook.css uses, which reach 4.5 to 1 on it);
- * every rule in the band keeps reading var(--rv-text) on var(--rv-surface).
+ * The rail is the quiet ground (stone in the light theme, the darkest surface in
+ * the dark one), and the page title, its purpose and its one primary action stand
+ * on the page itself (the charcoal band of the first revamp left with the shell of
+ * 2026-11-12). The keep colour (--rv-keep) is dark in both themes, so inside a
+ * .rv-keep surface the roles take their dark values (the same values the dark
+ * theme of revrook.css uses, which reach 4.5 to 1 on it); every rule there keeps
+ * reading var(--rv-text) on var(--rv-surface).
  * On Home the keep panel holds the portfolio gauge and the client street side by side,
  * between the two rows of the dashboard.
  */
@@ -329,7 +329,7 @@ span.rv-status-not-applicable {
 
 /* ---------- Home: the gauge and the rookery in the keep ---------- */
 
-/* The keep panel of Home: the band again, as a card, with the gauge of every
+/* The keep panel of Home: a charcoal card with the gauge of every
    client on the left and the client street on the right */
 .rv-keep-panel {
   display: grid;
@@ -926,8 +926,7 @@ span.rv-status-not-applicable {
 
 /* ---------- Preview and export: paper in the keep (THE-1360) ----------
    The sheet is what the client receives, a white page, so it stays paper in
-   both themes; it stands in the charcoal of the keep with the battlement for its
-   top edge. Inside it the roles, and the Pico colours that read them, take
+   both themes; it stands on a charcoal card (.rv-sheet-band). Inside it the roles, and the Pico colours that read them, take
    their light values. */
 .rv-sheet-band {
   padding: 24px 24px 32px;
@@ -1712,9 +1711,9 @@ span.rv-status-not-applicable {
 /* ---------- Findings of the deployed check of 11e716e0 (THE-1313 for THE-1360) ---------- */
 
 /* The page column on a wide window: the content stops at 1200px, so beyond 1448px
-   of window it stood at the left with a void at its right. From there the content,
-   the top bar and the footer stand in the middle of the column, and the band and
-   the tabs reach both of its edges (the column clips what lies past them) */
+   of window it stood at the left with a void at its right. From there the content
+   and the top bar stand in the middle of the column (the column clips what lies
+   past them) */
 @media (min-width: 1449px) {
   .rv-app .rv-content,
   .rv-app .rv-topbar-inner {
@@ -1980,9 +1979,8 @@ span.rv-status-not-applicable {
    stops at 1200px, so 168px stood empty at its right. The content is centred
    only beyond 1448px (above), the width at which that void appears beside the
    open rail of 248px; beside the folded rail of 72px it appears beyond 1272px.
-   From there, while the rail is folded, the content, the top bar and the footer
-   stand in the middle of the column and the band and the tabs reach both of its
-   edges, as they do beyond 1448px */
+   From there, while the rail is folded, the content and the top bar stand in the
+   middle of the column, as they do beyond 1448px */
 @media (min-width: 1273px) {
   body[data-rail="compact"] .rv-content,
   body[data-rail="compact"] .rv-topbar-inner {

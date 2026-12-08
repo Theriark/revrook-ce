@@ -21,7 +21,7 @@ move is immediate.
 
 ## The client street on Home
 
-Under **What moves the score**, a keep panel holds the gauge of the mean score on its
+Under **What moves the score**, a dark panel holds the gauge of the mean score on its
 left and the stage on its right. On the stage the clients stand as offices along a
 street, with a road, a pavement, trees and street lamps (models of Kenney's City Kits,
 www.kenney.nl, CC0). Each office is as tall as its score: a low building below 25, a

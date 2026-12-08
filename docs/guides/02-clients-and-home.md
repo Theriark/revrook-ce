@@ -32,7 +32,7 @@ From top to bottom:
    Point at a mark, or reach it with Tab and the arrow keys, for its exact values; a
    mark opens that report. The name of each client stands at the end of its line, tied
    to it by a short leader when names are moved apart so they do not overlap.
-4. **What moves the score**: a keep panel with the gauge of the mean score of every
+4. **What moves the score**: a dark panel with the gauge of the mean score of every
    client with evidence (in the quiet colour, and called a lower bound, when it counts
    a client whose evidence is too thin) beside the stage of the client street, one
    office per client as tall as its score, which opens with **Show the 3D view** and is

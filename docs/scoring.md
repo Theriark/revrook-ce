@@ -1,4 +1,4 @@
-# Scoring: what part 2 of phase 5 decides, and the sensitivity result
+# Scoring: what the check engine hands on, and the sensitivity result
 
 The scoring engine itself (freshness, gate caps, coverage, bounds, bands, snapshots)
 is phase 6 and is described in [scoring-engine.md](scoring-engine.md). This page

@@ -424,8 +424,8 @@ body.rv-app {
 
 /* On the rail and on the sign-in panel the wordmark is stone and gray, large
    text only (gray 4.09); in the bar below 1024px it is 24px beside the 40px
-   tile, and below 600px the tile alone is the brand in the bar (the footer and
-   the title of every page name the product) */
+   mark, and below 600px the mark alone is the brand in the bar (the title of every
+   page names the product) */
 .rv-app .rv-header .rv-wordmark .rv-wordmark-rev,
 .rv-auth-panel .rv-wordmark .rv-wordmark-rev {
   font-size: var(--rv-fs-xl);

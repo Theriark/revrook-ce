@@ -272,7 +272,7 @@ request through a real uvicorn socket.
   chain, but an `ExtensionError` that a plugin raises on its own is the plugin's text
   and is shown. Install only plugins you trust.
 - **P11-14, P11-15.** Noted by the code review of the security checklist. The export is
-  work that needs a sign-in, on an installation with a handful of users; its size is
+  work that needs a sign-in, on an installation with one administrator account; its size is
   capped at 256 MiB of CSV text, which bounds both the disk the file can use
   until the garbage collector closes it and the time a write can block the loop. A
   streaming writer on a worker thread would remove both and is not needed at this size.

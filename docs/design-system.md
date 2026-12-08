@@ -396,9 +396,10 @@ says something a report would not say.
 Its parts, in order:
 
 - Four stat cards: clients, controls protected, controls that need work, exports to
-  refresh. Each shows the number, its context, the change against the last stored
-  report of every client that has one, and a sparkline of the last twelve weeks drawn
-  from the stored reports (`.rv-stat`, `.rv-spark`). The number is a link. The cards
+  refresh. Each shows the number and its context; controls protected and controls
+  that need work also show the change against the last stored report of every client
+  that has one, and the first three a sparkline of the last twelve weeks drawn from
+  the stored reports (`.rv-stat`, `.rv-spark`). The number is a link. The cards
   stand one to a row on a phone, two from 600 px and four from 1280 px, never three
   and one.
 - Needs attention (`.rv-attention`): the eight most urgent controls across every
@@ -659,7 +660,7 @@ geometries and colormaps included (their copies on the graphics card; the next m
 uploads them again from the copy read once). Pointing at
 an office, or at its card, names it in the hover line; a press chooses it, marks its
 card with the violet rail and writes its facts in the detail line; Enter opens the
-client. While every client is only a footprint the detail line says so and what to
+client. While every client is an empty lot the detail line says so and what to
 do (import its exports); with no client at all the stage is put away and Home keeps its
 own empty state.
 
@@ -740,7 +741,7 @@ offices likewise, so a row never runs so wide that every node is small.
 
 How a scene answers. The home view fits every node to the stage: `framingDistance`
 in `scenes.js` takes the eight corners of every node (its plinth, its layers, its
-wire top; `Box3` of the node) and finds the nearest distance at which each corner is
+glass top; `Box3` of the node) and finds the nearest distance at which each corner is
 inside the view, in its width and in its height, with six percent of air at each
 edge, measured again when the stage changes shape (a folded rail, a turned phone)
 unless a person has moved closer or away. It replaced an estimate from the width of
@@ -753,8 +754,9 @@ it by a step or reset the view; with the canvas focused (an application, a scene
 and Right choose the next node and lean the scene a little towards it (never so far
 that the row lines up behind it), the brackets turn it, plus and minus move closer and
 away, Home resets, Enter opens the chosen node and Escape clears it. Nothing turns by
-itself on Home or the client overview (the Evidence Explorer offers **Turn by
-itself**, off until pressed); under
+itself on Home or the client overview (the Evidence Explorer turns by itself
+from the start unless reduced motion is asked for, and **Turn by itself** stops or
+starts it); under
 `prefers-reduced-motion` every move is immediate, also when the setting changes
 while the page is open. Frames are drawn only when something changed, never while
 the page is hidden or the stage is out of view; leaving the page disposes every
@@ -1209,9 +1211,9 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
 - **The band.** The charcoal band under the page header, with its row of merlons, left
   with the shell of 2026-11-12: the page title stands on the page itself with no band and
   no battlement, and the client tabs sit under it on a hairline. `--rv-keep` (the brand
-  charcoal; near-black in the dark theme) now grounds the keep panel of Home, the scene
-  cards and the sheet of Preview and export (`.rv-keep`), where the roles take their dark
-  values.
+  charcoal; near-black in the dark theme) now grounds the keep panel of Home and the scene
+  cards (`.rv-keep`), where the roles take their dark values, and the card round the
+  sheet of Preview and export (`.rv-sheet-band`).
 - **Home.** The stat cards are one ledger (columns with hairlines, 40 px tabular figures)
   standing under the page header. Under What moves the score, the keep panel holds the
   gauge (the mean score of every client with evidence; the ring is hidden from assistive
@@ -1232,8 +1234,7 @@ property (`tests/test_revamp.py` checks this and the contrast of every pair it a
   to a line, and the imported items and the explorer controls show their first twelve
   rows with a link that makes the table the target and shows every row (no script).
 - **The edges of the page.** Beyond 1448 px the content and the top bar stand in the
-  middle of the page column, and the tabs reach both of its edges; the column clips what
-  lies past them. A folded rule shows a triangle drawn with borders,
+  middle of the page column; the column clips what lies past them. A folded rule shows a triangle drawn with borders,
   turned down when it is open (Pico's marker is an image the content security policy
   blocks). On a phone the facts of a checklist control run as short lines, the label
   beside its value and the status chip without one.
