@@ -2,7 +2,8 @@
 
 Step-by-step tutorials for every flow of the revrook Community Edition web interface,
 in the order a new installation meets them. Every picture is a live capture of the
-Development site, with the 3D view shown and the synthetic test data of that
+Development site, with the 3D view shown (except one picture of guide 8 that shows it
+hidden) and the synthetic test data of that
 installation (see the [capture manifest](../images/README.md)):
 
 - every picture of guides 2, 4, 8, 9 and 11 was taken in one session on 2026-12-07 on

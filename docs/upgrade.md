@@ -32,9 +32,8 @@ possible. The current migrations follow it.
 ## Steps with compose
 
 ```bash
-git fetch origin
-git checkout development      # with a release: the tag of the version
-git pull --ff-only
+git fetch origin --tags
+git checkout v27.0.0          # the tag of the version you move to
 docker compose build
 docker compose up -d
 docker compose logs --tail 50 web
@@ -56,7 +55,7 @@ the new image with the same environment and the same volumes, watch the log, run
 
 ## The database password
 
-Since 2026-11-12 the compose file reads the database password from `POSTGRES_PASSWORD`
+Only for an installation made from the `development` branch before 2026-11-12: since then the compose file reads the database password from `POSTGRES_PASSWORD`
 in `.env`, like the two keys, and stops with "copy .env.example to .env" when it is
 missing. An installation made before that keeps the password its database volume was
 created with, because PostgreSQL reads `POSTGRES_PASSWORD` only when the volume is

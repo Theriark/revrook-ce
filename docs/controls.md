@@ -1,4 +1,4 @@
-# The control library and the check engine (phase 5)
+# The control library and the check engine
 
 `data/controls.yaml` is ruleset PC-RULES v0.1: the 51 controls of rnd-report-3
 section 3.4, in 8 domains (weights 22, 14, 10, 12, 16, 6, 8, 12, adding up to 100),
@@ -61,8 +61,7 @@ clock and no network, so the same evidence always gives the same results.
 Of the 51 controls, 8 are manual-only, 36 are measured from facts by a rule and 7
 are `automatic_unavailable` (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03,
 PC-END-05, PC-GOV-06): 43 are evaluated from evidence, which is the number of
-phase-plan-3. (The ticket text says 48 automatic controls; the control file and
-phase-plan-3 give 43, and the vectors follow the file.)
+phase-plan-3.
 
 ### One result per control
 
@@ -213,7 +212,7 @@ to are included. A NIST name is shown only for a verified row, with the credit
   or failed is stored as `lookup_failed` with its reason and the controls are then
   unknown with `lookup_failed`, never a fail. See `docs/dns-check.md`.
 
-## Known gaps (not fixed in phase 5)
+## Known gaps
 
 - A naive `Evidence.as_of` (no time zone) raises `TypeError` when it is compared
   with a capture time, which is always timezone aware. Whoever builds the evidence

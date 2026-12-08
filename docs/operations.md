@@ -1,4 +1,4 @@
-# Operations (phase 10)
+# Operations
 
 How revrook runs when nobody is looking at it: the worker and its schedules, the
 reminders, what is removed and when, how to watch it, and how to back it up and
@@ -76,8 +76,8 @@ run, which outside services are set, the data export and the deletion of a clien
 
 When no worker has reported for more than 90 seconds every page shows a banner
 ("The background worker has not reported for more than N minutes"). The banner is
-therefore visible within 2 minutes of the worker stopping and always within the 3
-minutes the acceptance check allows. Before the first worker has ever reported the
+therefore visible within 2 minutes of the worker stopping and always within 3
+minutes. Before the first worker has ever reported the
 pages stay quiet and `/system` says so.
 
 ## Expiry reminders
@@ -158,7 +158,7 @@ Every number below is enforced in code and has a test (`docs/security-review.md`
 
 | What | Limit | Over it |
 | --- | --- | --- |
-| An evidence upload (API or profile editor) | `IMPORT_MAX_BYTES`, 20 MiB by default, plus 64 KiB of form overhead; it must declare its size in `Content-Length` | 413 over the limit; 411 without a size or with any `Transfer-Encoding` |
+| An evidence upload (API, Import evidence or profile editor; on Import evidence all its files together) | `IMPORT_MAX_BYTES`, 20 MiB by default, plus 64 KiB of form overhead; it must declare its size in `Content-Length` | 413 over the limit; 411 without a size or with any `Transfer-Encoding` |
 | Rows of one imported file | `IMPORT_MAX_ROWS`, 200,000 | the file is refused |
 | Any other request body (POST, PUT, PATCH, DELETE) | 1 MiB by `Content-Length`; a request with neither `Content-Length` nor `Transfer-Encoding` sends no body | 413 over the limit; 411 with any `Transfer-Encoding`, whatever its `Content-Length` says |
 | An id in an address or a request body | 1 to 9223372036854775807 | 422 (a value the database still refuses is also 422) |

@@ -7,7 +7,8 @@ tables under it stay the record, and a scene adds nothing to a report. The scene
 start hidden: a page opens on its cards and bars, with the button **Show the 3D
 view** above the stage, and nothing is drawn (and no scene library loaded) until you
 press it ([hide or show the scenes](#hide-or-show-the-scenes)). The pictures of this
-guide show the scenes after that press. How the scenes are built is in the
+guide show the scenes after that press, except the picture under
+[hide or show the scenes](#hide-or-show-the-scenes). How the scenes are built is in the
 [design system](../design-system.md#scenes).
 
 A scene needs script and a browser with WebGL 2. Without them the page is the cards,
@@ -41,11 +42,11 @@ and the scene still works.
    the violet mark at its left edge, and the detail line under the buttons names the client, its score,
    its band and how many controls need work.
 3. Or work from the keyboard: press Tab until the stage has focus, then **Left** and
-   **Right** to choose the next client, **[** and **]** to turn the yard, **+** and
+   **Right** to choose the next client, **[** and **]** to turn the street, **+** and
    **-** to move closer and away, **Home** to reset the view, **Enter** to open the
    chosen client and **Escape** to clear the choice.
 4. **Turn left**, **Turn right** and **Reset view** under the stage do the same with the
-   mouse or a touch; a drag turns and tilts the yard.
+   mouse or a touch; a drag turns and tilts the street.
 
 ### The company card
 
@@ -187,7 +188,7 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
 2. The verdict band gives the status that needs the most work, with the sources, the
    current exports, the exports to refresh, the sources not imported yet and the links
    between sources and controls.
-3. **The evidence wall** opens with **Show the 3D view** in the head of its card (the
+3. **The evidence wall of** the client opens with **Show the 3D view** in the head of its card (the
    same choice as the scenes of Home and the client overview): an inner ring of office
    blocks, one per evidence source, as tall as the number of controls it feeds, its roof
    light the state of its newest export (an empty lot when it was never imported); an

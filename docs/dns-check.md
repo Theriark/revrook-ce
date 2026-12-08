@@ -128,8 +128,10 @@ exist (NXDOMAIN) or has no such record is not a failure: it is a fact (no record
 question. Every test of the check uses it; the test run blocks the real network
 (`tests/conftest.py`), so a test that reaches a real resolver fails.
 `scripts/e2e/phase_07.sh` runs the check inside the image against a stub, with no DNS
-question leaving the machine. The scheduled re-check (phase 10) and the page of the
-checklist (phase 9) call `run_dns_check` and `dns_controls` from `app/dns_service.py`.
+question leaving the machine. The scheduled re-check (`app/worker/jobs.py`), the DNS card of
+**Import evidence** (`app/ui/imports.py`) and the API call `look_up_dns` and
+`store_dns_check` from `app/dns_service.py`; the API also reads the DNS controls with
+`dns_controls`.
 
 A DMARC record that is there but cannot be read (no valid `p=`, a `pct` that is not 0
 to 100) is not a failed lookup: the control is unknown with the reason

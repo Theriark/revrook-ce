@@ -3,7 +3,8 @@
 Two reports are made from one stored state of a client: the **quarterly security
 review** and the **cyber insurance evidence pack**, each as one HTML file with print
 styles ([reports](../reports.md)). **Download PDF** gives the same report as a PDF
-file, ready to send.
+file, ready to send (on an installation with the browser the image carries; without
+it, the page says to print the preview).
 
 Before the first export, set the name of your business in **Settings**
 ([1. First start](01-first-start.md)).
@@ -30,7 +31,7 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
    within 30 seconds opens the report the first press made instead of storing another.
 
 The three steps are joined by a line down their left side. **Reports made before**
-lists every report of this client, the newest first, with its period and pack date;
+lists the 20 newest reports of this client, the newest first, with its period and pack date;
 **Preview and export** opens each from the snapshot it was made from. From 1280 px it
 stands beside the steps. **Score over time**, under them, draws the score of this client
 at every report made before (90 days, a year or all reports); a point opens that
@@ -41,9 +42,10 @@ report.
 ![Preview and export at 1440 px](../images/report-preview-1440.png)
 
 - The band says whether the report is ready to export, with the controls, the open
-  exceptions, the data sources and the preparer. **Before you export** lists what
-  stops an export, each line saying what is missing; the usual first one is the
-  business name.
+  exceptions, the data sources and the preparer. Beside the sheet, **N things to fix
+  first** lists what stops an export, each line saying what is missing (the usual first
+  one is the business name), or the page says **Nothing stops this report from being
+  exported.**
 - The paper sheet, white in both themes and set in a charcoal frame, shows the cover and the summary as the client receives them:
   the dark head with your logo, your business, the client and the period, the score dial with its band, who prepared it and when,
   the summary sentences and the controls by status as one bar above their counts. The whole file is what **Preview** opens.
@@ -68,7 +70,7 @@ receives it: one HTML file laid out as sheets of paper. The cover opens with a d
 head: your logo when one is set in Settings, the name of your business, the report,
 the client and the period. Under it stand the score as a dial with its band, who
 prepared it (the **Prepared by** of the report builder), the date it was generated, the
-pack date, the data sources and the id of the snapshot it was made from, followed by
+pack date, the data sources and the start of the SHA-256 of the snapshot it was made from, with the rules it was scored with, followed by
 the disclaimer that every report prints.
 
 ![The cover of the rendered quarterly security review at 1440 px](../images/report-preview-file-1440.png)
@@ -110,8 +112,8 @@ Open the tab **Export history** of the client.
 
 ![The export history at 1440 px](../images/export-history-1440.png)
 
-The verdict band counts the kept files, the newest export, their size and who exported
-them. Every file that was exported is kept as it was sent, with the time (UTC), the
+The verdict band counts the kept files, the newest export, their total size and how
+many people exported them. Every file that was exported is kept as it was sent, with the time (UTC), the
 report, the file name, the size, the SHA-256 and who exported it; under each SHA-256
 its first eight characters stand as the seal of the row, to compare by eye with the
 copy a client holds. **Download** sends the kept

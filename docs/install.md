@@ -136,5 +136,5 @@ Upgrading is in [upgrade.md](upgrade.md).
 - A backup was taken and restored once on another machine
   ([operations.md](operations.md#checking-that-a-backup-restores)).
 - You have read [security.md](security.md) and the accepted limits in
-  [security-review.md](security-review.md): one organisation per installation, a few
-  accounts that you made yourself, one web process.
+  [security-review.md](security-review.md): one organisation per installation, one
+  administrator account that you made yourself, one web process.

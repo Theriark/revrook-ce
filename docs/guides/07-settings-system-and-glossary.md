@@ -13,8 +13,9 @@ cover preview beside the form shows it. **Remove logo** takes it away again. No 
 is saved on the installation pictured.
 
 - **Your business**: the name printed on every report and the address the evidence
-  expiry reminders go to. These two are the only settings of the page; **Save** stores
-  them. Beside the form, **Cover of a report** shows the saved name as the cover of every
+  expiry reminders go to. **Save** stores these two; the logo has its own **Upload
+  logo** and **Remove logo** under **Your logo**. Everything else on the page is
+  read-only. Beside the form, **Cover of a report** shows the saved name as the cover of every
   report prints it.
 - **Fixed by the rules and the installation**, shown so you know what every report says
   and keeps: the disclaimer in every report, the retention and limits of the
@@ -44,9 +45,10 @@ Open **System** in the Administration group.
 - **Schedules**: what the worker runs, all times UTC, with the cron expression, whether
   it is on, and its last and next run. The two daily schedules, expiry reminders at
   06:00 and the retention purge at 03:30, are created by the worker
-  ([operations](../operations.md#the-worker)); a `dns-check` schedule is added for a
-  client whose DNS check was run from its evidence page, on while the weekly box is
-  ticked ([11. The public DNS check](11-public-dns-check.md)).
+  ([operations](../operations.md#the-worker)); a `dns-check` schedule is added the first
+  time a client's DNS check is run from its evidence page with the weekly box ticked; a
+  later run without the box switches it off, and it stays listed with no next run
+  ([11. The public DNS check](11-public-dns-check.md)).
 - **Reminders and outside services**: one tile each for the mail relay, the reminder
   address, the outside heartbeat and the metrics endpoint, saying whether it is set.
 - **Your data**: **Download all data as CSV files** is one zip with everything revrook

@@ -59,7 +59,7 @@ Threshold against equal weights: met. Threshold under perturbation: met.
   pre-registered experiment (two security-aware reviewers ranking real export sets,
   agreement of at least 0.70) need people and real or anonymised exports and have
   not been run.
-- A result below 0.90 would still pass the ticket. It would be recorded here and in
+- A result below 0.90 would still pass the test. It would be recorded here and in
   the ruleset note, and no weight would be changed to reach the number. The test
   `test_the_result_is_recorded_in_the_scoring_document` fails when this page does not
   state the numbers the harness prints, whatever they are.
@@ -72,5 +72,5 @@ python3 -m pytest tests/test_sensitivity.py -s
 ```
 
 If a CI artifact upload of `build/sensitivity-report.json` is wanted, the workflow
-needs one `actions/upload-artifact` step after the tests; workflow files belong to
-Platform and part 2 does not edit them.
+needs one `actions/upload-artifact` step after the tests; the workflow does not
+have that step yet.

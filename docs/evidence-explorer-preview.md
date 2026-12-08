@@ -130,21 +130,21 @@ The tables are the record. The scene is one way of looking at them, and it start
 hidden: the card opens with **Show the 3D view** in its head, and the wall is drawn
 (and the library loaded) only once a person presses it, the same choice the scenes of
 Home and the client overview keep in this browser. The public DNS check counts as a
-source of the three mail controls, so it stands as a pillar of its own.
+source of the three mail controls, so it stands as a block of its own.
 
 ## The scene: the evidence wall
 
-An inner ring of pillars, one per evidence source, each as tall as the number of
-controls it feeds and crenellated like a rook; a current export is a full pillar in
-the brand stone, a stale or expired one a low pillar in the status colour, a source
-never imported only a footprint. An outer ring of tiles, one per control, grouped
+An inner ring of office blocks, one per evidence source, each with as many floors as
+the controls it feeds: a current export is a full block, a stale or expired one a low
+block, its roof light the state of the export, and a source never imported an empty
+lot. An outer ring of tiles, one per control, grouped
 by domain around the wall: a flat tile for Protected, a tile with a ring for Needs
-attention, a tile cut through for Not protected, an outlined tile for Not checked,
+attention, a tile cut through for Not protected, a see-through glass tile with an outline for Not checked,
 a small disc for Not applicable. A beam joins a source to every control that reads
 it. Status is shape and colour together, never colour alone, and nothing is written
 inside the scene: the detail line, the legend and the tables carry every word.
 
-Hovering over a pillar or a tile names it; selecting it brings its beams
+Hovering over a block or a tile names it; selecting it brings its beams
 forward while the rest steps back; the same happens from the **Show in scene**
 button of a table row, which also turns the wall to face it. A drag turns and tilts
 the wall; the buttons under it turn it by a step or reset the view. The canvas is
@@ -152,8 +152,8 @@ announced as an application (a scene), so a screen reader passes its keys on; wi
 it focused, Left and Right turn, plus and minus move closer and away, Home resets,
 Escape clears the selection. The home view of both views is fitted to the stage: the
 nearest distance at which the outer corners of the tiles and the roofs of the inner
-ring stay inside the view, measured again when the stage changes shape. The ground is the brand charcoal in both themes, the
-same dark surface as the rail; the colours on it are the dark-theme status values of
+ring stay inside the view, measured again when the stage changes shape. The ground is the brand charcoal in both
+themes; the colours on it are the dark-theme status values of
 `revrook.css`, which reach 4.5 to 1 on it.
 
 ## How it is built, and what it does without
@@ -197,10 +197,10 @@ same dark surface as the rail; the colours on it are the dark-theme status value
 
 The scene has been checked in a headless browser with a software renderer
 (SwiftShader) on the Development site, and in headless Chrome on a desktop GPU for
-the pictures of 2026-11-12; no WebGPU, phone or touch screen has been measured. The 51 controls and up to 13 sources of a client are a
+the pictures of 2026-11-12; no WebGPU, phone or touch screen has been measured. The 51 controls and up to 12 sources of a client are a
 small scene. The companies ring merges its links per status, so a portfolio of
 hundreds of clients adds vertices, not draw calls; it was checked with four clients,
-where a frame took about 2 ms of script, in the Claude desktop browser on Windows
+where a frame took about 2 ms of script, in a desktop browser on Windows
 with the page measured as a background page (no frame timing from a visible GPU
 compositor). The page keeps its own script (`evidence-explorer.js`) while the
 client street of Home and the domain keep share `scenes.js`; they share the office models

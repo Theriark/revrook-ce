@@ -1,4 +1,4 @@
-# Security review (phase 11)
+# Security review
 
 The checklist of the plan, run by the maintainers on revrook CE as it stands after
 phase 10: authentication, CSRF, uploads, formula injection, XSS, secrets,
@@ -38,7 +38,7 @@ others get 429 with `Retry-After: 5` and nothing is checked or written. Recorded
 Low: a signed cookie cannot be revoked before it expires (no session table; HttpOnly,
 12 hours); an attacker who knows the administrator name can lock that account for five
 minutes at a time (the cost of the lockout); an account name can be told from the
-lockout (N2, the installation holds a few accounts that the MSP made itself).
+lockout (N2, the installation holds one administrator account, made on its first run).
 
 **Test:** `tests/test_security_review.py::test_every_api_route_refuses_a_token_that_is_not_valid`
 (every API route is read from the application and called with a wrong token),
@@ -251,8 +251,8 @@ request through a real uvicorn socket.
 
 ## Accepted exceptions
 
-- **N2, P11-4, P11-5.** revrook CE has one organisation and a few accounts that the MSP
-  made itself; the names are not secret, the cookie lasts 12 hours and is HttpOnly, and
+- **N2, P11-4, P11-5.** revrook CE has one organisation and one administrator account,
+  made on its first run; the names are not secret, the cookie lasts 12 hours and is HttpOnly, and
   a lockout that can be repeated is the price of a lockout that cannot be skipped. A
   server-side session table and a lockout per address belong with the roles and single
   sign-on of the later edition.
@@ -271,7 +271,7 @@ request through a real uvicorn socket.
   plugin and the class of an error it raises and drops the error itself from the
   chain, but an `ExtensionError` that a plugin raises on its own is the plugin's text
   and is shown. Install only plugins you trust.
-- **P11-14, P11-15.** Noted by the code review of phase 11 part 1. The export is
+- **P11-14, P11-15.** Noted by the code review of the security checklist. The export is
   work that needs a sign-in, on an installation with a handful of users; its size is
   capped at 256 MiB of CSV text, which bounds both the disk the file can use
   until the garbage collector closes it and the time a write can block the loop. A

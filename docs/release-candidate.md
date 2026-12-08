@@ -1,15 +1,13 @@
 # Release candidate
 
-> **2026-11-27: the first release, 27.0.0.** The repository has three workflows: `CI`,
+> **2026-12-07: the first release, 27.0.0.** The repository has three workflows: `CI`,
 > `Promote - Stage` and `Release` ([ci-cd.md](ci-cd.md)). `Promote - Stage` tags each
 > candidate `v27.0.0-rc.N`; once the release is approved, `Release` releases the candidate Stage runs as
 > `v27.0.0`, without rebuilding it. The updates below are the history of the earlier
 > candidates and name the workflows of their time.
 
-Where revrook CE stands against the last phase of the plan, and what the release
-workflows do. Read on 2026-10-19 against the `development` branch after phase 11 part 1
-(commit `05874a7`). This page records findings only: nothing was dispatched, tagged or
-released, and writing it authorises none of that.
+What the release workflows do and how the first release was accepted. The updates
+below are dated history: each records what was read on its day.
 
 ## Update of 2026-10-28 (application build `2e6b540e`, documented and captured from `ab870e4d`)
 
@@ -118,7 +116,7 @@ from this page. The findings below stand; what changed since the first reading:
 - There is no Production deployment for the Community Edition: the release is the
   stable tag, the image tag and the GitHub Release.
 
-## The acceptance checks of phase 11
+## Acceptance checks of the first release
 
 | # | Check of the plan | State | Where to see it |
 | --- | --- | --- | --- |
@@ -128,10 +126,10 @@ from this page. The findings below stand; what changed since the first reading:
 | 4 | The same image digest is deployed to Development and promoted to Stage in a dry run | Done: since 2026-11-11 every candidate is promoted by `Promote - Stage`, which deploys the digest Development runs to Stage without a rebuild | [ci-cd.md](ci-cd.md) |
 | 5 | The README states that scores are uncalibrated, that mappings are unverified unless marked and that nothing is a certification | Done; `tests/test_docs.py` fails if a statement is removed | [README](../README.md) |
 
-The plan also asks for an upgrade test from the previous tag. No released tag exists
-(the release candidate tags are not releases), so
-`tests/test_upgrade.py` upgrades a database from each earlier schema revision instead
-([upgrade.md](upgrade.md)); the test from a previous tag can be added once 27.0.0 is tagged.
+The plan also asks for an upgrade test from the previous tag. 27.0.0 is the first
+release, so there is no earlier release to upgrade from: `tests/test_upgrade.py`
+upgrades a database from each earlier schema revision instead
+([upgrade.md](upgrade.md)), and a test from `v27.0.0` starts with the next release.
 
 ## Mapping verification
 
@@ -143,10 +141,10 @@ identifiers that the control file maps, transcribed from the catalog at the reco
 commit, and its fidelity to the catalog is not re-checked here. CIS, ISO/IEC 27001,
 Cyber Essentials and NIS2 have no pinned source and need a person to read the
 publisher's page ([mapping-verification.md](mapping-verification.md)). The plan says the
-maintainers mark the rows they confirmed. This phase built the command and the register and
-marked no row, because a row is marked by someone who has read the source against the
-control. Whether a first release waits for some verified rows is a decision for the
-maintainers, and `verify-mappings --strict` is the gate if they want one.
+maintainers mark the rows they confirmed. The command and the register exist and no row
+is marked, because a row is marked by someone who has read the source against the
+control. 27.0.0 is released with every row unverified; `verify-mappings --strict` is
+the gate for a later release that wants verified rows.
 
 ## Release workflows
 
@@ -158,10 +156,11 @@ the GHCR tag, the annotated stable tag and the GitHub Release; it moves no branc
 Because it does not rebuild, the version is set in the source before the final
 candidate.
 
-## Before a first release
+## How the first release was made
 
 1. The documentation, the tutorials and every picture were inspected against the running
-   application on Development, and Stage was prepared and tested (2026-11-27).
+   application on Development, and Stage was prepared and tested (last checked
+   2026-12-07).
 2. The version is `27.0.0` in `pyproject.toml` and `app/__init__.py`, and the
    Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`.
 3. `Promote - Stage` promotes the candidate and the human QA on Stage follows.

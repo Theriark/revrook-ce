@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-revrook-ce is pre-release and has no supported versions yet.
+27.0.0 is the first release. Security fixes are made for the newest release: keep your installation on it ([docs/upgrade.md](docs/upgrade.md)).
 
 ## Reporting a vulnerability
 

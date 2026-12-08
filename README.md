@@ -94,7 +94,7 @@ card and table row takes the whole width
 | [docs/upgrade.md](docs/upgrade.md) | Moving to a newer version, and going back |
 | [docs/operations.md](docs/operations.md) | Worker, reminders, retention, limits, metrics, backup and restore |
 | [docs/security.md](docs/security.md) | Sign-in and security design |
-| [docs/security-review.md](docs/security-review.md) | The security checklist of phase 11 and its findings |
+| [docs/security-review.md](docs/security-review.md) | The security checklist and its findings |
 | [docs/controls.md](docs/controls.md) | The control library and the check engine |
 | [docs/scoring.md](docs/scoring.md) | The scoring decisions and the sensitivity result |
 | [docs/scoring-engine.md](docs/scoring-engine.md) | The scoring engine and snapshots |
@@ -118,7 +118,7 @@ Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Known limits
 
-The release keeps these limits in the open ([docs/release-notes.md](docs/release-notes.md)): the 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier; there is no importer for the controls PC-END-03 and PC-END-05, which stay Not checked; and branch protection on the repository has not been set.
+The release keeps these limits in the open ([docs/release-notes.md](docs/release-notes.md)): the 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier; seven controls (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03, PC-END-05 and PC-GOV-06) read fields no Community Edition importer provides and are Not checked unless a person records manual evidence; the Community Edition has one administrator account and no command to add an account or reset a lost password; the web interface cannot list or revoke an API token; and branch protection on the repository has not been set.
 
 ## Contributing and security
 
