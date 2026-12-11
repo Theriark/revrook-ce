@@ -1,11 +1,12 @@
-"""Carry-overs from the review of the control library.
+"""Control rule follow-ups.
 
-* N-1: PC-ACC-01 counts a member whose `mfa_registered` or `mfa_capable` is False
+* PC-ACC-01 counts a member whose `mfa_registered` or `mfa_capable` is False
   as a certain failure, even when the other flag is blank.
-* N-2: the PC-BCK-01 vector that asserts a job of a non-server is not counted is
+* the PC-BCK-01 vector that asserts a job of a non-server is not counted is
   named for what it asserts.
 
-N-5 (the wall-clock assertion of tests/test_phase5_fixes.py) is relaxed in that file.
+The wall-clock assertion of tests/test_control_library_followup.py is relaxed
+in that file.
 Not fixed here, recorded: the reason of a not-applicable decision (`NaReview`) is not
 escaped; the reports escape every text they print.
 """

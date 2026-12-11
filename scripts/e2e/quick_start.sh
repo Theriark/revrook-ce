@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Quick start end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_11.sh
+# tests/e2e/run.sh). Run with: bash scripts/e2e/quick_start.sh
 #
 # Runs the quick start of docs/quick-start.md with synthetic files only, and times it:
 #   - scripts/demo.sh makes a demo client and uploads the six example files, and

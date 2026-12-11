@@ -29,6 +29,7 @@ from decimal import Decimal, InvalidOperation
 from charset_normalizer import from_bytes
 
 from app.importers.base import FactValue, ImportRejectedError, ParsedFact
+from app.limits import file_too_large
 
 DEFAULT_MAX_ROWS = 200_000
 MAX_JSON_BYTES = 20 * 1024 * 1024
@@ -255,9 +256,7 @@ def looks_like_json(text: str) -> bool:
 
 def check_json_size(data: bytes) -> None:
     if len(data) > MAX_JSON_BYTES:
-        raise ImportRejectedError(
-            f"The JSON file is larger than {MAX_JSON_BYTES // 1_048_576} MB."
-        )
+        raise ImportRejectedError(file_too_large(MAX_JSON_BYTES))
 
 
 def check_json_shape(root: object, max_rows: int) -> None:

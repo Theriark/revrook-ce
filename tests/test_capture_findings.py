@@ -28,7 +28,7 @@ from tools.score_inputs import AS_OF
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "app/ui/templates"
 CSS = (STATIC_DIR / "css/revamp.css").read_text(encoding="utf-8")
-SECTION = "Findings of the documentation captures of d0a2e9fe"
+SECTION = "The folded rail, the control drawer and table cells"
 PAGE = """{% extends "base.html" %}{% block content %}
 {% include "_client_nav.html" %}{% endblock %}"""
 FOLDED_RAIL = "(min-width: 1273px)"

@@ -32,7 +32,7 @@ MAIN_LINKS = [
     ("/settings", "Settings"),
     ("/system", "System"),
 ]
-SECTION = "Findings of the deployed check of 0b6372b1"
+SECTION = "The main navigation below 1024px"
 
 
 class Element:

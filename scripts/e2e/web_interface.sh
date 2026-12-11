@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Web interface end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_09.sh
+# tests/e2e/run.sh). Run with: bash scripts/e2e/web_interface.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only, the whole
 # flow of one client from signing in to an exported report:

@@ -1,6 +1,6 @@
-"""Reports end-to-end check, run inside the image of the stack by phase_08.sh.
+"""Reports end-to-end check, run inside the image of the stack by reports.sh.
 
-    docker exec -i <web container> python - < scripts/e2e/phase_08_check.py
+    docker exec -i <web container> python - < scripts/e2e/reports_check.py
 
 Builds a synthetic snapshot from the control library that ships in the image (nothing
 is read from the database and nothing leaves the machine), then proves in the image:

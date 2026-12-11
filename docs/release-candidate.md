@@ -120,7 +120,7 @@ from this page. The findings below stand; what changed since the first reading:
 
 | # | Check | State | Where to see it |
 | --- | --- | --- | --- |
-| 1 | A new user follows the quick start and exports a demo quarterly review in under ten minutes | Run by the compose smoke test on every change, which fails at ten minutes; the log of the run prints the seconds | [quick-start.md](quick-start.md), `scripts/e2e/phase_11.sh` |
+| 1 | A new user follows the quick start and exports a demo quarterly review in under ten minutes | Run by the compose smoke test on every change, which fails at ten minutes; the log of the run prints the seconds | [quick-start.md](quick-start.md), `scripts/e2e/quick_start.sh` |
 | 2 | No open high or medium security finding | The findings table of the review lists every finding; every finding of Medium severity is fixed and the accepted ones are Low or Info | [security-review.md](security-review.md) |
 | 3 | The extension API is documented and frozen | Documented as version 1, with contract tests for every extension point | [extension-api.md](extension-api.md), `tests/test_extension_api.py` |
 | 4 | The same image digest is deployed to Development and promoted to Stage in a dry run | Done: since 2026-11-11 every candidate is promoted by `Promote - Stage`, which deploys the digest Development runs to Stage without a rebuild | [ci-cd.md](ci-cd.md) |

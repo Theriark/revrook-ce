@@ -1,4 +1,4 @@
-"""Runtime settings, read once from the environment (decision D3)."""
+"""Runtime settings, read once from the environment."""
 
 import base64
 import binascii

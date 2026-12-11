@@ -7,8 +7,10 @@ words) and is left out of every count.
 
 The rule that matters: a control is Protected only when its status is pass, its
 evidence has a date that is not after the pack date, and the evidence is not out of
-date. Anything that cannot show that is Not checked. A status can therefore never be
-a claim without dated evidence.
+date. A control without dated evidence, or whose evidence is older than its maximum
+age (expired), is Not checked whatever its result; with current dated evidence a
+fail is Not protected and a partial Needs attention. A status can therefore never be
+a claim without dated, current evidence.
 """
 
 from dataclasses import dataclass
@@ -60,11 +62,13 @@ def label_for(item: ControlInput, scored: ControlScore, as_of: datetime) -> Stat
         return NOT_APPLICABLE
     if item.status == "unknown" or not has_dated_evidence(item, as_of):
         return NOT_CHECKED
-    if scored.stale and scored.freshness == 0:
-        # Older than twice the maximum age: the evidence no longer counts at all.
+    if scored.stale:
+        # Older than the maximum age: the pages say the evidence expired, so the
+        # control is Not checked whatever its result was (the score still counts a
+        # pass for less until twice the maximum age; only the label is one).
         return NOT_CHECKED
     if item.status == "fail":
         return NOT_PROTECTED
-    if item.status == "partial" or scored.stale:
+    if item.status == "partial":
         return NEEDS_ATTENTION
     return PROTECTED

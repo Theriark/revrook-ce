@@ -41,7 +41,7 @@ two facts below on the table. The page **Preview and export** offers
 | Render time | Under one second for the golden review (16 sheets) on a developer machine | the same run; not measured in the container |
 | Tagged PDF | Yes: a structure tree and `MarkInfo` | `tests/test_report_pdf.py` |
 | A script in the file | Does not run | the same test: a planted script would leave one sheet |
-| Inside the container (read-only root, `/tmp` as tmpfs, uid 10001) | A report prints | the compose smoke test, `scripts/e2e/phase_00.sh`; on the Development site the two reports of a seeded client came down as PDFs of 14 and 15 A4 sheets, set in the typeface of the report |
+| Inside the container (read-only root, `/tmp` as tmpfs, uid 10001) | A report prints | the compose smoke test, `scripts/e2e/base.sh`; on the Development site the two reports of a seeded client came down as PDFs of 14 and 15 A4 sheets, set in the typeface of the report |
 | Image size increase | **785 MB on disk** (335 MB to 1.12 GB) and **223 MB to download** (78.6 MB to 301.7 MB), in one layer that every later version shares, so a host pays it once. The browser is 230 MB, its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser with its GPU off never uses, are 196 MB. This is over the 250 MB the PDF design allowed and over the 250 to 300 MB the decision was taken with; the maintainers were told the same day | the image of `fd6e0f9` on the Development site (`docker image ls`, `dpkg-query` inside it) and its manifest in the registry, 2026-11-14 |
 | Peak memory of a print | **Not measured** | |
 
@@ -80,9 +80,9 @@ answer it.
 
 The measurement needs Docker, so it runs where Docker exists. It is **opt-in**: it
 builds a throwaway image and installs unpinned packages, which takes minutes, so it does
-not run on every pull request. `scripts/e2e/phase_08.sh` calls
+not run on every pull request. `scripts/e2e/reports.sh` calls
 `scripts/pdf-spike/measure.sh` only when the variable `RUN_PDF_SPIKE=1` is set, for
-example `RUN_PDF_SPIKE=1 bash scripts/e2e/phase_08.sh` on a machine with the compose
+example `RUN_PDF_SPIKE=1 bash scripts/e2e/reports.sh` on a machine with the compose
 stack running. No workflow file runs it.
 
 1. The script pulls `python:3.12-slim` and records its size (`docker image inspect`).

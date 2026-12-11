@@ -916,8 +916,8 @@ a[role="button"] {
 }
 
 /* Pico gives a submit button the width of its form (button[type="submit"]
-   { width: 100% }, specificity 0,1,1, above the :is() rule above): on
-   Development the Search button spanned the toolbar beside a 54px search box
+   { width: 100% }, specificity 0,1,1, above the :is() rule above): the
+   Search button spanned the toolbar beside a 54px search box
    and "Add client" spanned its card. A button is as wide as its words; only
    .rv-button-block and the sign-out button of the rail take the whole line */
 button[type="submit"],
@@ -2086,7 +2086,7 @@ main .rv-rook-link:hover {
 }
 
 /* The name of a control is text, not a wall of links: it takes the link colour
-   when pointed at (2026-11-13), and the status chip beside it carries the colour */
+   when pointed at, and the status chip beside it carries the colour */
 main .rv-attention-what a {
   font-weight: 600;
   text-decoration: none;
@@ -2521,7 +2521,7 @@ main .rv-attention-what a:hover {
 
 /* Chips: the filters of a list with their counts, and the pages. An item is
    not a list item to the eye: Pico marks every one with a square (ul li
-   { list-style: square }), which showed beside each chip on Development */
+   { list-style: square }), which showed beside each chip */
 .rv-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2659,7 +2659,7 @@ main .rv-clients a.rv-client-name:hover {
 }
 
 /* With room (from 1440px) a heading and the age of the newest evidence keep to
-   one line and the name has room: with the wider letters of Inter (2026-11-13) the
+   one line and the name has room: with the wider letters of Inter the
    age broke in two under its date and a row grew a line taller */
 @media (min-width: 1440px) {
   .rv-clients thead th,
@@ -3036,8 +3036,8 @@ main .rv-table-compact td {
 /* The checklist: the control is the row heading with its id under it, the
    status a pill, the flags a short dotted list. There is no scroll box, so the
    head stays sticky while the page scrolls; below 768px every row is a card */
-/* The name of a control is text that takes the link colour when pointed at
-   (2026-11-13), as in a needs-attention list: fifty bold links read as a wall */
+/* The name of a control is text that takes the link colour when pointed at,
+   as in a needs-attention list: fifty bold links read as a wall */
 main .rv-checklist a.rv-control-link {
   font-weight: 600;
   text-decoration: none;

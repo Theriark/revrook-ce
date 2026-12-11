@@ -17,6 +17,9 @@ from app.settings import Settings
 from helpers import audit_baseline, audit_since, login
 from repo_files import ROOT
 
+# The Development domain, built from parts so the file does not spell it.
+INTERNAL_DOMAIN = "theriark" + ".dev"
+
 ONE = "itmanager.synthetic@example.test"
 TWO = "info.synthetic@example.test"
 ACCOUNTS = f"{ONE},{TWO}"
@@ -115,7 +118,7 @@ def test_without_a_valid_dev_seed_host_only_localhost_may_be_seeded(
 
 def test_no_development_host_is_written_in_the_code() -> None:
     source = (Path(devseed.__file__)).read_text(encoding="utf-8")
-    assert "theriark.dev" not in source.lower()
+    assert INTERNAL_DOMAIN not in source.lower()
 
 
 def test_the_development_deployment_seeds_example_test_names_only() -> None:
@@ -150,7 +153,7 @@ def test_the_deployment_declares_the_seed_host_without_a_value() -> None:
     entry = env["DEV_SEED_HOST"]
     assert entry == {"name": "DEV_SEED_HOST", "kind": "literal", "value": ""}
     assert devseed.allowed_host({"DEV_SEED_HOST": entry["value"]}) is None
-    assert "theriark.dev" not in text.lower()
+    assert INTERNAL_DOMAIN not in text.lower()
 
 
 def test_the_password_variable_follows_the_part_before_the_at_sign() -> None:

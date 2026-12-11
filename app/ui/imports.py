@@ -36,6 +36,7 @@ from app.importers.base import FactValue, ImportRejectedError
 from app.importers.detect import Candidate, detect
 from app.importers.generic import CsvAdapter
 from app.importers.microsoft import MicrosoftAdapter
+from app.limits import file_too_large
 from app.models import AppUser, Client, Fact, ImportProfile, Schedule
 from app.sources import DNS_SOURCE, is_shown, source_name
 from app.ui.auth import redirect
@@ -250,9 +251,7 @@ async def _import_one(
     if not data:
         return FileResult(name, False, None, "The file is empty.")
     if len(data) > limit:
-        return FileResult(
-            name, False, None, f"The file is larger than {limit / 1_048_576:g} MB."
-        )
+        return FileResult(name, False, None, file_too_large(limit))
     # Decoding and reading the header of up to 20 MB must not stall the event loop.
     found = await asyncio.to_thread(detect, data, candidates)
     if found.candidate is None:
@@ -383,36 +382,59 @@ async def _keep_weekly(
         )
 
 
+def _typed(form: FormData, name: str) -> str:
+    """What was typed in a field, to show it again; empty when it is not text."""
+    value = form.get(name)
+    return value[:MAX_DNS_FIELD] if isinstance(value, str) else ""
+
+
 @router.post("/clients/{client_id}/dns-check")
 async def dns_check_post(request: Request, client_id: RowId) -> Response:
     async def handle(user: AppUser) -> Response:
+        # The evidence page imports this module, so its page is imported here.
+        from app.ui.clients import evidence_response
+
         form = await request.form(max_files=0, max_fields=MAX_FORM_FIELDS)
+        typed = {
+            "domains": _typed(form, "domains"),
+            "selectors": _typed(form, "selectors"),
+            "weekly": _typed(form, "weekly") == "on",
+        }
+        now = clock_of(request)()
         try:
-            domains = _names(form, "domains", MAX_DOMAINS, "mail domains")
-            selectors = _names(form, "selectors", MAX_SELECTORS, "DKIM selectors")
-            weekly = _text(form, "weekly") == "on"
-        finally:
-            await form.close()
-        if not domains:
-            raise FormError("Enter at least one mail domain, such as example.com.")
-        try:
+            try:
+                domains = _names(form, "domains", MAX_DOMAINS, "mail domains")
+                selectors = _names(form, "selectors", MAX_SELECTORS, "DKIM selectors")
+                weekly = _text(form, "weekly") == "on"
+            finally:
+                await form.close()
+            if not domains:
+                raise FormError("Enter at least one mail domain, such as example.com.")
             config = {
                 "domains": list(clean_domains(domains)),
                 "selectors": list(extra_selectors(selectors)),
                 "providers": [],
             }
-        except ValueError as error:
-            raise FormError(str(error)) from None
-        now = clock_of(request)()
-        async with session_factory(request)() as db:
-            await require_client(db, client_id)
-        # No database connection is held while the DNS answers (as in the API).
-        check = await look_up_dns(
-            request.app.state.dns_resolver,
-            config["domains"],
-            config["selectors"],
-            now=now,
-        )
+            async with session_factory(request)() as db:
+                await require_client(db, client_id)
+            # No database connection is held while the DNS answers (as in the API).
+            # A name that is not valid is refused before any lookup.
+            check = await look_up_dns(
+                request.app.state.dns_resolver,
+                config["domains"],
+                config["selectors"],
+                now=now,
+            )
+        except (FormError, ValueError) as error:
+            # The error is shown on the card of the check, with what was typed.
+            return await evidence_response(
+                request,
+                user,
+                client_id,
+                dns_form=typed,
+                errors=[str(error)],
+                status_code=422,
+            )
         async with session_factory(request)() as db, db.begin():
             await store_dns_check(
                 db,

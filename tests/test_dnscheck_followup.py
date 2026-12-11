@@ -1,16 +1,16 @@
-"""Fixes from the independent checks of the public DNS check.
+"""Public DNS check follow-ups: oversized answers and records.
 
-* F1 / NB-1: an apex with more than 50 TXT answers cannot be read in full, so the
+* an apex with more than 50 TXT answers cannot be read in full, so the
   domain is a failed lookup (unknown), not a domain without SPF (a false fail).
-* F2: an SPF (or DMARC, or DKIM) record longer than 8192 characters is a failed
+* an SPF (or DMARC, or DKIM) record longer than 8192 characters is a failed
   lookup, not a record that reads as neutral. A long text that nothing reads is cut.
-* F3: docs/dns-check.md says which neutral result is a domain state and which is the
+* docs/dns-check.md says which neutral result is a domain state and which is the
   control result.
-* F5 / NB-2: an include that appears twice counts twice, as a receiver counts it.
-* F7 / NB-3: the lookups run before a database transaction opens, and a run has a
+* an include that appears twice counts twice, as a receiver counts it.
+* the lookups run before a database transaction opens, and a run has a
   deadline.
-* NB-4: a DMARC record the check cannot read is unresolved, not a failed lookup.
-* NB-6: the network guard also stops a UDP packet and records what it stopped.
+* a DMARC record the check cannot read is unresolved, not a failed lookup.
+* the network guard also stops a UDP packet and records what it stopped.
 """
 
 import socket

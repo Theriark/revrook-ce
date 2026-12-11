@@ -128,7 +128,14 @@ async def export_report(
         actor_user_id=user_id,
         target_type="report_export",
         target_id=row.id,
-        detail={"kind": kind, "sha256": digest, "size_bytes": len(data)},
+        # The client is named the way the other client events name it, so Home
+        # names it and the client's overview lists the export.
+        detail={
+            "client_id": client_id,
+            "kind": kind,
+            "sha256": digest,
+            "size_bytes": len(data),
+        },
     )
     return _record(row), data
 

@@ -228,7 +228,8 @@ def test_a_control_names_its_sources_and_folds_the_library_rule() -> None:
     folded = checked.split('<details class="rv-rule-more">', 1)[1]
     assert '<p class="rv-rule">{{ control.rule.text }}</p>' in folded
     page = (ROOT / "app/ui/clients.py").read_text(encoding="utf-8")
-    assert "library.source_codes.get(code, code) for code in control.sources" in page
+    # The names of the evidence page, as the report rows carry them.
+    assert "read_from=list(row.sources)," in page
 
 
 def test_long_lists_show_twelve_rows_on_a_phone_and_every_row_on_demand() -> None:

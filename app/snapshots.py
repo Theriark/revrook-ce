@@ -136,7 +136,7 @@ async def load_snapshot(
     """A snapshot of this client and its bytes; SnapshotNotFoundError otherwise."""
     row = await session.get(Snapshot, snapshot_id)
     if row is None or row.client_id != client_id:
-        raise SnapshotNotFoundError("There is no such snapshot for this client.")
+        raise SnapshotNotFoundError("There is no such report for this client.")
     return row, document_bytes(row.inputs)
 
 

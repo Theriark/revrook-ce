@@ -19,7 +19,7 @@ dynamic = ["dependencies"]
 revrook = "app.cli:main"
 
 [project.entry-points."revrook.plugins"]
-# Plugin entry-point group (decision D1). Empty in the Community Edition.
+# Plugin entry-point group. Empty in the Community Edition.
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.in"] }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Public DNS check end-to-end check against a running compose stack. Run with:
-#   bash scripts/e2e/phase_07.sh
+#   bash scripts/e2e/dns_check.sh
 #
 # Proves, in the image that the stack runs, with the resolver stubbed (no DNS question
 # leaves the machine):

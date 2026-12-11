@@ -61,7 +61,9 @@ async def test_a_post_without_a_csrf_token_returns_403(
     async with make_client(offline_app(settings)) as client:
         response = await client.post(path, data={"username": "a", "password": "b"})
     assert response.status_code == 403
-    assert "CSRF" in response.json()["detail"]
+    # A page gets the problem page with a plain sentence, not JSON.
+    assert response.headers["content-type"].startswith("text/html")
+    assert "This page was out of date." in response.text
 
 
 async def test_a_post_with_a_session_but_no_token_returns_403(

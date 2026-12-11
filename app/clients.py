@@ -1,4 +1,4 @@
-"""Clients and their per-client pseudonym key (decision I6)."""
+"""Clients and their per-client pseudonym key."""
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

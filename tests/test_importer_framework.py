@@ -217,7 +217,7 @@ def test_a_json_file_over_the_size_limit_is_rejected(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(framework, "MAX_JSON_BYTES", 10)
-    with pytest.raises(ImportRejectedError, match="JSON file is larger than"):
+    with pytest.raises(ImportRejectedError, match="file is larger than the limit of"):
         load_json(b'{"value": [1, 2, 3]}', MAX_ROWS)
 
 

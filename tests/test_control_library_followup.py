@@ -1,8 +1,8 @@
-"""Fixes after the review of the control library (blockers B-1 and D-3).
+"""Control library follow-ups: firewall sources in linear time, verify-controls.
 
-* B-1: a firewall rule source is read in linear time. A CSV cell is only bounded by
+* a firewall rule source is read in linear time. A CSV cell is only bounded by
   the csv field limit, so a long run of spaces must not cost a quadratic scan.
-* D-3: `revrook verify-controls` exits 1 for a library that lacks a control.
+* `revrook verify-controls` exits 1 for a library that lacks a control.
 """
 
 import dataclasses

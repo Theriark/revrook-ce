@@ -1,14 +1,14 @@
-"""Carry-overs from the independent checks of the scoring engine.
+"""Scoring engine follow-ups: range checks before arithmetic.
 
-* D1: the scoring engine range-checks a maximum age before it does any date
+* the scoring engine range-checks a maximum age before it does any date
   arithmetic: a negative one and one beyond 36,500 days are a ValueError, and a
   value that would overflow a timedelta never gets that far.
-* D2: the snapshot reader matches a fraction against ^-?[0-9]+/[0-9]+$ before it
+* the snapshot reader matches a fraction against ^-?[0-9]+/[0-9]+$ before it
   builds a Fraction, so exponent text such as 1e999999999 is refused at once, and
   every threshold, status and whole number it reads is range-checked. Whatever goes
   wrong inside is a SnapshotError, never a KeyError, OverflowError or
   RecursionError, and never a long wait.
-* D3: a coverage just below the 0.60 minimum is Insufficient evidence.
+* a coverage just below the 0.60 minimum is Insufficient evidence.
 
 The independent recomputation of clients A, B and C is tests/independent/.
 """

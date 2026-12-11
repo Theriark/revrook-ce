@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Evidence store end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_02.sh
+# tests/e2e/run.sh). Run with: bash scripts/e2e/evidence_store.sh
 #
 # Proves, with a synthetic file only:
 #   - an upload through the API is stored and the client's hash chain verifies;

@@ -1,4 +1,4 @@
-"""Carry-overs of the importers, fixed before any control relies on them.
+"""Importer follow-ups, fixed before any control relies on them.
 
 * The directory roles counts treat two spellings of one user as one user (NFKC,
   like every other distinct count), not just two cases of the same letters.

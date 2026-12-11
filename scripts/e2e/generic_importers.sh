@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generic importers end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_04.sh
+# tests/e2e/run.sh). Run with: bash scripts/e2e/generic_importers.sh
 #
 # Proves, with synthetic files only (tools/make_generic_fixtures.py, seeded):
 #   - the six generic fixtures import through the API and every summary fact (counts

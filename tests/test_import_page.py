@@ -344,3 +344,38 @@ async def test_a_bad_mail_domain_is_refused_before_any_lookup(
     )
     assert answer.status_code == 422
     assert resolver.queries == []
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"domains": "not", "selectors": "google", "weekly": "on"},
+        {"domains": "", "selectors": "k1"},
+        {"domains": DOMAIN, "selectors": "a/b"},
+    ],
+)
+async def test_a_refused_dns_check_stays_on_the_evidence_page_with_the_input(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+    fields: dict[str, str],
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    resolver = resolver_for(GOOD_DNS)
+    web.state.dns_resolver = resolver
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check", data={"csrf_token": csrf, **fields}
+    )
+    assert answer.status_code == 422
+    assert resolver.queries == []
+    # The evidence page with the card of the check, not the problem page.
+    assert f'action="/clients/{client_id}/dns-check"' in answer.text
+    assert 'class="rv-problem"' not in answer.text
+    # What was typed is kept in the form.
+    typed = fields["domains"]
+    assert f'required maxlength="4000" value="{typed}"' in answer.text
+    assert f'maxlength="4000" value="{fields["selectors"]}"' in answer.text
+    weekly = '<input type="checkbox" name="weekly" checked>'
+    assert (weekly in answer.text) == ("weekly" in fields)
+    assert await items_of(db_engine, client_id) == []

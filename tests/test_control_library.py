@@ -230,6 +230,22 @@ def test_no_text_of_a_licensed_framework_is_embedded(library: Library) -> None:
             assert not EXTERNAL_TEXT.search(text), (item.id, text)
 
 
+# Internal shorthand the app must not show under "The rule as the library writes
+# it": a source or population code used as a word, the edition name, or a note
+# meant for the authors.
+SHORTHAND = re.compile(
+    r"\b[RGXBNDTHMU] (?=[a-z_])|\b(?:over|to) [UA]\b|\bDV\b|\bOUR\b|\bCE\b|\(inferred"
+)
+
+
+def test_rule_texts_are_in_plain_words(library: Library) -> None:
+    for item in library.controls:
+        assert not SHORTHAND.search(item.rule.text), (item.id, item.rule.text)
+    assert "active devices (seen within 14 days)" in (
+        library.control("PC-DEV-02").rule.text
+    )
+
+
 def test_the_json_schema_is_itself_valid() -> None:
     schemacheck.check_schema(load_schema())
 

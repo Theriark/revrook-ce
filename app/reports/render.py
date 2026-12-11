@@ -225,6 +225,9 @@ def status_chart_of(view: ReportView) -> Markup:
     )
 
 
+NO_EXPORT = "No export of this edition"
+
+
 def _waiting(view: ReportView) -> list[Waiting]:
     """The kinds of evidence the controls that were not checked read, the one most
     controls wait for first. A control that reads two kinds is under both.
@@ -233,7 +236,9 @@ def _waiting(view: ReportView) -> list[Waiting]:
     for row in view.rows:
         if row.label != NOT_CHECKED:
             continue
-        for source in row.sources:
+        # A control that no export of this edition fills still waits, under its
+        # own line rather than under no kind at all.
+        for source in row.sources or (NO_EXPORT,):
             by_source.setdefault(source, []).append(row.control_id)
     ordered = sorted(by_source.items(), key=lambda item: (-len(item[1]), item[0]))
     return [Waiting(source, tuple(ids)) for source, ids in ordered]

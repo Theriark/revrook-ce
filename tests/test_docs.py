@@ -265,8 +265,8 @@ def test_the_code_does_not_claim_a_check_against_a_primary_source(name: str) -> 
 
 def test_the_compose_smoke_test_runs_the_quick_start() -> None:
     runner = read(ROOT / "tests" / "e2e" / "run.sh")
-    flow = read(ROOT / "scripts" / "e2e" / "phase_11.sh")
-    assert "scripts/e2e/phase_11.sh" in runner
+    flow = read(ROOT / "scripts" / "e2e" / "quick_start.sh")
+    assert "scripts/e2e/quick_start.sh" in runner
     assert "scripts/demo.sh" in flow
     assert "LIMIT_SECONDS=600" in flow
     assert "bash scripts/demo.sh" in read(DOCS / "quick-start.md")
@@ -275,7 +275,7 @@ def test_the_compose_smoke_test_runs_the_quick_start() -> None:
 @pytest.mark.parametrize("name", CHECKED)
 def test_no_page_tells_a_user_to_run_the_ci_flow(name: str) -> None:
     # The flow leaves an administrator with a password written in the repository.
-    assert "bash scripts/e2e/phase_11.sh" not in read(ROOT / name)
+    assert "bash scripts/e2e/quick_start.sh" not in read(ROOT / name)
 
 
 def test_the_quick_start_says_the_ci_flow_is_not_for_an_installation() -> None:

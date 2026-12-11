@@ -317,9 +317,9 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     )
     assert [line.words for line in lines] == [
         "Evidence imported",
-        "Report snapshot made",
+        "Report made",
         "Client added",
-        "Client deleted",
+        "Client deleted (client 8)",
         "Quarterly security review exported",
         "Exception closed",
         "Something new",
@@ -328,7 +328,7 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     assert lines[0].href == "/clients/7/evidence"
     assert lines[1].href == "/clients/7/reports"
     assert lines[2].href == "/clients/7"
-    assert lines[3].client_name == deleted_client_name(8) and lines[3].href == ""
+    assert lines[3].client_name == "" and lines[3].href == ""
     assert lines[3].actor == SYSTEM_ACTOR
     assert lines[4].client_name == "" and lines[4].actor == "A removed user"
     assert lines[5].client_name == deleted_client_name(8) and lines[5].href == ""
@@ -336,6 +336,45 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     assert lines[5].ago == "1 hour ago" and lines[6].ago == "2 days ago"
     assert lines[0].when_iso.endswith("+00:00")
     assert lines[0].when_text == "2026-10-17 11:55:00"
+
+
+def test_the_audit_words_are_the_words_of_the_screens() -> None:
+    lines = change_lines(
+        [
+            event("settings.msp_name"),
+            event("snapshot.created", detail={"client_id": 7}),
+            event("client.deleted", target_type="client", target_id="49"),
+        ],
+        {7: "Alder and Finch Ltd"},
+        {1: "admin"},
+        NOW,
+    )
+    assert [line.words for line in lines] == [
+        "Business name changed",
+        "Report made",
+        "Client deleted (client 49)",
+    ]
+    # Not "Client deleted for a deleted client (client 49)".
+    assert lines[2].client_name == ""
+
+
+def test_an_export_names_its_client_and_an_old_export_still_reads() -> None:
+    names = {7: "Alder and Finch Ltd"}
+    new, old = change_lines(
+        [
+            event("report.export", detail={"client_id": 7, "kind": "insurance"}),
+            event("report.export", detail={"kind": "qbr"}),
+        ],
+        names,
+        {1: "admin"},
+        NOW,
+    )
+    assert new.words == "Cyber insurance evidence pack exported"
+    assert new.client_name == "Alder and Finch Ltd"
+    assert new.href == "/clients/7/exports"
+    # An export recorded before the client was kept with it reads as before.
+    assert old.words == "Quarterly security review exported"
+    assert old.client_name == "" and old.href == ""
 
 
 # --- the template -------------------------------------------------------------------
@@ -443,7 +482,7 @@ async def test_the_dashboard_shows_every_part_for_a_client_with_evidence(
     assert structure_problems(html) == []
     assert 'id="trend-empty"' not in html
     assert "<circle" in html and "Show the numbers" in html
-    assert "Report snapshot made" in html
+    assert "Report made" in html
     assert "Unchanged since 2026-10-17" in html
     assert "since the last reports of 1 client" in html
     assert POLYLINE.search(html) is not None  # the sparklines of the stat cards

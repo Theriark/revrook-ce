@@ -1,10 +1,9 @@
-"""Carry-overs from the review of the profile editor.
+"""Profile editor follow-ups.
 
 The first editor tests are in test_profile_editor.py; this file adds the tests the
-code review and the test review listed as missing, and the three small fixes they
-asked for: the preview runs off the event loop and is
-not built for an import, a file in which no row can be read cannot be saved, and an
-htmx request that is refused shows a message.
+reviews listed as missing, and three small fixes: the preview runs off the event
+loop and is not built for an import, a file in which no row can be read cannot be
+saved, and an htmx request that is refused shows a message.
 """
 
 import re

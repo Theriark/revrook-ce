@@ -122,10 +122,10 @@ def test_the_pills_count_what_needs_a_look_worst_first() -> None:
     b = report_of("B")
     assert [pill.text for pill in b.pills] == [
         "11 not protected",
-        "11 need attention",
-        "12 not checked",
+        "8 need attention",
+        "15 not checked",
     ]
-    assert a.needs_work == 7 and b.needs_work == 22
+    assert a.needs_work == 7 and b.needs_work == 19
 
     def only(key: str, count: int) -> LastReport:
         counts = tuple(
@@ -405,7 +405,7 @@ async def test_the_overview_shows_the_posture_the_domains_and_the_changes(
     await make_report(ui_browser, csrf, client_id)
     after = await ui_browser.get(f"/clients/{client_id}")
     assert after.status_code == 200 and structure_problems(after.text) == []
-    assert "Report snapshot made" in after.text
+    assert "Report made" in after.text
     assert "Unchanged since 2026-10-17" in after.text
 
 

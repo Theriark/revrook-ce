@@ -154,7 +154,7 @@ class Client(Base):
     """An MSP client.
 
     pseudonym_key_encrypted is the Fernet-encrypted random 32-byte HMAC key of
-    this client (decision I6). Deleting the client deletes the key, which makes
+    this client. Deleting the client deletes the key, which makes
     its pseudonyms irreversible.
     """
 

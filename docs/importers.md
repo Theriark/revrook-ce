@@ -546,7 +546,7 @@ CSV, Intune JSON, an empty policy list, the administrator CSV) for the tests.
 `tools/make_generic_fixtures.py` does the same for the six generic sources:
 deterministic and seeded, synthetic only, with a manifest of the expected counts and
 of the values that must never be read (serial numbers, client names, vendor
-placeholders). `scripts/e2e/phase_04.sh`, called by `tests/e2e/run.sh`, imports
+placeholders). `scripts/e2e/generic_importers.sh`, called by `tests/e2e/run.sh`, imports
 them through the running stack and checks the counts, a saved mapping, a missing
 column, hostile files, that no unread value is in the database dump, and the delete
 of a client.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Operations end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_10.sh
+# tests/e2e/run.sh). Run with: bash scripts/e2e/operations.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only:
 #   - the worker of the stack reports a heartbeat (API and System page) and /metrics is

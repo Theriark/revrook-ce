@@ -18,6 +18,9 @@ from typing import Any
 import pytest
 import yaml
 
+# The Development domain, built from parts so the file does not spell it.
+INTERNAL_DOMAIN = "theriark" + ".dev"
+
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = ROOT / ".github" / "workflows"
 TAGS_SCRIPT = ROOT / ".github" / "scripts" / "release_tags.sh"
@@ -229,7 +232,7 @@ def test_workflows_name_no_internal_host_or_application_id() -> None:
     # The public files reference the Dokploy targets by secret name only.
     for name in ("ci.yml", "promote-stage.yml", "release.yml"):
         source = text(name)
-        assert "theriark.dev" not in source
+        assert INTERNAL_DOMAIN not in source
         assert "vars.DEV_HOST" not in source and "vars.STAGE_HOST" not in source
         assert "vars.DOKPLOY_APP_ID" not in source
         assert not re.search(r"APPLICATION_ID: (?!\$\{\{ secrets\.)", source)

@@ -456,7 +456,7 @@ jobs:
           [[ "${ready}" == "true" ]] || { echo "::error::/readyz did not answer 200 on port 8080"; exit 1; }
           # Base end-to-end script: /healthz, /readyz, uid 10001 and no
           # development package in the image. tests/e2e/run.sh is optional.
-          bash scripts/e2e/phase_00.sh
+          bash scripts/e2e/base.sh
           if [[ -f tests/e2e/run.sh ]]; then bash tests/e2e/run.sh; fi
       - if: failure()
         shell: bash

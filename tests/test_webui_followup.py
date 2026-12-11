@@ -516,8 +516,9 @@ def test_the_entries_of_a_deleted_client_are_told_apart_by_its_number() -> None:
     ]
     lines = change_lines(events, {3: "Still here Ltd"}, {1: "admin"}, NOW)
     assert lines[0].client_name == "a deleted client (client 7)"
-    assert lines[1].client_name == "a deleted client (client 9)"
-    assert lines[0].client_name != lines[1].client_name
+    assert lines[1].words == "Client deleted (client 9)"
+    assert lines[1].client_name == ""
+    assert lines[0].words != lines[1].words
     assert lines[0].href == "" and lines[1].href == ""
     assert deleted_client_name(7).startswith(DELETED_CLIENT)
     # The template writes "<words> for <client>", so the entry reads as a sentence.

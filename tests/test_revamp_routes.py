@@ -11,11 +11,15 @@ PostgreSQL (DATABASE_URL) and are skipped without it.
 
 import re
 from datetime import date, timedelta
+from typing import Any
 
 import httpx
+import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.evidence.service import EvidenceContext
+from app.reports.render import QBR, REPORT_NAMES
+from app.ui import reports as ui_reports
 from app.ui.brand import STATIC_DIR
 from app.ui.horizon import (
     HORIZON_AXIS,
@@ -302,6 +306,34 @@ async def test_the_builder_puts_the_kept_reports_beside_its_steps(
     assert digest is not None
     seal = f'<span class="rv-seal" aria-hidden="true">{digest.group(1)[:8]}</span>'
     assert seal in html
+
+
+async def test_the_sheet_of_the_report_page_carries_the_name_of_its_file(
+    ui_browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ui_ctx: EvidenceContext,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The sheet is the cover of the quarterly review: the page gives it the name
+    # that file prints on its cover, not a name of its own.
+    seen: dict[str, Any] = {}
+    real_page = ui_reports.page
+
+    def capture(
+        request: Any, template: str, user: Any, context: Any, *rest: Any
+    ) -> Any:
+        if template == "report.html":
+            seen.update(context)
+        return real_page(request, template, user, context, *rest)
+
+    monkeypatch.setattr(ui_reports, "page", capture)
+    csrf = await sign_in(ui_browser, db_engine)
+    client_id = await seed_client(db_engine, ui_ctx)
+    report = await make_report(ui_browser, csrf, client_id)
+    shown = await ui_browser.get(report)
+    assert shown.status_code == 200
+    assert seen["sheet_report_name"] == REPORT_NAMES[QBR]
+    assert seen["sheet_report_name"] == "Quarterly security review"
 
 
 async def test_the_overview_renders_under_the_band_and_its_tabs(

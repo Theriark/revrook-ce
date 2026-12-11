@@ -100,11 +100,11 @@ EVENT_WORDS = {
     "evidence.added": "Evidence imported",
     "evidence.revised": "Evidence revised",
     "import_profile.created": "Mapping profile saved",
-    "snapshot.created": "Report snapshot made",
+    "snapshot.created": "Report made",
     "report.export": "Report exported",
     "exception.added": "Exception added",
     "exception.closed": "Exception closed",
-    "settings.msp_name": "MSP name changed",
+    "settings.msp_name": "Business name changed",
     "settings.msp_logo": "Logo changed",
     "settings.reminder_recipient": "Reminder address changed",
 }
@@ -226,7 +226,11 @@ def posture_of(
         evidence=evidence,
         protected_before=protected_before,
         needs_work_before=needs_work_before,
-        drivers=drivers_of(result, {row.control_id: row.title for row in view.rows}),
+        drivers=drivers_of(
+            result,
+            {row.control_id: row.title for row in view.rows},
+            {row.control_id: row.label for row in view.rows},
+        ),
     )
 
 
@@ -1102,9 +1106,14 @@ def change_lines(
         client_id = _client_of(event)
         name = ""
         href = ""
-        if client_id is not None:
+        words = _words_of(event)
+        if event.action == "client.deleted" and client_id is not None:
+            # "Client deleted (client 49)": the entry is the client going, so it
+            # is not written "for a deleted client".
+            words = f"{words} (client {client_id})"
+        elif client_id is not None:
             name = client_names.get(client_id) or deleted_client_name(client_id)
-            if client_id in client_names and event.action != "client.deleted":
+            if client_id in client_names:
                 page = EVENT_PAGES.get(event.action)
                 href = f"/clients/{client_id}" + (f"/{page}" if page else "")
         if event.actor_user_id is None:
@@ -1116,7 +1125,7 @@ def change_lines(
                 when=event.occurred_at,
                 ago=ago(event.occurred_at, now),
                 actor=actor,
-                words=_words_of(event),
+                words=words,
                 client_name=name,
                 href=href,
             )

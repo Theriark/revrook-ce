@@ -1,9 +1,8 @@
 /*
- * revrook follow-up stylesheet (docs/design-system.md, The shell). Loaded after
+ * revrook corrections stylesheet (docs/design-system.md, The shell). Loaded after
  * revrook.css, so a rule here wins over a rule of the same specificity there. It
- * holds the corrections of the web interface retest follow-up and the control
- * drawer; fold them into revrook.css at its
- * next rewrite. The same tokens as revrook.css, no
+ * holds layout corrections of the web interface and the control drawer. The
+ * same tokens as revrook.css, no
  * colour literal, no image, nothing external.
  */
 
@@ -42,7 +41,7 @@
    revrook.css takes over). With seven columns in 704px the file name and the
    SHA-256 broke into columns of six letters. An export is one card a row, so a
    64-character digest keeps one line. Beside the sidebar the history fits as a
-   table (712px of page at 1024px, measured on Development) */
+   table (712px of page at 1024px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   main table.rv-exports,
   .rv-exports tbody,
@@ -119,8 +118,7 @@
 /* The schedules from 768px to 1099px: the same cards as the export history (at
    768px a cron expression took three lines), but the schedules, short values,
    stand two to a row. Seven columns need 768px, and beside the sidebar the page
-   gives 712px at 1024px (measured on Development after the live retest: the
-   table pushed the page sideways by 24px, and the page is 312px narrower than
+   gives 712px at 1024px (as a table it pushed the page sideways by 24px, and the page is 312px narrower than
    the window from 1024px), so the cards stay until the page is 20px wider than
    the table */
 @media (min-width: 768px) and (max-width: 1099px) {
@@ -238,15 +236,15 @@ details.rv-confirm[open] > summary:not([role]):not(:focus) {
   overflow-wrap: anywhere;
 }
 
-/* The checklist from 768px to 1079px: its six columns need 747px (measured on
-   Development: the status pill alone 181px), and the page gives 720px at 768px
+/* The checklist from 768px to 1079px: its six columns need 747px (the status
+   pill alone 181px), and the page gives 720px at 768px
    and 712px beside the sidebar at 1024px, so the page scrolled sideways by 11px
    at 768px and by 3px at 1024px. The cells lose 6px of padding each side (72px
    over six columns, the table 675px) until the page is wider than the table,
    and the coverage may wrap; the table keeps its sticky head, there is still no
    scroll box. Six and not four: with a classic 15px scrollbar the page beside
    the sidebar is 697px at 1024px, and the 699px of the 8px cells overflowed it
-   by 2px (the review of the live retest); 675px leaves 22px */
+   by 2px; 675px leaves 22px */
 @media (min-width: 768px) and (max-width: 1079px) {
   main .rv-checklist th,
   main .rv-checklist td {
@@ -259,10 +257,10 @@ details.rv-confirm[open] > summary:not([role]):not(:focus) {
   }
 }
 
-/* The exceptions register from 768px to 1279px (the live retest, F1): seven
+/* The exceptions register from 768px to 1279px: seven
    columns, two of them prose of at least 12rem, need 804px, and the page gives
-   704px at 768px and 712px beside the sidebar at 1024px (measured on
-   Development: the page scrolled sideways by 68px at 768px and 60px at 1024px,
+   704px at 768px and 712px beside the sidebar at 1024px (as a table the
+   page scrolled sideways by 68px at 768px and 60px at 1024px,
    and the State column was cut). Like the export history, each exception is one
    card a row until the page is wider than the table (968px from 1280px); below
    768px the cards of revrook.css take over. The table also sits in a scrolling
@@ -347,8 +345,8 @@ main .rv-exceptions-scroll td {
 /* From 1280px the register is a table that fits its page (804px in 968px), and
    the region stops clipping: a scroll box makes the sticky head of revrook.css
    (main table thead th) stick to the box and not to the page, so on a long
-   register scrolled at a desktop width the column names left the view (the
-   review of the live retest). Below 1280px the rows are cards and no
+   register scrolled at a desktop width the column names left the view.
+   Below 1280px the rows are cards and no
    head is shown, so the box there costs nothing and the page never widens */
 @media (min-width: 1280px) {
   .rv-exceptions-scroll {
@@ -356,7 +354,7 @@ main .rv-exceptions-scroll td {
   }
 }
 
-/* The border of a field (the live retest, F2): the gray of revrook.css is 2.9:1
+/* The border of a field: the gray of revrook.css is 2.9:1
    on the canvas a field sits on (3.2:1 on white), under the 3:1 of WCAG 1.4.11
    for the boundary of a control. The secondary text colour is 5.8:1 on the
    canvas and 6.5:1 on white; the active border (the accent) and the focus ring
@@ -365,15 +363,14 @@ main .rv-exceptions-scroll td {
   --pico-form-element-border-color: var(--rv-text-secondary);
 }
 
-/* The import area is the boundary of a file control too (the review of the live
-   retest): its dashed gray border was 2.9:1 on the canvas, so it takes
+/* The import area is the boundary of a file control too: its dashed gray border was 2.9:1 on the canvas, so it takes
    the same colour as the fields, 5.8:1 on the canvas; the 2px dashed line, the
    accent on hover, focus and drag-over (revrook.css) are unchanged */
 .rv-dropzone {
   border-color: var(--rv-text-secondary);
 }
 
-/* The message a swapped fragment brings (the live retest, F3): revrook.js moves
+/* The message a swapped fragment brings: revrook.js moves
    focus to it and scrolls it to the top of the view; the margin keeps the
    heading of its card in view above it */
 [data-announce] {
@@ -392,7 +389,7 @@ main .rv-exceptions-scroll td {
    split and the notes card does not stick, whatever the width.
    Pico styles every dialog as a centred flex box that is at least the whole
    window (min-width and min-height 100%), which is what made the sheet fill the
-   window on Development at 1440px: the sheet sets both minimums to 0 and is a
+   window at 1440px: the sheet sets both minimums to 0 and is a
    block while open. Only while open: Pico keeps a closed dialog display none,
    and a rule on the closed state would show it */
 dialog.rv-drawer {
@@ -539,8 +536,8 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
 
 /* The theme switch in the rail (_theme.html): from 1024px the rail is
    248px wide and the pill has 220px, and the three icons beside the three words
-   of revrook.css measured 253px, so "System" was cut (seen in the preview of the
-   dark theme on Development at 1440px). The rail shows the words alone, which
+   of revrook.css measured 253px, so "System" was cut (in the dark theme at
+   1440px). The rail shows the words alone, which
    are the clearer label at reading distance; the bar below 1024px and the
    signed-out header keep the icons alone, each named for assistive technology.
    Measured after the change: the pill 208px, three buttons of 66px */
@@ -562,7 +559,7 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
    default, on a system
    that prefers dark, Pico's light text, surfaces and fields showed on the dark
    roles: the names of the domain bars, the "Show the numbers" folds, the
-   recent changes and the score card were 1.3 to 1 on Development. This rule
+   recent changes and the score card were 1.3 to 1. This rule
    has the rank of Pico's and comes later, so the roles win whatever the theme
    (base.html always names one). The same values as revrook.css. */
 :root[data-theme] {
@@ -968,7 +965,7 @@ search {
   }
 }
 
-/* The long labels found in an inspection of Development on 24 October.
+/* Long labels.
    1. The clients list: the words beside the ring of the last report had a track
       of minmax(0, 1fr), so the cell could shrink to nothing and "Insufficient
       evidence" ran under the pills of the next column at 1440px, in both
@@ -977,7 +974,7 @@ search {
       longest word sets the narrowest the column can be; the date stays whole.
       The words keep their min-content width as a grid item: revrook.css gives
       them min-width 0, which let the auto track shrink to 68px under the 88px
-      of "Insufficient" (measured on Development, the first try of this fix).
+      of "Insufficient".
    2. The score fits inside the 40px ring: at 24 units "16.0" ran over the track.
    3. The posture cards of Home cut a client name after about fourteen letters at
       every width ("Design Review ..."): the name wraps, up to three lines; the

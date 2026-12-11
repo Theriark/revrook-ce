@@ -1,7 +1,7 @@
 """A report as a PDF file: app/reports/pdf.py and the Download PDF button.
 
 The page tests need PostgreSQL. The print test needs a Chromium: the image has one
-(the compose smoke test prints a report inside the container, scripts/e2e/phase_00.sh)
+(the compose smoke test prints a report inside the container, scripts/e2e/base.sh)
 and so does the CI runner; a machine without one skips it.
 """
 

@@ -153,7 +153,9 @@ def test_the_sources_table_shows_a_tool_source_by_its_oldest_counted_file() -> N
     ]
     (row,) = source_rows(newest_first, [])
     assert row.captured_at == STORE_NOW - timedelta(days=9)
-    assert row.name == "Network export (aws, unnamed)"
+    # A file that names no tool is "another tool", after the named ones.
+    assert row.name == "Network export (aws, another tool)"
+    assert "unnamed" not in row.name
     assert row.exports == 4
 
 

@@ -682,7 +682,7 @@ dl.figures,
 
 <p>There is no earlier report to compare with.</p>
 
-<p>Of 51 controls, 17 are Protected, 11 need attention, 11 are not protected and 12 were not checked.</p>
+<p>Of 51 controls, 17 are protected, 8 need attention, 11 are not protected and 15 were not checked.</p>
 
 </div>
 <dl class="figures">
@@ -695,7 +695,7 @@ dl.figures,
 </dl>
 
 
-<svg class="mix" role="img" viewBox="0 0 640 22" width="640" height="22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-labelledby="status-chart-title status-chart-desc"><title id="status-chart-title">Controls by status</title><desc id="status-chart-desc">One bar split by status. Protected 17, Needs attention 11, Not protected 11, Not checked 12.</desc><rect class="mix-protected" x="0" y="0" width="211" height="22"/><rect class="mix-needs-attention" x="213" y="0" width="136" height="22"/><rect class="mix-not-protected" x="351" y="0" width="136" height="22"/><rect class="mix-not-checked" x="489" y="0" width="151" height="22"/></svg>
+<svg class="mix" role="img" viewBox="0 0 640 22" width="640" height="22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-labelledby="status-chart-title status-chart-desc"><title id="status-chart-title">Controls by status</title><desc id="status-chart-desc">One bar split by status. Protected 17, Needs attention 8, Not protected 11, Not checked 15.</desc><rect class="mix-protected" x="0" y="0" width="211" height="22"/><rect class="mix-needs-attention" x="213" y="0" width="99" height="22"/><rect class="mix-not-protected" x="314" y="0" width="136" height="22"/><rect class="mix-not-checked" x="452" y="0" width="188" height="22"/></svg>
 <div class="table-scroll" role="region" tabindex="0" aria-labelledby="summary-status-caption">
 <table>
 <caption id="summary-status-caption">Controls by status</caption>
@@ -704,11 +704,11 @@ dl.figures,
 
 <tr><td><span class="status status-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-check"/></svg>Protected</span></td><td class="num">17</td></tr>
 
-<tr><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="num">11</td></tr>
+<tr><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="num">8</td></tr>
 
 <tr><td><span class="status status-not-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-cross"/></svg>Not protected</span></td><td class="num">11</td></tr>
 
-<tr><td><span class="status status-not-checked"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-question"/></svg>Not checked</span></td><td class="num">12</td></tr>
+<tr><td><span class="status status-not-checked"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-question"/></svg>Not checked</span></td><td class="num">15</td></tr>
 
 </tbody>
 </table>
@@ -739,10 +739,10 @@ dl.figures,
 <td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">1</td></tr>
 
 <tr><th scope="row"><svg class="rv-icon rv-icon-domain" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-dom-dev"/></svg>Devices and patching</th><td class="num">14</td><td class="num">61.0</td>
-<td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="num">1</td></tr>
+<td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td></tr>
 
 <tr><th scope="row"><svg class="rv-icon rv-icon-domain" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-dom-end"/></svg>Endpoint protection</th><td class="num">10</td><td class="num">58.6</td>
-<td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">1</td></tr>
+<td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">3</td></tr>
 
 <tr><th scope="row"><svg class="rv-icon rv-icon-domain" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-dom-eml"/></svg>Email security</th><td class="num">12</td><td class="num">38.5</td>
 <td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td></tr>
@@ -778,7 +778,7 @@ dl.figures,
 <article class="finding" aria-labelledby="finding-1">
 <h3 id="finding-1">1. Every active staff account signs in with more than a password.</h3>
 <p><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span> <span class="secondary">PC-ACC-01 &middot; gate control &middot; Identity and MFA</span></p>
-<p class="note">Read from: Microsoft 365 export (Entra, Intune, Secure Score), evidence dated 2026-10-17.</p>
+<p class="note">Read from: Microsoft Entra registration export, evidence dated 2026-10-17.</p>
 
 
 <dl class="facts">
@@ -810,7 +810,7 @@ dl.figures,
 <article class="finding" aria-labelledby="finding-3">
 <h3 id="finding-3">3. Legacy sign-in methods that skip MFA are blocked.</h3>
 <p><span class="status status-not-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-cross"/></svg>Not protected</span> <span class="secondary">PC-ACC-04 &middot; Identity and MFA</span></p>
-<p class="note">Read from: Microsoft 365 export (Entra, Intune, Secure Score), evidence dated 2026-10-17.</p>
+<p class="note">Read from: Conditional Access policies export, evidence dated 2026-10-17.</p>
 
 
 <dl class="facts">
@@ -826,7 +826,7 @@ dl.figures,
 <article class="finding" aria-labelledby="finding-4">
 <h3 id="finding-4">4. Dormant accounts are disabled.</h3>
 <p><span class="status status-not-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-cross"/></svg>Not protected</span> <span class="secondary">PC-ACC-06 &middot; Identity and MFA</span></p>
-<p class="note">Read from: Microsoft 365 export (Entra, Intune, Secure Score), evidence dated 2026-10-17.</p>
+<p class="note">No export of this edition reads this control, evidence dated 2026-10-17.</p>
 
 
 <dl class="facts">
@@ -868,7 +868,7 @@ dl.figures,
 <p class="page-head">Harbour IT Services &middot; Birch Logistics &middot; Quarterly security review</p>
 <h2 id="unchecked-title">What could not be checked</h2>
 
-<p>12 of the 51 controls could not be checked: no dated evidence covers them, or it is too old to count. They are neither good nor bad news until they are checked.</p>
+<p>15 of the 51 controls could not be checked: no dated evidence covers them, or it is too old to count. They are neither good nor bad news until they are checked.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-labelledby="unchecked-caption">
 <table>
 <caption id="unchecked-caption">The evidence these controls read, the kind most of them wait for first</caption>
@@ -877,15 +877,15 @@ dl.figures,
 
 <tr><td>Manual evidence (a dated document or an attestation)</td><td class="num">6</td><td>PC-ACC-08, PC-EML-07, PC-LOG-03, PC-LOG-05, PC-GOV-02, PC-GOV-05</td></tr>
 
-<tr><td>Microsoft 365 export (Entra, Intune, Secure Score)</td><td class="num">4</td><td>PC-DEV-06, PC-BCK-01, PC-BCK-02, PC-GOV-04</td></tr>
+<tr><td>Device inventory, patch and antivirus export</td><td class="num">5</td><td>PC-DEV-02, PC-END-01, PC-END-02, PC-END-04, PC-BCK-01</td></tr>
 
 <tr><td>Backup jobs export</td><td class="num">3</td><td>PC-BCK-01, PC-BCK-02, PC-BCK-04</td></tr>
-
-<tr><td>Device inventory, patch and antivirus export</td><td class="num">2</td><td>PC-END-04, PC-BCK-01</td></tr>
 
 <tr><td>Exchange Online settings export</td><td class="num">1</td><td>PC-LOG-03</td></tr>
 
 <tr><td>Leavers list</td><td class="num">1</td><td>PC-GOV-04</td></tr>
+
+<tr><td>No export of this edition</td><td class="num">1</td><td>PC-DEV-06</td></tr>
 
 </tbody>
 </table>
@@ -987,7 +987,7 @@ dl.figures,
 </tbody>
 </table>
 </div>
-<p class="note">1 more are listed in the appendix.</p>
+<p class="note">1 more is listed in the appendix.</p>
 
 
 <footer class="page-footer">
@@ -1070,7 +1070,7 @@ dl.figures,
 
 <tr><td>Devices are inventoried and managed.<p class="note">PC-DEV-01</p></td><td class="num">2</td><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="date">2026-10-17</td><td class="date">2026-10-24</td><td>Automatic export</td></tr>
 
-<tr><td>Security updates are applied promptly.<p class="note">PC-DEV-02</p></td><td class="num">3</td><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
+<tr><td>Security updates are applied promptly.<p class="note">PC-DEV-02</p></td><td class="num">3</td><td><span class="status status-not-checked"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-question"/></svg>Not checked</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
 
 <tr><td>No operating system past vendor support.<p class="note">PC-DEV-03</p></td><td class="num">2</td><td><span class="status status-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-check"/></svg>Protected</span></td><td class="date">2026-10-17</td><td class="date">2026-10-24</td><td>Automatic export</td></tr>
 
@@ -1102,9 +1102,9 @@ dl.figures,
 <thead><tr><th scope="col">Control</th><th scope="col" class="num">Weight</th><th scope="col">Status</th><th scope="col">Evidence dated</th><th scope="col">Expires</th><th scope="col">Evidence type</th></tr></thead>
 <tbody>
 
-<tr><td>Anti-malware protection runs on every device.<p class="note">PC-END-01</p></td><td class="num">3</td><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
+<tr><td>Anti-malware protection runs on every device.<p class="note">PC-END-01</p></td><td class="num">3</td><td><span class="status status-not-checked"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-question"/></svg>Not checked</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
 
-<tr><td>Protection signatures are current.<p class="note">PC-END-02</p></td><td class="num">2</td><td><span class="status status-needs-attention"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-alert"/></svg>Needs attention</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
+<tr><td>Protection signatures are current.<p class="note">PC-END-02</p></td><td class="num">2</td><td><span class="status status-not-checked"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-question"/></svg>Not checked</span></td><td class="date">2026-10-08</td><td class="date">2026-10-15</td><td>Automatic export</td></tr>
 
 <tr><td>Serious detections do not sit unresolved.<p class="note">PC-END-03</p></td><td class="num">2</td><td><span class="status status-protected"><svg class="rv-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#rv-icon-check"/></svg>Protected</span></td><td class="date">2026-10-17</td><td class="date">2026-10-24</td><td>Automatic export</td></tr>
 

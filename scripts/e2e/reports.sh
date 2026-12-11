@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Reports end-to-end check against a running compose stack. Run with:
-#   bash scripts/e2e/phase_08.sh
+#   bash scripts/e2e/reports.sh
 #
 # Proves, in the image that the stack runs:
 #   - both reports render from a snapshot, every page has the disclaimer, a hostile
 #     name is printed as text and a claim with no dated evidence blocks the export
-#     (scripts/e2e/phase_08_check.py, run inside the web container);
+#     (scripts/e2e/reports_check.py, run inside the web container);
 # and, only when RUN_PDF_SPIKE=1 is set (opt-in, minutes long, not run by CI), measures
 # the PDF spike (scripts/pdf-spike/measure.sh): image size, peak memory, render time and
 # tags. The measurement only reports (see docs/pdf-spike.md); a problem in it is a
@@ -29,7 +29,7 @@ web="$(docker ps -q \
 code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/readyz")"
 [[ "${code}" == "200" ]] || fail "/readyz returned ${code}"
 
-docker exec -i "${web}" python - < "${HERE}/phase_08_check.py" \
+docker exec -i "${web}" python - < "${HERE}/reports_check.py" \
   || fail "the report check failed inside the image"
 
 # The image ships no PDF library: the shipping format is HTML with a print stylesheet.

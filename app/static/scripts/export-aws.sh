@@ -52,7 +52,7 @@ for r in $regions; do
         print "rule," q(r "/" $1) ",true,inbound,allow," q(src) "," port ",aws"
       }' "$map" - >>"$net"
 
-  # shortcut: patch and antivirus state are left unknown (SSM is not read), add SSM patch states when a client runs SSM.
+  # Patch and antivirus state are not read (SSM is not queried), so those columns stay unknown.
   aws ec2 describe-volumes --region "$r" --query 'Volumes[].[Attachments[0].InstanceId,Encrypted]' \
     --output text >"$vol"
   aws ec2 describe-instances --region "$r" --filters Name=instance-state-name,Values=running \

@@ -1,9 +1,9 @@
-"""The web pages: page structure, summary wording and the review notes.
+"""The web pages: page structure, summary wording and notes.
 
-D-1 the structure of every page and report (tests/html_structure.py), D-2 singular
-and plural words in the summary, N-1 invisible characters in names, N-2 line breaks
-counted as the browser counts them, N-3 a snapshot of one client under another, N-4
-an autosave refusal shown in the status line, O-8 a double submit of a snapshot.
+The structure of every page and report (tests/html_structure.py), singular and
+plural words in the summary, invisible characters in names, line breaks counted as
+the browser counts them, a report of one client under another, an autosave refusal
+shown in the status line, and a double submit of a report.
 
 The tests that need PostgreSQL (DATABASE_URL) are skipped without it.
 """
@@ -250,7 +250,7 @@ def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
         "evidence coverage fell by 1 point."
     )
     assert a[2] == (
-        "Of 50 controls, 42 are Protected, 7 need attention, 0 are not protected "
+        "Of 50 controls, 42 are protected, 7 need attention, 0 are not protected "
         "and 1 was not checked."
     )
     c = view_of("C").summary_lines
@@ -259,13 +259,13 @@ def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
         "evidence coverage rose by 1 point."
     )
     assert c[2] == (
-        "Of 51 controls, 43 are Protected, 7 need attention, 1 is not protected "
+        "Of 51 controls, 43 are protected, 7 need attention, 1 is not protected "
         "and 0 were not checked."
     )
     b = view_of("B").summary_lines
     assert b[2] == (
-        "Of 51 controls, 17 are Protected, 11 need attention, 11 are not protected "
-        "and 12 were not checked."
+        "Of 51 controls, 17 are protected, 8 need attention, 11 are not protected "
+        "and 15 were not checked."
     )
     for lines in (a, b, c):
         assert not re.search(r"\b1 (are|were|need|points)\b", " ".join(lines))

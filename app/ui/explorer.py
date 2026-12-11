@@ -66,7 +66,8 @@ EXPLORER_ASSETS = (
 )
 NO_CLIENTS = "There are no clients yet."
 NOT_A_NUMBER = "The client id must be a whole number."
-NO_SUCH_CLIENT = "There is no such client."
+# The words of every other page and of the API for a client that does not exist.
+NO_SUCH_CLIENT = "There is no client with this id."
 
 
 def explorer_version(static_dir: Any = STATIC_DIR) -> str:

@@ -26,15 +26,15 @@
 #                 exact numbers (a share is a decimal text, a count a whole number).
 #                 `kind: state` rules are written out in `text` only.
 #   automatic_unavailable  the automatic measure cannot be computed from what the
-#                 CE importers produce (a licence tier, a permission outside the
+#                 importers produce (a licence tier, a permission outside the
 #                 verified list, or no importer): the engine gives the control
 #                 unknown with this reason, never pass and never fail. The manual
 #                 alternative still applies.
 #   manual_alternative  an automatic control accepts a dated manual artefact of
 #                 the named setting at quality 0.9.
 #   params        the numbers and words a rule uses besides its pass and
-#                 partial thresholds: a window in days (active_days is the DV
-#                 window of 14 days), a share, a list of risky ports. The check
+#                 partial thresholds: a window in days (active_days is the
+#                 active-device window of 14 days), a share, a list of risky ports. The check
 #                 engine reads every one from here and keeps no number of its own;
 #                 each is a number in the rule text above it. A decimal is written
 #                 as text so that it is exact.
@@ -157,7 +157,7 @@ field_map:
   X.alert.recipient_count: {adapter: exchange-export, column: recipient_count}
   X.alert.last_acknowledged: {adapter: exchange-export, column: last_acknowledged}
 
-# Fields no CE importer reads, and why. The reasons are those of
+# Fields no importer reads, and why. The reasons are those of
 # docs/importers.md: licence_or_scope (a licence tier or a permission outside the
 # verified list), dnscheck (our own public DNS check) and shipped_list
 # (matched against a list we ship).
@@ -193,7 +193,7 @@ controls:
       kind: share
       pass: {at_least: "0.98"}
       partial: {at_least: "0.80"}
-      text: "userRegistrationDetails isMfaRegistered and isMfaCapable over U. Pass share at least 0.98; partial 0.80 to under 0.98; fail below."
+      text: "userRegistrationDetails isMfaRegistered and isMfaCapable over enabled member users holding a licence. Pass share at least 0.98; partial 0.80 to under 0.98; fail below."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "PR.AA-03", verified: false}
@@ -216,7 +216,7 @@ controls:
     rule:
       kind: count
       pass: {at_most: 0}
-      text: "userRegistrationDetails isAdmin and isMfaRegistered over A. Pass 0 admins without MFA, else fail."
+      text: "userRegistrationDetails isAdmin and isMfaRegistered over users holding an admin directory role. Pass 0 admins without MFA, else fail."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "PR.AA-03", verified: false}
@@ -388,7 +388,7 @@ controls:
       kind: share
       pass: {at_least: "0.95"}
       partial: {at_least: "0.80"}
-      text: "managedDevices id and lastSyncDateTime joined to R device_id; c = devices in both over devices active in either. Pass c at least 0.95; partial 0.80 to under 0.95."
+      text: "Intune managedDevices id and lastSyncDateTime matched to the RMM export's device_id; c = devices in both over devices active in either. Pass c at least 0.95; partial 0.80 to under 0.95."
     params: {active_days: 14}
     manual_alternative: true
     mappings:
@@ -412,7 +412,7 @@ controls:
       kind: share
       pass: {at_least: "0.95"}
       partial: {at_least: "0.80"}
-      text: "last_patch_utc, pending_critical. Share of DV with no pending critical update or a patch within 30 days: pass at least 0.95; partial 0.80 to under 0.95."
+      text: "last_patch_utc, pending_critical from the RMM export. Share of active devices (seen within 14 days) with no pending critical update or a patch within 30 days: pass at least 0.95; partial 0.80 to under 0.95."
     params: {active_days: 14, patch_days: 30}
     manual_alternative: true
     mappings:
@@ -439,7 +439,7 @@ controls:
       - G.managedDevices.osVersion
     rule:
       kind: state
-      text: "os, os_build or managedDevices operatingSystem and osVersion, joined to OUR shipped lifecycle table (vendor end-of-support dates as dated plain facts, versioned with the ruleset). Pass count 0; partial share at most 0.05."
+      text: "os, os_build or managedDevices operatingSystem and osVersion, matched against the end-of-support table we ship (vendor end-of-support dates as dated plain facts, versioned with the ruleset). Pass count 0; partial share at most 0.05."
     params: {active_days: 14, partial_share: "0.05"}
     manual_alternative: true
     mappings:
@@ -513,7 +513,7 @@ controls:
       kind: share
       pass: {at_least: "0.90"}
       partial: {at_least: "0.60"}
-      text: "The configuration profile must be imported, else unknown. Share of DV covered by an assigned profile with a timeout of at most 15 minutes: pass at least 0.90; partial 0.60 to under 0.90."
+      text: "The configuration profile must be imported, else unknown. Share of active devices (seen within 14 days) covered by an assigned profile with a timeout of at most 15 minutes: pass at least 0.90; partial 0.60 to under 0.90."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "PR.PS-01", verified: false}
@@ -562,7 +562,7 @@ controls:
       kind: share
       pass: {at_least: "0.98"}
       partial: {at_least: "0.90"}
-      text: "av_status or windowsProtectionState real-time and malware flags (inferred names). Pass share of Windows DV at least 0.98; partial 0.90 to under 0.98."
+      text: "av_status from the RMM export or Intune windowsProtectionState real-time and malware flags (the exact field names are not yet confirmed). Pass share of active Windows devices (seen within 14 days) at least 0.98; partial 0.90 to under 0.98."
     params: {active_days: 14}
     manual_alternative: true
     mappings:
@@ -612,7 +612,7 @@ controls:
       kind: count
       pass: {at_most: 0}
       partial: {at_most: 2}
-      text: "Security alerts (needs an alert-read permission outside the verified list, so CE by upload only) or an RMM threat export. Count of high-severity alerts unresolved over 14 days: pass 0; partial 1 to 2; fail 3 or more."
+      text: "Security alerts (reading them needs a permission outside the verified list, so this edition takes them by upload only) or an RMM threat export. Count of high-severity alerts unresolved over 14 days: pass 0; partial 1 to 2; fail 3 or more."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "DE.AE-02", verified: false}
@@ -660,7 +660,7 @@ controls:
     automatic_unavailable: licence_or_scope
     rule:
       kind: state
-      text: "The installed-software list matched against OUR shipped category list. Pass count 0; partial share at most 0.05."
+      text: "The installed-software list matched against the list of remote-access software categories we ship. Pass count 0; partial share at most 0.05."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "PR.PS-05", verified: false}
@@ -682,7 +682,7 @@ controls:
     fields: [D.spf]
     rule:
       kind: state
-      text: "TXT at the domain apex (our own public DNS check in CE). Per domain: pass if one v=spf1 record exists ending in a hard or soft fail and including the mail provider; partial if it ends neutral; fail if missing or multiple. Control result: pass if all domains pass; partial if at least half pass; fail below."
+      text: "TXT record at the domain apex (read by this app's own public DNS check). Per domain: pass if one v=spf1 record exists ending in a hard or soft fail and including the mail provider; partial if it ends neutral; fail if missing or multiple. Control result: pass if all domains pass; partial if at least half pass; fail below."
     params: {partial_share: "0.5"}
     manual_alternative: true
     mappings:
@@ -839,7 +839,7 @@ controls:
       kind: share
       pass: {at_least: "0.98"}
       partial: {at_least: "0.85"}
-      text: "asset_id, schedule_hours, last_success_utc, last_status; in-scope assets from R servers and G licensed mailboxes. Share of in-scope assets whose last success is within 1.5 times schedule_hours of the export time and status success: pass at least 0.98; partial 0.85 to under 0.98; fail below."
+      text: "asset_id, schedule_hours, last_success_utc, last_status; in-scope assets are the servers in the RMM export and the licensed mailboxes from Microsoft Graph. Share of in-scope assets whose last success is within 1.5 times schedule_hours of the export time and status success: pass at least 0.98; partial 0.85 to under 0.98; fail below."
     params: {active_days: 14, schedule_factor: "1.5"}
     manual_alternative: true
     mappings:
@@ -1118,7 +1118,7 @@ controls:
     fields: []
     rule:
       kind: state
-      text: "Licence-derived default retention from OUR versioned table (inferred) and a declared archive (manual). effective_retention_days = max of both: pass at least 180; partial 90 to 179; fail below 90."
+      text: "The default retention of the client's licence, from a versioned table we ship (our estimate, not confirmed by the vendor), and a declared archive (manual evidence). effective_retention_days = max of both: pass at least 180; partial 90 to 179; fail below 90."
     params: {pass_days: 180, partial_days: 90}
     manual_alternative: true
     mappings:
@@ -1276,7 +1276,7 @@ controls:
       kind: share
       pass: {at_least: "0.95"}
       partial: {at_least: "0.75"}
-      text: "user_id (pseudonymised) joined to U; share with a completion within 365 days: pass at least 0.95; partial 0.75 to under 0.95."
+      text: "user_id (pseudonymised) joined to enabled member users holding a licence; share with a completion within 365 days: pass at least 0.95; partial 0.75 to under 0.95."
     params: {training_days: 365}
     manual_alternative: true
     mappings:
@@ -1352,7 +1352,7 @@ controls:
       kind: count
       pass: {at_most: 0}
       partial: {at_most: 1}
-      text: "oauth2PermissionGrants and servicePrincipals (scope outside the verified list, so CE by upload only) plus a manual supplier register; tenant-wide grants of broad mail or file scopes to unreviewed apps: pass 0; partial 1; fail 2 or more."
+      text: "oauth2PermissionGrants and servicePrincipals (reading them needs a permission outside the verified list, so this edition takes them by upload only) plus a manual supplier register; tenant-wide grants of broad mail or file scopes to unreviewed apps: pass 0; partial 1; fail 2 or more."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "GV.SC-01", verified: false, uncertain: true}

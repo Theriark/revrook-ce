@@ -35,8 +35,10 @@ from app.importers.base import FactValue, ImportRejectedError
 from app.importers.generic import CsvAdapter
 from app.importers.preview import Preview, build_preview, editor_adapters
 from app.importers.profiles import save_profile
+from app.limits import file_too_large
 from app.models import AppUser, Client, Fact, ImportProfile
 from app.pseudonym import Pseudonymiser
+from app.sources import source_name
 from app.ui.auth import render
 from app.ui.common import to_login
 from app.web import (
@@ -132,9 +134,7 @@ async def _file_bytes(form: FormData, limit: int) -> bytes:
         raise FormError("Choose a file to read.")
     data = await upload.read(limit + 1)
     if len(data) > limit:
-        raise FormError(
-            f"The file is larger than the limit of {limit / 1_048_576:g} MB.", 413
-        )
+        raise FormError(file_too_large(limit), 413)
     if not data:
         raise FormError("Choose a file to read.")
     return data
@@ -243,6 +243,10 @@ async def _base_context(request: Request, user: AppUser) -> dict[str, Any]:
         "user": user,
         "clients": await _clients(request),
         "sources": [(adapter.source_code, adapter.label) for adapter in sources],
+        # The names Import evidence gives the same sources ("Backup jobs CSV").
+        "source_names": {
+            adapter.source_code: source_name(adapter.source_code) for adapter in sources
+        },
         "client_id": None,
         "source_code": "",
         "name": "",

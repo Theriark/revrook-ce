@@ -54,7 +54,13 @@ WRONG_METHOD = "This address does not accept what was sent to it."
 TOO_LARGE = "What was sent is larger than revrook accepts here. Choose a smaller file."
 # An address or a value of the wrong form, such as a client id that is not a number.
 NOT_VALID = "This address or a value sent to it is not one revrook can use."
+# A form sent without the CSRF token of the session, or with an old one: the page it
+# was on was drawn before a sign-in, a sign-out or a restart (app/web.py).
+STALE_PAGE = "This page was out of date. Go back, reload the page and try again."
+# A client address whose id is not one a client can have (/clients/abc).
+NO_CLIENT = "There is no client with this id."
 MISSING_MESSAGES = {
+    403: STALE_PAGE,
     404: NO_SUCH_PAGE,
     405: WRONG_METHOD,
     413: TOO_LARGE,
@@ -144,11 +150,15 @@ def problem(
 
 
 async def missing_page(
-    request: Request, status_code: int, headers: Mapping[str, str] | None = None
+    request: Request,
+    status_code: int,
+    headers: Mapping[str, str] | None = None,
+    message: str | None = None,
 ) -> Response:
-    """The problem page for an address no route answers (404), a method it does
-    not take (405), a body over the size limit (413) or an address or value of
-    the wrong form (422), whether or not someone is signed in.
+    """The problem page for a form with an old CSRF token (403), an address no
+    route answers (404), a method it does not take (405), a body over the size
+    limit (413) or an address or value of the wrong form (422), whether or not
+    someone is signed in. `message` replaces the usual one of the status.
 
     No route ran, so the page dependencies did not either: the stale-worker flag
     is set here so the shell can read it. Signed out, the page is drawn in the
@@ -161,7 +171,7 @@ async def missing_page(
         "title": TITLES.get(status_code, DEFAULT_TITLE),
         "nav": "",
         "status": status_code,
-        "message": MISSING_MESSAGES[status_code],
+        "message": message or MISSING_MESSAGES[status_code],
         "details": [],
     }
     try:

@@ -1,4 +1,4 @@
-"""Carry-overs from the review of the reports, each with a test.
+"""Report follow-ups, each with a test.
 
 The tests that need PostgreSQL (DATABASE_URL) are skipped without it. The others read
 files or render reports and run anywhere.
@@ -173,7 +173,7 @@ def test_markupsafe_is_a_direct_dependency_with_a_row_in_the_licence_table() -> 
 
 
 def test_the_pdf_measurement_is_opt_in_and_the_workflow_set_is_known() -> None:
-    phase_08 = (ROOT / "scripts" / "e2e" / "phase_08.sh").read_text(encoding="utf-8")
+    phase_08 = (ROOT / "scripts" / "e2e" / "reports.sh").read_text(encoding="utf-8")
     assert 'if [[ "${RUN_PDF_SPIKE:-0}" == "1" ]]' in phase_08
     measure_call = phase_08.index("scripts/pdf-spike/measure.sh")
     assert measure_call > phase_08.index("RUN_PDF_SPIKE")

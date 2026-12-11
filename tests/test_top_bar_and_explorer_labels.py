@@ -1,4 +1,4 @@
-"""The three findings of the Stage QA of 2026-11-23 (rc.17, build d31fd03b7667).
+"""The top bar theme button, the companies ring names, the sources table.
 
 1: the theme button of the top bar shrank from 40px to its icon under the
 pointer, so a click on its right half did nothing. The square was set only through

@@ -1,4 +1,4 @@
-"""Fixes after the worker review: cron dates, heartbeat URL, busy worker, renewal.
+"""Worker follow-ups: cron dates, heartbeat URL, busy worker, renewal.
 
 These tests need PostgreSQL (DATABASE_URL), like the other worker tests. Time is a
 fake clock; the jobs and the mail relay are fakes. Nothing here reaches the network.

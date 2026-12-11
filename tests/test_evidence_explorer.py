@@ -785,10 +785,11 @@ async def test_a_bad_or_unknown_client_is_refused_as_a_page_and_as_json(
     assert not_a_number.status_code == 422
     assert "whole number" in not_a_number.text
     unknown = await ui_browser.get(f"{PATH}?client_id=999999")
-    assert unknown.status_code == 404 and "no such client" in unknown.text
+    assert unknown.status_code == 404
+    assert "There is no client with this id." in unknown.text
     as_json = await ui_browser.get(f"{DATA_PATH}?client_id=999999")
     assert as_json.status_code == 404
-    assert as_json.json() == {"detail": "There is no such client."}
+    assert as_json.json() == {"detail": "There is no client with this id."}
     bad_json = await ui_browser.get(f"{DATA_PATH}?client_id=-1")
     assert bad_json.status_code == 422 and "detail" in bad_json.json()
 
