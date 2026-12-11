@@ -391,6 +391,116 @@ def test_a_real_release_refuses_before_any_write_when_main_lacks_stage() -> None
     assert '"${status}" == "identical" || "${status}" == "ahead"' in refuse["run"]
 
 
+# The image version guard of each button: the step, the version it must match.
+VERSION_GUARDS = {
+    "promote-stage.yml": (
+        "plan",
+        "Check the image version against the candidate",
+        "${{ steps.dev.outputs.digest }}",
+        "${{ steps.rc.outputs.version }}",
+        "candidate",
+    ),
+    "release.yml": (
+        "release",
+        "Check the image version against the release",
+        "${{ steps.stage.outputs.digest }}",
+        "${{ steps.rel.outputs.version }}",
+        "release",
+    ),
+}
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_image_version_label_is_checked_before_any_write(name: str) -> None:
+    job_id, step_name, digest, want, noun = VERSION_GUARDS[name]
+    steps = load(name)["jobs"][job_id]["steps"]
+    names = [step.get("name") for step in steps]
+    guard = steps[names.index(step_name)]
+    # It runs in a dry run too, so a dry run reports a mismatch.
+    assert "if" not in guard
+    assert guard["env"] == {"DIGEST": digest, "WANT": want}
+    assert '.Labels["org.opencontainers.image.version"] // empty' in guard["run"]
+    assert '[[ "${version}" == "${WANT}" ]]' in guard["run"]
+    assert (
+        f"the image is version ${{version}}; the {noun} is ${{WANT}}. "
+        "Bump the version on development first. Nothing was written." in guard["run"]
+    )
+    assert "the image predates the version label" in guard["run"]
+    assert not any(write in guard["run"] for write in WRITES)
+    # The version it compares with is worked out by an earlier step of the job.
+    source_step = want.split(".")[1]
+    ids = [step.get("id") for step in steps]
+    assert ids.index(source_step) < names.index(step_name)
+    if name == "release.yml":
+        first_write = min(
+            index
+            for index, step in enumerate(steps)
+            if any(write in step_source(step) for write in WRITES)
+        )
+        assert names.index(step_name) < first_write
+    else:
+        # Every write of Promote - Stage is in the promote job, after the plan.
+        jobs = load(name)["jobs"]
+        assert not any(
+            any(write in step_source(step) for write in WRITES) for step in steps
+        )
+        assert "plan" in jobs["promote"]["needs"]
+
+
+def run_version_guard(
+    tmp_path: Path, name: str, labels: dict[str, str], want: str
+) -> subprocess.CompletedProcess[str]:
+    step_name = VERSION_GUARDS[name][1]
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    docker = bin_dir / "docker"
+    image = json.dumps({"config": {"Labels": labels}})
+    docker.write_text(f"#!/bin/sh\ncat <<'JSON'\n{image}\nJSON\n", encoding="utf-8")
+    docker.chmod(0o755)
+    job_id = VERSION_GUARDS[name][0]
+    steps = load(name)["jobs"][job_id]["steps"]
+    script = next(step["run"] for step in steps if step.get("name") == step_name)
+    return run_check(
+        tmp_path,
+        script,
+        PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        IMAGE="ghcr.io/theriark/revrook-ce",
+        DIGEST=DIGEST_A,
+        WANT=want,
+    )
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_passes_on_the_same_version(
+    tmp_path: Path, name: str
+) -> None:
+    labels = {"org.opencontainers.image.version": "27.0.0"}
+    assert run_version_guard(tmp_path, name, labels, "27.0.0").returncode == 0
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_refuses_another_version(tmp_path: Path, name: str) -> None:
+    noun = VERSION_GUARDS[name][4]
+    labels = {"org.opencontainers.image.version": "27.0.0"}
+    result = run_version_guard(tmp_path, name, labels, "27.1.0")
+    assert result.returncode == 1
+    assert (
+        f"the image is version 27.0.0; the {noun} is 27.1.0. "
+        "Bump the version on development first. Nothing was written." in result.stdout
+    )
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_refuses_an_image_without_the_label(
+    tmp_path: Path, name: str
+) -> None:
+    labels = {"org.opencontainers.image.revision": "a" * 40}
+    result = run_version_guard(tmp_path, name, labels, "27.0.0")
+    assert result.returncode == 1
+    assert "the image predates the version label" in result.stdout
+    assert "A fresh Development build is needed" in result.stdout
+
+
 def test_the_job_names_that_other_workflows_grep_for_exist() -> None:
     names = {key: value["name"] for key, value in load("ci.yml")["jobs"].items()}
     assert names["deploy-development"] == DEVELOPMENT_JOB

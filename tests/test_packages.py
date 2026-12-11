@@ -47,7 +47,9 @@ def test_public_package_metadata() -> None:
     assert "Programming Language :: Python :: 3.12" in classifiers
     assert "Operating System :: POSIX :: Linux" in classifiers
     assert "Framework :: FastAPI" in classifiers
-    assert any(c.startswith("Development Status ::") for c in classifiers)
+    # 27.0.0 is the first stable release.
+    assert "Development Status :: 5 - Production/Stable" in classifiers
+    assert sum(c.startswith("Development Status ::") for c in classifiers) == 1
     # PEP 639: the licence is the SPDX expression, never a classifier as well.
     assert not any(c.startswith("License ::") for c in classifiers)
 

@@ -227,6 +227,28 @@ jobs:
           cat rc.env >> "${GITHUB_OUTPUT}"
           rm -f rc.env
 
+      - name: Check the image version against the candidate
+        shell: bash
+        env:
+          DIGEST: ${{ steps.dev.outputs.digest }}
+          WANT: ${{ steps.rc.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The version label CI set at build time must be the version this run
+          # tags. Read only; checked in a dry run too, before any write.
+          version="$(docker buildx imagetools inspect "${IMAGE}@${DIGEST}" --format '{{json .Image}}' | jq -r '
+              (if has("config") then .config else ([.[]] | first | .config) end)
+              | .Labels["org.opencontainers.image.version"] // empty')"
+          [[ -n "${version}" ]] || {
+            echo "::error::${IMAGE}@${DIGEST} has no version label: the image predates the version label. A fresh Development build is needed (merge to development). Nothing was written."
+            exit 1
+          }
+          [[ "${version}" == "${WANT}" ]] || {
+            echo "::error::the image is version ${version}; the candidate is ${WANT}. Bump the version on development first. Nothing was written."
+            exit 1
+          }
+          echo "the image is version ${version} = the candidate"
+
       - name: Summary of what this run does
         shell: bash
         env:

@@ -14,7 +14,7 @@ authors = [{ name = "Theriark" }]
 # No "License ::" classifier: the SPDX expression above declares MIT (PEP 639), and
 # setuptools refuses both together.
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Web Environment",
     "Framework :: FastAPI",
     "Intended Audience :: Information Technology",
