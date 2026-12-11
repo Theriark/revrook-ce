@@ -261,6 +261,32 @@ def test_public_delivery_files_name_no_internal_process() -> None:
         assert not found, f"{path.relative_to(ROOT)}: {found}"
 
 
+# The documents that describe the delivery workflows also use plain words: a
+# maintainer dispatches each button, no approval step or manual QA stage is named.
+DELIVERY_DOCS = (
+    "docs/ci-cd.md",
+    "docs/release-candidate.md",
+    "docs/release-notes.md",
+    "CHANGELOG.md",
+)
+DELIVERY_PROCESS = re.compile(
+    INTERNAL_PROCESS.pattern + r"|\bapprov|human QA|the gate\b(?! (?:cap|control))",
+    re.IGNORECASE,
+)
+
+
+@pytest.mark.parametrize("name", DELIVERY_DOCS)
+def test_delivery_docs_name_no_internal_process(name: str) -> None:
+    source = (ROOT / name).read_text(encoding="utf-8")
+    # Brand files are "approved" assets in the changelog; that is not a process step.
+    source = source.replace("approved mark", "")
+    found = DELIVERY_PROCESS.findall(source)
+    assert not found, f"{name}: {found}"
+    if name == "docs/ci-cd.md":
+        assert "A maintainer dispatches `promote-stage.yml`" in source
+        assert "dispatches `release.yml` once Stage has been checked" in source
+
+
 def test_release_refusal_names_a_maintainer_merge() -> None:
     source = text("release.yml")
     assert (

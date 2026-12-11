@@ -2,7 +2,7 @@
 
 > **2026-12-07: the first release, 27.0.0.** The repository has three workflows: `CI`,
 > `Promote - Stage` and `Release` ([ci-cd.md](ci-cd.md)). `Promote - Stage` tags each
-> candidate `v27.0.0-rc.N`; once the release is approved, `Release` releases the candidate Stage runs as
+> candidate `v27.0.0-rc.N`; once Stage has been checked, a maintainer runs `Release`, which releases the candidate Stage runs as
 > `v27.0.0`, without rebuilding it. The updates below are the history of the earlier
 > candidates and name the workflows of their time.
 
@@ -101,7 +101,7 @@ from this page. The findings below stand; what changed since the first reading:
   repository (checked on 2026-10-21): the labels `v27.0.0-rc.<n>` name review
   copies of the documentation, not tags, and none of these three
   workflows has been executed. Stage promotion and the stable release stay separate
-  decisions with their own approval.
+  decisions, each its own maintainer dispatch.
 - The known limits of the candidate are listed in [release-notes.md](release-notes.md):
   321 unverified mapping rows, no importer for `PC-END-03` and `PC-END-05`, no PDF
   export, the open copyright holder name of the MIT licence, and the open branch
@@ -111,8 +111,8 @@ from this page. The findings below stand; what changed since the first reading:
 
 - 27.0.0 is the first release. `pyproject.toml` and `app/__init__.py` both say `27.0.0`,
   and `tests/test_packages.py` pins both.
-- Development and Stage run the same candidate. The human QA follows Stage, and
-  the release is approved after it ([ci-cd.md](ci-cd.md)).
+- Development and Stage run the same candidate. Stage is checked by hand, and
+  a maintainer releases it after that ([ci-cd.md](ci-cd.md)).
 - There is no Production deployment for the Community Edition: the release is the
   stable tag, the image tag and the GitHub Release.
 
@@ -144,7 +144,7 @@ publisher's page ([mapping-verification.md](mapping-verification.md)). The desig
 maintainers mark the rows they confirmed. The command and the register exist and no row
 is marked, because a row is marked by someone who has read the source against the
 control. 27.0.0 is released with every row unverified; `verify-mappings --strict` is
-the gate for a later release that wants verified rows.
+the check for a later release that wants verified rows.
 
 ## Release workflows
 
@@ -163,8 +163,8 @@ candidate.
    2026-12-07).
 2. The version is `27.0.0` in `pyproject.toml` and `app/__init__.py`, and the
    Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`.
-3. `Promote - Stage` promotes the candidate and the human QA on Stage follows.
-4. The release is approved: a maintainer merges `stage` into `main` and dispatches
+3. `Promote - Stage` promotes the candidate, and Stage is checked by hand.
+4. A maintainer merges `stage` into `main` and dispatches
    `Release`.
 5. Open after the release: the mapping rows stay unverified
    ([mapping-verification.md](mapping-verification.md)) and branch protection is a human

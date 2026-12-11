@@ -75,7 +75,7 @@ Where it runs (`tests/test_web_pages_structure.py`):
 What it does not check: colour contrast (`tests/test_brand_contrast.py` and
 `tests/test_report_contrast.py` do), the order of the headings, focus order, how a
 screen reader announces a page, and anything a browser decides when it lays out the
-page. Those need a browser and are left to human QA before a release.
+page. Those need a browser and are checked by hand before a release.
 
 ## What the page tests cover
 
