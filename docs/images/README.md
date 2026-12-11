@@ -13,10 +13,11 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
-| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 53: every picture but the nine below |
+| 2026-12-11, 19:45 to 19:46 UTC | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` (merge of pull request #174) | `client-overview-1440.png`, `client-overview-1440-rail-folded-dark.png`, `checklist-1440.png`, `checklist-1440-tools.png`, `checklist-768-tools.png`, `checklist-390.png`, `control-drawer-1440.png` and `report-builder-1440.png` |
+| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 46: every picture but the 16 above and below |
 | 2026-12-11, 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `clients-1440-filtered.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `checklist-390.png`, `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
+| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
 | 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `imports-1440-files-chosen.png`, `imports-1440-result.png`, `sign-in-1440.png` and `sign-in-390.png` |
 
 ### The pictures of 2026-12-11
@@ -39,6 +40,13 @@ names: Harbourside Dental, Fernhill Joinery, Kestrel Accounting, Meadowbank Lett
 Riverside Architects and Larchwood Veterinary, each followed by "(synthetic)". Only the
 names changed. The 23 pictures that showed them were taken again between 17:49 and
 17:55 UTC on the same build.
+
+At 19:45 UTC eight pictures were taken again on the Development deployment of
+`9744992` (the merge of pull request #174, build `97449926f3f3`): the checklist view
+and the overview action now share one name (**What changed or needs a look** and
+**Review what changed or needs a look**), and the help of **Plan for next quarter**
+names **Remediation roadmap and next quarter**. Only the control drawer was opened and
+the rail folded and unfolded for them.
 
 Four of the pictures taken again (`checklist-390.png`, `client-overview-390-keep.png`,
 `client-overview-390-keep-dark.png` and `clients-1440-filtered.png`) came out byte for
@@ -290,8 +298,9 @@ commit the new picture was taken on, which was committed before the new picture
 
 | Pictures | The picture they replaced is in git at |
 | --- | --- |
-| the 53 of 2026-12-11, 17:16 to 17:55 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
+| the eight of 2026-12-11, 19:45 to 19:46 | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` |
+| the 46 of 2026-12-11, 17:16 to 17:55 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
 | `clients-1440-filtered.png` (2026-12-11, 16:07) | `7019f9c6fb1c12c086315eff37b5075f912687ae` |
 | `evidence-1440-dns-check-done.png` (2026-12-07, 19:13) | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` |
-| the three of 2026-12-07, 16:37 to 16:41 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
+| the two of 2026-12-07, 16:37 to 16:41 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
 | the four of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |
