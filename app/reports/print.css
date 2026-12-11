@@ -64,7 +64,8 @@ tr,
 .finding,
 dl.figures,
 .chart,
-.mix {
+.mix,
+.page-footer {
   page-break-inside: avoid;
   break-inside: avoid;
 }

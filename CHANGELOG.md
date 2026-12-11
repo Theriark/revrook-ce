@@ -105,6 +105,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 - The **profile editor** names the sources as **Import evidence** does.
 - The cover of the report preview carries the report's own name.
 - The card that lists the controls to work on, on Home and on the client overview, is called **Needs work** (it holds Not protected and Needs attention controls); the column of the domain tables that counts the Needs attention status is headed **Needs attention**.
+- The disclaimer every report prints has its final wording for 27.0.0: the results come from automated checks of the imported evidence as of the pack date, anything not in it was not reviewed, and the report is no guarantee that systems are secure. A page footer is never split across two printed sheets.
 - Smaller wording fixes: Recent changes on Home says it covers settings too; the result of the profile editor says Home and the client overview change at once while the clients list follows the newest report; the empty Score over time offers "Choose 90 days" in the same words as its note; "Everything imported (1 item)" in the singular; the Explorer scene names one client, source or control in the singular; System points to the backup section of docs/operations.md.
 - The glossary gives QBR as quarterly security review.
 - The **Evidence Explorer** says client, not company, and names the domains.

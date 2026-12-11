@@ -144,10 +144,11 @@ The licences of the browser and its libraries are in
 
 ## The disclaimer and the brand
 
-The disclaimer of the scoring design (`app/reports/disclaimer.py`) is in the footer
+The disclaimer (`app/reports/disclaimer.py`, its final wording for 27.0.0) is in the footer
 of every section of the report (each is one `.page` of the HTML) and in full on the
 last page, with the line "Generated with revrook". A section that is longer than one printed sheet has its footer at its end
-only, so a middle sheet of a long section does not carry the disclaimer; every
+only, so a middle sheet of a long section does not carry the disclaimer, and a footer
+is never split across two sheets; every
 section starts with the report heading, and the last page has the full text. The MSP name is on the cover, under the logo of the MSP when one is set in
 Settings (a PNG, JPEG or WebP file of at most 200 KB, known by its first bytes, never
 SVG; it travels inside the report as a `data:` picture, on a white plate so that a

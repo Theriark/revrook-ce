@@ -175,10 +175,18 @@ def test_the_reports_package_points_at_the_reports_guide() -> None:
         assert 'docs/reports.md, "The PDF of a' in text, name
 
 
-def test_the_disclaimer_module_carries_no_draft_note() -> None:
+def test_the_disclaimer_is_the_final_text_of_the_release() -> None:
     text = (ROOT / "app" / "reports" / "disclaimer.py").read_text(encoding="utf-8")
     assert "counsel" not in text and "draft" not in text
-    assert DISCLAIMER.startswith("This report summarises security settings observed")
+    assert "final for 27.0.0" in text
+    assert DISCLAIMER.startswith(
+        "This report summarises the security settings shown by the evidence imported "
+        "for this client, as of the pack date."
+    )
+    assert "no guarantee that systems are secure" in DISCLAIMER
+    assert DISCLAIMER.endswith(
+        "You are responsible for the accuracy of answers given to an insurer."
+    )
 
 
 # --- the served stylesheets and scripts ----------------------------------------------
