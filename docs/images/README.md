@@ -216,7 +216,7 @@ was switched for the dark and the light pictures and put back to dark, as it was
   beyond ([design system](../design-system.md)).
 - The Evidence Explorer turns by itself until a person touches it, so each of its
   pictures shows the scene at the angle of that moment.
-- `report-preview-file-full-1440.png` is the whole rendered review, 14,461 px tall; it
+- `report-preview-file-full-1440.png` is the whole rendered review, 14,433 px tall; it
   was judged by its structure and the text of the page.
 
 ## Known limits of this set

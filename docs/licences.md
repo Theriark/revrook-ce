@@ -81,7 +81,7 @@ under their own licences before this section existed; it is not recorded here.
 | Dependency | Needed from | Status |
 | --- | --- | --- |
 | openpyxl | a possible XLSX import | LICENSE file NOT read. Its source lives on foss.heptapod.net, which could not be read when this list was made. Read it before adding the dependency. |
-| httpx | development tests now; possibly runtime later | Direct dependency of the development group only, see the decision below. LICENSE (BSD-3-Clause) read in encode/httpx `LICENSE.md` on 2026-10-17. |
+| httpx | development tests now; possibly runtime later | Direct dependency of the development group only, see the known limit below. LICENSE (BSD-3-Clause) read in encode/httpx `LICENSE.md` on 2026-10-17. |
 | hypothesis | property tests (development only) | Not added yet. LICENSE file not read. |
 | WeasyPrint, Pango and the other libraries of a PDF library, Noto Sans | not needed | **Not added, not planned and not read.** A PDF is the report printed by the browser of the image (see above and [reports.md](reports.md#the-pdf-of-a-report)), so no PDF library is a dependency. |
 
