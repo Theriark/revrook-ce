@@ -250,3 +250,15 @@ def test_served_comments_carry_no_build_history() -> None:
         if words.search(line)
     ]
     assert hits == []
+
+
+def test_the_needs_work_order_is_told_in_the_same_three_steps_everywhere() -> None:
+    # The list is sorted gate controls first, then Not protected before Needs
+    # attention, then by weight (app/ui/dashboard.py, prioritised); the card notes
+    # and the glossary say all three steps.
+    order = "then Not protected before Needs attention, then by weight"
+    for name in ("home.html", "client_overview.html", "glossary.html"):
+        text = (TEMPLATES / name).read_text(encoding="utf-8")
+        assert order in text, name
+        assert "Gate controls first, then by weight" not in text, name
+        assert "gate controls, then by weight" not in text, name
