@@ -343,12 +343,15 @@ async def test_only_the_checks_of_what_was_typed_come_back_to_the_form(
         raise ValueError("an error of the lookup itself")
 
     monkeypatch.setattr("app.ui.imports.look_up_dns", broken)
-    # A valid name passes the form; an error of the lookup is not a form message.
-    with pytest.raises(ValueError, match="an error of the lookup itself"):
-        await browser.post(
-            f"/clients/{client_id}/dns-check",
-            data={"csrf_token": csrf, "domains": DOMAIN},
-        )
+    # A valid name passes the form; an error of the lookup is not a form message:
+    # it is the problem page, not the evidence page with the card's error list.
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN},
+    )
+    assert 'class="rv-problem"' in answer.text
+    assert f'action="/clients/{client_id}/dns-check"' not in answer.text
+    assert await items_of(db_engine, client_id) == []
 
 
 async def test_a_bad_mail_domain_is_refused_before_any_lookup(
