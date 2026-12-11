@@ -180,11 +180,10 @@ def test_the_paper_of_the_preview_and_the_cover_reads_in_every_theme() -> None:
         assert contrast(cover[word], cover["--rv-paper"]) >= BODY_MINIMUM, word
 
 
-def test_the_findings_of_the_deployed_check_have_their_rules() -> None:
-    # From the deployed check of 11e716e0: a faint
-    # battlement in the dark theme, a void beyond 1448px, no marker on the folded
-    # rule of a control, a checklist of 15753px at 390px
-    # The battlement went with the band (2026-11-12)
+def test_the_wide_window_the_folded_rule_and_the_phone_checklist_have_rules() -> None:
+    # No battlement in the dark theme, no void beyond 1448px, a marker on the folded
+    # rule of a control, and a phone checklist of cards instead of 15753px of rows
+    # The battlement went with the band
     assert "--rv-keep-crest" not in CSS
     wide = CSS.split("@media (min-width: 1449px) {", 1)[1].split("\n}\n", 1)[0]
     for rule in (
@@ -197,8 +196,7 @@ def test_the_findings_of_the_deployed_check_have_their_rules() -> None:
     assert phone in CSS
 
 
-def test_the_findings_of_the_check_of_6369873c_have_their_rules() -> None:
-    # The deployed check of 6369873c (third report) and the review after it
+def test_the_glossary_the_phone_cards_the_horizon_and_the_builder_have_rules() -> None:
     # 1) Pico lays a nav out as one row: the glossary index is a column again
     assert ".rv-glossary-index {\n  display: block;\n}" in CSS
     assert ".rv-glossary-index li {\n  display: block;\n}" in CSS
@@ -206,7 +204,7 @@ def test_the_findings_of_the_check_of_6369873c_have_their_rules() -> None:
     actions = "tbody tr > td.rv-row-actions {\n    grid-column: 1 / -1;"
     assert "main .rv-table-cards " + actions in CSS
     # 3) the horizon on a phone names every second month, larger (26 units, 12.5px
-    # at 390px after the review of 79256ca8; 20 units read 9.6px), clear of the ticks
+    # at 390px, where 20 units read 9.6px), clear of the ticks
     phone = CSS.split("@media (max-width: 599px) {", 1)[1].split("\n}\n", 1)[0]
     assert "font-size: 26px;\n    transform: translateY(8px);" in phone
     assert ".rv-horizon-month:nth-of-type(even)," in phone
@@ -221,7 +219,7 @@ def test_the_findings_of_the_check_of_6369873c_have_their_rules() -> None:
         assert f"--pico-{name}:" in paper, name
 
 
-def test_the_findings_of_the_review_of_79256ca8_have_their_rules() -> None:
+def test_the_horizon_ends_the_verdict_facts_and_the_preview_paper_have_rules() -> None:
     # A month at an end of the horizon was cut at the
     # edge of the drawing (January when today is December 29 to 31), a fact of a
     # verdict could grow past its column, and the paper of the preview still read

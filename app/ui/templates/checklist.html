@@ -43,7 +43,7 @@
 </div>
 <ul class="rv-chips rv-checklist-chips" aria-label="Show">
 <li><a id="show-all" class="rv-chip" href="/clients/{{ client_id }}/checklist{{ query.params(show='all') }}"{% if query.show == "all" %} aria-current="true"{% endif %}>All controls <span class="rv-chip-count">{{ total }}</span></a></li>
-<li><a id="show-flagged" class="rv-chip" href="/clients/{{ client_id }}/checklist{{ query.params(show='flagged') }}"{% if query.show == "flagged" %} aria-current="true"{% endif %}>Changed or needs a look <span class="rv-chip-count">{{ flagged_total }}</span></a></li>
+<li><a id="show-flagged" class="rv-chip" href="/clients/{{ client_id }}/checklist{{ query.params(show='flagged') }}"{% if query.show == "flagged" %} aria-current="true"{% endif %}>What changed or needs a look <span class="rv-chip-count">{{ flagged_total }}</span></a></li>
 {% if narrowed %}<li><a id="show-narrowed" class="rv-chip rv-chip-narrowed" href="/clients/{{ client_id }}/checklist{{ query.params(domain='', status='') }}" aria-current="true">{{ narrowed }} <span class="rv-chip-count">{{ rows|length }}</span><span class="rv-chip-remove" aria-hidden="true">&#10005;</span><span class="rv-sr-only">, remove this narrowing</span></a></li>{% endif %}
 </ul>
 <p class="rv-toolbar-note" id="checklist-count">{{ rows|length }} of {{ total }} controls shown.{% if query.q %} Searched for "{{ query.q }}".{% endif %} Order: {{ query.sort_words }}.{% if not has_earlier %} No report has been made for this client yet, so no control is marked as changed.{% endif %}</p>
@@ -59,7 +59,7 @@
 <th scope="col">Coverage</th>
 <th scope="col"{% if query.sort == "evidence" %} aria-sort="ascending"{% endif %}>Evidence dated</th>
 {% if has_owners %}<th scope="col">Owner</th>
-{% endif %}<th scope="col">Changed or needs a look</th>
+{% endif %}<th scope="col">What changed or needs a look</th>
 </tr>
 </thead>
 {#- In library order the controls of a domain stand together, so each domain is
@@ -83,7 +83,7 @@
 {% if has_owners %}<td data-label="Owner">{% if item.owner != not_assigned %}{{ item.owner }}{% endif %}</td>
 {% endif %}{#- The status is in its own column, so only what it does not say is listed -#}
 {% set extra = item.reasons|reject("equalto", item.row.label.text)|list %}
-<td data-label="Changed or needs a look">{% if item.changed or extra %}<ul class="rv-flags">{% if item.changed %}<li class="rv-flag-changed">Changed since the last report: it was {{ item.changed_from.text }}.</li>{% endif %}{% for reason in extra %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}</td>
+<td data-label="What changed or needs a look">{% if item.changed or extra %}<ul class="rv-flags">{% if item.changed %}<li class="rv-flag-changed">Changed since the last report: it was {{ item.changed_from.text }}.</li>{% endif %}{% for reason in extra %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>
@@ -93,7 +93,7 @@
 {% if query.q %}
 {{ i.icon("search", "xl") }}
 <p class="rv-empty-title">No control matches</p>
-<p class="rv-empty-text">No control has "{{ query.q }}" in its name, id, domain or owner{% if narrowed or query.show == "flagged" %}, within {% if narrowed %}{{ narrowed }}{% endif %}{% if narrowed and query.show == "flagged" %} and {% endif %}{% if query.show == "flagged" %}Changed or needs a look{% endif %}{% endif %}.</p>
+<p class="rv-empty-text">No control has "{{ query.q }}" in its name, id, domain or owner{% if narrowed or query.show == "flagged" %}, within {% if narrowed %}{{ narrowed }}{% endif %}{% if narrowed and query.show == "flagged" %} and {% endif %}{% if query.show == "flagged" %}What changed or needs a look{% endif %}{% endif %}.</p>
 {% elif narrowed %}
 {{ i.icon("search", "xl") }}
 <p class="rv-empty-title">No control matches</p>

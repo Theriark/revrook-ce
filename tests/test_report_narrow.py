@@ -84,7 +84,7 @@ DATE_CELL = re.compile(r'<td( class="[^"]*")?>(\d{4}-\d{2}-\d{2}|No date)(?=</td
 @pytest.mark.parametrize("name", ["A", "B", "C"])
 def test_a_date_in_a_table_is_never_broken(kind: str, name: str) -> None:
     # At 768px, above the narrow rules, a squeezed column broke 2026-10-30 after
-    # its second hyphen (live recheck, D8). Every cell that holds a date
+    # its second hyphen. Every cell that holds a date
     # is td.date, which keeps it on one line, on screen and in print.
     assert re.search(r"\ntd\.date \{\s*white-space: nowrap;\s*\}", CSS)
     html = make_report_golden.golden_html(LIBRARY, kind, name).decode("utf-8")

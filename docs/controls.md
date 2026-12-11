@@ -234,6 +234,5 @@ to are included. A NIST name is shown only for a verified row, with the credit
   reviewer is not length-checked. 27.0.0 has no way to make a not-applicable decision,
   so none reaches the engine or a report.
 - A firewall rule source such as `0.0.0.0/0 - LAN` (an address and a name around a
-  spaced dash) is read as one word and is unknown. This is not fail-open (an unknown
-  source never counts as restricted), but it is less exact than before the spaces
-  around the dash of a range were joined.
+  spaced dash) is read as one word and is unknown. This is not fail-open: an unknown
+  source never counts as restricted.

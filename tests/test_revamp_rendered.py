@@ -46,7 +46,7 @@ def report(client_id: int, score: int) -> ReportPoint:
 
 
 def test_a_long_name_is_broken_between_its_words_not_cut() -> None:
-    # Seen on Development: "Seed Gaps Ltd (synthetic)" ended "Seed Gaps Ltd (sy...".
+    # A cut name would read "Seed Gaps Ltd (sy..." for "Seed Gaps Ltd (synthetic)".
     assert label_lines("Seed Gaps Ltd (synthetic)") == ("Seed Gaps Ltd", "(synthetic)")
     assert label_lines("Alder Ltd") == ("Alder Ltd",)
     assert label_lines(LONG_NAME) == ("Northwind Harbour", "Logistics Ltd")

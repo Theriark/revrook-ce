@@ -397,7 +397,7 @@ def test_the_template_draws_every_part_without_an_image_or_a_colour_alone() -> N
 
 
 def test_the_breakdown_by_domain_is_a_bar_per_domain_with_the_counts_folded() -> None:
-    # Seen on Development at 1440 and 390px: a table of six columns beside the bars
+    # At 1440 and 390px a table of six columns beside the bars
     # was wider than its card and pushed the page sideways. The bars stand alone,
     # one per domain across the card, and the counts sit in a table under "Show the
     # numbers" that scrolls inside the card on a narrow phone.

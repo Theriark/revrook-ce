@@ -1,14 +1,14 @@
-"""The navigation strips below 1024px and on a phone (finding F2).
+"""The navigation strips below 1024px and on a phone.
 
-On Development at 768px the main navigation was a strip that scrolled
-sideways: its eight links needed 1178px in 767px, and Settings, System and Glossary
-sat out of view with no cue, since the edge fell between two links and the fade
-had nothing to dim. The client tabs scrolled too, by the 48px kept after the last
-tab. Now below 1024px the main navigation wraps onto more rows (at 390px the
-strip cut "Import evid...", so phones wrap too, with no icons and less padding)
+As one strip at 768px the main navigation would scroll sideways: its eight links
+need 1178px in 767px, and Settings, System and Glossary would sit out of view with
+no cue, since the edge falls between two links and the fade has nothing to dim.
+The client tabs would scroll too, by the 48px kept after the last tab. Below
+1024px the main navigation wraps onto more rows (at 390px the strip would cut
+"Import evid...", so phones wrap too, with no icons and less padding)
 and the client tabs wrap from 600px; below 600px the tabs keep scrolling with a
 chevron beside the fade. These tests render the shell and the client tabs, check
-that each new rule reaches the markup it is written for, and that the links and
+that each rule reaches the markup it is written for, and that the links and
 their order (the tab order) are those of the wide rail.
 """
 

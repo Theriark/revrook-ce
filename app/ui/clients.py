@@ -383,7 +383,7 @@ async def overview(
             client_actions=[
                 {
                     "path": f"clients/{client_id}/checklist?show=flagged",
-                    "text": "Review what changed",
+                    "text": "Review what changed or needs a look",
                     "primary": False,
                 },
                 {

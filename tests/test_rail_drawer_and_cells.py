@@ -1,15 +1,15 @@
-"""The findings of the documentation captures of d0a2e9fe.
+"""The folded rail, the control drawer and the table cells.
 
-Capturing the guides on Development d0a2e9fe found five small defects of
-the stylesheet and one question about the data. The rules that answer F2 to F5 are
-the last block of app/static/css/revamp.css, F1 is in bulk-actions.css (tested with
-the rest of the bulk actions), and these tests read each rule, check that the
-markup it is written for still renders, and pin the answer to O6: the score chart
-of the report builder ends its time axis today, so its last mark stands at the date
-of the newest report, a few days short of the right edge, and that is the data, not
-a fault of the drawing. No database: the stylesheet and the templates are read as
-files, the shell is rendered through the application's environment, and the chart
-is laid out as a pure function.
+The rules for the content beside the folded rail, the verdict of the control
+drawer, the date of the checklist on a tablet and the owner of an exception are
+the last block of app/static/css/revamp.css (the chosen client card of a phone is
+in bulk-actions.css, tested with the rest of the bulk actions). These tests read
+each rule, check that the markup it is written for still renders, and pin the time
+axis of the report builder's score chart: it ends today, so its last mark stands at
+the date of the newest report, a few days short of the right edge, and that is the
+data, not a fault of the drawing. No database: the stylesheet and the templates
+are read as files, the shell is rendered through the application's environment,
+and the chart is laid out as a pure function.
 """
 
 import re
@@ -81,15 +81,15 @@ def test_the_block_draws_with_tokens_only_and_every_rule_is_read() -> None:
     assert len(rules) == 10, [selector for _, selector, _ in rules]
 
 
-def test_f2_beside_the_folded_rail_the_content_stands_in_the_middle() -> None:
-    # Measured on Development d0a2e9fe at 1440px with the rail folded: the page
-    # column was 1368px (72px of rail), the content 1200px at its left, 168px
+def test_beside_the_folded_rail_the_content_stands_in_the_middle() -> None:
+    # At 1440px with the rail folded the page column is 1368px (72px of rail);
+    # without this rule the content would stand 1200px wide at its left, 168px
     # empty at its right. The void appears beyond 1272px (72 + 1200), as beyond
     # 1448px beside the open rail (248 + 1200), and is filled the same way.
     found = rules_of(FOLDED_RAIL)
     for part in (".rv-content", ".rv-topbar-inner"):
         assert "margin-inline: auto;" in found[f'body[data-rail="compact"] {part}']
-    # No footer and no band since 2026-11-12: nothing else reaches the edges
+    # No footer and no band: nothing else reaches the edges
     assert not any(
         ".rv-footer" in selector or "::before" in selector for selector in found
     )
@@ -99,7 +99,7 @@ def test_f2_beside_the_folded_rail_the_content_stands_in_the_middle() -> None:
     assert ".rv-app .rv-content,\n  " + centred in wide
 
 
-def test_f2_the_shell_renders_the_folded_rail_the_rules_select() -> None:
+def test_the_shell_renders_the_folded_rail_the_rules_select() -> None:
     from test_nav_strips import Tree, matches
 
     html = shell("compact")
@@ -115,10 +115,10 @@ def test_f2_the_shell_renders_the_folded_rail_the_rules_select() -> None:
     assert '<body class="rv-app" data-rail="expanded">' in shell("expanded")
 
 
-def test_f3_in_the_drawer_the_verdict_stacks_its_status_over_two_facts_a_row() -> None:
-    # Measured on Development d0a2e9fe at 1440px: the drawer is 608px, the status
-    # column 224px, the facts 333px, each of the four 167px wide with 119px for
-    # its value, where "11 of 11 (100%)" took two lines.
+def test_in_the_drawer_the_verdict_stacks_its_status_over_two_facts_a_row() -> None:
+    # At 1440px the drawer is 608px; in four columns the status would take 224px
+    # and the facts 333px, each of the four 167px wide with 119px for its value,
+    # where "11 of 11 (100%)" takes two lines.
     found = rules_of(WIDE)
     assert "grid-template-columns: minmax(0, 1fr);" in found[".rv-drawer .rv-verdict"]
     status = found[".rv-drawer .rv-verdict .rv-verdict-status"]
@@ -148,26 +148,25 @@ def test_f3_in_the_drawer_the_verdict_stacks_its_status_over_two_facts_a_row() -
     assert '{% include "_control_body.html" %}' in fragment
 
 
-def test_f4_a_date_of_the_checklist_is_never_broken_on_a_tablet() -> None:
-    # Measured on Development d0a2e9fe at 768px: the column of the date was 82px
-    # and "2026-10-23" broke at its hyphens. The retest sheet lets .rv-coverage
+def test_a_date_of_the_checklist_is_never_broken_on_a_tablet() -> None:
+    # At 768px the column of the date is 82px, where "2026-10-23" would break at
+    # its hyphens. The layout sheet lets .rv-coverage
     # wrap in this band, and the date shares the class; the date cell is named
-    # by its column, which the retest rule is not, so this rule wins.
+    # by its column, which the layout rule is not, so this rule wins.
     found = rules_of(TABLET)
     date = found['main .rv-checklist td[data-label="Evidence dated"]']
     assert date.strip() == "white-space: nowrap;"
-    retest = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
-    band = retest.split(f"@media {TABLET} {{", 1)[1].split("\n}", 1)[0]
+    layout = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
+    band = layout.split(f"@media {TABLET} {{", 1)[1].split("\n}", 1)[0]
     assert ".rv-checklist .rv-coverage {\n    white-space: normal;" in band
     checklist = (TEMPLATES / "checklist.html").read_text(encoding="utf-8")
     assert '<table id="checklist" class="rv-checklist">' in checklist
     assert '<td data-label="Evidence dated" class="rv-coverage">' in checklist
 
 
-def test_f5_the_owner_of_an_exception_breaks_between_words_only() -> None:
-    # Measured on Development d0a2e9fe at 1440px: the Owner column was 83px and
-    # "Office manager" read "Office manage/r", broken anywhere by the rule of a
-    # scrolling table in revrook.css.
+def test_the_owner_of_an_exception_breaks_between_words_only() -> None:
+    # At 1440px the Owner column is 83px, where the rule of a scrolling table in
+    # revrook.css would break "Office manager" anywhere ("Office manage/r").
     found = rules_of("")
     owner = found['main .rv-exceptions td[data-label="Owner"]']
     assert owner.strip() == "overflow-wrap: break-word;"
@@ -185,12 +184,12 @@ def test_f5_the_owner_of_an_exception_breaks_between_words_only() -> None:
 # --- the time axis of the score history ends today -----------------------------
 
 
-def test_o6_the_last_mark_stands_at_its_report_date_and_the_axis_ends_today() -> None:
-    # Seen on Development d0a2e9fe: the chart of Seed Tidy Ltd named 2026-10-27
-    # at the right end of its axis while its newest report was of 2026-10-23.
-    # The span "All reports" runs from the oldest report to now, as the Home trend
-    # runs to now, so the last mark stands four days short of the edge: its
-    # tooltip, its row in the table and the pack date all say 2026-10-23.
+def test_the_last_mark_stands_at_its_report_date_and_the_axis_ends_today() -> None:
+    # A chart may name a later day at the right end of its axis than its newest
+    # report (2026-10-27 against a report of 2026-10-23). The span "All reports"
+    # runs from the oldest report to now, as the Home trend runs to now, so the
+    # last mark stands four days short of the edge: its tooltip, its row in the
+    # table and the pack date all say 2026-10-23.
     now = AS_OF
 
     def report(days_ago: int, score: int, band: str) -> ReportPoint:

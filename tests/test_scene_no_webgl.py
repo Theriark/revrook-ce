@@ -1,8 +1,7 @@
-"""A scene that cannot get a WebGL context says so (finding F3).
+"""A scene that cannot get a WebGL context says so.
 
-On Development with WebGL unavailable, pressing "Show the scene" did nothing
-visible: three.js threw "Error creating WebGL context" inside the click handler
-and the stage stayed closed. `mount` in app/static/js/scenes.js now catches it,
+With WebGL unavailable, three.js throws "Error creating WebGL context" inside the
+click handler of "Show the scene". `mount` in app/static/js/scenes.js catches it,
 drops the half-built canvas, opens the stage and writes a short note in its
 status line, and the button can try again. The test runs the module's own
 `prepare` in Node.js against a small stand-in of the page and a renderer that

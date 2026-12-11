@@ -124,13 +124,13 @@ def test_the_trend_card_words_the_90_day_range_one_way() -> None:
 
 def test_the_flagged_view_has_one_name_everywhere() -> None:
     checklist = template("checklist.html")
-    assert ">Changed or needs a look <span" in checklist  # the tab
-    assert '<th scope="col">Changed or needs a look</th>' in checklist
-    assert '<td data-label="Changed or needs a look">' in checklist
+    assert ">What changed or needs a look <span" in checklist  # the tab
+    assert '<th scope="col">What changed or needs a look</th>' in checklist
+    assert '<td data-label="What changed or needs a look">' in checklist
     assert "Also needs a look" not in checklist
     clients = (ROOT / "app" / "ui" / "clients.py").read_text(encoding="utf-8")
     # The client overview links to that view with a plain action label.
-    assert '"text": "Review what changed"' in clients
+    assert '"text": "Review what changed or needs a look"' in clients
     assert "Open Changed or needs a look" not in clients
     assert "Review flagged controls" not in clients
 

@@ -51,7 +51,7 @@ async def settings_response(
     status_code: int = 200,
     reminder_email: str | None = None,
 ) -> Response:
-    """The settings page. The MSP name and the reminder address can be changed."""
+    """The settings page. The business name and the reminder address can be changed."""
     async with session_factory(request)() as session:
         stored = await get_msp_name(session)
         stored_reminder = await get_reminder_recipient(session)
@@ -108,7 +108,7 @@ async def settings_save(
     msp_name: Annotated[str, Form()] = "",
     reminder_email: Annotated[str | None, Form()] = None,
 ) -> Response:
-    """Save the MSP name and, when the form has the field, the reminder address.
+    """Save the business name and, when the form has the field, the reminder address.
 
     One transaction: when either is refused nothing is changed.
     """

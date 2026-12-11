@@ -21,7 +21,7 @@ report made today would show them, with the evidence behind each status.
   control, the **Status** as an icon and words (Protected, Needs attention, Not
   protected, Not checked), the **Coverage** (how many pass of all that were checked,
   for example "9 of 10 pass", the same form for every rule), the date of the evidence, the **Owner** (a
-  column only once a topic owner is set) and **Changed or needs a look**: a change since the
+  column only once a topic owner is set) and **What changed or needs a look**: a change since the
   last report, old evidence or an open exception, never the status again.
 - A violet mark on a row means its status changed since the last report. The head of
   the table stays in view while you scroll; on a phone every control is a card whose

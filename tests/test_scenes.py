@@ -300,7 +300,7 @@ def test_the_scene_stylesheet_draws_with_tokens_only() -> None:
     # Where script runs the stage takes its room before the module does, so the
     # page never moves under it; a stage put away stays out of the page. Pico hides
     # every [hidden] element with an important rule, so the room is only kept if
-    # this rule is important too (the CLS measured on Development at 3a95954c).
+    # this rule is important too.
     assert "[hidden],template{display:none!important}" in PICO
     media = CSS.split("@media (scripting: enabled) {\n", 1)[1].split("\n}\n", 1)[0]
     stage = '  .rv-scene[hidden]:not([data-scene-state="unavailable"])'
@@ -477,7 +477,7 @@ def test_the_shell_script_folds_the_rail_at_once_and_restores_it_when_refused() 
     assert '{ expanded: "Fold the rail", compact: "Open the rail" }' in SHELL_SCRIPT
     # The posted value changes only once htmx holds the request parameters: changed
     # on the click, the form posted the state the rail already had and the fold was
-    # never kept (found in the browser at 3a95954c).
+    # never kept.
     set_rail = SHELL_SCRIPT.split("function setRail(rail) {", 1)[1]
     assert ".value =" not in set_rail.split("\n  }\n", 1)[0]
     assert "function setRailValues(rail)" in SHELL_SCRIPT

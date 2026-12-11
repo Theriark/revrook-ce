@@ -12,7 +12,7 @@ The datasets are the control library, the vendors' end-of-support dates
 `app/checks/reference.py`, `credit_lines`).
 
 The models of the scenes (the offices, road tiles, street lamps and trees of Home's
-street and the Evidence Explorer's companies ring) are from three City Kits by Kenney
+street and the Evidence Explorer's client ring) are from three City Kits by Kenney
 (www.kenney.nl), CC0 1.0: no credit is required, and it is given here, in `NOTICE` and
 in the changelog. Each kit keeps its own `Textures/colormap.png` beside its models, as
 the models name it, and its `License.txt`, read on 2026-11-12.

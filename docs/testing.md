@@ -61,7 +61,7 @@ Where it runs (`tests/test_web_pages_structure.py`):
   site pages and System), read from the routes of the application, plus the home page,
   the evidence integrity page, the profile editor and the 404 page, signed in, for a
   client with normal data and a client whose name, notes, plan, owners, exception
-  and MSP name are HTML markup; the preview and the download of the review and the
+  and business name are HTML markup; the preview and the download of the review and the
   pack are checked the same way;
 - the review and the pack of the worked clients A, B and C, and of client B with
   hostile text in every field a person writes;

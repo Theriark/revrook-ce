@@ -145,7 +145,7 @@ client opens its overview.
 ## The overview of a client
 
 The overview opens with the name of the client (the breadcrumb above it leads back to
-**Clients**), the two actions **Review what changed** and **Prepare a report**, and
+**Clients**), the two actions **Review what changed or needs a look** and **Prepare a report**, and
 the tabs **Overview**, **Checklist**, **Evidence and imports**, **Exceptions**,
 **Reports** and **Export history** on a line under the name. On a phone the tabs are a
 strip that scrolls sideways, with a chevron at its edge while more tabs lie beyond it.
