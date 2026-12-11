@@ -7,8 +7,8 @@ changes is the [CHANGELOG](../CHANGELOG.md).
 
 ## 27.0.0
 
-The first release of the Community Edition. It is the release candidate that Stage runs
-when the release is approved, released without a rebuild: the GitHub Release names its
+The first release of the Community Edition. It is the release candidate that Stage runs,
+released without a rebuild: the GitHub Release names its
 candidate tag `v27.0.0-rc.N`, the commit and the image digest. The application reports
 `27.0.0`, with the build commit beside it on the System page.
 

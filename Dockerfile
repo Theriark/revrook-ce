@@ -23,6 +23,12 @@ RUN --mount=type=bind,source=tools/fetch_three.py,target=/mnt/fetch_three.py \
     && python /mnt/fetch_three.py --dest /build/three --check
 
 FROM python:3.12-slim
+# Static OCI metadata. CI adds version, source and revision when it builds the one
+# image that is later promoted to Stage and released (never rebuilt).
+LABEL org.opencontainers.image.title="Revrook-CE" \
+      org.opencontainers.image.description="Client security posture, insurance evidence and QBR reports for small MSPs (Community Edition)." \
+      org.opencontainers.image.vendor="Theriark" \
+      org.opencontainers.image.licenses="MIT"
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

@@ -10,10 +10,29 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "Theriark" }]
+# No "License ::" classifier: the SPDX expression above declares MIT (PEP 639), and
+# setuptools refuses both together.
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
 # Runtime dependencies live in requirements.in (single source, compiled with
 # pip-tools into the hashed requirements.txt). Development tools live in
 # requirements-dev.in.
 dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/Theriark/revrook-ce"
+Issues = "https://github.com/Theriark/revrook-ce/issues"
 
 [project.scripts]
 revrook = "app.cli:main"

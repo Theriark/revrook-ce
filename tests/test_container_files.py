@@ -28,6 +28,22 @@ def test_dockerfile_is_a_two_stage_non_root_hashed_build() -> None:
     assert "ROLE=all" in DOCKERFILE
 
 
+def test_dockerfile_declares_the_static_oci_labels() -> None:
+    final = DOCKERFILE.split("FROM python:3.12-slim\n")[-1]
+    labels = dict(re.findall(r'(org\.opencontainers\.image\.[a-z]+)="([^"]*)"', final))
+    assert labels == {
+        "org.opencontainers.image.title": "Revrook-CE",
+        "org.opencontainers.image.description": (
+            "Client security posture, insurance evidence and QBR reports for small "
+            "MSPs (Community Edition)."
+        ),
+        "org.opencontainers.image.vendor": "Theriark",
+        "org.opencontainers.image.licenses": "MIT",
+    }
+    # CI sets version, source and revision on the one image it builds.
+    assert "org.opencontainers.image.revision" not in DOCKERFILE
+
+
 def test_three_is_fetched_in_the_builder_and_only_the_files_reach_the_image() -> None:
     builder, final = DOCKERFILE.split("FROM python:3.12-slim\n")
     assert "source=tools/fetch_three.py" in builder

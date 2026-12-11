@@ -29,7 +29,7 @@ GROUP = "revrook-ce-delivery"
 DEVELOPMENT_JOB = "Deploy Development (build once, deploy the digest)"
 ONE_BUTTON = ("promote-stage.yml", "release.yml")
 # The shape a one-button workflow must have before it is dispatched.
-GATE_DISPATCH_BLOCK = re.compile(
+DISPATCH_BLOCK = re.compile(
     r"workflow_dispatch:\s*\n([\s\S]*?)(?:\n\S|\n  [a-z_]+:\s*\n(?!\s{4}))"
 )
 # Anything that creates a tag, an image tag, a release, a deployment or a ref.
@@ -75,7 +75,7 @@ def test_the_workflow_set_is_ci_stage_and_release() -> None:
 
 
 @pytest.mark.parametrize("name", ONE_BUTTON)
-def test_the_gate_can_press_the_button(name: str) -> None:
+def test_one_button_has_only_an_optional_dry_run(name: str) -> None:
     triggers = load(name)["on"]
     assert set(triggers) == {"workflow_dispatch"}
     declared = triggers["workflow_dispatch"]["inputs"]
@@ -83,7 +83,7 @@ def test_the_gate_can_press_the_button(name: str) -> None:
     assert declared["dry_run"]["type"] == "boolean"
     assert declared["dry_run"]["required"] is False
     assert declared["dry_run"]["default"] is False
-    block = GATE_DISPATCH_BLOCK.search(text(name))
+    block = DISPATCH_BLOCK.search(text(name))
     assert block is not None
     assert not re.search(r"required:\s*true", block.group(1))
 
@@ -194,10 +194,10 @@ def test_promote_writes_in_the_standard_order() -> None:
     )
 
 
-def test_promote_checks_read_only_that_the_gate_can_fast_forward_stage() -> None:
+def test_promote_checks_read_only_that_stage_can_fast_forward() -> None:
     jobs = load("promote-stage.yml")["jobs"]
     plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
-    check = plan["Check that the gate can fast-forward stage to the commit"]["run"]
+    check = plan["Check that stage can fast-forward to the commit"]["run"]
     assert 'git merge-base --is-ancestor "${stage_sha}" "${COMMIT}"' in check
     assert "is not an ancestor of the commit Development runs" in check
     assert not any(write in check for write in WRITES)
@@ -209,7 +209,7 @@ def test_promote_checks_read_only_that_the_gate_can_fast_forward_stage() -> None
     )
 
 
-def test_promote_prints_the_candidate_and_commit_for_the_gate() -> None:
+def test_promote_prints_the_candidate_and_commit() -> None:
     source = text("promote-stage.yml")
     # The plan summary and the result summary both name the tag and its commit.
     line = "fast-forward stage to candidate \\`${RC_TAG}\\` = commit \\`"
@@ -239,6 +239,86 @@ def test_workflows_name_no_internal_host_or_application_id() -> None:
         assert "vars.DOKPLOY_APP_ID" not in source
         assert not re.search(r"APPLICATION_ID: (?!\$\{\{ secrets\.)", source)
         assert not re.search(r"_HOST: (?!\$\{\{ secrets\.)", source)
+
+
+# Words of a private approval process; "merge gate" (the CI summary check) is plain.
+INTERNAL_PROCESS = re.compile(
+    r"gate script|operator|broker|\bcrew\b|\bphase\b|gate [0-9]|"
+    r"the gate (?:merge|fast|can|could)|for the gate|release standard",
+    re.IGNORECASE,
+)
+
+
+def test_public_delivery_files_name_no_internal_process() -> None:
+    files = sorted(
+        path
+        for path in (ROOT / ".github").rglob("*")
+        if path.is_file() and path.suffix in {".yml", ".yaml", ".sh", ".md"}
+    )
+    assert any(path.name == "release.yml" for path in files)
+    for path in files:
+        found = INTERNAL_PROCESS.findall(path.read_text(encoding="utf-8"))
+        assert not found, f"{path.relative_to(ROOT)}: {found}"
+
+
+# The documents that describe the delivery workflows also use plain words: a
+# maintainer dispatches each button, no approval step or manual QA stage is named.
+DELIVERY_DOCS = (
+    "docs/ci-cd.md",
+    "docs/release-candidate.md",
+    "docs/release-notes.md",
+    "CHANGELOG.md",
+)
+DELIVERY_PROCESS = re.compile(
+    INTERNAL_PROCESS.pattern + r"|\bapprov|human QA|the gate\b(?! (?:cap|control))",
+    re.IGNORECASE,
+)
+
+
+@pytest.mark.parametrize("name", DELIVERY_DOCS)
+def test_delivery_docs_name_no_internal_process(name: str) -> None:
+    source = (ROOT / name).read_text(encoding="utf-8")
+    # Brand files are "approved" assets in the changelog; that is not a process step.
+    source = source.replace("approved mark", "")
+    found = DELIVERY_PROCESS.findall(source)
+    assert not found, f"{name}: {found}"
+    if name == "docs/ci-cd.md":
+        assert "A maintainer dispatches `promote-stage.yml`" in source
+        assert "dispatches `release.yml` once Stage has been checked" in source
+
+
+def test_release_refusal_names_a_maintainer_merge() -> None:
+    source = text("release.yml")
+    assert (
+        "A maintainer merges stage into main before a real run; "
+        "this workflow never moves main." in source
+    )
+
+
+def test_development_summary_names_how_stage_finds_the_commit() -> None:
+    source = text("ci.yml")
+    assert "source_sha above" not in source
+    assert "earlier approved digest" not in source
+    assert "org.opencontainers.image.revision label (/healthz reports no revision)" in (
+        source
+    )
+
+
+def test_the_development_image_carries_version_source_and_revision() -> None:
+    steps = load("ci.yml")["jobs"]["deploy-development"]["steps"]
+    build = next(step for step in steps if step.get("id") == "build")
+    labels = dict(
+        line.split("=", 1) for line in build["with"]["labels"].strip().splitlines()
+    )
+    source = "https://github.com/${{ github.repository }}"
+    assert labels == {
+        "org.opencontainers.image.source": source,
+        "org.opencontainers.image.revision": "${{ github.sha }}",
+        "org.opencontainers.image.version": "${{ steps.version.outputs.version }}",
+    }
+    version = next(step for step in steps if step.get("id") == "version")
+    assert steps.index(version) < steps.index(build)
+    assert '["project"]["version"]' in version["run"]
 
 
 # A target value, or a URL built from one, in a printed line.
@@ -337,6 +417,116 @@ def test_a_real_release_refuses_before_any_write_when_main_lacks_stage() -> None
     assert '"${status}" == "identical" || "${status}" == "ahead"' in refuse["run"]
 
 
+# The image version guard of each button: the step, the version it must match.
+VERSION_GUARDS = {
+    "promote-stage.yml": (
+        "plan",
+        "Check the image version against the candidate",
+        "${{ steps.dev.outputs.digest }}",
+        "${{ steps.rc.outputs.version }}",
+        "candidate",
+    ),
+    "release.yml": (
+        "release",
+        "Check the image version against the release",
+        "${{ steps.stage.outputs.digest }}",
+        "${{ steps.rel.outputs.version }}",
+        "release",
+    ),
+}
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_image_version_label_is_checked_before_any_write(name: str) -> None:
+    job_id, step_name, digest, want, noun = VERSION_GUARDS[name]
+    steps = load(name)["jobs"][job_id]["steps"]
+    names = [step.get("name") for step in steps]
+    guard = steps[names.index(step_name)]
+    # It runs in a dry run too, so a dry run reports a mismatch.
+    assert "if" not in guard
+    assert guard["env"] == {"DIGEST": digest, "WANT": want}
+    assert '.Labels["org.opencontainers.image.version"] // empty' in guard["run"]
+    assert '[[ "${version}" == "${WANT}" ]]' in guard["run"]
+    assert (
+        f"the image is version ${{version}}; the {noun} is ${{WANT}}. "
+        "Bump the version on development first. Nothing was written." in guard["run"]
+    )
+    assert "the image predates the version label" in guard["run"]
+    assert not any(write in guard["run"] for write in WRITES)
+    # The version it compares with is worked out by an earlier step of the job.
+    source_step = want.split(".")[1]
+    ids = [step.get("id") for step in steps]
+    assert ids.index(source_step) < names.index(step_name)
+    if name == "release.yml":
+        first_write = min(
+            index
+            for index, step in enumerate(steps)
+            if any(write in step_source(step) for write in WRITES)
+        )
+        assert names.index(step_name) < first_write
+    else:
+        # Every write of Promote - Stage is in the promote job, after the plan.
+        jobs = load(name)["jobs"]
+        assert not any(
+            any(write in step_source(step) for write in WRITES) for step in steps
+        )
+        assert "plan" in jobs["promote"]["needs"]
+
+
+def run_version_guard(
+    tmp_path: Path, name: str, labels: dict[str, str], want: str
+) -> subprocess.CompletedProcess[str]:
+    step_name = VERSION_GUARDS[name][1]
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    docker = bin_dir / "docker"
+    image = json.dumps({"config": {"Labels": labels}})
+    docker.write_text(f"#!/bin/sh\ncat <<'JSON'\n{image}\nJSON\n", encoding="utf-8")
+    docker.chmod(0o755)
+    job_id = VERSION_GUARDS[name][0]
+    steps = load(name)["jobs"][job_id]["steps"]
+    script = next(step["run"] for step in steps if step.get("name") == step_name)
+    return run_check(
+        tmp_path,
+        script,
+        PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        IMAGE="ghcr.io/theriark/revrook-ce",
+        DIGEST=DIGEST_A,
+        WANT=want,
+    )
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_passes_on_the_same_version(
+    tmp_path: Path, name: str
+) -> None:
+    labels = {"org.opencontainers.image.version": "27.0.0"}
+    assert run_version_guard(tmp_path, name, labels, "27.0.0").returncode == 0
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_refuses_another_version(tmp_path: Path, name: str) -> None:
+    noun = VERSION_GUARDS[name][4]
+    labels = {"org.opencontainers.image.version": "27.0.0"}
+    result = run_version_guard(tmp_path, name, labels, "27.1.0")
+    assert result.returncode == 1
+    assert (
+        f"the image is version 27.0.0; the {noun} is 27.1.0. "
+        "Bump the version on development first. Nothing was written." in result.stdout
+    )
+
+
+@pytest.mark.parametrize("name", ONE_BUTTON)
+def test_the_version_guard_refuses_an_image_without_the_label(
+    tmp_path: Path, name: str
+) -> None:
+    labels = {"org.opencontainers.image.revision": "a" * 40}
+    result = run_version_guard(tmp_path, name, labels, "27.0.0")
+    assert result.returncode == 1
+    assert "the image predates the version label" in result.stdout
+    assert "A fresh Development build is needed" in result.stdout
+
+
 def test_the_job_names_that_other_workflows_grep_for_exist() -> None:
     names = {key: value["name"] for key, value in load("ci.yml")["jobs"].items()}
     assert names["deploy-development"] == DEVELOPMENT_JOB
@@ -370,7 +560,7 @@ def test_the_tag_script_is_valid_bash() -> None:
 
 
 def test_the_merge_script_is_gone() -> None:
-    # Merging stage into main is the gate's job; no workflow plans or builds it.
+    # A maintainer merges stage into main; no workflow plans or builds it.
     assert not (ROOT / ".github" / "scripts" / "release_merge.sh").exists()
 
 
@@ -541,7 +731,7 @@ def forward_only(
     git(repo, "update-ref", "refs/remotes/origin/stage", stage)
     script = snippet(
         "promote-stage.yml",
-        "Check that the gate can fast-forward stage to the commit",
+        "Check that stage can fast-forward to the commit",
         'stage_sha="$(git rev-parse refs/remotes/origin/stage)"',
         "}",
     )
