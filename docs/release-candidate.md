@@ -164,7 +164,7 @@ candidate.
 2. The version is `27.0.0` in `pyproject.toml` and `app/__init__.py`, and the
    Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`.
 3. `Promote - Stage` promotes the candidate and the human QA on Stage follows.
-4. The release is approved: the gate merges `stage` into `main` and dispatches
+4. The release is approved: a maintainer merges `stage` into `main` and dispatches
    `Release`.
 5. Open after the release: the mapping rows stay unverified
    ([mapping-verification.md](mapping-verification.md)) and branch protection is a human

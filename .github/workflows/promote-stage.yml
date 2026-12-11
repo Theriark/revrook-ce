@@ -1,7 +1,6 @@
 name: Promote - Stage
 
-# One button (release standard): the Stage approval dispatches this workflow on
-# development with no inputs. It takes the exact commit and image digest that
+# One button: a maintainer dispatches this workflow on development with no inputs. It takes the exact commit and image digest that
 # Development runs, runs the test suite on that commit, tags the next annotated
 # release candidate v27.<minor>.<patch>-rc.<n> (or reuses the one that already seals
 # this commit and digest), tags the same digest as that candidate version in GHCR
@@ -9,9 +8,9 @@ name: Promote - Stage
 # digest and revision.
 #
 # It never moves the stage or main branch: the Actions token may not move a branch
-# to a commit that changes workflow files. After a successful run the gate script
-# fast-forwards stage to the new candidate tag with the operator token. So the run
-# refuses, before any write, when stage is not an ancestor of the commit.
+# to a commit that changes workflow files. After a successful run a maintainer
+# fast-forwards stage to the new candidate tag, with a token that may push branches.
+# So the run refuses, before any write, when stage is not an ancestor of the commit.
 #
 # dry_run=true checks every precondition and runs the tests, then stops: no tag, no
 # image tag, no deployment. The plan job prints what a real run does.
@@ -170,7 +169,7 @@ jobs:
           } >> "${GITHUB_OUTPUT}"
           echo "Development runs ${IMAGE}@${digest} = ${commit} (CI run ${run})"
 
-      - name: Check that the gate can fast-forward stage to the commit
+      - name: Check that stage can fast-forward to the commit
         id: stage
         shell: bash
         env:
@@ -181,8 +180,8 @@ jobs:
           CF_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           set -euo pipefail
-          # Read only. This workflow never moves stage: after a successful run the gate
-          # script fast-forwards it to the candidate tag. That only works forward, so
+          # Read only. This workflow never moves stage: after a successful run a
+          # maintainer fast-forwards it to the candidate tag. That only works forward, so
           # refuse now, before the tests and any write, if stage is not an ancestor.
           git fetch origin +refs/heads/stage:refs/remotes/origin/stage || {
             echo "::error::the stage branch does not exist"
@@ -190,7 +189,7 @@ jobs:
           }
           stage_sha="$(git rev-parse refs/remotes/origin/stage)"
           git merge-base --is-ancestor "${stage_sha}" "${COMMIT}" || {
-            echo "::error::stage (${stage_sha}) is not an ancestor of the commit Development runs (${COMMIT}): it is ahead of it or diverged, so the gate could not fast-forward stage after this run. Nothing was written."
+            echo "::error::stage (${stage_sha}) is not an ancestor of the commit Development runs (${COMMIT}): it is ahead of it or diverged, so stage could not be fast-forwarded after this run. Nothing was written."
             exit 1
           }
           stage_image="$(curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
@@ -260,7 +259,7 @@ jobs:
             echo "- GHCR tags on the same digest: \`${RC_TAG#v}\` and \`stage\`"
             echo "- Stage application: \`${STAGE_IMAGE:-unknown}\` -> \`${IMAGE}@${DIGEST}\` on the Stage site (health, digest and revision verified)"
             echo "- stage branch: \`${STAGE_SHA}\` now, an ancestor of \`${COMMIT}\` (fast-forward possible); this workflow does not move it"
-            echo "- For the gate, after a successful run: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${COMMIT}\`"
+            echo "- Next, after a successful run: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${COMMIT}\`"
             if [[ "${DRY_RUN}" == "true" ]]; then
               echo
               echo "Dry run: every precondition above was checked and the tests run; no tag, image tag or deployment is made."
@@ -414,7 +413,7 @@ jobs:
             --get "${DOKPLOY_URL%/}/api/application.one" \
             --data-urlencode "applicationId=${DEV_APPLICATION_ID}" | jq -r '.dockerImage // empty')"
           [[ "${running}" == "${IMAGE}@${DIGEST}" ]] || { echo "::error::Development now runs '${running}', not ${IMAGE}@${DIGEST}"; exit 1; }
-          # Read only: the gate can still fast-forward stage to the commit.
+          # Read only: stage can still fast-forward to the commit.
           git fetch origin +refs/heads/stage:refs/remotes/origin/stage
           git merge-base --is-ancestor refs/remotes/origin/stage "${SOURCE_SHA}" || {
             echo "::error::stage moved since the plan and is no longer an ancestor of ${SOURCE_SHA}; nothing was written"
@@ -534,6 +533,6 @@ jobs:
             echo "- Previous Stage image: \`${PREVIOUS:-none}\`"
             echo "- Site: the Stage site"
             echo "- Branches: none moved by this run"
-            echo "- For the gate: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${SOURCE_SHA}\`"
+            echo "- Next: fast-forward stage to candidate \`${RC_TAG}\` = commit \`${SOURCE_SHA}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
-          echo "Candidate ${RC_TAG} = commit ${SOURCE_SHA}: the gate fast-forwards stage to ${RC_TAG}"
+          echo "Candidate ${RC_TAG} = commit ${SOURCE_SHA}: next, fast-forward stage to ${RC_TAG}"

@@ -561,6 +561,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - name: Read the application version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The version the code declares (pyproject.toml, equal to app.__version__),
+          # carried as the image version label. The image is never rebuilt, so the
+          # digest Stage runs and the release publishes keeps this label.
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          [[ "${version}" =~ ^27\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::pyproject.toml version '${version}' is not 27.<minor>.<patch>"; exit 1; }
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
       - id: build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
@@ -571,9 +582,11 @@ jobs:
           tags: ${{ env.IMAGE }}:sha-${{ github.sha }}
           build-args: |
             REVISION=${{ github.sha }}
+          # Static labels (title, description, vendor, licenses) are in the Dockerfile.
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Require a valid digest
@@ -610,7 +623,7 @@ jobs:
             echo "- Immutable image: \`${IMAGE}@${DIGEST}\`"
             echo "- Previous image (rollback target): \`${PREVIOUS:-none}\`"
             echo "- Site: the Development site"
-            echo "- Promote to Stage with Promote - Stage (source_sha above). Roll back by running it with an earlier approved digest."
+            echo "- Promote to Stage with Promote - Stage: it takes the digest Development runs and the commit in that image's org.opencontainers.image.revision label (/healthz reports no revision). Roll back by reverting on development."
           } >> "${GITHUB_STEP_SUMMARY}"
 
   lock:

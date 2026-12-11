@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release candidate arithmetic of the release standard, read from the local tags only
+# Release candidate arithmetic of this repository, read from the local tags only
 # (the caller fetches the tags first). Versions are 27.<minor>.<patch>; no other major
 # is ever produced. Tags are annotated; a lightweight tag in a line that is read fails.
 #
@@ -62,7 +62,7 @@ if [[ "${mode}" == "current" ]]; then
 fi
 
 # A released commit is never promoted again: it would open the next feature line with
-# the same code, and a second release approval would publish a duplicate release.
+# the same code, and a second release would publish a duplicate release.
 for tag in "${stables[@]}"; do
   [[ "$(git rev-parse "refs/tags/${tag}^{commit}")" != "${commit}" ]] ||
     fail "${commit} is already released as ${tag}; promote a newer commit of development"

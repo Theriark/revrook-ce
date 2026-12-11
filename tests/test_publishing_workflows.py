@@ -29,7 +29,7 @@ GROUP = "revrook-ce-delivery"
 DEVELOPMENT_JOB = "Deploy Development (build once, deploy the digest)"
 ONE_BUTTON = ("promote-stage.yml", "release.yml")
 # The shape a one-button workflow must have before it is dispatched.
-GATE_DISPATCH_BLOCK = re.compile(
+DISPATCH_BLOCK = re.compile(
     r"workflow_dispatch:\s*\n([\s\S]*?)(?:\n\S|\n  [a-z_]+:\s*\n(?!\s{4}))"
 )
 # Anything that creates a tag, an image tag, a release, a deployment or a ref.
@@ -75,7 +75,7 @@ def test_the_workflow_set_is_ci_stage_and_release() -> None:
 
 
 @pytest.mark.parametrize("name", ONE_BUTTON)
-def test_the_gate_can_press_the_button(name: str) -> None:
+def test_one_button_has_only_an_optional_dry_run(name: str) -> None:
     triggers = load(name)["on"]
     assert set(triggers) == {"workflow_dispatch"}
     declared = triggers["workflow_dispatch"]["inputs"]
@@ -83,7 +83,7 @@ def test_the_gate_can_press_the_button(name: str) -> None:
     assert declared["dry_run"]["type"] == "boolean"
     assert declared["dry_run"]["required"] is False
     assert declared["dry_run"]["default"] is False
-    block = GATE_DISPATCH_BLOCK.search(text(name))
+    block = DISPATCH_BLOCK.search(text(name))
     assert block is not None
     assert not re.search(r"required:\s*true", block.group(1))
 
@@ -194,10 +194,10 @@ def test_promote_writes_in_the_standard_order() -> None:
     )
 
 
-def test_promote_checks_read_only_that_the_gate_can_fast_forward_stage() -> None:
+def test_promote_checks_read_only_that_stage_can_fast_forward() -> None:
     jobs = load("promote-stage.yml")["jobs"]
     plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
-    check = plan["Check that the gate can fast-forward stage to the commit"]["run"]
+    check = plan["Check that stage can fast-forward to the commit"]["run"]
     assert 'git merge-base --is-ancestor "${stage_sha}" "${COMMIT}"' in check
     assert "is not an ancestor of the commit Development runs" in check
     assert not any(write in check for write in WRITES)
@@ -209,7 +209,7 @@ def test_promote_checks_read_only_that_the_gate_can_fast_forward_stage() -> None
     )
 
 
-def test_promote_prints_the_candidate_and_commit_for_the_gate() -> None:
+def test_promote_prints_the_candidate_and_commit() -> None:
     source = text("promote-stage.yml")
     # The plan summary and the result summary both name the tag and its commit.
     line = "fast-forward stage to candidate \\`${RC_TAG}\\` = commit \\`"
@@ -239,6 +239,60 @@ def test_workflows_name_no_internal_host_or_application_id() -> None:
         assert "vars.DOKPLOY_APP_ID" not in source
         assert not re.search(r"APPLICATION_ID: (?!\$\{\{ secrets\.)", source)
         assert not re.search(r"_HOST: (?!\$\{\{ secrets\.)", source)
+
+
+# Words of a private approval process; "merge gate" (the CI summary check) is plain.
+INTERNAL_PROCESS = re.compile(
+    r"gate script|operator|broker|\bcrew\b|\bphase\b|gate [0-9]|"
+    r"the gate (?:merge|fast|can|could)|for the gate|release standard",
+    re.IGNORECASE,
+)
+
+
+def test_public_delivery_files_name_no_internal_process() -> None:
+    files = sorted(
+        path
+        for path in (ROOT / ".github").rglob("*")
+        if path.is_file() and path.suffix in {".yml", ".yaml", ".sh", ".md"}
+    )
+    assert any(path.name == "release.yml" for path in files)
+    for path in files:
+        found = INTERNAL_PROCESS.findall(path.read_text(encoding="utf-8"))
+        assert not found, f"{path.relative_to(ROOT)}: {found}"
+
+
+def test_release_refusal_names_a_maintainer_merge() -> None:
+    source = text("release.yml")
+    assert (
+        "A maintainer merges stage into main before a real run; "
+        "this workflow never moves main." in source
+    )
+
+
+def test_development_summary_names_how_stage_finds_the_commit() -> None:
+    source = text("ci.yml")
+    assert "source_sha above" not in source
+    assert "earlier approved digest" not in source
+    assert "org.opencontainers.image.revision label (/healthz reports no revision)" in (
+        source
+    )
+
+
+def test_the_development_image_carries_version_source_and_revision() -> None:
+    steps = load("ci.yml")["jobs"]["deploy-development"]["steps"]
+    build = next(step for step in steps if step.get("id") == "build")
+    labels = dict(
+        line.split("=", 1) for line in build["with"]["labels"].strip().splitlines()
+    )
+    source = "https://github.com/${{ github.repository }}"
+    assert labels == {
+        "org.opencontainers.image.source": source,
+        "org.opencontainers.image.revision": "${{ github.sha }}",
+        "org.opencontainers.image.version": "${{ steps.version.outputs.version }}",
+    }
+    version = next(step for step in steps if step.get("id") == "version")
+    assert steps.index(version) < steps.index(build)
+    assert '["project"]["version"]' in version["run"]
 
 
 # A target value, or a URL built from one, in a printed line.
@@ -370,7 +424,7 @@ def test_the_tag_script_is_valid_bash() -> None:
 
 
 def test_the_merge_script_is_gone() -> None:
-    # Merging stage into main is the gate's job; no workflow plans or builds it.
+    # A maintainer merges stage into main; no workflow plans or builds it.
     assert not (ROOT / ".github" / "scripts" / "release_merge.sh").exists()
 
 
@@ -541,7 +595,7 @@ def forward_only(
     git(repo, "update-ref", "refs/remotes/origin/stage", stage)
     script = snippet(
         "promote-stage.yml",
-        "Check that the gate can fast-forward stage to the commit",
+        "Check that stage can fast-forward to the commit",
         'stage_sha="$(git rev-parse refs/remotes/origin/stage)"',
         "}",
     )
