@@ -30,7 +30,8 @@ from helpers import NOW, create_admin, create_test_client, get_csrf, login, uplo
 from tools import make_generic_fixtures
 
 UNREACHABLE = "postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook"
-# The routers of the pages of phases 9 and 10 and of the Home dashboard; each route is
+# The routers of the client pages, the System and Settings pages and the Home dashboard;
+# each route is
 # checked against the app.
 PAGE_ROUTERS = (
     ui_home.router,

@@ -3,9 +3,10 @@
 The repository has three workflows: CI, Promote - Stage and Release. The promotion to
 stage dispatches promote-stage.yml and the release dispatches release.yml, both on
 development with no inputs, so each takes only the optional boolean dry_run. No
-workflow moves the stage or main branch: the gate script does that with the operator
-token. The tests read the workflow files and run the release tag script on throwaway
-git repositories; nothing is dispatched and nothing needs a network.
+workflow moves the stage or main branch: that is done outside the workflows with a
+token that may push branches. The tests read the workflow files and run the release
+tag script on throwaway git repositories; nothing is dispatched and nothing needs a
+network.
 """
 
 import json
@@ -27,7 +28,7 @@ TAGS_SCRIPT = ROOT / ".github" / "scripts" / "release_tags.sh"
 GROUP = "revrook-ce-delivery"
 DEVELOPMENT_JOB = "Deploy Development (build once, deploy the digest)"
 ONE_BUTTON = ("promote-stage.yml", "release.yml")
-# The test the gate applies before it dispatches (isOneButton in product-gates.mjs).
+# The shape a one-button workflow must have before it is dispatched.
 GATE_DISPATCH_BLOCK = re.compile(
     r"workflow_dispatch:\s*\n([\s\S]*?)(?:\n\S|\n  [a-z_]+:\s*\n(?!\s{4}))"
 )
@@ -114,7 +115,8 @@ def test_no_workflow_deploys_production_or_writes_development(name: str) -> None
 @pytest.mark.parametrize("name", ONE_BUTTON)
 def test_the_buttons_never_move_stage_or_main(name: str) -> None:
     # The Actions token may not move a branch to a commit that changes workflow
-    # files; the gate script moves stage and main with the operator token.
+    # files; stage and main are moved outside the workflows, with a token that may
+    # push branches.
     source = text(name)
     assert "git/refs/heads/" not in source
     assert "--method PATCH" not in source

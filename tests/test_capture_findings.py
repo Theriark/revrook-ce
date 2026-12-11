@@ -182,7 +182,7 @@ def test_f5_the_owner_of_an_exception_breaks_between_words_only() -> None:
     assert '<td data-label="Owner">{{ row.owner }}</td>' in exceptions
 
 
-# --- O6: the time axis of the score history ends today -----------------------------
+# --- the time axis of the score history ends today -----------------------------
 
 
 def test_o6_the_last_mark_stands_at_its_report_date_and_the_axis_ends_today() -> None:

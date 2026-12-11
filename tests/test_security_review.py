@@ -294,9 +294,16 @@ async def test_a_client_address_with_an_id_no_client_can_have_is_a_404() -> None
         assert htmx.status_code == 404 and "There is no client with this id." in (
             htmx.text
         )
-        # Another value of the wrong form is still a 422.
-        control = await browser.get("/clients/1/controls/not-a-control")
-        assert control.status_code == 422
+        # Any id in a client address that nothing can have is a 404 too.
+        for path, words in (
+            ("/clients/1/controls/not-a-control", "There is no such control."),
+            ("/clients/1/reports/abc", "There is no such report for this client."),
+            ("/clients/1/reports/abc/preview/qbr", "There is no such report"),
+            ("/clients/1/exports/abc/download", "There is no export with this id"),
+        ):
+            answer = await browser.get(path)
+            assert answer.status_code == 404, path
+            assert words in answer.text, path
         # The API is not a page: its refusals stay JSON.
         api = await browser.get("/api/v1/clients/abc/evidence")
         assert api.status_code != 404

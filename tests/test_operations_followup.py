@@ -74,7 +74,7 @@ def read_zip(content: bytes) -> dict[str, bytes]:
         return {name: archive.read(name) for name in archive.namelist()}
 
 
-# --- A1: an id past the database range is refused, never a 500 ---
+# --- an id past the database range is refused, never a 500 ---
 
 
 @pytest.mark.parametrize("big", OVER_RANGE)
@@ -143,7 +143,7 @@ async def test_a_data_error_that_gets_through_is_422_not_500(
     assert "outside what revrook can store" in page.text
 
 
-# --- A3: two snapshot requests at once queue one snapshot ---
+# --- two snapshot requests at once queue one snapshot ---
 
 
 async def test_two_snapshot_requests_at_once_queue_one(
@@ -186,7 +186,7 @@ async def test_a_second_request_after_the_worker_took_the_first_queues_again(
     assert second.json()["id"] != first.json()["id"]
 
 
-# --- A4: the export is streamed and capped ---
+# --- the export is streamed and capped ---
 
 
 async def test_the_export_is_the_same_when_it_spills_to_disk_in_tiny_chunks(
@@ -252,7 +252,7 @@ async def test_the_system_page_shows_the_refusal_of_an_export_over_the_cap(
     assert "database backup" in refused.text
 
 
-# --- A5: a body over the limit is refused with 413 ---
+# --- a body over the limit is refused with 413 ---
 
 
 async def test_a_request_body_over_one_mebibyte_is_413_before_anything_reads_it(
@@ -271,7 +271,7 @@ async def test_a_request_body_over_one_mebibyte_is_413_before_anything_reads_it(
     assert small.status_code == 201
 
 
-# --- A6: a report period has a documented maximum ---
+# --- a report period has a documented maximum ---
 
 
 async def test_a_report_period_over_400_days_is_422_and_400_days_is_not(
@@ -296,7 +296,7 @@ async def test_a_report_period_over_400_days_is_422_and_400_days_is_not(
     assert accepted.status_code == 303
 
 
-# --- A7: notes are saved as they are typed, so the end of a session loses none ---
+# --- notes are saved as they are typed, so the end of a session loses none ---
 
 
 async def test_notes_saved_before_the_session_ended_are_there_after_signing_in_again(
@@ -344,7 +344,7 @@ async def test_the_report_details_survive_the_end_of_a_session(
     assert (await ui_browser.get(report)).status_code == 200
 
 
-# --- A8: no hidden character in any source file ---
+# --- no hidden character in any source file ---
 
 
 def test_no_source_file_holds_a_hidden_or_reordering_character() -> None:

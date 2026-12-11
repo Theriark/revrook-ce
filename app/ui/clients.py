@@ -338,7 +338,16 @@ async def overview(
 ) -> Response:
     async def handle(user: AppUser) -> Response:
         now = clock_of(request)()
-        start, end = read_period(period_start.strip(), period_end.strip(), now.date())
+        errors: list[str] = []
+        try:
+            start, end = read_period(
+                period_start.strip(), period_end.strip(), now.date()
+            )
+        except FormError as error:
+            # The reason is shown on the overview, above the picker, with what was
+            # typed kept; the page shows the default period meanwhile.
+            errors.append(str(error))
+            start, end = read_period("", "", now.date())
         loaded = await load_client(request, user, client_id, start, end)
         rows = client_sources(request, loaded.evidence, now)
         name = loaded.live.name
@@ -350,8 +359,12 @@ async def overview(
         context = client_context(loaded, "overview", "Overview")
         context.update(
             view=loaded.view,
-            period_start=start.isoformat(),
-            period_end=end.isoformat(),
+            period_start=period_start.strip() if errors else start.isoformat(),
+            period_end=period_end.strip() if errors else end.isoformat(),
+            period_shown_start=start.isoformat(),
+            period_shown_end=end.isoformat(),
+            period_end_max=now.date().isoformat(),
+            errors=errors,
             refresh=refresh_list(rows),
             posture=posture_of(
                 client_id,
@@ -384,7 +397,13 @@ async def overview(
                 },
             ],
         )
-        return page(request, "client_overview.html", user, context)
+        return page(
+            request,
+            "client_overview.html",
+            user,
+            context,
+            422 if errors else 200,
+        )
 
     return await guarded(request, handle)
 
@@ -522,7 +541,7 @@ async def control_page(
             control=control,
             # The sources by the names of the evidence page, as the report
             # names them (the library's letters are its own shorthand).
-            read_from=list(row.sources),
+            read_from=list(row.read_from),
             crumb_leaf=control.id,
             row=row,
             result=result,

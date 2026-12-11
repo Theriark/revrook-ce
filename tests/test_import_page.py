@@ -329,6 +329,28 @@ async def test_the_clients_list_counts_the_items_the_evidence_page_counts(
     assert ", 1 export</span>" in row
 
 
+async def test_only_the_checks_of_what_was_typed_come_back_to_the_form(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    web.state.dns_resolver = resolver_for(GOOD_DNS)
+
+    async def broken(*args: object, **kwargs: object) -> None:
+        raise ValueError("an error of the lookup itself")
+
+    monkeypatch.setattr("app.ui.imports.look_up_dns", broken)
+    # A valid name passes the form; an error of the lookup is not a form message.
+    with pytest.raises(ValueError, match="an error of the lookup itself"):
+        await browser.post(
+            f"/clients/{client_id}/dns-check",
+            data={"csrf_token": csrf, "domains": DOMAIN},
+        )
+
+
 async def test_a_bad_mail_domain_is_refused_before_any_lookup(
     web: FastAPI,
     browser: httpx.AsyncClient,

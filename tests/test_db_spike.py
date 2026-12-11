@@ -50,7 +50,7 @@ def test_migrations_upgrade_check_downgrade_upgrade(database_url: str) -> None:
     assert "No new upgrade operations detected" in alembic(database_url, "check")
 
 
-async def test_downgrade_removes_the_phase_1_tables_and_the_trigger_function(
+async def test_downgrade_removes_the_first_tables_and_the_trigger_function(
     database_url: str,
 ) -> None:
     engine = make_engine(database_url)

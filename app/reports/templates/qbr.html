@@ -53,7 +53,7 @@
 <article class="finding" aria-labelledby="finding-{{ item.rank }}">
 <h3 id="finding-{{ item.rank }}">{{ item.rank }}. {{ item.row.title }}</h3>
 <p>{{ m.status(item.row.label) }} <span class="secondary">{{ item.row.control_id }}{% if item.row.gate %} &middot; gate control{% endif %} &middot; {{ item.row.domain_name }}</span></p>
-<p class="note">{% if item.row.sources %}Read from: {{ item.row.sources|join(", ") }}{% else %}No export of this edition reads this control{% endif %}{% if item.row.evidence_at %}, evidence dated {{ item.row.evidence_at|day }}{% endif %}.</p>
+<p class="note">Read from: {{ item.row.read_from|join(", ") }}{% if item.row.sources and item.row.evidence_at %}, evidence dated {{ item.row.evidence_at|day }}{% endif %}.</p>
 {#- What the check found when the snapshot was made, then only the notes that were
     written: a client never reads an empty placeholder. Where the technician
     recommends nothing, the usual next step of the control stands in. -#}

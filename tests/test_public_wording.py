@@ -13,7 +13,9 @@ from repo_files import ROOT, text_files
 
 THIS_FILE = Path(__file__).resolve()
 # Built from parts so that this file does not hold what it looks for.
-TICKET = re.compile(r"\b(?:" + "|".join(("THE", "REV", "NCE", "TWEB")) + r")-[0-9]+\b")
+TICKET = re.compile(
+    r"\b(?:" + "|".join(("THE", "REV", "NCE", "TWEB")) + r")-[0-9]+\b", re.IGNORECASE
+)
 PERSON = re.compile(r"\b(?:" + "|".join(("Rub" + "en", "Gon[cç]" + "alo")) + r")\b")
 INTERNAL = re.compile(
     "|".join(("next" + "cloud", "rnd-" + "report", "phase-" + "plan")), re.IGNORECASE
@@ -40,7 +42,9 @@ def found(paths: list[Path], *patterns: re.Pattern[str]) -> list[str]:
 
 def test_no_tracked_file_names_a_ticket_a_person_or_an_internal_tool() -> None:
     # Every text file git tracks: code, comments, tests, workflows, data and docs.
-    assert found(text_files(), TICKET, PERSON, INTERNAL) == []
+    files = text_files()
+    assert len(files) > 100, "the repository's text files were not found"
+    assert found(files, TICKET, PERSON, INTERNAL) == []
 
 
 def test_the_served_stylesheets_and_scripts_carry_no_internal_wording() -> None:
@@ -57,6 +61,7 @@ def test_the_served_stylesheets_and_scripts_carry_no_internal_wording() -> None:
 
 def test_the_patterns_find_what_they_look_for() -> None:
     assert TICKET.search("fixed in " + "THE" + "-735")
+    assert TICKET.search("fixed in " + "the" + "-735")
     assert not TICKET.search("PC-DEV-03 and CVE-2026-126360")
     assert PERSON.search("found by " + "Rub" + "en")
     assert INTERNAL.search("the " + "Next" + "cloud assets")

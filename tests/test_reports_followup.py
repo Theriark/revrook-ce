@@ -70,7 +70,7 @@ def thin_view() -> ReportView:
     return build_view(data, LIBRARY, report_clients.context_for("A"))
 
 
-# --- F2 / N7: the score line under Insufficient evidence ----------------------------
+# --- the score line under Insufficient evidence ----------------------------
 
 
 def test_the_facts_line_says_lower_bound_when_the_evidence_is_too_thin() -> None:
@@ -88,7 +88,7 @@ def test_the_facts_line_says_score_when_the_evidence_is_enough() -> None:
     assert "Lower bound of the score" not in text
 
 
-# --- F3 / N8: the sentence about a capped score -------------------------------------
+# --- the sentence about a capped score -------------------------------------
 
 
 def test_the_cap_sentence_names_the_control_and_keeps_its_title_apart() -> None:
@@ -101,7 +101,7 @@ def test_the_cap_sentence_names_the_control_and_keeps_its_title_apart() -> None:
     assert "MFA.)" not in text and "MFA. (" not in text
 
 
-# --- F4: control characters in names ------------------------------------------------
+# --- control characters in names ------------------------------------------------
 
 
 @pytest.mark.parametrize("character", ["\x00", "\x07", "\x1b", "\x7f"])
@@ -173,10 +173,12 @@ def test_markupsafe_is_a_direct_dependency_with_a_row_in_the_licence_table() -> 
 
 
 def test_the_pdf_measurement_is_opt_in_and_the_workflow_set_is_known() -> None:
-    phase_08 = (ROOT / "scripts" / "e2e" / "reports.sh").read_text(encoding="utf-8")
-    assert 'if [[ "${RUN_PDF_SPIKE:-0}" == "1" ]]' in phase_08
-    measure_call = phase_08.index("scripts/pdf-spike/measure.sh")
-    assert measure_call > phase_08.index("RUN_PDF_SPIKE")
+    reports_script = (ROOT / "scripts" / "e2e" / "reports.sh").read_text(
+        encoding="utf-8"
+    )
+    assert 'if [[ "${RUN_PDF_SPIKE:-0}" == "1" ]]' in reports_script
+    measure_call = reports_script.index("scripts/pdf-spike/measure.sh")
+    assert measure_call > reports_script.index("RUN_PDF_SPIKE")
     workflows = sorted(
         path.name for path in (ROOT / ".github" / "workflows").glob("*.yml")
     )

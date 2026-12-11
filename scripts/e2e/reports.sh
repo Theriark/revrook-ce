@@ -16,7 +16,7 @@ BASE_URL="${BASE_URL:-http://localhost:8080}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${HERE}/../.." && pwd)"
 
-fail() { echo "::error::phase_08: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::reports: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -38,19 +38,19 @@ import importlib.util
 
 for name in ("weasyprint", "reportlab", "fpdf", "xhtml2pdf"):
     assert importlib.util.find_spec(name) is None, name
-print("phase_08: the image holds no PDF library (HTML with a print stylesheet)")
+print("reports: the image holds no PDF library (HTML with a print stylesheet)")
 PY
 
 # The PDF spike measurement builds a throwaway image and installs unpinned packages, so
 # it is opt-in: RUN_PDF_SPIKE=1 runs it, and the merge gate does not.
 if [[ "${RUN_PDF_SPIKE:-0}" == "1" ]]; then
   if bash "${ROOT}/scripts/pdf-spike/measure.sh" "${ROOT}"; then
-    echo "phase_08: the PDF spike measurement finished"
+    echo "reports: the PDF spike measurement finished"
   else
-    echo "::warning::phase_08: the PDF spike measurement did not finish (see the log)"
+    echo "::warning::reports: the PDF spike measurement did not finish (see the log)"
   fi
 else
-  echo "phase_08: the PDF spike measurement is opt-in and was not run (RUN_PDF_SPIKE=1)"
+  echo "reports: the PDF spike measurement is opt-in and was not run (RUN_PDF_SPIKE=1)"
 fi
 
-echo "phase_08: OK"
+echo "reports: OK"

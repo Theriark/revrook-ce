@@ -244,6 +244,12 @@ def test_rule_texts_are_in_plain_words(library: Library) -> None:
     assert "active devices (seen within 14 days)" in (
         library.control("PC-DEV-02").rule.text
     )
+    # An export is named as the evidence page and "Read from" name it.
+    for item in library.controls:
+        assert "RMM export" not in item.rule.text, item.id
+    assert "Device inventory, patch and antivirus export" in (
+        library.control("PC-DEV-02").rule.text
+    )
 
 
 def test_the_json_schema_is_itself_valid() -> None:

@@ -44,7 +44,7 @@ def control(
     return ControlInput(control_id, "X", 1, False, status, quality, at, limit)
 
 
-# --- D1: the maximum age ------------------------------------------------------------
+# --- the maximum age ------------------------------------------------------------
 
 
 @pytest.mark.parametrize("limit", [-1, MAX_AGE_DAYS + 1, 10**9, 10**12, 10**30])
@@ -64,7 +64,7 @@ def test_a_control_without_a_maximum_age_is_still_fresh() -> None:
     assert result.score == 100
 
 
-# --- D2: the snapshot reader --------------------------------------------------------
+# --- the snapshot reader --------------------------------------------------------
 
 
 def document() -> dict[str, Any]:
@@ -251,7 +251,7 @@ def test_the_golden_snapshot_is_still_read() -> None:
     assert len(inputs.controls) == 51
 
 
-# --- D3: coverage around the minimum ------------------------------------------------
+# --- coverage around the minimum ------------------------------------------------
 
 
 def fleet(covered: int, unknown: int) -> list[ControlInput]:

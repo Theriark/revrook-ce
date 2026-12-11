@@ -55,7 +55,7 @@ PARTLY_MET = Driver("partly-met", "Partly met", "a partial pass earns half its w
 NOT_CHECKED = Driver(
     "not-checked",
     "Not checked",
-    "a control without evidence earns nothing, nor does a fail on expired evidence",
+    "a control without evidence earns nothing, nor does a result on expired evidence",
 )
 EVIDENCE_TYPE = Driver(
     "evidence-type",

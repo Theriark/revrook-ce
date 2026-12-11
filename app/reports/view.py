@@ -46,6 +46,8 @@ TOP_FINDINGS = 5
 LATEST = datetime.max.replace(tzinfo=UTC)
 NOT_ENTERED = "Not yet entered"
 
+# What "Read from" says for a control that no export of this edition fills.
+NO_EXPORT = "No export of this edition"
 EVIDENCE_NONE = "No dated evidence"
 EVIDENCE_CURRENT = "Current"
 EVIDENCE_EXPIRING = "Expires within 30 days"
@@ -112,6 +114,12 @@ class ControlRow:
     @property
     def counted(self) -> bool:
         return self.label != NOT_APPLICABLE
+
+    @property
+    def read_from(self) -> tuple[str, ...]:
+        """What the control is read from, as every report and page names it: its
+        exports, or NO_EXPORT for a control no export of this edition fills."""
+        return self.sources or (NO_EXPORT,)
 
 
 @dataclass(frozen=True)

@@ -85,7 +85,7 @@ def htmx_headers(csrf: str) -> dict[str, str]:
     return {"HX-Request": "true", "X-CSRF-Token": csrf}
 
 
-# --- D-1: the structure check itself ------------------------------------------------
+# --- the structure check itself ------------------------------------------------
 
 
 def test_the_structure_check_finds_what_it_looks_for() -> None:
@@ -124,7 +124,7 @@ def test_a_well_formed_page_has_no_problem() -> None:
     assert structure_problems(good) == []
 
 
-# --- D-1: the reports, with the worked clients and with hostile text ---------------
+# --- the reports, with the worked clients and with hostile text ---------------
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -150,7 +150,7 @@ def test_a_report_with_hostile_text_is_well_formed(kind: str) -> None:
     assert RAW_MARKUP not in text and "&lt;b id=" in text
 
 
-# --- D-1: the page templates and the brand shell ------------------------------------
+# --- the page templates and the brand shell ------------------------------------
 
 
 @pytest.mark.parametrize("name", ["login.html", "setup.html"])
@@ -240,7 +240,7 @@ async def test_every_page_is_well_formed_with_normal_and_hostile_data(
     assert len(checked) >= 2 * (len(page_routes("GET")) + len(EARLIER_PAGES))
 
 
-# --- D-2: singular and plural in the summary ----------------------------------------
+# --- singular and plural in the summary ----------------------------------------
 
 
 def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
@@ -296,7 +296,7 @@ def test_a_count_takes_the_word_that_fits_it() -> None:
     assert _plural(2, "is", "are") == "2 are"
 
 
-# --- N-1: invisible and reordering characters in names ------------------------------
+# --- invisible and reordering characters in names ------------------------------
 
 
 # Bidi override, zero-width space, byte order mark, line and paragraph separator,
@@ -312,7 +312,7 @@ def test_a_name_may_not_hold_an_invisible_or_reordering_character(
 
 
 @pytest.mark.parametrize("character", INVISIBLE[:3])
-def test_a_note_may_not_hold_one_either_phase_10_carry_over_o_5(
+def test_a_note_may_not_hold_one_either(
     character: str,
 ) -> None:
     # The bidi override, the zero-width space and the byte order mark are refused in
@@ -341,7 +341,7 @@ async def test_a_client_named_with_a_bidi_override_is_refused(
     assert await count(db_engine, Client) == 0
 
 
-# --- N-2: line breaks counted as the browser counts them ----------------------------
+# --- line breaks counted as the browser counts them ----------------------------
 
 
 def test_line_breaks_are_counted_as_the_browser_counts_them() -> None:
@@ -388,7 +388,7 @@ async def test_a_note_sent_with_crlf_breaks_is_saved_at_the_limit(
     assert len(reason) == MAX_TEXT and "\r" not in reason
 
 
-# --- N-3: a snapshot of one client under another client -----------------------------
+# --- a snapshot of one client under another client -----------------------------
 
 
 async def test_a_snapshot_of_one_client_is_a_404_under_another(
@@ -411,7 +411,7 @@ async def test_a_snapshot_of_one_client_is_a_404_under_another(
     assert await count(db_engine, ReportExport) == 0
 
 
-# --- N-4: an autosave that is refused says so in its status line --------------------
+# --- an autosave that is refused says so in its status line --------------------
 
 
 def htmx_rule(config: dict[str, Any], status: int) -> dict[str, Any]:
@@ -471,7 +471,7 @@ async def test_an_autosave_for_a_deleted_client_says_nothing_was_saved(
     assert 'class="rv-problem"' in plain.text
 
 
-# --- O-8: a double submit of the snapshot form makes one snapshot --------------------
+# --- a double submit of the snapshot form makes one snapshot --------------------
 
 
 async def test_a_double_submit_of_the_snapshot_form_makes_one_snapshot(

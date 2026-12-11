@@ -15,7 +15,7 @@ set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
 
-fail() { echo "::error::phase_07: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::dns_check: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -35,7 +35,7 @@ for method in GET POST; do
     -H 'Content-Type: application/json' -d '{"domains":["client.example"]}' \
     "${BASE_URL}/api/v1/clients/1/dns-check")"
   [[ "${code}" == "401" ]] || fail "${method} /api/v1/clients/1/dns-check returned ${code}, not 401"
-  echo "phase_07: ${method} dns-check with a wrong token is 401"
+  echo "dns_check: ${method} dns-check with a wrong token is 401"
 done
 
 docker exec -i "${web}" python - <<'PY'
@@ -102,7 +102,7 @@ assert {name for name, _ in stub.asked} <= {
     "selector2._domainkey.client.example",
     PROVIDER,
 }, stub.asked
-print("phase_07: a good domain passes PC-EML-01 and PC-EML-03 in the image")
+print("dns_check: a good domain passes PC-EML-01 and PC-EML-03 in the image")
 
 weak = {
     ("client.example", "TXT"): ["v=spf1 include:" + PROVIDER + " ~all"],
@@ -111,13 +111,13 @@ weak = {
 _, results, _ = run(weak)
 assert results["PC-EML-01"].status == "pass", results["PC-EML-01"]
 assert results["PC-EML-03"].status == "fail", results["PC-EML-03"]
-print("phase_07: SPF soft fail with the provider passes, DMARC p=none fails")
+print("dns_check: SPF soft fail with the provider passes, DMARC p=none fails")
 
 includes = " ".join(f"include:inc{n}.example.net" for n in range(11))
 many = {("client.example", "TXT"): [f"v=spf1 {includes} -all"]}
 domain, _, _ = run(many)
 assert domain.spf.over_limit is True and domain.spf.lookups == 11, domain.spf
-print("phase_07: 11 includes are reported as over the limit of 10")
+print("dns_check: 11 includes are reported as over the limit of 10")
 
 down = {**good, ("client.example", "TXT"): LookupFailure(TIMEOUT)}
 domain, results, _ = run(down)
@@ -125,7 +125,7 @@ assert domain.failure == "timeout", domain
 for cid in ("PC-EML-01", "PC-EML-03"):
     assert results[cid].status == "unknown", results[cid]
     assert results[cid].reason == "lookup_failed", results[cid]
-print("phase_07: a timeout is unknown (lookup_failed), never a fail")
+print("dns_check: a timeout is unknown (lookup_failed), never a fail")
 
 assert type(make_resolver(None)) is DnsPythonResolver
 assert type(make_resolver("9.9.9.9")) is DnsPythonResolver
@@ -136,7 +136,7 @@ except ValueError:
     pass
 else:
     raise AssertionError("a bad DNS_RESOLVER was accepted")
-print("phase_07: the production resolvers load in the image")
+print("dns_check: the production resolvers load in the image")
 PY
 
-echo "phase_07: OK"
+echo "dns_check: OK"

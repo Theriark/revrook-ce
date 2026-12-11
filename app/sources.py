@@ -32,8 +32,6 @@ INTERNAL_SOURCES = frozenset({"reference-csv"})
 # Home and the report leave them out (tests/test_source_names.py keeps this set
 # equal to the importers no control reads).
 UNREAD_SOURCES = frozenset({"secure-score"})
-# What a control that takes a dated document or an attestation reads besides (or
-# instead of) an export.
 # The mark drawn beside a source (app/ui/templates/_icons.html, source_mark): one
 # drawing per family of export, never a vendor logo. A code that is not listed
 # gets the generic list mark.

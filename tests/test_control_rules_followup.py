@@ -84,7 +84,7 @@ def test_the_stored_acc_01_vectors_still_equal_the_generator() -> None:
     assert stored == make_vectors.render(content)
 
 
-# --- N-2 ----------------------------------------------------------------------------
+# --- The PC-BCK-01 vector named for what it asserts ---------------------------------
 
 
 def bck_01_vectors() -> list[dict[str, Any]]:

@@ -5,7 +5,7 @@ from sqlalchemy import BigInteger
 from app import models
 from app.db import Base
 
-PHASE_1_TABLES = {
+BASE_TABLES = {
     "app_user",
     "api_token",
     "audit_event",
@@ -24,12 +24,12 @@ PHASE_1_TABLES = {
     "worker_heartbeat",
 }
 # The reminders add the table that makes "one reminder per threshold" a database rule.
-PHASE_10_TABLES = {"reminder_sent"}
+REMINDER_TABLES = {"reminder_sent"}
 
 
-def test_the_metadata_holds_exactly_the_tables_of_phases_1_and_10() -> None:
+def test_the_metadata_holds_exactly_the_tables_of_the_schema() -> None:
     assert models.AppUser.__table__.metadata is Base.metadata
-    assert set(Base.metadata.tables) == PHASE_1_TABLES | PHASE_10_TABLES
+    assert set(Base.metadata.tables) == BASE_TABLES | REMINDER_TABLES
 
 
 def test_key_columns_are_bigint_so_alembic_check_stays_clean() -> None:

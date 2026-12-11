@@ -23,7 +23,7 @@ BASE_URL="${BASE_URL:-http://localhost:8080}"
 ADMIN_PASSWORD="phase04-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-fail() { echo "::error::phase_04: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::generic_importers: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -87,7 +87,7 @@ api() { curl -sS --max-time 60 -H "Authorization: Bearer ${token}" "$@"; }
 
 who="$(api "${BASE_URL}/api/v1/whoami" | jq -r .username)"
 [[ -n "${who}" && "${who}" != "null" ]] || fail "the token does not work (whoami '${who}')"
-echo "phase_04: token works"
+echo "generic_importers: token works"
 
 fixtures="${work}/fixtures"
 (cd "${ROOT}" && python3 -m tools.make_generic_fixtures "${fixtures}" >/dev/null)
@@ -99,7 +99,7 @@ client_name="Phase 04 E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
-echo "phase_04: client ${client_id} created"
+echo "generic_importers: client ${client_id} created"
 
 captured="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -134,7 +134,7 @@ for name in $(jq -r '.files | keys[]' "${manifest}"); do
 
   stored_time="$(jq -r .captured_at "${work}/upload.json")"
   [[ "${stored_time}" == "${captured%Z}"* ]] || fail "${name}: expected the upload time, got ${stored_time}"
-  echo "phase_04: ${name} -> ${source_code}: ${facts} facts, summary as expected"
+  echo "generic_importers: ${name} -> ${source_code}: ${facts} facts, summary as expected"
 done
 
 # A vendor-style file with other column names: refused as it is, imported through a
@@ -161,7 +161,7 @@ devices="$(fact_of "${item}" "value->>'devices'" "fact_key = 'inventory.summary'
 assumed="$(fact_of "${item}" "value->>'timezone_assumed_utc'" "fact_key = 'inventory.summary'")"
 [[ "${devices}" == "1" ]] || fail "the mapped vendor file gave ${devices} devices, expected 1"
 [[ "${assumed}" == "true" ]] || fail "a date without a time zone was not flagged (${assumed})"
-echo "phase_04: vendor-style file imported through profile ${profile_id}, UTC assumption flagged"
+echo "generic_importers: vendor-style file imported through profile ${profile_id}, UTC assumption flagged"
 
 # The profile editor page, through HTTP with a signed browser session for
 # the first user: the canonical device inventory with every column renamed is read,
@@ -266,7 +266,7 @@ editor_item="$(sed -n 's/.*data-item-id="\([0-9]*\)".*/\1/p' "${work}/editor.htm
 got="$(fact_of "${editor_item}" "value::text" "fact_key LIKE '%.summary'" | jq -S -c .)"
 want="$(jq -S -c '.files["device-inventory.csv"].expected' "${manifest}")"
 [[ "${got}" == "${want}" ]] || fail "the editor import summary ${got}, expected ${want}"
-echo "phase_04: profile editor: preview, missing column 422, no CSRF 403, profile ${editor_profile} saved, import equals the fixture counts"
+echo "generic_importers: profile editor: preview, missing column 422, no CSRF 403, profile ${editor_profile} saved, import equals the fixture counts"
 
 # A missing required column refuses the file and names the column.
 printf 'hostname,os\nphase04-short,Windows\n' > "${work}/short.csv"
@@ -274,7 +274,7 @@ code="$(upload "${work}/short.csv" device-inventory)"
 [[ "${code}" == "422" ]] || fail "a file without required columns returned ${code}, expected 422"
 message="$(jq -r .detail "${work}/upload.json")"
 [[ "${message}" == *"missing the column last_seen"* ]] || fail "the message does not name the column: ${message}"
-echo "phase_04: missing column refused: ${message}"
+echo "generic_importers: missing column refused: ${message}"
 
 # Hostile files. A formula cell is neutralised; an email-like text rejects its row and
 # not the upload; a field above the CSV limit and JSON are refused.
@@ -304,7 +304,7 @@ printf '%s' "${deep}" > "${work}/deep.json"
 code="$(upload "${work}/deep.json" leavers-csv)"
 [[ "${code}" == "422" ]] || fail "JSON for a CSV source returned ${code}, expected 422"
 [[ "$(jq -r .detail "${work}/upload.json")" == *"must be a CSV file"* ]] || fail "no readable message for JSON"
-echo "phase_04: formula neutralised, email-like text rejected as a row, huge field and JSON refused"
+echo "generic_importers: formula neutralised, email-like text rejected as a row, huge field and JSON refused"
 
 # Nothing unread, personal or free-text reached the database.
 dump="${work}/dump.sql"
@@ -318,7 +318,7 @@ for needle in "${needles[@]}"; do
 done
 count="$(sql "SELECT count(*) FROM fact WHERE client_id = ${client_id}")"
 [[ "${count}" -gt 0 ]] || fail "the client has no facts"
-echo "phase_04: no serial, client name, host, job, system, network or domain name in the database"
+echo "generic_importers: no serial, client name, host, job, system, network or domain name in the database"
 
 # The chain verifies, through the API and through the command.
 chain="$(api "${BASE_URL}/api/v1/clients/${client_id}/evidence/chain")"
@@ -336,4 +336,4 @@ for table in evidence_item fact import_profile; do
 done
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed after the delete"
 
-echo "phase_04: OK"
+echo "generic_importers: OK"

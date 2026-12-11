@@ -307,7 +307,7 @@ def test_the_overview_template_has_every_part_and_the_client_header() -> None:
     assert OVERVIEW.count('role="img"') == 1
     assert 'aria-labelledby="posture-ring-title"' in OVERVIEW
     assert "See which export to refresh" in OVERVIEW
-    assert "Period {{ period_start }} to {{ period_end }}" in OVERVIEW
+    assert "Period {{ period_shown_start }} to {{ period_shown_end }}" in OVERVIEW
     assert "<details" in OVERVIEW and "Show the numbers" in OVERVIEW
     assert 'class="rv-page-header rv-client-header"' in CLIENT_NAV
     assert 'href="/clients">Clients</a>' not in CLIENT_NAV  # the breadcrumb has it

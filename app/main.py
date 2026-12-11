@@ -47,7 +47,15 @@ from app.ui import reports as ui_reports
 from app.ui import site as ui_site
 from app.ui import system as ui_system
 from app.ui.brand import STATIC_DIR
-from app.ui.common import NO_CLIENT, NOT_VALID, TOO_LARGE, is_htmx, missing_page
+from app.ui.common import (
+    MISSING_ID,
+    NO_CLIENT,
+    NO_SUCH_PAGE,
+    NOT_VALID,
+    TOO_LARGE,
+    is_htmx,
+    missing_page,
+)
 from app.web import CsrfError, clock_of, csrf_protect, session_factory
 from app.worker.heartbeat import read_status
 
@@ -204,11 +212,20 @@ def create_app(
         """
         if not is_page_address(request.url.path):
             return await request_validation_exception_handler(request, error)
-        no_client = any(
-            tuple(item.get("loc", ())) == ("path", "client_id")
+        status_code, message = 422, NOT_VALID
+        # An id in the address that nothing can have (/clients/abc,
+        # /clients/1/reports/abc, /clients/1/controls/abc) is a 404, as for an id
+        # that does not exist; a query or form value of the wrong form stays 422.
+        missing = [
+            str(loc[1])
             for item in error.errors()
-        )
-        status_code, message = (404, NO_CLIENT) if no_client else (422, NOT_VALID)
+            if len(loc := tuple(item.get("loc", ()))) == 2 and loc[0] == "path"
+        ]
+        if missing:
+            status_code = 404
+            message = MISSING_ID.get(missing[0], NO_SUCH_PAGE)
+            if "client_id" in missing:
+                message = NO_CLIENT
         if request.headers.get("hx-request") == "true":
             return HTMLResponse(
                 REFUSED_HTML.format(message=html.escape(message)),

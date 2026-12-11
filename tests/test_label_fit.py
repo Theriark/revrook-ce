@@ -52,7 +52,7 @@ MONTH_TEXT = re.compile(
 )
 
 
-# --- D1: the labels at the ends of the score lines ---------------------------------
+# --- the labels at the ends of the score lines ---------------------------------
 
 
 def test_the_room_of_a_label_is_the_gutter_of_the_drawing_less_its_air() -> None:
@@ -181,7 +181,7 @@ async def test_the_year_of_a_january_is_a_tspan_of_its_month(
     assert all(anchor == "middle" or x == str(HORIZON_WIDTH) for x, anchor in anchors)
 
 
-# --- D2: the sky after a restored graphics context ---------------------------------
+# --- the sky after a restored graphics context ---------------------------------
 
 
 def test_a_restored_context_takes_its_ground_from_the_stylesheet_again() -> None:
@@ -197,7 +197,7 @@ def test_a_restored_context_takes_its_ground_from_the_stylesheet_again() -> None
     assert "renderer.setClearColor(GROUND, 1);" in after.split("{ signal }", 1)[0]
 
 
-# --- D4: the dates of the sources table ---------------------------------------------
+# --- the dates of the sources table ---------------------------------------------
 
 
 async def test_the_source_dates_of_the_evidence_page_never_break(

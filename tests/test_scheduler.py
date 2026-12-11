@@ -88,7 +88,7 @@ async def row_of(engine: AsyncEngine, schedule_id: int) -> Schedule:
     return row
 
 
-# --- check 1: each due schedule runs exactly once ---
+# --- each due schedule runs exactly once ---
 
 
 async def test_a_due_schedule_runs_once_and_is_moved_forward(
@@ -306,7 +306,7 @@ async def test_the_heartbeat_goes_stale_after_ninety_seconds(
     assert after.age_seconds == pytest.approx(STALE_AFTER.total_seconds() + 1)
 
 
-# --- check 4: stopping the worker raises the banner within 3 minutes ---
+# --- stopping the worker raises the banner within 3 minutes ---
 
 
 async def test_stopping_the_worker_raises_the_banner_within_three_minutes(

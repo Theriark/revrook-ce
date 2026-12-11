@@ -59,6 +59,15 @@ NOT_VALID = "This address or a value sent to it is not one revrook can use."
 STALE_PAGE = "This page was out of date. Go back, reload the page and try again."
 # A client address whose id is not one a client can have (/clients/abc).
 NO_CLIENT = "There is no client with this id."
+# What an id in a page address names, for the 404 of an id nothing can have.
+MISSING_ID = {
+    "client_id": NO_CLIENT,
+    "snapshot_id": "There is no such report for this client.",
+    "export_id": "There is no export with this id for this client.",
+    "control_id": "There is no such control.",
+    "exception_id": "There is no such exception for this client.",
+    "item_id": "There is no such evidence item for this client.",
+}
 MISSING_MESSAGES = {
     403: STALE_PAGE,
     404: NO_SUCH_PAGE,

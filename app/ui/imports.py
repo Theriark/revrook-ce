@@ -410,22 +410,17 @@ async def dns_check_post(request: Request, client_id: RowId) -> Response:
                 await form.close()
             if not domains:
                 raise FormError("Enter at least one mail domain, such as example.com.")
-            config = {
-                "domains": list(clean_domains(domains)),
-                "selectors": list(extra_selectors(selectors)),
-                "providers": [],
-            }
-            async with session_factory(request)() as db:
-                await require_client(db, client_id)
-            # No database connection is held while the DNS answers (as in the API).
-            # A name that is not valid is refused before any lookup.
-            check = await look_up_dns(
-                request.app.state.dns_resolver,
-                config["domains"],
-                config["selectors"],
-                now=now,
-            )
-        except (FormError, ValueError) as error:
+            # A name that is not valid is refused here, before any lookup; only these
+            # checks of what was typed come back to the form.
+            try:
+                config = {
+                    "domains": list(clean_domains(domains)),
+                    "selectors": list(extra_selectors(selectors)),
+                    "providers": [],
+                }
+            except ValueError as error:
+                raise FormError(str(error)) from None
+        except FormError as error:
             # The error is shown on the card of the check, with what was typed.
             return await evidence_response(
                 request,
@@ -435,6 +430,15 @@ async def dns_check_post(request: Request, client_id: RowId) -> Response:
                 errors=[str(error)],
                 status_code=422,
             )
+        async with session_factory(request)() as db:
+            await require_client(db, client_id)
+        # No database connection is held while the DNS answers (as in the API).
+        check = await look_up_dns(
+            request.app.state.dns_resolver,
+            config["domains"],
+            config["selectors"],
+            now=now,
+        )
         async with session_factory(request)() as db, db.begin():
             await store_dns_check(
                 db,

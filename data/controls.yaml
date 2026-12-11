@@ -388,7 +388,7 @@ controls:
       kind: share
       pass: {at_least: "0.95"}
       partial: {at_least: "0.80"}
-      text: "Intune managedDevices id and lastSyncDateTime matched to the RMM export's device_id; c = devices in both over devices active in either. Pass c at least 0.95; partial 0.80 to under 0.95."
+      text: "Intune managedDevices id and lastSyncDateTime matched to the device_id of the Device inventory, patch and antivirus export; c = devices in both over devices active in either. Pass c at least 0.95; partial 0.80 to under 0.95."
     params: {active_days: 14}
     manual_alternative: true
     mappings:
@@ -412,7 +412,7 @@ controls:
       kind: share
       pass: {at_least: "0.95"}
       partial: {at_least: "0.80"}
-      text: "last_patch_utc, pending_critical from the RMM export. Share of active devices (seen within 14 days) with no pending critical update or a patch within 30 days: pass at least 0.95; partial 0.80 to under 0.95."
+      text: "last_patch_utc, pending_critical from the Device inventory, patch and antivirus export. Share of active devices (seen within 14 days) with no pending critical update or a patch within 30 days: pass at least 0.95; partial 0.80 to under 0.95."
     params: {active_days: 14, patch_days: 30}
     manual_alternative: true
     mappings:
@@ -562,7 +562,7 @@ controls:
       kind: share
       pass: {at_least: "0.98"}
       partial: {at_least: "0.90"}
-      text: "av_status from the RMM export or Intune windowsProtectionState real-time and malware flags (the exact field names are not yet confirmed). Pass share of active Windows devices (seen within 14 days) at least 0.98; partial 0.90 to under 0.98."
+      text: "av_status from the Device inventory, patch and antivirus export or the Intune device export's windowsProtectionState real-time and malware flags (the exact field names are not yet confirmed). Pass share of active Windows devices (seen within 14 days) at least 0.98; partial 0.90 to under 0.98."
     params: {active_days: 14}
     manual_alternative: true
     mappings:
@@ -839,7 +839,7 @@ controls:
       kind: share
       pass: {at_least: "0.98"}
       partial: {at_least: "0.85"}
-      text: "asset_id, schedule_hours, last_success_utc, last_status; in-scope assets are the servers in the RMM export and the licensed mailboxes from Microsoft Graph. Share of in-scope assets whose last success is within 1.5 times schedule_hours of the export time and status success: pass at least 0.98; partial 0.85 to under 0.98; fail below."
+      text: "asset_id, schedule_hours, last_success_utc, last_status; in-scope assets are the servers in the Device inventory, patch and antivirus export and the licensed mailboxes from Microsoft Graph. Share of in-scope assets whose last success is within 1.5 times schedule_hours of the export time and status success: pass at least 0.98; partial 0.85 to under 0.98; fail below."
     params: {active_days: 14, schedule_factor: "1.5"}
     manual_alternative: true
     mappings:

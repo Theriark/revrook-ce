@@ -103,17 +103,17 @@ for kind in (QBR, INSURANCE):
         assert DISCLAIMER in footer and GENERATED_WITH in footer, kind
     assert 'class="disclaimer-full"' in pages[-1], kind
     assert "<img" not in html and "<script" not in html, kind
-    print(f"phase_08: {kind} renders {len(pages)} pages, each with the disclaimer")
+    print(f"reports_check: {kind} renders {len(pages)} pages, each with the disclaimer")
 
     hostile = build_view(data, LIBRARY, context(HOSTILE, HOSTILE))
     text = render_report(kind, hostile).decode("utf-8")
     assert "<script" not in text and "&lt;script&gt;" in text, kind
-    print(f"phase_08: {kind} prints a hostile name and exception text as text")
+    print(f"reports_check: {kind} prints a hostile name and exception text as text")
 
 try:
     ensure_complete(build_view(snapshot(undated=True), LIBRARY, context()))
 except ExportBlockedError as blocked:
     assert "no dated evidence" in blocked.problems[0], blocked.problems
-    print("phase_08: a result with no dated evidence blocks the export")
+    print("reports_check: a result with no dated evidence blocks the export")
 else:
     raise AssertionError("an undated claim was allowed to be exported")

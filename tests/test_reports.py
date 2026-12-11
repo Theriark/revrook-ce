@@ -35,6 +35,7 @@ from app.reports.disclaimer import DISCLAIMER, GENERATED_WITH
 from app.reports.render import INSURANCE, KINDS, QBR, render_report
 from app.reports.status import NOT_APPLICABLE, NOT_CHECKED, PROTECTED
 from app.reports.view import (
+    NO_EXPORT,
     Finding,
     ReportContext,
     ReportError,
@@ -724,3 +725,22 @@ def test_a_manual_only_control_is_not_read_from_manual_evidence() -> None:
     assert "Manual evidence (a dated document or an attestation)" not in html
     row = next(row for row in view.rows if row.control_id == "PC-GOV-01")
     assert row.sources == ()
+
+
+def test_a_control_no_export_reads_is_named_one_way_everywhere() -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, "B"),
+        LIBRARY,
+        report_clients.context_for("B"),
+    )
+    row = next(row for row in view.rows if row.control_id == "PC-ACC-06")
+    assert row.sources == ()
+    assert row.read_from == (NO_EXPORT,)
+    insurance = render_report(INSURANCE, view).decode("utf-8")
+    # The How cell of the insurance pack is never empty.
+    assert '<td></td><td class="date">' not in insurance
+    assert f"<td>{NO_EXPORT}</td>" in insurance
+    qbr = render_report(QBR, view).decode("utf-8")
+    # The review never dates evidence it says no export provides.
+    assert f"Read from: {NO_EXPORT}, evidence dated" not in qbr
+    assert f"Read from: {NO_EXPORT}." in qbr or "PC-ACC-06" not in qbr
