@@ -13,13 +13,51 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
-| 2026-12-11, 16:06 to 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `report-builder-1440.png`, `evidence-integrity-1440.png`, `clients-1440-filtered.png` and `report-preview-file-full-1440.png` |
-| 2026-12-07, 22:33 to 22:34 UTC | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` | `evidence-1440.png`, `evidence-explorer-768.png` and `system-1440.png` |
+| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 53: every picture but the nine below |
+| 2026-12-11, 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `clients-1440-filtered.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:30 to 16:42 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 37: every other picture of guides 2, 4, 8, 9 and 11 |
-| 2026-11-28 | `686cfc8` | `profile-editor-preview-1440.png` |
-| 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, three pictures of the rendered review and `report-preview-1440.png` |
-| 2026-11-13, 22:40 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 11 |
+| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `checklist-390.png`, `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
+| 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `imports-1440-files-chosen.png`, `imports-1440-result.png`, `sign-in-1440.png` and `sign-in-390.png` |
+
+### The pictures of 2026-12-11
+
+On 2026-12-11, between 17:16 and 17:27 UTC, 53 pictures were captured again in one
+browser session on the Development deployment of `9bfbb24` (the merge of pull request
+#172), whose System page showed `revrook 27.0.0, build 9bfbb246a63f, role all`. That
+pull request changed the words of most pages: **Needs work** and its order (gate
+controls first, then Not protected before Needs attention, then by weight), **Review
+what changed**, the client ring of the Evidence Explorer, the schedules of System named
+in words, the cover heading of Settings, the plain source names of the profile editor,
+**Open in Evidence Explorer** and the glossary; and the final disclaimer is printed at
+the foot of every page of a report. Two Development clients had been given neutral
+synthetic names the same day: **Well protected example (synthetic)** and **Example with
+gaps (synthetic)**. Every picture that showed one of these was taken again, so that the
+set shows one build.
+
+At about 17:48 UTC six more Development clients were given neutral business-style
+names: Harbourside Dental, Fernhill Joinery, Kestrel Accounting, Meadowbank Lettings,
+Riverside Architects and Larchwood Veterinary, each followed by "(synthetic)". Only the
+names changed. The 23 pictures that showed them were taken again between 17:49 and
+17:55 UTC on the same build.
+
+Four of the pictures taken again (`checklist-390.png`, `client-overview-390-keep.png`,
+`client-overview-390-keep-dark.png` and `clients-1440-filtered.png`) came out byte for
+byte the same as the current files and keep their earlier record. Five were not taken
+again: the two sign-in pictures, which differ from the page on `9bfbb24` only in the
+pressed theme button that the capture browser's cookie sets; the two import pictures,
+whose page and wording are unchanged since `0f705ca` and which would import files once
+more; and `evidence-1440-dns-check-done.png`, whose card is unchanged since `15d10a9`
+and which would run the DNS check once more.
+
+Over the client ring the closest two names stood at least 2.81 px apart at 1440 px and
+at 768 px, measured in the page just before and just after each capture. Changes made for the session: the
+evidence chains were checked; the profile editor read `leavers-synthetic.csv` and mapped
+its columns without saving a profile or importing it; three clients were chosen and the
+Make reports and Delete dialogs closed with Cancel; the control drawer was opened;
+`example.com` was typed on the DNS card and the check was not run; the 3D view was
+hidden once and shown again and the rail folded and unfolded with their own buttons.
+The dark pictures were taken with the browser's colour scheme set to dark; the theme
+stored with the account was not changed.
 
 ### The pictures of 2026-12-07
 
@@ -27,7 +65,7 @@ On 2026-12-07 every picture of guides 2, 4, 8, 9 and 11 was captured again in on
 browser session, so that each of those guides shows one data set: the twelve clients
 of the installation as they were that day. Before the session a test client was
 deleted, so the installation holds the twelve clients of every other picture (the four
-Seed clients and eight Mock clients). The session also brought the earlier pictures up
+Seed clients and eight example clients). The session also brought the earlier pictures up
 to date: the client ring is taken at an angle where no two names overlap, the
 evidence wall shows **Turn by itself** (motion was not reduced), the DNS card is taken
 with only the mail domain typed, and the company card of Home is pictured as the stage
@@ -71,8 +109,7 @@ and the top bar still, lists and arcs that arrive); the attention list read as t
 the clients table fitted to the wider typeface; on the client overview, **How fresh is
 the evidence?** and **Recent changes** in a column beside **Coverage by domain**; and one
 page frame, so nothing shifts between two pages. Every picture keeps its file name, its
-window, its theme and its rail state. Thirteen of them are still the pictures of that
-day.
+window, its theme and its rail state. Four of them are still the pictures of that day.
 
 This set was taken on a deployment, with the 3D view shown on every page that has a
 scene. One picture, `home-1440-scenes-hidden-dark.png`, shows the stage closed on
@@ -83,7 +120,7 @@ a hardware GPU and reached the site over its public address.
 | --- | --- |
 | Commit | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) |
 | Image | `ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94` |
-| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-07, see above) |
+| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-11, see above) |
 | Version shown | `27.0.0.dev0` on the System page, with the build commit beside it |
 | Browser | Playwright for Python driving the installed Chrome 157, headless, CSS-pixel scale |
 | Account | `revrook-admin`, signed in with a session cookie made on the Development server; no password typed |
@@ -198,13 +235,15 @@ was switched for the dark and the light pictures and put back to dark, as it was
   other picture of a scene shows it after **Show the 3D view** was pressed, a choice the
   browser keeps for Home, the client overview and the Evidence Explorer together.
 - The Development installation holds twelve clients in every picture: the four Seed
-  clients and eight Mock clients, whose evidence comes from synthetic export packs. In
+  clients and eight example clients whose evidence comes from synthetic export packs
+  (such as Harbourside Dental and Example with gaps, the names they were given on
+  2026-12-11). In
   the pictures of 2026-11-13 ten have a score (Seed Gaps 18.8 and 16.0
-  at its last report, Seed Tidy 72.3, the Mock clients from 15.2 to 65.8) and two have
+  at its last report, Seed Tidy 72.3, the eight example clients from 15.2 to 65.8) and two have
   evidence too thin for one (Seed Empty and Seed Stale, drawn in scaffolding with a
-  lower bound). In the pictures of 2026-12-07 the same evidence has aged, so every
-  client has too little evidence for a score and is drawn in scaffolding with a lower
-  bound (the gauge reads 23.7). Each picture shows the state of its day.
+  lower bound). In the pictures of 2026-12-07 and 2026-12-11 the same evidence has
+  aged, so every client has too little evidence for a score and is drawn in scaffolding
+  with a lower bound (the gauge reads 23.7). Each picture shows the state of its day.
 - The business name of the installation pictured is "Sample MSP", a made-up name, so
   the report pictures print it and the preview says the report is ready to export. Seed
   Tidy has one open exception and one kept export. Test clients are deleted on this
@@ -216,14 +255,14 @@ was switched for the dark and the light pictures and put back to dark, as it was
   beyond ([design system](../design-system.md)).
 - The Evidence Explorer turns by itself until a person touches it, so each of its
   pictures shows the scene at the angle of that moment.
-- `report-preview-file-full-1440.png` is the whole rendered review, 14,433 px tall; it
-  was judged by its structure and the text of the page.
+- `report-preview-file-full-1440.png` is the whole rendered review, 15,051 px tall,
+  with the final disclaimer at the foot of every sheet; it was judged by its structure
+  and the text of the page.
 
 ## Known limits of this set
 
 - The Development installation is shared test data: its clients, scores and dates are
-  those of the day of each picture (2026-12-07 for guides 2, 4, 8, 9 and 11) and change
-  as tests go on.
+  those of the day of each picture (2026-12-11 for most) and change as tests go on.
 - The scenes were drawn by a hardware GPU in headless Chrome; no phone or touch screen.
 - A still picture does not show motion: each one is the page at rest, after its
   entrance.
@@ -251,11 +290,8 @@ commit the new picture was taken on, which was committed before the new picture
 
 | Pictures | The picture they replaced is in git at |
 | --- | --- |
-| the 11 of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |
-| the four of 2026-11-14 at 04:16 | `56e697d499efc101c1013079f32b0594c5fc97e4` |
-| `report-preview-1440.png` (2026-11-14, 19:20) | `fd6e0f95f75868d7e38b3261241a61e59377279c` |
-| `profile-editor-preview-1440.png` (2026-11-28) | `686cfc864555873dedcd1d15102a2d09b0907433` |
-| the 37 of 2026-12-07, 16:30 to 16:42 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
+| the 53 of 2026-12-11, 17:16 to 17:55 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
+| `clients-1440-filtered.png` (2026-12-11, 16:07) | `7019f9c6fb1c12c086315eff37b5075f912687ae` |
 | `evidence-1440-dns-check-done.png` (2026-12-07, 19:13) | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` |
-| the three of 2026-12-07, 22:33 | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` |
-| the four of 2026-12-11, 16:06 | `7019f9c6fb1c12c086315eff37b5075f912687ae` |
+| the three of 2026-12-07, 16:37 to 16:41 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
+| the four of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |

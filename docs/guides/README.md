@@ -29,7 +29,7 @@ certification.
 
 Every guide uses the same test installation and its administrator account
 (`revrook-admin`). The clients ("Seed Gaps Ltd (synthetic)", "Seed Tidy Ltd (synthetic)",
-the Mock clients and the others) and the leavers file in the pictures are synthetic test
+the example clients and the others) and the leavers file in the pictures are synthetic test
 data; the business name of the installation pictured is "Sample MSP", a made-up name.
 Nothing in them is a real customer, a real address or a credential. The files imported
 for guide 3 are invented too (two leavers at `seed.example.invalid`, a synthetic
