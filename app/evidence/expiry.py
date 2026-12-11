@@ -8,7 +8,7 @@ is 1 up to and including M, falls linearly and reaches 0 at 2 M:
     f = 0                     if age >= 2 M
 
 Age is measured from the capture time of the export, never from a typed date.
-Phase 5 reads the maximum age of each control; until then an item gets the
+The check engine reads the maximum age of each control; without one an item gets the
 default of its assurance level (the most common maxima of the control library).
 """
 

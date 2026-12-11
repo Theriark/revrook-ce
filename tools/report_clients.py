@@ -1,4 +1,4 @@
-"""The three worked clients (A, B, C) as reports, for the phase 8 tests.
+"""The three worked clients (A, B, C) as reports, for the report tests.
 
 The scores come from tests/scoring_vectors/clients.json through `tools/score_inputs`;
 this module adds what a technician writes for a report: names, findings, exceptions

@@ -1,6 +1,6 @@
-"""The findings of the documentation captures of d0a2e9fe (THE-1487, REV-344).
+"""The findings of the documentation captures of d0a2e9fe.
 
-Capturing the guides on Development d0a2e9fe (THE-1482) found five small defects of
+Capturing the guides on Development d0a2e9fe found five small defects of
 the stylesheet and one question about the data. The rules that answer F2 to F5 are
 the last block of app/static/css/revamp.css, F1 is in bulk-actions.css (tested with
 the rest of the bulk actions), and these tests read each rule, check that the
@@ -28,7 +28,7 @@ from tools.score_inputs import AS_OF
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "app/ui/templates"
 CSS = (STATIC_DIR / "css/revamp.css").read_text(encoding="utf-8")
-SECTION = "Findings of the documentation captures of d0a2e9fe (THE-1487)"
+SECTION = "Findings of the documentation captures of d0a2e9fe"
 PAGE = """{% extends "base.html" %}{% block content %}
 {% include "_client_nav.html" %}{% endblock %}"""
 FOLDED_RAIL = "(min-width: 1273px)"

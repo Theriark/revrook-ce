@@ -1,4 +1,4 @@
-"""The parts of the check engine the vectors do not reach (phase 5, part 2).
+"""The parts of the check engine the vectors do not reach.
 
 Reading facts and times, the merge of the two device sources, and a few results
 that need two sources at once. Everything is built from plain model objects: the

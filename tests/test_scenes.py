@@ -65,7 +65,7 @@ REQUIRED_IN_SCRIPT = (
     "root.revrookScene",
     'querySelectorAll("[data-scene]")',
     'setAttribute("role", "application")',
-    # The address a node opens is a path of this site or nothing (THE-1053 review).
+    # The address a node opens is a path of this site or nothing.
     "function pathOf(element)",
     r"/^\/(?![/\\])[\x21-\x7e]*$/.test(value)",
     "href: pathOf(element)",
@@ -367,7 +367,7 @@ def test_home_and_the_overview_feed_their_scenes_from_the_page() -> None:
         'data-href="/clients/{{ client_id }}/checklist?domain={{ bar.code }}"',
     ):
         assert attribute in OVERVIEW, attribute
-    # Home keeps its score bars (THE-1189) and the overview its domain bars: the
+    # Home keeps its score bars and the overview its domain bars: the
     # scene adds, never replaces.
     assert "d.bar(split," in HOME and '<svg class="rv-bar"' in OVERVIEW
 
@@ -510,7 +510,7 @@ async def test_the_pages_carry_their_scenes_and_the_rail_state(
     rooks = ROOK.findall(html)
     assert [int(found) for found, _ in rooks] == [client_id]
     assert 'data-insufficient="' in html and 'data-needs-work="' in html
-    # The attributes say what the card says: the same band (THE-1189).
+    # The attributes say what the card says: the same band.
     rook = re.search(
         r'<li class="rv-driver[^>]*data-score="(\d+)"[^>]*data-band="([^"]+)"'
         r'[^>]*data-evidence="(\d+)"',

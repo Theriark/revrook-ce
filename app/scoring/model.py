@@ -1,4 +1,4 @@
-"""The inputs, thresholds and results of the scoring engine (phase 6).
+"""The inputs, thresholds and results of the scoring engine.
 
 Every number here is exact: a share, a weight times a quality or a score is a
 `Fraction`, never a float, so the same inputs always give the same digits and a
@@ -23,7 +23,7 @@ GATE_STALE = "stale"
 
 @dataclass(frozen=True)
 class Thresholds:
-    """The published numbers of the scoring model (rnd-report-3 section 3.5).
+    """The published numbers of the scoring model.
 
     They are stored in every snapshot, so a pack made under other numbers is still
     read under the numbers it was made with. `bands` are (name, lowest score) from

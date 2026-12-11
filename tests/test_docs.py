@@ -1,10 +1,10 @@
-"""Documentation checks (phase 11): the set is complete, linked and true to the code.
+"""Documentation checks: the set is complete, linked and true to the code.
 
 The documents are part of the product, so they are tested like code. Every page a
 self-hoster needs exists and is linked from the README, every link between pages points
 at a file and a heading that exist, the configuration page names exactly the settings
 of `app/settings.py` with their defaults, the files that a page names exist, the
-CHANGELOG keeps its format, the README makes the statements the plan asks for, and the
+CHANGELOG keeps its format, the README makes the statements it must make, and the
 quick start is run by the compose smoke test. Files only: no database, no network.
 """
 
@@ -43,7 +43,7 @@ REQUIRED = (
     "docs/importers.md",
     "docs/release-candidate.md",
 )
-# The pages written in phase 11, whose references to repository files are checked.
+# The documentation pages whose references to repository files are checked.
 CHECKED = (
     "README.md",
     "CHANGELOG.md",

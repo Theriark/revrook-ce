@@ -1,4 +1,4 @@
-"""Snapshots: a stored score that can be made again byte for byte (phase 6).
+"""Snapshots: a stored score that can be made again byte for byte.
 
 A snapshot keeps everything the score was made from: the ruleset id and version, the
 version of the importers, the pack date, the thresholds of the model, the domain

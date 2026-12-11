@@ -1,11 +1,11 @@
-"""Running the public DNS check for a client and reading what it found (phase 7).
+"""Running the public DNS check for a client and reading what it found.
 
 `run_dns_check` asks the DNS for the mail domains the MSP entered, then stores the
 answer as one automatic-export evidence item of the source `dns-check`: the
 domains are pseudonymised (the same pseudonym as the `domain` of the Exchange DKIM
 rows), the capture time is the time the run started, and the item goes into the
-client's hash chain like any other evidence. The scheduled re-check of phase 10 and
-the page of phase 9 call this function; it reads no clock of its own.
+client's hash chain like any other evidence. The scheduled re-check of the worker
+and the client page call this function; it reads no clock of its own.
 
 `dns_controls` is the checklist data: the results of PC-EML-01, PC-EML-02 and
 PC-EML-03 from the newest `dns-check` item (and the newest Exchange export, which
@@ -119,7 +119,7 @@ async def run_dns_check(
     and ClientNotFoundError for an unknown client; nothing is looked up then.
 
     The caller's session stays open while the DNS answers, so a caller that must not
-    hold a database connection that long (the API, the scheduler of phase 10) calls
+    hold a database connection that long (the API, the scheduler of the worker) calls
     `require_client`, `look_up_dns` and `store_dns_check` itself, opening its
     transaction only for the last.
     """

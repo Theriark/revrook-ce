@@ -1,4 +1,4 @@
-"""Carry-overs from the independent checks of phase 6 (THE-309 and THE-310).
+"""Carry-overs from the independent checks of the scoring engine.
 
 * D1: the scoring engine range-checks a maximum age before it does any date
   arithmetic: a negative one and one beyond 36,500 days are a ValueError, and a

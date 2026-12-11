@@ -37,5 +37,5 @@ class FieldCipher:
 
 
 def new_pseudonym_key() -> bytes:
-    """A fresh random per-client key for the HMAC pseudonyms of phase 2."""
+    """A fresh random per-client key for the HMAC pseudonyms."""
     return secrets.token_bytes(PSEUDONYM_KEY_BYTES)

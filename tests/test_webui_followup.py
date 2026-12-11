@@ -1,6 +1,6 @@
-"""The follow-up of the web UI retest (THE-520, REV-137).
+"""The follow-up of the web UI retest.
 
-Seen on Development after the corrections of THE-505: at 768px the client tabs
+Seen on Development after the first corrections of the retest: at 768px the client tabs
 showed a fade with every tab in view and the cut link of the navigation got only a
 faint cue; adding or closing an exception and saving the details of a report gave
 no message after the redirect; the export history and the schedules broke a file
@@ -139,7 +139,7 @@ def test_a_strip_is_at_its_end_only_past_the_end_padding_of_its_scroller() -> No
     assert "padding: 0 16px 4px;" in rule(".rv-header nav,\n.rv-nav", CSS)
     assert "padding" not in rule("main nav", CSS)
     assert "padding" not in rule(".rv-tabs-strip > nav", CSS)
-    # F4 of the live retest (THE-524): the script measures the last link against
+    # F4 of the live retest: the script measures the last link against
     # the visible box of the element that scrolls (the padding is inside that
     # box), so neither the tail nor the padding is a constant that can drift from
     # the stylesheet, and the 4px gap before the tail counts too (with the
@@ -548,7 +548,7 @@ def test_stacked_trend_labels_keep_air_between_them() -> None:
     assert min(float(line.label_y) for line in stacked.lines) >= stacked.top
 
 
-# --- F1 (live retest THE-524): the exceptions register from 768px to 1279px --------
+# --- F1 (live retest): the exceptions register from 768px to 1279px -----------------
 
 
 def test_the_exceptions_register_never_widens_the_page() -> None:
@@ -680,7 +680,7 @@ def test_the_wide_tables_are_cards_until_the_page_beside_the_sidebar_fits() -> N
     assert '<table id="checklist" class="rv-checklist">' in checklist
 
 
-# --- F2 (live retest THE-524): the border of a field against the canvas -------------
+# --- F2 (live retest): the border of a field against the canvas ---------------------
 
 
 def test_the_border_of_a_field_reaches_3_to_1_on_the_canvas_and_on_white() -> None:
@@ -702,7 +702,7 @@ def test_the_border_of_a_field_reaches_3_to_1_on_the_canvas_and_on_white() -> No
     )
 
 
-# --- F3 (live retest THE-524): the result of an import at 390px ---------------------
+# --- F3 (live retest): the result of an import at 390px -----------------------------
 
 
 def test_the_result_of_the_profile_editor_is_announced_after_the_swap() -> None:
@@ -751,7 +751,7 @@ def test_the_result_of_the_profile_editor_is_announced_after_the_swap() -> None:
     assert 'tabindex="-1" data-announce data-item-id="5"' in html
 
 
-# --- The lows of the reviews of the live retest (THE-530, THE-533) ------------------
+# --- The lows of the reviews of the live retest -------------------------------------
 
 
 def test_the_import_area_border_reaches_3_to_1_and_stays_dashed() -> None:

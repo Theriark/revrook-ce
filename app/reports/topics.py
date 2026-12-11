@@ -1,4 +1,4 @@
-"""The topics of the insurance evidence pack (rnd-report-3 section 3.8).
+"""The topics of the insurance evidence pack.
 
 Insurer forms differ and change every year, so the pack maps OUR topics and the
 technician ticks which of them the client's form asks about. No insurer wording is

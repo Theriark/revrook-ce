@@ -1,5 +1,5 @@
 {
-  "note": "Scoring vectors of clients A, B and C (phase-plan-3, last section; hand-computed, tolerance 0.05). A control is [status, quality, age in days of its evidence at the pack date]; an age of null means no evidence time. The age limit M of a control is read from the control file (the manual one for a quality below 1). Client C is client A with the controls listed under changes.",
+  "note": "Scoring vectors of clients A, B and C (the scoring design; hand-computed, tolerance 0.05). A control is [status, quality, age in days of its evidence at the pack date]; an age of null means no evidence time. The age limit M of a control is read from the control file (the manual one for a quality below 1). Client C is client A with the controls listed under changes.",
   "as_of": "2026-10-17T08:00:00+00:00",
   "tolerance": "0.05",
   "clients": {

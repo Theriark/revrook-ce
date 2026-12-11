@@ -904,7 +904,7 @@ console.log(JSON.stringify(out));
 
 
 def test_no_two_names_over_the_ring_ever_overlap_in_the_code() -> None:
-    # REV-395: the names are placed by one function a test can run, every name
+    # The names are placed by one function a test can run, every name
     # keeps its room from every other (the share of overlap allowed between two
     # client chips is gone), the clients come nearest first so each comes to the
     # front in its turn, and the names are measured again once the typeface has
@@ -959,7 +959,7 @@ def test_no_two_names_overlap_at_any_angle_of_the_turning_ring(tmp_path: Path) -
         assert result["seen"] == 12, result
 
 
-# REV-398: the card of a chosen client opened beside its office, over the client's
+# Found: the card of a chosen client opened beside its office, over the client's
 # own name. The probe places a card as sceneCard does (16 px beside the office,
 # centred on it, kept inside the stage) for names all over the 16 by 9 stage at
 # 1440 px (1063 by 598) and on the lowest stage that keeps the card inside (853 by

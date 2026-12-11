@@ -1,4 +1,4 @@
-"""Fixes after the review of phase 5, part 2 (blockers B-1 and D-3).
+"""Fixes after the review of the control library (blockers B-1 and D-3).
 
 * B-1: a firewall rule source is read in linear time. A CSV cell is only bounded by
   the csv field limit, so a long run of spaces must not cost a quadratic scan.

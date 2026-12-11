@@ -1,4 +1,4 @@
-"""Phase 8 export history: a report_export row cannot be changed after it is written.
+"""Export history: a report_export row cannot be changed after it is written.
 
 The row says which file was sent: its hash, size, name, kind and the key of the copy
 in the evidence store. After insert nothing of that can change. The only changes the

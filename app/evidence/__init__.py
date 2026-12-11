@@ -1,1 +1,1 @@
-"""Evidence store, hash chain and pseudonymisation (phase 2)."""
+"""Evidence store, hash chain and pseudonymisation."""

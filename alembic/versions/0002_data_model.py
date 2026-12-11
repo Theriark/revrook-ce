@@ -1,6 +1,6 @@
-"""Phase 1 data model, with append-only audit_event and evidence_log.
+"""Data model, with append-only audit_event and evidence_log.
 
-Creates the sixteen tables of phase 1. UPDATE, DELETE and TRUNCATE on
+Creates the sixteen tables of the data model. UPDATE, DELETE and TRUNCATE on
 audit_event and evidence_log are rejected by triggers (restrict_violation).
 The table owner or a superuser can switch the triggers off (ALTER TABLE ...
 DISABLE TRIGGER).

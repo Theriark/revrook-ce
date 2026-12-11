@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 9 end-to-end check against a running compose stack (check 9 runs it through
+# Web interface end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_09.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only, the whole
@@ -45,7 +45,7 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# A dedicated user whose password is known (an earlier phase made the first one) and an
+# A dedicated user whose password is known (an earlier script made the first one) and an
 # API token for it. The application's own functions do it inside the web container.
 token="$(docker exec -i -e ADMIN_USER="${ADMIN_USER}" -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio

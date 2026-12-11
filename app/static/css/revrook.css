@@ -2191,7 +2191,7 @@ main .rv-attention-what a:hover {
 }
 
 /* The leader from the end of a line to its label when the label had to move
-   (THE-1414): thin and quieter than the line, so it reads as a pointer */
+   to stay clear of another: thin and quieter than the line, so it reads as a pointer */
 .rv-chart-line .rv-chart-leader {
   stroke: var(--rv-text-secondary);
   stroke-width: 1;

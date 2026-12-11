@@ -1,4 +1,4 @@
-"""The resolvers behind the public DNS check (phase 7).
+"""The resolvers behind the public DNS check.
 
 `app/checks/dnscheck.py` asks a `Resolver`; these are the two that ask the real DNS.
 

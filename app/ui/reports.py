@@ -1,4 +1,4 @@
-"""Reports (phase 9): the builder, the preview, the export and the export history.
+"""Reports: the builder, the preview, the export and the export history.
 
 A report is made from a stored snapshot (`app/snapshots.py`) and the notes of the
 draft (`app/drafts.py`). The preview is the HTML of the report itself, served with a

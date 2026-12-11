@@ -1,6 +1,6 @@
 """Settings of the installation that a person can change.
 
-The MSP name (phase 9) is printed on every report. The reminder address (phase 10)
+The MSP name is printed on every report. The reminder address
 is where the expiry reminders go; the mail relay itself is set in the environment.
 """
 

@@ -1,4 +1,4 @@
-"""Phase 8 end-to-end check, run inside the image of the stack by phase_08.sh.
+"""Reports end-to-end check, run inside the image of the stack by phase_08.sh.
 
     docker exec -i <web container> python - < scripts/e2e/phase_08_check.py
 

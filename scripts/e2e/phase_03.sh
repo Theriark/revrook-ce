@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 3 end-to-end check against a running compose stack (check 9 runs it through
+# Microsoft importers end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_03.sh
 #
 # Proves, with synthetic files only (tools/make_fixtures.py, seeded):
@@ -38,7 +38,7 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# An API token. The first run creates the administrator; a later run (or phase 2,
+# An API token. The first run creates the administrator; a later run (or phase_02.sh,
 # which runs first) has already done that, so the first existing user is used.
 token="$(docker exec -i -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio

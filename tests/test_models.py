@@ -1,4 +1,4 @@
-"""The table list of phase 1 and the shape of the key columns (no database)."""
+"""The table list and the shape of the key columns (no database)."""
 
 from sqlalchemy import BigInteger
 
@@ -23,7 +23,7 @@ PHASE_1_TABLES = {
     "schedule",
     "worker_heartbeat",
 }
-# Phase 10 adds the table that makes "one reminder per threshold" a database rule.
+# The reminders add the table that makes "one reminder per threshold" a database rule.
 PHASE_10_TABLES = {"reminder_sent"}
 
 

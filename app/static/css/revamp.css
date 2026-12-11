@@ -1,5 +1,5 @@
 /*
- * The revamp of the interface (THE-1313, REV-316; docs/design-system.md, The keep).
+ * The revamp of the interface (docs/design-system.md, The keep).
  * Loaded after every other stylesheet of the shell, so it restyles the same markup
  * without touching revrook.css. Tokens only: no colour literal outside the token
  * blocks, no image, nothing external.
@@ -610,7 +610,7 @@ span.rv-status-not-applicable {
 }
 
 /* ---------- The numbers under a chart ----------
-   The founder saw the band "Insufficient evidence" cut in the table under the
+   A review found the band "Insufficient evidence" cut in the table under the
    score chart. At 390px the cell was 61px wide: overflow-wrap: anywhere on every
    scrolling cell (revrook.css) lets a word count as one letter wide, so the
    table squeezed into the card instead of scrolling, and "Insufficient", "Critical"
@@ -643,7 +643,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- The keep panel without a scene (THE-1360) ----------
+/* ---------- The keep panel without a scene ----------
    The stage stands beside the gauge only when the browser draws it. Without
    WebGL 2, with nothing to draw (scenes.js marks the stage unavailable) or
    without script (the stage stays hidden), the second column of the panel was
@@ -673,7 +673,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- The verdict of a page as a ledger (THE-1360) ----------
+/* ---------- The verdict of a page as a ledger ----------
    Exceptions, preview and export, System and evidence integrity open with a
    verdict: the status and its facts. It stands as the ledger of Home does: one
    strip on the surface, the status in the first column, each fact a column with
@@ -753,7 +753,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Exceptions: the review horizon (THE-1360) ----------
+/* ---------- Exceptions: the review horizon ----------
    The signature of the register: the coming year as one line, today at its left
    end, every open exception a merlon standing at its review date, and those past
    their date stacked before today. The drawing is for the eye; its words above
@@ -856,7 +856,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Reports: the builder as a stair (THE-1360) ----------
+/* ---------- Reports: the builder as a stair ----------
    Three steps joined by one rail at the left of their numbers: the steps are a
    sequence. From 1280px the steps take the wide column and the reports made
    before stand beside them, the score over time across the foot. */
@@ -924,7 +924,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Preview and export: paper in the keep (THE-1360) ----------
+/* ---------- Preview and export: paper in the keep ----------
    The sheet is what the client receives, a white page, so it stays paper in
    both themes; it stands on a charcoal card (.rv-sheet-band). Inside it the roles, and the Pico colours that read them, take
    their light values. */
@@ -989,7 +989,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Export history: each file sealed (THE-1360) ----------
+/* ---------- Export history: each file sealed ----------
    Under the whole hash its first eight characters stand as the seal of the row,
    large enough to compare by eye with the copy a client holds */
 .rv-exports-ledger {
@@ -1020,7 +1020,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Settings: the cover beside the form (THE-1360) ---------- */
+/* ---------- Settings: the cover beside the form ---------- */
 @media (min-width: 1024px) {
   .rv-settings-business {
     display: grid;
@@ -1121,7 +1121,7 @@ span.rv-status-not-applicable {
   vertical-align: middle;
 }
 
-/* ---------- System: the services as tiles (THE-1360) ---------- */
+/* ---------- System: the services as tiles ---------- */
 @media (min-width: 768px) {
   .rv-services {
     display: grid;
@@ -1160,7 +1160,7 @@ span.rv-status-not-applicable {
   width: 100%;
 }
 
-/* ---------- Glossary: chapters and an index (THE-1360) ----------
+/* ---------- Glossary: chapters and an index ----------
    The terms in four chapters, a heavier rule before each; from 1024px the index
    of every term stands at the left and stays in view, and the term it opens is
    marked at its edge */
@@ -1251,7 +1251,7 @@ span.rv-status-not-applicable {
 /* ---------- The shell of 2026-11-12: one top bar, the account menu ----------
    One bar over the page: the breadcrumb on the left; the search, the theme switch
    and the account menu on the right. The account (picture, name, Account,
-   Settings, Sign out) left the rail for the menu, as in the other Theriark apps. */
+   Settings, Sign out) left the rail for the menu at the right of the bar. */
 .rv-topbar-inner {
   min-height: 56px;
   padding-block: 8px;
@@ -1290,7 +1290,7 @@ span.rv-status-not-applicable {
 /* An icon button: a square target of 40px, quiet until pointed at. The rule
    names both states, so it weighs the same in each: with :not(:hover) alone the
    square was lost under the pointer, where button[type="submit"] { width: auto }
-   won and the button shrank to its icon (REV-382) */
+   won and the button shrank to its icon */
 .rv-icon-button,
 .rv-icon-button:not(:hover),
 .rv-icon-button:hover {
@@ -1708,7 +1708,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Findings of the deployed check of 11e716e0 (THE-1313 for THE-1360) ---------- */
+/* ---------- Findings of the deployed check of 11e716e0 ---------- */
 
 /* The page column on a wide window: the content stops at 1200px, so beyond 1448px
    of window it stood at the left with a void at its right. From there the content
@@ -1799,7 +1799,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the deployed check of 6369873c (THE-1360) ---------- */
+/* ---------- Findings of the deployed check of 6369873c ---------- */
 
 /* The glossary index is a nav, and Pico lays every nav out as one row (flex,
    space between) with inline list items, padded links and a negative margin on
@@ -1938,7 +1938,7 @@ span.rv-status-not-applicable {
   vertical-align: middle;
 }
 
-/* ---------- Findings of the review and the deployed check of 79256ca8 (THE-1360) ---------- */
+/* ---------- Findings of the review and the deployed check of 79256ca8 ---------- */
 
 /* A month named at an end of the horizon was cut at the edge of the drawing:
    January when today is one of the last days of December, or the January a year
@@ -1961,7 +1961,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the deployed acceptance of 66448bd4 (THE-1401) ---------- */
+/* ---------- Findings of the deployed acceptance of 66448bd4 ---------- */
 
 /* On a phone the January of the horizon is named without its year: "Jan 2027",
    26 units wide each side of its tick, ran 11px past the left of the drawing
@@ -1973,7 +1973,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the documentation captures of d0a2e9fe (THE-1487) ---------- */
+/* ---------- Findings of the documentation captures of d0a2e9fe ---------- */
 
 /* F2: with the rail folded at 1440px the page column is 1368px and the content
    stops at 1200px, so 168px stood empty at its right. The content is centred
@@ -2042,7 +2042,7 @@ main .rv-exceptions td[data-label="Owner"] {
   overflow-wrap: break-word;
 }
 
-/* ---------- Findings of the deployed acceptance of 0b6372b1 (THE-1414) ---------- */
+/* ---------- Findings of the deployed check of 0b6372b1 ---------- */
 
 /* F2: below 1024px the main navigation wraps onto more rows instead of
    scrolling sideways. At 768px its eight links needed 1178px in 767px, and
@@ -2583,7 +2583,7 @@ dialog.rv-drawer[open] {
   }
 }
 
-/* ---------- The sources table of a client's evidence page (REV-384) ---------- */
+/* ---------- The sources table of a client's evidence page ---------- */
 
 /* It stands in a scroll region like the other wide tables, so a column can never
    be cut off, and keeps the look it had outside one */

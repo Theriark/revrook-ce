@@ -1,18 +1,18 @@
 """The three findings of the Stage QA of 2026-11-23 (rc.17, build d31fd03b7667).
 
-REV-382: the theme button of the top bar shrank from 40px to its icon under the
+1: the theme button of the top bar shrank from 40px to its icon under the
 pointer, so a click on its right half did nothing. The square was set only through
 `.rv-icon-button:not(:hover)`; under the pointer `button[type="submit"] { width:
 auto }` won. After the top bar changed the theme, the Account page kept its old
 choice until a reload.
 
-REV-383: at phone width the names over the companies ring of the Evidence Explorer
+2: at phone width the names over the companies ring of the Evidence Explorer
 ran into one another and three were missing. A domain now goes by its first word on
 a phone-sized stage, the domains are placed before the client chips, no name may
 touch a domain's name, and a domain's name steps a line up or down before it gives
 way.
 
-REV-384: the sources table of a client's evidence page was 37 to 45px wider than its
+3: the sources table of a client's evidence page was 37 to 45px wider than its
 card at 768 and 1024px, with the last column cut off. It now stands in a scroll
 region like the other wide tables, and fits at those widths.
 
@@ -51,7 +51,7 @@ def body_of(name: str) -> str:
     return EXPLORER[start : EXPLORER.index(f"\n{indent}}}\n", start)]
 
 
-# --- REV-382 ------------------------------------------------------------------------
+# --- 1: the theme button of the top bar ---------------------------------------------
 
 
 def test_an_icon_button_is_a_square_of_40px_under_the_pointer_too() -> None:
@@ -73,7 +73,7 @@ def test_the_account_page_follows_the_theme_the_top_bar_sets() -> None:
     assert "choice.checked = true;" in body
 
 
-# --- REV-383 ------------------------------------------------------------------------
+# --- 2: the names over the companies ring -------------------------------------------
 
 
 def test_on_a_phone_a_domain_of_the_ring_goes_by_its_first_word() -> None:
@@ -90,13 +90,13 @@ def test_on_a_phone_a_domain_of_the_ring_goes_by_its_first_word() -> None:
 
 
 def test_no_name_touches_a_domain_and_a_domain_steps_before_it_gives_way() -> None:
-    # The names are placed by layoutLabels (REV-395), which placeLabels calls.
+    # The names are placed by layoutLabels, which placeLabels calls.
     assert "layoutLabels(labels, width, height" in body_of("placeLabels")
     place = EXPLORER.split("export function layoutLabels(", 1)[1].split("\n}\n", 1)[0]
     # The domains first, so the eight names of the map always find their place.
     assert "b.item.domain - a.item.domain" in place
-    # No name touches another (since REV-395 this holds for every name, not only
-    # around a domain).
+    # No name touches another (this holds for every name, not only around a
+    # domain).
     assert "return across <= -LABEL_AIR || down <= -LABEL_AIR;" in place
     assert "const steps = item.domain ? LABEL_STEPS : LABEL_STEPS.slice(0, 1);" in place
     assert "const LABEL_STEPS = [0, -1, 1, -2, 2];" in EXPLORER
@@ -104,7 +104,7 @@ def test_no_name_touches_a_domain_and_a_domain_steps_before_it_gives_way() -> No
     assert "Math.max(4, height - item.height - 4)" in place
 
 
-# --- REV-384 ------------------------------------------------------------------------
+# --- 3: the sources table of the evidence page --------------------------------------
 
 
 def test_the_sources_table_fits_its_card_between_768_and_1099px() -> None:
@@ -133,7 +133,7 @@ async def test_the_sources_table_stands_in_a_scroll_region(
     assert after.index("</table>") < after.index("</div>")
 
 
-# --- The account menu under the page (found in the Dev check of REV-367) -----------
+# --- The account menu under the page (found in a check on Development) --------------
 
 
 def test_the_top_bar_with_its_account_menu_lies_above_the_page() -> None:

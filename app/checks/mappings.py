@@ -1,4 +1,4 @@
-"""Mapping verification (phase 11): which external identifiers nobody has checked.
+"""Mapping verification: which external identifiers nobody has checked.
 
 Every mapping row of data/controls.yaml ships `verified: false`, and a report prints
 an external identifier only for a row that a person marked verified

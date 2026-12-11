@@ -120,7 +120,7 @@ def test_no_development_host_is_written_in_the_code() -> None:
 
 def test_the_development_deployment_seeds_example_test_names_only() -> None:
     # deploy/dokploy.json is public: its seed accounts are reserved test names, each
-    # with its password variable generated and its browser entry (REV-396). A seed
+    # with its password variable generated and its browser entry. A seed
     # account is not the first-run administrator (revrook-admin, browser label admin).
     deployment = json.loads((ROOT / "deploy" / "dokploy.json").read_text("utf-8"))
     env = {entry["name"]: entry for entry in deployment["env"]}

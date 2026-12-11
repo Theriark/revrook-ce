@@ -10,7 +10,7 @@
     clients are told apart where no line is drawn: a client with one report in
     the range and none before it has a mark alone, larger and ringed, never a
     made-up line. A line that enters from the report before the range
-    (`continues_from`, THE-1134) is a drawn line: its mark is not ringed. -#}
+    (`continues_from`) is a drawn line: its mark is not ringed. -#}
 {% import "_icons.html" as i %}
 {% macro score_chart(chart, title_id, prefix, words) -%}
 <svg class="rv-chart rv-chart-{{ chart.kind }}" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="group" aria-labelledby="{{ title_id }} {{ prefix }}-desc{% if chart.kind != "wide" %}-{{ chart.kind }}{% endif %}" data-roving>
@@ -32,10 +32,10 @@
 <g class="rv-chart-line" data-series="{{ line.client_id }}">
 {% if line.points %}<polyline points="{{ line.points }}"{% if line.dash %} stroke-dasharray="{{ line.dash }}"{% endif %}/>{% endif %}
 {#- A label pushed away from the end of its line by the labels around it is tied
-    to it by a short leader (THE-1414), drawn under the marks. -#}
+    to it by a short leader, drawn under the marks. -#}
 {% if chart.labelled and line.leader %}{% set x1, y1, x2, y2 = line.leader %}<line class="rv-chart-leader" x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"/>{% endif %}
 {% for mark in line.marks %}<a class="rv-mark" href="/{{ mark.path }}" data-tip="{{ mark.tip }}"><title>{{ mark.tip }}</title>{% if solo %}<circle class="rv-mark-halo" cx="{{ mark.x }}" cy="{{ mark.y }}" r="8"/>{% endif %}{{ marker(shape, mark.x, mark.y, 5 if solo else 3.5) }}</a>{% endfor %}
-{#- A label too long for its two lines ends in "..." (THE-1355): its title carries
+{#- A label too long for its two lines ends in "...": its title carries
     the whole name, so pointing at the label shows it, as the legend and the table
     under the chart do. -#}
 {% if chart.labelled %}{% set shown = line.label or [line.short_name] %}<text x="{{ chart.right + 10 }}" y="{{ line.label_y }}" dominant-baseline="middle">{% if shown|join(" ") != line.name %}<title>{{ line.name }}</title>{% endif %}{% for words in shown %}<tspan x="{{ chart.right + 10 }}"{% if not loop.first %} dy="14"{% endif %}>{{ words }}</tspan>{% endfor %}</text>{% endif %}
@@ -67,9 +67,9 @@
 {#- What a sparse range means, in words above the drawing. A line needs two
     reports of the same client: a client with one report in the range is one mark
     and no line, and the note says so instead of leaving the reader to wonder
-    where the lines went (Ruben, 24 October: the lines seen at 90 days were gone
+    where the lines went (found on 24 October: the lines seen at 90 days were gone
     at 30 and 7, where each client had only its report of 23 October). A line
-    that enters from the report before the range (`continues_from`, THE-1134)
+    that enters from the report before the range (`continues_from`)
     starts at the left edge without a mark there, and the note names that report
     and its date. `scope` names the range ("in the last 30 days"), `before` the
     time before it ("before the last 30 days"); `wider` invites a longer range, or

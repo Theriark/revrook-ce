@@ -1,6 +1,6 @@
-# revrook control library: ruleset PC-RULES v0.1 (phase 5, part 1).
+# revrook control library: ruleset PC-RULES v0.1.
 #
-# The 51 controls of rnd-report-3 section 3.4 (THE-205, revision 10), written by us.
+# The 51 controls of the Revrook scoring design, written by us.
 # Wording, tests, weights and thresholds are our own uncalibrated design choices.
 # No text of the CIS Controls, the Secure Controls Framework, ISO 27001, the CSA
 # CCM or SIG is embedded: the external framework entries under `mappings` are
@@ -32,19 +32,19 @@
 #                 alternative still applies.
 #   manual_alternative  an automatic control accepts a dated manual artefact of
 #                 the named setting at quality 0.9.
-#   params        (part 2) the numbers and words a rule uses besides its pass and
+#   params        the numbers and words a rule uses besides its pass and
 #                 partial thresholds: a window in days (active_days is the DV
 #                 window of 14 days), a share, a list of risky ports. The check
 #                 engine reads every one from here and keeps no number of its own;
 #                 each is a number in the rule text above it. A decimal is written
 #                 as text so that it is exact.
-#   attestation_quality  (part 2) the quality factor of an attestation without an
-#                 artefact (rnd-report-3 section 3.5).
+#   attestation_quality  the quality factor of an attestation without an
+#                 artefact (the scoring design).
 
 ruleset:
   id: PC-RULES
   version: "0.1"
-  source: "rnd-report-3 section 3.4 (THE-205, revision 10)"
+  source: "the Revrook scoring design"
   manual_alternative_quality: "0.9"
   attestation_quality: "0.6"
 
@@ -159,7 +159,7 @@ field_map:
 
 # Fields no CE importer reads, and why. The reasons are those of
 # docs/importers.md: licence_or_scope (a licence tier or a permission outside the
-# verified list), dnscheck (our own public DNS check, phase 7) and shipped_list
+# verified list), dnscheck (our own public DNS check) and shipped_list
 # (matched against a list we ship).
 unavailable:
   G.user.signInActivity: licence_or_scope

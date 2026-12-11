@@ -1,6 +1,6 @@
-"""The navigation strips below 1024px and on a phone (THE-1414, F2).
+"""The navigation strips below 1024px and on a phone (finding F2).
 
-On Development at 768px (THE-1413) the main navigation was a strip that scrolled
+On Development at 768px the main navigation was a strip that scrolled
 sideways: its eight links needed 1178px in 767px, and Settings, System and Glossary
 sat out of view with no cue, since the edge fell between two links and the fade
 had nothing to dim. The client tabs scrolled too, by the 48px kept after the last
@@ -32,7 +32,7 @@ MAIN_LINKS = [
     ("/settings", "Settings"),
     ("/system", "System"),
 ]
-SECTION = "Findings of the deployed acceptance of 0b6372b1 (THE-1414)"
+SECTION = "Findings of the deployed check of 0b6372b1"
 
 
 class Element:
@@ -129,7 +129,7 @@ def page() -> Tree:
 
 
 def new_rules() -> list[tuple[str, str, str]]:
-    """(media query, selector, declarations) of every rule of the THE-1414 block."""
+    """(media query, selector, declarations) of every rule of the SECTION block."""
     block = CSS.split(SECTION, 1)[1].split("*/", 1)[1]
     # the block ends at the header of the next one (later revamps follow it)
     block = re.split(r"/\* -{6,} ", block, maxsplit=1)[0]

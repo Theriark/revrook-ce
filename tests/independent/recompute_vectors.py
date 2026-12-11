@@ -1,12 +1,11 @@
 """An independent recomputation of the scoring vectors of clients A, B and C.
 
-Written first by the Test Engineer (THE-310) and committed here as a carry-over of
-phase 6. It does NOT import the application: the scoring model of rnd-report-3
-section 3.5 is typed again below from the plan, with its own control table, and the
-result is compared with the hand vectors of tests/scoring_vectors/clients.json
-(tolerance 0.05). The only things it reads from the repository are that vector file
-and data/controls.yaml, to check its control table against the control file; the
-control file wins if they ever differ.
+Written separately from the application and committed here. It does NOT import
+the application: the scoring model of the scoring design is typed again below, with
+its own control table, and the result is compared with the hand vectors of
+tests/scoring_vectors/clients.json (tolerance 0.05). The only things it reads from
+the repository are that vector file and data/controls.yaml, to check its control
+table against the control file; the control file wins if they ever differ.
 
 Statuses are p (pass), h (partial), f (fail), u (unknown) and n (not applicable). A
 control state is (status, quality as a Fraction, age in days of its evidence or None).

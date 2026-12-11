@@ -1,6 +1,6 @@
 """The email rules, PC-EML-01 to PC-EML-06 (PC-EML-07 is a manual artefact).
 
-SPF, DKIM selectors and DMARC come from our own public DNS check (phase 7). Its
+SPF, DKIM selectors and DMARC come from our own public DNS check. Its
 facts are read here in the shape the check will store: one `domain` row per mail
 domain of the client in the source `dns-check` with these columns:
 
@@ -17,7 +17,7 @@ domain of the client in the source `dns-check` with these columns:
     dmarc_rua        whether a rua address is given
 
 A domain whose lookup failed is unknown and never a fail: a resolver failure cannot
-flip a pass to a fail. Until phase 7 imports these facts, the three DNS controls
+flip a pass to a fail. Until a DNS check has stored these facts, the three DNS controls
 are unknown with the reason licence_or_scope, never pass and never fail.
 """
 

@@ -1,5 +1,5 @@
 /*
- * The filters in use on the clients list (templates/clients.html, THE-1061): a
+ * The filters in use on the clients list (templates/clients.html): a
  * row on the canvas band of the toolbar, under the choices, with one chip per
  * search, filter or band in use. Each chip is a link to the list without it;
  * static/js/filter-chips.js adds the keys, the focus move and the live region.

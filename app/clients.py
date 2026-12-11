@@ -55,5 +55,5 @@ async def create_client(
 
 
 def pseudonym_key(cipher: FieldCipher, client: Client) -> bytes:
-    """The decrypted HMAC key of the client, for the pseudonym helper of phase 2."""
+    """The decrypted HMAC key of the client, for the pseudonym helper."""
     return cipher.decrypt(client.pseudonym_key_encrypted)

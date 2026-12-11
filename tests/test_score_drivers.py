@@ -1,4 +1,4 @@
-"""What moves the score on Home (THE-1189): the hundred points of a client split by
+"""What moves the score on Home: the hundred points of a client split by
 cause, the bar that draws it, the stylesheet and the page.
 
 The split tests use the three worked clients of the report tests and small inputs
@@ -218,7 +218,7 @@ def test_home_replaces_the_ring_cards_with_the_score_bars() -> None:
     assert "<caption>" in rookery and 'scope="row"' in rookery
     assert "Import its exports" in rookery and "lower bound" in rookery
     assert "data-drawer>{{ split.cap_control }}</a>" in rookery
-    # A mean that counts a lower bound says it is one (review of THE-1221).
+    # A mean that counts a lower bound says it is one.
     assert 'selectattr("insufficient")' in rookery
     assert "so the mean is a lower bound" in rookery
     link = '<link rel="stylesheet" href="/static/css/drivers.css?v='
@@ -236,7 +236,7 @@ def test_the_bar_is_an_image_told_in_words_never_by_colour_alone() -> None:
 def test_the_legend_keeps_each_name_and_its_words_together_at_the_top() -> None:
     # An item of the legend is a grid as tall as its row. Without align-content its
     # two rows shared the spare height, and a one-line description sat 9px lower
-    # than a two-line one beside it at 1440px (THE-1189 acceptance D6).
+    # than a two-line one beside it at 1440px (acceptance finding D6).
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     item = re.search(r"\n\.rv-drv-legend li \{([^}]*)\}", plain)
     assert item is not None

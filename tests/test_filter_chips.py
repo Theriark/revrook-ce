@@ -1,4 +1,4 @@
-"""The filter chips of the clients list (THE-1061): one chip per search, filter or
+"""The filter chips of the clients list: one chip per search, filter or
 band in use, each a link to the list without it, the files the page links for
 them and the live region.
 

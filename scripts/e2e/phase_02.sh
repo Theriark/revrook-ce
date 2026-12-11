@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 2 end-to-end check against a running compose stack (check 9 runs it through
+# Evidence store end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_02.sh
 #
 # Proves, with a synthetic file only:
@@ -37,8 +37,8 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# The first administrator and an API token. There is no page that issues a token
-# in this phase, so the application's own functions do it inside the web container.
+# The first administrator and an API token. No page is used to issue the token
+# here, so the application's own functions do it inside the web container.
 token="$(docker exec -i -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio
 import os

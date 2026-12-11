@@ -1,4 +1,4 @@
-"""Public DNS checks for SPF, DKIM and DMARC (phase 7; PC-EML-01 to PC-EML-03).
+"""Public DNS checks for SPF, DKIM and DMARC (PC-EML-01 to PC-EML-03).
 
 For every mail domain the MSP enters, the check reads the public DNS records and
 reduces them to the columns that `app/checks/email.py` documents for the source

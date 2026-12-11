@@ -1,8 +1,8 @@
 /*
  * revrook follow-up stylesheet (docs/design-system.md, The shell). Loaded after
  * revrook.css, so a rule here wins over a rule of the same specificity there. It
- * holds the corrections of the web interface retest follow-up (THE-520) and
- * the control drawer of phase 9 (THE-735); fold them into revrook.css at its
+ * holds the corrections of the web interface retest follow-up and the control
+ * drawer; fold them into revrook.css at its
  * next rewrite. The same tokens as revrook.css, no
  * colour literal, no image, nothing external.
  */
@@ -246,7 +246,7 @@ details.rv-confirm[open] > summary:not([role]):not(:focus) {
    and the coverage may wrap; the table keeps its sticky head, there is still no
    scroll box. Six and not four: with a classic 15px scrollbar the page beside
    the sidebar is 697px at 1024px, and the 699px of the 8px cells overflowed it
-   by 2px (the review of the live retest, THE-533); 675px leaves 22px */
+   by 2px (the review of the live retest); 675px leaves 22px */
 @media (min-width: 768px) and (max-width: 1079px) {
   main .rv-checklist th,
   main .rv-checklist td {
@@ -348,7 +348,7 @@ main .rv-exceptions-scroll td {
    the region stops clipping: a scroll box makes the sticky head of revrook.css
    (main table thead th) stick to the box and not to the page, so on a long
    register scrolled at a desktop width the column names left the view (the
-   review of the live retest, THE-530). Below 1280px the rows are cards and no
+   review of the live retest). Below 1280px the rows are cards and no
    head is shown, so the box there costs nothing and the page never widens */
 @media (min-width: 1280px) {
   .rv-exceptions-scroll {
@@ -366,7 +366,7 @@ main .rv-exceptions-scroll td {
 }
 
 /* The import area is the boundary of a file control too (the review of the live
-   retest, THE-530): its dashed gray border was 2.9:1 on the canvas, so it takes
+   retest): its dashed gray border was 2.9:1 on the canvas, so it takes
    the same colour as the fields, 5.8:1 on the canvas; the 2px dashed line, the
    accent on hover, focus and drag-over (revrook.css) are unchanged */
 .rv-dropzone {
@@ -537,7 +537,7 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
   }
 }
 
-/* The theme switch in the rail (_theme.html, THE-808): from 1024px the rail is
+/* The theme switch in the rail (_theme.html): from 1024px the rail is
    248px wide and the pill has 220px, and the three icons beside the three words
    of revrook.css measured 253px, so "System" was cut (seen in the preview of the
    dark theme on Development at 1440px). The rail shows the words alone, which
@@ -555,7 +555,7 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
   }
 }
 
-/* The Pico variables for every theme (THE-850). revrook.css maps them to the
+/* The Pico variables for every theme. revrook.css maps them to the
    roles in :root, but Pico writes its own light values for the root of every
    theme but the dark one (a :not() rule on data-theme, and the light theme), a
    rule of higher rank than :root. With the theme left to the system, the
@@ -602,7 +602,7 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
   --pico-icon-invalid: none;
 }
 
-/* The facts above the report preview (THE-975): each column is wide enough for
+/* The facts above the report preview: each column is wide enough for
    an e-mail address in "Prepared by"; in a narrower one Pico's break-word split
    the address in the middle of a word. */
 .rv-verdict-facts {
@@ -741,7 +741,7 @@ dialog.rv-drawer[aria-busy="true"] .rv-drawer-body {
   }
 }
 
-/* ---------- The top bar (_topbar.html, THE-1188) ----------
+/* ---------- The top bar (_topbar.html) ----------
    The first row of the page column: the breadcrumb on the left, the search of
    the clients on the right, on the surface with a hairline under it. It scrolls
    with the page (a sticky bar would cover the focus of a field above it). The
@@ -905,7 +905,7 @@ search {
   }
 }
 
-/* ---------- The tools of the checklist (checklist.html, THE-1188) ----------
+/* ---------- The tools of the checklist (checklist.html) ----------
    One canvas band: the search, the status menu, the order and the buttons on
    the first row, bottom-aligned so the search box lines up with the menus under
    their labels; the chips of the filter band and the count line each take a row
@@ -968,7 +968,7 @@ search {
   }
 }
 
-/* The long labels of the founder's Development inspection (THE-1133, 24 October).
+/* The long labels found in an inspection of Development on 24 October.
    1. The clients list: the words beside the ring of the last report had a track
       of minmax(0, 1fr), so the cell could shrink to nothing and "Insufficient
       evidence" ran under the pills of the next column at 1440px, in both
@@ -1035,7 +1035,7 @@ search {
   stroke-width: 1;
 }
 
-/* The edition badge in the bar (live acceptance of THE-1133 at 768px): the badge
+/* The edition badge in the bar (live acceptance at 768px): the badge
    shares the brand column with the lockup, and from 768px the avatar and the user
    name widen the user block beside it, so the column was 228px, the lockup shrank
    and the badge lay over "rook". The lockup keeps its width and the badge shows

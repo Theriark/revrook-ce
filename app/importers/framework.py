@@ -1,4 +1,4 @@
-"""The shared parts of the source adapters (phase 3).
+"""The shared parts of the source adapters.
 
 What every adapter needs, written once:
 

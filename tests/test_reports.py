@@ -1,10 +1,11 @@
-"""The two reports of phase 8: golden HTML, the disclaimer, escaping and the claims.
+"""The two reports: golden HTML, the disclaimer, escaping and the claims.
 
 The quarterly review and the insurance evidence pack are rendered from a stored
-snapshot of the three worked clients (A, B and C of phase-plan-3). Each must equal its
-golden file byte for byte (tests/golden/reports, made by tools/make_report_golden.py).
-hypothesis is not in the development lock, so the property test draws its cases with
-random.Random and a fixed seed, as tests/test_scoring_properties.py does.
+snapshot of the three worked clients (A, B and C of the scoring vectors). Each must
+equal its golden file byte for byte (tests/golden/reports, made by
+tools/make_report_golden.py). hypothesis is not in the development lock, so the
+property test draws its cases with random.Random and a fixed seed, as
+tests/test_scoring_properties.py does.
 """
 
 import base64
@@ -206,7 +207,7 @@ def test_every_chart_is_followed_by_a_table_of_its_numbers(name: str) -> None:
     chart = text.index('<svg class="chart"')
     after = text[chart:]
     assert "<title" in after and "<desc" in after
-    # The caption names the frame the table scrolls in (THE-1189 acceptance D3).
+    # The caption names the frame the table scrolls in (acceptance finding D3).
     numbers = '<caption id="coverage-caption">Data for the chart'
     assert numbers in after[after.index("</svg>") :]
 

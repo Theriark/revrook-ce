@@ -258,7 +258,7 @@ async def test_empty_extra_selectors_stay_empty_after_a_dns_check(
     assert schedule.config["selectors"] == []
     shown = await browser.get(answer.headers["location"])
     assert 'name="selectors" type="text" maxlength="4000" value=""' in shown.text
-    # The DNS result is one item in both counts of the page (REV-394).
+    # The DNS result is one item in both counts of the page.
     assert "<dt>Items imported</dt><dd>1</dd>" in shown.text
     assert "Everything imported (1 items)" in shown.text
     # An added selector is kept on its own, and a default typed in is left out.

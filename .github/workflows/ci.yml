@@ -1,9 +1,9 @@
 name: CI
 
-# Merge gate for revrook-ce (the nine required checks from phase-plan-3), the
+# Merge gate for revrook-ce (the nine required checks), the
 # Development deployment job and the lock-file job, in ONE workflow. This repository
 # has exactly three workflows: CI, Promote - Stage and Release.
-# STRICT is "true" since phase 0 added the application: every check must run and
+# STRICT is "true" since the application was added: every check must run and
 # succeed, and a skipped check fails the gate. (With STRICT "false" checks whose
 # inputs do not exist are SKIPPED and reported as skipped, never as a pass.)
 # See docs/ci-cd.md.
@@ -50,7 +50,7 @@ env:
   PYTHON_VERSION: "3.12"
   # "true": no check may skip; any result other than success fails the gate.
   # "false": skips are tolerated only while no application file exists (detect
-  # fails if one does). Set to "true" by phase 0 (the application exists).
+  # fails if one does). Set to "true" since the application exists.
   STRICT: "true"
 
 jobs:
@@ -316,7 +316,7 @@ jobs:
 
   audit:
     # pip-audit has no severity filter: it fails on ANY known vulnerability, which
-    # is stricter than the plan's "medium or higher". Exceptions are recorded IDs.
+    # is stricter than a "medium or higher" threshold. Exceptions are recorded IDs.
     name: 5 - pip-audit (any known vulnerability)
     needs: detect
     if: needs.detect.outputs.app == 'true'
@@ -454,7 +454,7 @@ jobs:
             sleep 2
           done
           [[ "${ready}" == "true" ]] || { echo "::error::/readyz did not answer 200 on port 8080"; exit 1; }
-          # Phase 0 end-to-end script: /healthz, /readyz, uid 10001 and no
+          # Base end-to-end script: /healthz, /readyz, uid 10001 and no
           # development package in the image. tests/e2e/run.sh is optional.
           bash scripts/e2e/phase_00.sh
           if [[ -f tests/e2e/run.sh ]]; then bash tests/e2e/run.sh; fi

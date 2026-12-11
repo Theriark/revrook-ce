@@ -1,4 +1,4 @@
-"""The tools of the checklist (docs/design-system.md, Checklist; THE-1188).
+"""The tools of the checklist (docs/design-system.md, Checklist).
 
 A search over the name, the id, the domain and the owner of a control, a status
 menu and an order, sent as one GET form beside the chips of the filter band. The
@@ -339,7 +339,7 @@ async def test_the_checklist_searches_filters_and_orders_its_rows(
         assert refused.status_code == 422, query
 
 
-# --- the domains (THE-1313) ---------------------------------------------------------
+# --- the domains ------------------------------------------------------------------
 
 
 GROUP_ROW = re.compile(

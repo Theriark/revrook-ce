@@ -1,11 +1,11 @@
 """Contract tests of the delivery workflows (release standard, one button each).
 
-The repository has three workflows: CI, Promote - Stage and Release. Gate 2 dispatches
-promote-stage.yml and Gate 3 dispatches release.yml, both on development with no
-inputs, so each takes only the optional boolean dry_run. No workflow moves the stage
-or main branch: the gate script does that with the operator token. The tests read the
-workflow files and run the release tag script on throwaway git repositories; nothing
-is dispatched and nothing needs a network.
+The repository has three workflows: CI, Promote - Stage and Release. The promotion to
+stage dispatches promote-stage.yml and the release dispatches release.yml, both on
+development with no inputs, so each takes only the optional boolean dry_run. No
+workflow moves the stage or main branch: the gate script does that with the operator
+token. The tests read the workflow files and run the release tag script on throwaway
+git repositories; nothing is dispatched and nothing needs a network.
 """
 
 import json

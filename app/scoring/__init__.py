@@ -1,1 +1,1 @@
-"""Scoring engine and snapshots (phase 6)."""
+"""Scoring engine and snapshots."""

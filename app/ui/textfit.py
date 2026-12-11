@@ -1,5 +1,5 @@
 """How wide a line of label text is drawn, so a label is fitted to its room on the
-server (THE-1401).
+server.
 
 The labels at the ends of the score lines were broken at 20 characters; at 12px and
 weight 600 "Design Review Sample" is 153 units wide in Chrome on Linux, whose

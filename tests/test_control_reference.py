@@ -1,4 +1,4 @@
-"""NIST reference names: credit, licence and the link to the mappings (phase 5).
+"""NIST reference names: credit, licence and the link to the mappings.
 
 data/nist holds the names of the NIST CSF 2.0 subcategories and NIST SP 800-171
 Rev 3 requirements that data/controls.yaml maps to, taken from the NIST OSCAL

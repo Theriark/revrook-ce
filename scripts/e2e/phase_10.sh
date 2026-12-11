@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 10 end-to-end check against a running compose stack (check 9 runs it through
+# Operations end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_10.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only:
@@ -40,7 +40,7 @@ worker="$(service_container worker)"
 
 work="$(mktemp -d)"
 cleanup() {
-  # The worker must run again whatever happened, or the next phase finds it stopped.
+  # The worker must run again whatever happened, or the next script finds it stopped.
   if [[ -z "$(docker ps -q --filter id="${worker}")" ]]; then docker start "${worker}" >/dev/null 2>&1 || true; fi
   rm -rf "${work}"
 }

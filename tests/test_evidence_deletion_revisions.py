@@ -1,4 +1,4 @@
-"""Phase 2 carry-over (F3): deleting a client whose item has two revisions."""
+"""Deleting a client whose item has two revisions."""
 
 from datetime import date, timedelta
 from pathlib import Path

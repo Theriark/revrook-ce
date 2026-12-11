@@ -1,4 +1,4 @@
-"""The two resolvers that ask the real DNS (phase 7), tested without the network.
+"""The two resolvers that ask the real DNS, tested without the network.
 
 dnspython is given a fake `Resolver` class and the DNS-over-HTTPS client a fake
 connection, so nothing is sent; the last tests of each resolver show that without

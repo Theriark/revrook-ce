@@ -1,4 +1,4 @@
-"""Carry-overs from the review of phase 8 (THE-315 and THE-316), each with a test.
+"""Carry-overs from the review of the reports, each with a test.
 
 The tests that need PostgreSQL (DATABASE_URL) are skipped without it. The others read
 files or render reports and run anywhere.

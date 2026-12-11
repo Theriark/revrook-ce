@@ -1,4 +1,4 @@
-"""Fixes from the independent checks of phase 7 (THE-312 and THE-313).
+"""Fixes from the independent checks of the public DNS check.
 
 * F1 / NB-1: an apex with more than 50 TXT answers cannot be read in full, so the
   domain is a failed lookup (unknown), not a domain without SPF (a false fail).

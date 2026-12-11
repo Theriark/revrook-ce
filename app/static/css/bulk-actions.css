@@ -1,5 +1,5 @@
 /*
- * revrook bulk actions of the clients list (THE-1189, docs/design-system.md,
+ * revrook bulk actions of the clients list (docs/design-system.md,
  * Bulk actions), linked by clients.html after the shell's stylesheets. The select
  * box of each row, the box that selects the page, and the dock under the table
  * with the result of an action above the bar, and the dialog. Role tokens of
@@ -252,7 +252,7 @@ dialog.rv-bulk-dialog[open] {
   }
 }
 
-/* A chosen row keeps its tint under the pointer (THE-1487, F1): the hover rules
+/* A chosen row keeps its tint under the pointer: the hover rules
    of the table and of the cards (revrook.css) drew the cells of a chosen row on
    the surface again while the pointer rested on the box that chose it, so the
    card pictured at 390px was white but for its border */
@@ -264,7 +264,7 @@ main .rv-clients tr.is-chosen:hover > th {
 
 /* Every link of the page has the surface for background (revrook.css), so the
    name of a chosen client and its Checklist, Evidence and Reports links stood on
-   strips of the surface inside the tint (THE-1487 live check of f6fc7085). The
+   strips of the surface inside the tint (live check of f6fc7085). The
    links of a chosen row let the tint through, under the pointer too */
 main .rv-clients tr.is-chosen a:not([role="button"]),
 main .rv-clients tr.is-chosen a:not([role="button"]):hover {

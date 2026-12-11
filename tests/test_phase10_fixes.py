@@ -1,4 +1,4 @@
-"""Fixes after the review of phase 10: cron dates, heartbeat URL, busy worker, renewal.
+"""Fixes after the worker review: cron dates, heartbeat URL, busy worker, renewal.
 
 These tests need PostgreSQL (DATABASE_URL), like the other worker tests. Time is a
 fake clock; the jobs and the mail relay are fakes. Nothing here reaches the network.
@@ -269,7 +269,7 @@ async def test_a_renewed_attestation_is_reminded_again_the_next_year(
     assert await reminder_rows(db_engine) == {(item, 30), (item, 7), (item, 0)}
 
 
-# --- phase 11: a correction is not a renewal, and a claim has the time it was made ---
+# --- a correction is not a renewal, and a claim has the time it was made ---
 
 
 async def attested(

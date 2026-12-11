@@ -1,4 +1,4 @@
-"""Snapshots: byte-for-byte regeneration, tampering and trends (phase 6).
+"""Snapshots: byte-for-byte regeneration, tampering and trends.
 
 tests/scoring_vectors/golden-snapshot-client-b-pc-rules-0.1.json is an old snapshot
 (client B under ruleset PC-RULES 0.1). It is committed once and never rewritten

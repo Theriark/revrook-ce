@@ -1,4 +1,4 @@
-"""The check-engine vectors (phase 5, part 2).
+"""The check-engine vectors.
 
 tests/vectors holds one file per control that is evaluated from evidence (the 43
 that are not manual-only). Each vector is a piece of evidence and the exact result

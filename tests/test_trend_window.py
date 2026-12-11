@@ -1,4 +1,4 @@
-"""The range of the Home "Score over time" chart (THE-1134, REV-281).
+"""The range of the Home "Score over time" chart.
 
 A range of `days` keeps the stored reports whose instant is `now - days <= as_of <=
 now`: one point per stored report, not per day, compared as instants, so a time
@@ -176,7 +176,7 @@ def test_the_line_enters_from_the_newest_report_before_the_range() -> None:
 
 
 def test_the_development_seed_explains_the_short_ranges() -> None:
-    # The founder saw single points at 7 and 30 days on Development (THE-1313). The
+    # A review saw single points at 7 and 30 days on Development. The
     # seed stores its reports 60, 30 and 0 days before it ran; three days later the
     # report of day 30 is 33 days old, so the short ranges hold the newest report
     # of each client and its line enters from the one before. That is the stored

@@ -1,4 +1,4 @@
-"""The six properties of rnd-report-3 section 3.5, over 600 random cases each.
+"""The six properties of the scoring design, over 600 random cases each.
 
 hypothesis is not in the development lock (requirements-dev.txt), and the lock may
 not be changed by hand, so the cases are drawn with random.Random and a fixed seed:
@@ -237,7 +237,7 @@ def test_manual_only_controls_reach_at_most_nine_tenths_of_their_weight() -> Non
 
 
 def expected_cap(items: list[ControlInput]) -> int | None:
-    """The cap of rnd-report-3 section 3.5, written again from the text."""
+    """The cap of the scoring design, written again from the text."""
     caps: list[int] = []
     for item in items:
         if not item.gate or item.status == "na":

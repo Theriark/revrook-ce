@@ -1,4 +1,4 @@
-"""The generic and administrative source adapters (phase 4).
+"""The generic and administrative source adapters.
 
 Six CSV contracts of our own, written so that an MSP can map the export of any
 RMM, backup or network product onto them with a saved column mapping:
@@ -11,8 +11,8 @@ RMM, backup or network product onto them with a saved column mapping:
     exchange-export    Exchange Online settings, one record type per line
 
 Each adapter is a table of fields (`Field`): the column, how to read it, and
-whether it is an identifier. Reading follows phase 3: a row that cannot be read
-is rejected on its own with a reason that names the column and never repeats
+whether it is an identifier. Reading follows the Microsoft adapters: a row that cannot
+be read is rejected on its own with a reason that names the column and never repeats
 the content; a personal identifier (a user, a device, a mailbox, a mail domain,
 a network name) goes into `identifiers` and the evidence store replaces it with
 the client's pseudonym; free text such as serial numbers, client names and job

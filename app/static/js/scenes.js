@@ -18,7 +18,7 @@
  * - no script, or no WebGL 2: the stage stays hidden, no empty box, no import;
  * - the scene library cannot be loaded: a note says so, the stage stays small;
  * - the browser refuses a WebGL context when a scene is shown (WebGL switched off
- *   or unavailable after the first check, THE-1414): the half-built canvas goes,
+ *   or unavailable after the first check): the half-built canvas goes,
  *   a note in the stage says so and the button can try again;
  * - a lost graphics context: drawing stops, the note says so, drawing resumes
  *   when the browser restores the context;
@@ -97,7 +97,7 @@ const WORDS = {
 };
 
 // The ground of a stage: the colour the stylesheet gives it (--rv-scene-ground,
-// the charcoal of the keep band on Home, THE-1313), or the brand charcoal.
+// the charcoal of the keep band on Home), or the brand charcoal.
 function groundOf(node) {
   const value = getComputedStyle(node).getPropertyValue("--rv-scene-ground").trim();
   return /^#[0-9a-f]{6}$/i.test(value) ? parseInt(value.slice(1), 16) : GROUND;
@@ -370,8 +370,8 @@ function place(count, spacing, limit) {
   return positions;
 }
 
-// The home distance that keeps every corner of every node inside the stage
-// (THE-1188). The camera orbits `target` at `yaw` and `pitch` and looks at it
+// The home distance that keeps every corner of every node inside the stage.
+// The camera orbits `target` at `yaw` and `pitch` and looks at it
 // with a vertical field of `fov` degrees and the stage's `aspect`; for each
 // corner the distance is found at which it sits exactly on the edge of the view
 // (in its width and in its height), and the largest wins, so nothing is cut,
@@ -913,8 +913,8 @@ function buildScene(THREE, root, options) {
     { signal }
   );
   // A restored context is a new one: three.js rebuilds its state on it with the
-  // default clear colour, black, so the sky stood black over the redrawn scene
-  // (THE-1401). Its listener runs first (it was added with the renderer); this
+  // default clear colour, black, so the sky stood black over the redrawn scene.
+  // Its listener runs first (it was added with the renderer); this
   // one gives the stage its ground again from the stylesheet, which also redraws.
   canvas.addEventListener(
     "webglcontextrestored",

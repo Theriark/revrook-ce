@@ -1,7 +1,7 @@
 """The approved brand files the layout may link to, and the version of the assets.
 
-The files in app/static/brand are exact copies of the approved Nextcloud assets
-(/Theriark/Revrook/Assets); they are never redrawn or regenerated here. The
+The files in app/static/brand are exact copies of the approved brand files;
+they are never redrawn or regenerated here. The
 layout links a file only when it is present, so a missing copy shows the text
 wordmark instead of a broken image.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 BRAND_DIR = STATIC_DIR / "brand"
 
-# Every file of the approved Nextcloud asset set copied into app/static/brand.
+# Every file of the approved brand set copied into app/static/brand.
 BRAND_FILES = (
     "logo-horizontal-2400x800.png",
     "logo-horizontal-1200x400.png",
@@ -84,10 +84,10 @@ ASSET_FILES = (
 # not in the shell: clients.html links them itself, with their own digest
 # (asset_version of these files) as the `v` query, for the same reason.
 FILTER_CHIP_FILES = ("css/filter-chips.css", "js/filter-chips.js")
-# The stylesheet of the score drivers of Home (home.html links it, THE-1189).
+# The stylesheet of the score drivers of Home (home.html links it).
 DRIVER_FILES = ("css/drivers.css",)
 # The stylesheet and the script of the bulk actions of the clients list
-# (clients.html links them, THE-1189).
+# (clients.html links them).
 BULK_ACTION_FILES = ("css/bulk-actions.css", "js/bulk-actions.js")
 
 

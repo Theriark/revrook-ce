@@ -1,4 +1,4 @@
-"""The top bar of the page column (docs/design-system.md, The shell, THE-1188).
+"""The top bar of the page column (docs/design-system.md, The shell).
 
 Every signed-in page opens its column with the breadcrumb of the page and the
 search of the clients; a signed-out page has neither. The trail is a pure function

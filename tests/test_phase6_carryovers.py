@@ -1,4 +1,4 @@
-"""Carry-overs from the review of phase 5, part 2 (THE-306 and THE-307).
+"""Carry-overs from the review of the control library.
 
 * N-1: PC-ACC-01 counts a member whose `mfa_registered` or `mfa_capable` is False
   as a certain failure, even when the other flag is blank.
@@ -7,7 +7,7 @@
 
 N-5 (the wall-clock assertion of tests/test_phase5_fixes.py) is relaxed in that file.
 Not fixed here, recorded: the reason of a not-applicable decision (`NaReview`) is not
-escaped; the reports of phase 8 escape every text they print.
+escaped; the reports escape every text they print.
 """
 
 import json

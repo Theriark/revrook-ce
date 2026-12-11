@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 5 (parts 1 and 2) end-to-end check against a running compose stack (check 9
+# Control library and check engine end-to-end check against a running compose stack (check 9
 # runs it through tests/e2e/run.sh). Run with: bash scripts/e2e/phase_05.sh
 #
 # Proves, in the image that the stack runs:

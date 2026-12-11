@@ -1,4 +1,4 @@
-"""The revamp of the interface (THE-1313, REV-316): the stylesheet layer that turns
+"""The revamp of the interface: the stylesheet layer that turns
 the rail to stone in the light theme and opens every page with the charcoal keep
 band, the keep panel of Home (the gauge beside the rookery) and the ground of the
 scenes. No database: the stylesheet, the templates and the scene script are read
@@ -200,7 +200,7 @@ def test_the_scene_takes_its_ground_from_the_stage_and_adds_depth() -> None:
 
 
 def test_the_scene_takes_the_new_ground_after_a_theme_switch() -> None:
-    # THE-1347: the ground was read once, so a switch of theme left the old band
+    # The ground was read once, so a switch of theme left the old band
     apply = SCENES.split("function applyGround() {", 1)[1].split("}", 1)[0]
     for step in (
         "groundOf(root)",
@@ -216,7 +216,7 @@ def test_the_scene_takes_the_new_ground_after_a_theme_switch() -> None:
     assert "themeWatcher.disconnect();" in SCENES.split("function dispose() {", 1)[1]
 
 
-# --- the THE-1314 baseline defects --------------------------------------------------
+# --- the baseline defects of the revamp ---------------------------------------------
 
 
 def test_a_control_names_its_sources_and_folds_the_library_rule() -> None:
@@ -252,7 +252,7 @@ def test_the_checklist_domains_have_a_heading_style() -> None:
 
 
 def test_the_numbers_under_a_chart_keep_their_words_whole() -> None:
-    # The founder saw "Insufficient evidence" cut in the table under the score
+    # A review found "Insufficient evidence" cut in the table under the score
     # chart: at 390px the cell was 61px wide and the band broke a few letters a
     # line. On a phone each report is a card; wider, a word and a date stay whole.
     chart = (ROOT / "app/ui/templates/_chart.html").read_text(encoding="utf-8")

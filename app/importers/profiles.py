@@ -3,7 +3,7 @@
 A profile tells one source adapter which column of a vendor's file holds which
 column of the contract, for files whose header does not use the names the
 adapter knows. It belongs to one client, applies to one source, and is read when
-an upload names it (`profile_id`). Phase 4 adds the editor with its preview; this
+an upload names it (`profile_id`). The editor with its preview is elsewhere; this
 module is the part that stores a mapping safely.
 """
 

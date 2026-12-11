@@ -1,8 +1,8 @@
-"""Carry-overs from the review of the profile editor (phase 5, part 1).
+"""Carry-overs from the review of the profile editor.
 
-The editor tests of phase 4 are in test_profile_editor.py; this file adds the tests
-the Code Reviewer (THE-297) and the Test Engineer (THE-298) listed as missing, and
-the three small fixes they asked for: the preview runs off the event loop and is
+The first editor tests are in test_profile_editor.py; this file adds the tests the
+code review and the test review listed as missing, and the three small fixes they
+asked for: the preview runs off the event loop and is
 not built for an import, a file in which no row can be read cannot be saved, and an
 htmx request that is refused shows a message.
 """

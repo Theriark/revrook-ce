@@ -1,4 +1,4 @@
-"""Background worker: the heartbeat, the scheduler and the jobs of phase 10.
+"""Background worker: the heartbeat, the scheduler and the jobs.
 
 Every tick the worker writes its heartbeat. The worker that holds the advisory lock
 (only one does) also starts new schedules, runs the ones that are due and sends the

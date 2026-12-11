@@ -1,4 +1,4 @@
-"""Review fixes of phase 3: tiny decimals, huge counts and a file time that
+"""Importer review fixes: tiny decimals, huge counts and a file time that
 contradicts the expiry (synthetic data only)."""
 
 import json

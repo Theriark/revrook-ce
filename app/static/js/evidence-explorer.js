@@ -185,7 +185,7 @@ function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
 }
 
-// Which names over the companies ring stand in this frame, and where (REV-395).
+// Which names over the companies ring stand in this frame, and where.
 // `items` are the labels with their box on the stage (`left`, `top`, `width`,
 // `height`, already kept inside it), whether they are behind the camera, their
 // depth and whether they are a domain. The chosen name comes first, then the
@@ -1114,7 +1114,7 @@ function buildWall(THREE, root, data, options) {
     placeCamera();
     moveFlow(now);
     renderer.render(scene, camera);
-    // The names first: the card then stands clear of the chosen one (REV-398).
+    // The names first: the card then stands clear of the chosen one.
     placeLabels();
     if (card) {
       card.place(camera);
@@ -1703,7 +1703,7 @@ function buildWall(THREE, root, data, options) {
     { signal }
   );
   // A restored context is a new one: three.js rebuilds its state on it with the
-  // default clear colour, black, so the wall's ground is set again (THE-1401).
+  // default clear colour, black, so the wall's ground is set again.
   canvas.addEventListener(
     "webglcontextrestored",
     () => {

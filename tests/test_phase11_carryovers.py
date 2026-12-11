@@ -1,4 +1,4 @@
-"""Carry-overs of the phase 10 checks (THE-330, THE-331), phase 11 part 1 (THE-332).
+"""Carry-overs of the checks of the scheduler and operations, and the API limits.
 
 These tests need PostgreSQL (DATABASE_URL) and are skipped without it, except the
 ones that read files. They use synthetic data only; nothing here leaves the machine.

@@ -1,6 +1,6 @@
 name: Release
 
-# One button (release standard): Gate 3 approval dispatches this workflow on
+# One button (release standard): the release approval dispatches this workflow on
 # development with no inputs. It releases exactly what Stage runs and never rebuilds:
 # the stage branch head, the digest the Stage application runs and the release
 # candidate tag that seals both. In this order it makes (or finds, when a re-run
@@ -131,7 +131,7 @@ jobs:
           [[ "${revision}" == "${commit}" ]] || { echo "::error::the Stage image revision is '${revision}', not ${commit}"; exit 1; }
           # The gate merges stage into main right before a real run, and this workflow
           # never does. A real run refuses here, before any write, if main lacks the
-          # stage head; a dry run (before Gate 3, so before that merge) only reports it.
+          # stage head; a dry run (before the release approval, so before that merge) only reports it.
           in_main=false
           if git merge-base --is-ancestor "${commit}" refs/remotes/origin/main; then in_main=true; fi
           if [[ "${in_main}" != "true" && "${DRY_RUN}" == "false" ]]; then

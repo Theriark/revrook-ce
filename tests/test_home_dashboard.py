@@ -54,7 +54,7 @@ from ui_helpers import STATUS, STATUS_SPAN, make_report, seed_client, sign_in
 LIBRARY = load_library()
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / "app/ui/templates/home.html").read_text(encoding="utf-8")
-# The body of the trend card and the chart macros it draws with (THE-850).
+# The body of the trend card and the chart macros it draws with.
 TREND = (ROOT / "app/ui/templates/_trend_chart.html").read_text(encoding="utf-8")
 CHART = (ROOT / "app/ui/templates/_chart.html").read_text(encoding="utf-8")
 SECTIONS = ("stats", "rookery", "needs-attention", "trend", "domains", "recent-changes")
@@ -290,7 +290,7 @@ def test_the_trend_chart_draws_a_line_per_client_and_keeps_the_labels_apart() ->
     # A client that is gone keeps its line under a neutral name; names are shortened.
     gone = trend_chart(same, {1: "A" * 40}, AS_OF + timedelta(hours=1))
     assert gone.lines[0].name == DELETED_CLIENT
-    # Shortened to the width of its room (THE-1401): 13 capitals A and "..."
+    # Shortened to the width of its room: 13 capitals A and "..."
     assert gone.lines[1].short_name == "A" * 13 + "..."
     assert trend_chart([], names, AS_OF).lines == ()
 
@@ -346,7 +346,7 @@ def test_the_template_draws_every_part_without_an_image_or_a_colour_alone() -> N
         assert f'id="{part}"' in TEMPLATE, part
     assert 'id="home-empty"' in TEMPLATE
     assert "<img" not in TEMPLATE and "url(" not in TEMPLATE
-    # The sparkline (the score bars are the _drivers.html macro, THE-1189); the
+    # The sparkline (the score bars are the _drivers.html macro); the
     # trend chart holds links, so it is a group (the _chart.html macro), drawn once
     # for every width it has (_trend_chart.html)
     assert TEMPLATE.count('role="img"') == 1
@@ -376,7 +376,7 @@ def test_the_numbers_behind_the_trend_scroll_inside_their_card() -> None:
     # A long client name in the first column must not widen the card on a phone:
     # the table scrolls inside the card, like the table of the breakdown. The
     # table is the score_table macro of _chart.html, which the trend card draws.
-    # Below 768px each of its reports is a card (THE-1313).
+    # Below 768px each of its reports is a card.
     assert "c.score_table(trend," in TREND
     assert TREND_TABLE in CHART
     assert CHART.count("<table") == 1

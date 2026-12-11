@@ -1,4 +1,4 @@
-"""Settings and the glossary (phase 9), the reminder address (phase 10) and the
+"""Settings and the glossary, the reminder address and the
 logo of the business on the cover of a report."""
 
 import os

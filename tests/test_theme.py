@@ -147,7 +147,7 @@ def test_the_pico_mapping_is_repeated_at_the_rank_of_picos_light_block() -> None
     # Pico writes its light values for :root:not([data-theme="dark"]), a rule of
     # higher rank than :root, so with the system theme on a system that prefers
     # dark its light text, surfaces and fields showed on the dark roles (the
-    # rendered check of THE-850). The follow-up repeats the mapping for
+    # rendered check). The follow-up repeats the mapping for
     # :root[data-theme], Pico's rank and later, with the values of revrook.css.
     assert "\n:root[data-theme] {\n" in FOLLOW_UP
     found = [decl for sel, decl in parse_rules(FOLLOW_UP) if sel == ":root[data-theme]"]
@@ -260,7 +260,7 @@ def test_the_script_applies_the_choice_at_once() -> None:
 def test_the_script_restores_the_theme_when_the_post_is_refused() -> None:
     # A refused post (403, 422) or a failed one puts the theme back; the status
     # is read from the request, since the page's response handling marks 403
-    # and 422 as answers and htmx then reports them as successful (THE-824).
+    # and 422 as answers and htmx then reports them as successful.
     assert 'document.addEventListener("htmx:afterRequest", themePosted);' in SCRIPT
     assert 'document.addEventListener("htmx:sendError", themePosted);' in SCRIPT
     assert "var status = detail.xhr ? detail.xhr.status : 0;" in SCRIPT
@@ -355,7 +355,7 @@ async def test_a_signed_in_user_keeps_the_choice_on_the_user_row(
     assert forged.status_code == 422
     assert await theme_in_database(db_engine) == "dark"
 
-    # Without the CSRF token the post is refused and nothing changes (THE-824).
+    # Without the CSRF token the post is refused and nothing changes.
     bare = await ui_browser.post("/theme", data={"theme": "light", "next": "/"})
     assert bare.status_code == 403
     assert THEME_COOKIE not in bare.cookies

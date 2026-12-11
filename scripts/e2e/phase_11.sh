@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 11 end-to-end check against a running compose stack (check 9 runs it through
+# Quick start end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_11.sh
 #
 # Runs the quick start of docs/quick-start.md with synthetic files only, and times it:
@@ -8,7 +8,7 @@
 #   - the client has six evidence items, and the checklist shows all 51 controls;
 #   - the report of the last full quarter is made, previewed (strict policy) and the
 #     quarterly review is exported, and its download equals the kept copy;
-#   - the whole flow takes under 10 minutes (the acceptance check of the quick start);
+#   - the whole flow takes under 10 minutes (the time limit of the quick start);
 #   - the demo client is deleted again.
 set -euo pipefail
 

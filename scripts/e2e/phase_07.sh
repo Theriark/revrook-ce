@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 7 end-to-end check against a running compose stack. Run with:
+# Public DNS check end-to-end check against a running compose stack. Run with:
 #   bash scripts/e2e/phase_07.sh
 #
 # Proves, in the image that the stack runs, with the resolver stubbed (no DNS question

@@ -1,4 +1,4 @@
-"""How an exact score is shown: one decimal, never a float (phase 6)."""
+"""How an exact score is shown: one decimal, never a float."""
 
 from fractions import Fraction
 from math import floor

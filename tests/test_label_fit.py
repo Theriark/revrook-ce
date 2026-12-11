@@ -1,4 +1,4 @@
-"""The findings of the deployed acceptance of 66448bd4 (THE-1396), fixed in THE-1401.
+"""The findings of the deployed acceptance of 66448bd4, and their fixes.
 
 D1: the label at the end of a score line was cut to "Design Review Samp": it was
 broken at 20 characters, and those 20 characters were 153 units wide in the bold

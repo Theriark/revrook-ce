@@ -1,10 +1,10 @@
 ## Summary
 
-<!-- One change, one outcome. Link the task or Jira issue. -->
+<!-- One change, one outcome. Link the related issue. -->
 
 ## Checklist
 
-- [ ] Branch is `feat/revrook-ce-<phase or topic>` and the pull request targets `development` (or its stacked parent branch)
+- [ ] Branch is `feat/revrook-ce-<topic>` and the pull request targets `development` (or its stacked parent branch)
 - [ ] CI `Merge gate summary` is green on the head commit; a skipped check is not a pass
 - [ ] Tests added or updated for the behaviour changed
 - [ ] No secrets, credentials or real client data committed

@@ -1,4 +1,4 @@
-"""The five Microsoft source adapters (phase 3).
+"""The five Microsoft source adapters.
 
 Each adapter reads one kind of export (see docs/importers.md for the exact
 contract of each) and turns it into facts: counts and flags. A personal

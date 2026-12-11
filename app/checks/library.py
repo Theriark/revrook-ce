@@ -1,7 +1,7 @@
 """The control library: ruleset PC-RULES, loaded from data/controls.yaml.
 
-Phase 5, part 1. This module reads and validates the file; it does not evaluate a
-control (the check engine is part 2).
+This module reads and validates the file; it does not evaluate a control (that is
+the check engine).
 
 Validation has two steps. The JSON Schema in controls.schema.json checks the
 structure: every key, its type, the allowed words, and the rules that follow from
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTROLS_PATH = ROOT / "data" / "controls.yaml"
 SCHEMA_PATH = Path(__file__).with_name("controls.schema.json")
 MAX_REPORTED_PROBLEMS = 10
-# The numbers of rnd-report-3 section 3.4: counted, not chosen.
+# The published numbers of the control library: counted, not chosen.
 EXPECTED_COUNTS = {
     "controls": 51,
     "domains": 8,
@@ -447,7 +447,7 @@ def derived_field_list(library: Library) -> dict[str, Any]:
 
 
 def count_problems(library: Library) -> list[str]:
-    """Where the library does not have the numbers of rnd-report-3 section 3.4.
+    """Where the library does not have the published numbers of the control library.
 
     51 controls in 8 domains whose weights add up to 100, 3 gates and 8
     manual-only controls. `revrook verify-controls` exits non-zero on any problem.

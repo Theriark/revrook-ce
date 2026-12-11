@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 8 end-to-end check against a running compose stack. Run with:
+# Reports end-to-end check against a running compose stack. Run with:
 #   bash scripts/e2e/phase_08.sh
 #
 # Proves, in the image that the stack runs:

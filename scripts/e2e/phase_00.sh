@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Phase 0 end-to-end check against a running compose stack (check 9 runs it after
-# "docker compose up --wait"). Run with: bash scripts/e2e/phase_00.sh
+# Base end-to-end check (health, container user, image) against a running compose
+# stack (check 9 runs it after "docker compose up --wait"). Run with:
+#   bash scripts/e2e/phase_00.sh
 #
 # Proves: /healthz and /readyz answer 200 on port 8080, the web container runs as
 # uid 10001, its image holds no development package and it prints a report to PDF.

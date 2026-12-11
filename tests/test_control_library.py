@@ -1,7 +1,7 @@
-"""The control library file: structure, counts and cross-references (phase 5, part 1).
+"""The control library file: structure, counts and cross-references.
 
-data/controls.yaml holds the 51 controls of rnd-report-3 section 3.4. These tests
-read the real file, check the numbers the report gives (51 controls, 8 domains,
+data/controls.yaml holds the 51 controls of the control design. These tests
+read the real file, check the numbers the design gives (51 controls, 8 domains,
 weights adding up to 100, 3 gates, 8 manual-only controls) and prove that a file
 that breaks the schema or a cross-reference is refused with the problem named.
 """

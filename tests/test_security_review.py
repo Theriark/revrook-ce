@@ -1,4 +1,4 @@
-"""The security checklist of phase 11 (docs/security-review.md): one test per item.
+"""The security checklist (docs/security-review.md): one test per item.
 
 Each section below belongs to one item of the document, in its order: authentication,
 CSRF, uploads, formula injection, XSS, secrets, pseudonymisation, retention, rate
@@ -98,7 +98,7 @@ SECRET_PATTERNS = [
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
 ]
-# A mailbox of the company that runs the Development site (REV-396). The repository is
+# A mailbox of the company that runs the Development site. The repository is
 # public and a test account never uses a real mailbox: example.test names only.
 COMPANY_ADDRESS = re.compile(r"@(?:[a-z0-9-]+\.)*theriark\.com\b", re.IGNORECASE)
 TEST_REFERENCE = re.compile(r"`(tests/[A-Za-z0-9_./-]+\.py)(?:::([A-Za-z0-9_]+))?`")

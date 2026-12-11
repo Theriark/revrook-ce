@@ -1,4 +1,4 @@
-"""The public DNS check of phase 7: the parsing and the lookups, with a fake resolver.
+"""The public DNS check: the parsing and the lookups, with a fake resolver.
 
 Nothing here reaches the network (the conftest guard fails any test that tries): the
 check is given a StaticResolver. What the control rules make of these results is in

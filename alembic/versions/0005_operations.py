@@ -1,4 +1,4 @@
-"""Phase 10 operations: the configuration of a schedule and the reminders sent.
+"""Operations: the configuration of a schedule and the reminders sent.
 
 Adds `schedule.config`, the JSON a job needs besides its client (the mail domains
 of a DNS check), and the table `reminder_sent`, whose primary key (evidence item,

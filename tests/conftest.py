@@ -163,7 +163,7 @@ def in_shard(position: int, index: int, total: int) -> bool:
 
 
 def pytest_terminal_summary(terminalreporter: Any) -> None:
-    """Print the sensitivity harness result at the end of the run (phase 5).
+    """Print the sensitivity harness result at the end of the run.
 
     The harness test writes build/sensitivity-report.json; the correlation with equal
     weights is shown here so that it is in the log of the run, passed or not.

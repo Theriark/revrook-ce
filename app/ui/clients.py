@@ -1,4 +1,4 @@
-"""The client pages (phase 9): list, overview, checklist, control, exceptions, evidence.
+"""The client pages: list, overview, checklist, control, exceptions, evidence.
 
 The overview, the checklist and the control page show the client as it is today: the
 newest export of every source, run through the check engine, with the report's own
@@ -417,7 +417,7 @@ async def checklist(
 ) -> Response:
     """The checklist, narrowed by `show` (all or flagged), by `domain` (a code of
     the library, from a segment of a chart) and `status` (a label, from a segment
-    or the status menu), searched by `q` and ordered by `sort` (THE-1188)."""
+    or the status menu), searched by `q` and ordered by `sort`."""
 
     async def handle(user: AppUser) -> Response:
         if show not in SHOW_CHOICES:
@@ -646,8 +646,8 @@ async def exceptions_response(
         "client_name": client.name,
         "section": "exceptions",
         "rows": lines,
-        # The review horizon over the register and the days left on each row
-        # (THE-1360): both count from the same today as the overdue flag.
+        # The review horizon over the register and the days left on each row:
+        # both count from the same today as the overdue flag.
         "today": now.date(),
         "horizon": review_horizon(lines, now.date()),
         "controls": controls,
@@ -809,7 +809,7 @@ async def evidence_page(request: Request, client_id: RowId, done: str = "") -> R
             "ages": {bar.code: bar for bar in age_bars(rows, now)},
             "items": items,
             "facts": evidence_facts(rows, views),
-            # The import page opens on this client (THE-505, defect 8).
+            # The import page opens on this client.
             "client_actions": [
                 {
                     "path": f"imports?client_id={client_id}",

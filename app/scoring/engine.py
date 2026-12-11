@@ -1,8 +1,8 @@
-"""The scoring engine: exact, reproducible and never flattering (phase 6).
+"""The scoring engine: exact, reproducible and never flattering.
 
 Pure functions over what the check engine decided. They read no clock, database or
-network, and use no float: every value is a `Fraction`. The model is section 3.5 of
-rnd-report-3.
+network, and use no float: every value is a `Fraction`. The model is described in
+docs/scoring.md.
 
 * Control score s = r x q x f. r is 1 for a pass, a fixed one half for a partial and
   0 for a fail, unknown or not-applicable control; q is the evidence quality; f is

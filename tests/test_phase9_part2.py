@@ -1,4 +1,4 @@
-"""Phase 9 part 2 (THE-320): page structure, summary wording and the review notes.
+"""The web pages: page structure, summary wording and the review notes.
 
 D-1 the structure of every page and report (tests/html_structure.py), D-2 singular
 and plural words in the summary, N-1 invisible characters in names, N-2 line breaks
@@ -52,7 +52,7 @@ LIBRARY = load_library()
 CONTROL = "PC-ACC-01"
 HOSTILE = '<b id="main">"Alder" & Finch</b><h1>x</h1><img src="/x.png">'
 RAW_MARKUP = '<b id="main">'
-# Pages of earlier phases that a signed-in person opens; the phase 9 pages are read
+# Other pages that a signed-in person opens; the pages of the page modules are read
 # from the application (tests/ui_helpers.py page_routes).
 EARLIER_PAGES = ("/", "/evidence/integrity", "/imports/profile-editor")
 REPORT_PATHS = ("/preview/", "/download")
@@ -464,7 +464,7 @@ async def test_an_autosave_for_a_deleted_client_says_nothing_was_saved(
     assert missing.status_code == 404
     assert missing.headers["content-type"].startswith("text/html")
     assert "no longer exists" in missing.text
-    # Asked for as a page, the same address is the problem page (THE-505).
+    # Asked for as a page, the same address is the problem page.
     plain = await ui_browser.get("/no-such-page")
     assert plain.status_code == 404
     assert plain.headers["content-type"].startswith("text/html")

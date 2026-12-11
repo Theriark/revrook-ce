@@ -68,22 +68,22 @@ CHART_BOTTOM = 28
 # touched (seen at 768px). At 18 two labels of two lines (14 apart) still read as
 # one block of four lines (Seed Gaps over Seed Stale at 1440px); 20 leaves 6 units
 # of air, three times the air inside a label. More pushed a crowded stack so far
-# up that the label of a higher line left its line end (THE-1414).
+# up that the label of a higher line left its line end.
 LABEL_GAP = 20
 # A label is 12 units of text from 10 units right of the plot, and each of its lines
 # keeps to the 140 units left of the drawing less 4 units of air: it is fitted by
 # the width it is drawn at (app/ui/textfit.py), not by its number of characters
-# (THE-1401: "Design Review Sample", 20 characters, was 153 units wide and cut).
+# ("Design Review Sample", 20 characters, was 153 units wide and cut).
 LABEL_SIZE = 12
 LABEL_INSET = 10
 LABEL_ROOM = CHART_RIGHT - LABEL_INSET - 4
 # A long name is broken between its words onto a second line of its label, 14
-# units under the first (THE-1347: "Seed Gaps Ltd (synthetic)" was cut to "Seed
+# units under the first ("Seed Gaps Ltd (synthetic)" was cut to "Seed
 # Gaps Ltd (sy..."); only a name longer than two lines still ends in "...".
 LABEL_LINES = 2
 LINE_STEP = 14
 # A label pushed away from the end of its line is tied to it by a short leader
-# (THE-1414: at 768px the label of one client sat level with the end of another
+# (at 768px the label of one client sat level with the end of another
 # line): from just past the last mark (past the ring of a lone report) to 3 units
 # before the words. A label within LEADER_SLACK of its line end needs none.
 LEADER_START = 6
@@ -724,7 +724,7 @@ def _label_places(drawn: Sequence[_Drawn], size: ChartSize) -> dict[int, float]:
     would reach past the plot (where it sat on the dates of the time axis, seen
     with several clients at a score of 0) is lifted, and the label above it only
     as far as their gap needs. A label far from the crowd stays at its line end
-    (THE-1414: lifting the whole stack by the excess moved a lone label 58 units
+    (lifting the whole stack by the excess moved a lone label 58 units
     above its line). Six labels of 18 units fit in the 180 units of the plot. A
     label of two lines is centred on the end of its line and takes LINE_STEP more
     room; the place is the middle of its first line."""

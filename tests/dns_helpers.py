@@ -1,4 +1,4 @@
-"""A fake resolver and zone builders for the DNS check tests (phase 7).
+"""A fake resolver and zone builders for the DNS check tests.
 
 No test of the DNS check may reach the network: the check is given a StaticResolver,
 which answers from a table and records every question it was asked.

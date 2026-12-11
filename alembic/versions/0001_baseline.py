@@ -1,6 +1,6 @@
 """Baseline: empty schema, proves the migration chain on asyncpg.
 
-The tables arrive in phase 1.
+The tables arrive in the next revision (0002, the data model).
 
 Revision ID: 0001
 Revises:

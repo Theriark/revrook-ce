@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 4 end-to-end check against a running compose stack (check 9 runs it through
+# Generic importers end-to-end check against a running compose stack (check 9 runs it through
 # tests/e2e/run.sh). Run with: bash scripts/e2e/phase_04.sh
 #
 # Proves, with synthetic files only (tools/make_generic_fixtures.py, seeded):
@@ -7,7 +7,7 @@
 #     and flags) equals the manifest the generator wrote;
 #   - a vendor-style file with other column names imports through a saved mapping
 #     profile (API: save the profile, name it in the upload) and not without it;
-#   - the profile editor page (part 2) maps the canonical device inventory with
+#   - the profile editor page maps the canonical device inventory with
 #     renamed columns, previews it (UTC assumption flagged, nothing personal shown),
 #     refuses a missing required column (422) and a POST without CSRF (403), saves
 #     the profile and imports with it to the counts of the manifest;
@@ -45,7 +45,7 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# An API token. An earlier phase has already created the administrator, so the first
+# An API token. An earlier script has already created the administrator, so the first
 # existing user is used when there is one.
 token="$(docker exec -i -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio
@@ -163,7 +163,7 @@ assumed="$(fact_of "${item}" "value->>'timezone_assumed_utc'" "fact_key = 'inven
 [[ "${assumed}" == "true" ]] || fail "a date without a time zone was not flagged (${assumed})"
 echo "phase_04: vendor-style file imported through profile ${profile_id}, UTC assumption flagged"
 
-# The profile editor page (part 2), through HTTP with a signed browser session for
+# The profile editor page, through HTTP with a signed browser session for
 # the first user: the canonical device inventory with every column renamed is read,
 # mapped, previewed, saved as a profile and imported, and its summary equals the
 # manifest. A missing required column is named and refused with 422; a POST without

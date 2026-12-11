@@ -1,4 +1,4 @@
-"""A scene that cannot get a WebGL context says so (THE-1414, F3 of THE-1413).
+"""A scene that cannot get a WebGL context says so (finding F3).
 
 On Development with WebGL unavailable, pressing "Show the scene" did nothing
 visible: three.js threw "Error creating WebGL context" inside the click handler

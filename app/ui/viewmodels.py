@@ -55,7 +55,7 @@ EXPIRED_FLAG = "Evidence expired"
 EXPIRING_FLAG = "Evidence expires within 30 days"
 EXCEPTION_FLAG = "Open exception"
 LATEST = datetime.max.replace(tzinfo=UTC)
-# The orders of the checklist (THE-1188): the key of `?sort=` and its words in the
+# The orders of the checklist: the key of `?sort=` and its words in the
 # menu. The library order is the default and the order of the report.
 CHECKLIST_SORTS = (
     ("library", "Library order"),
@@ -226,7 +226,7 @@ def only_flagged(rows: Sequence[ChecklistRow]) -> list[ChecklistRow]:
 
 @dataclass(frozen=True)
 class ChecklistQuery:
-    """What the person asked the checklist for (THE-1188); every value is known.
+    """What the person asked the checklist for; every value is known.
 
     `show`, `domain` and `status` narrow the rows, `q` searches them and `sort`
     orders them. `params` is the query part of the checklist's address with some

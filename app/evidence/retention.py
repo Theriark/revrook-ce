@@ -5,8 +5,7 @@ raw file is ever written. With a value of 1 to 35 the file is kept for that many
 days (for re-parsing after a parser fix) and removed here afterwards; its hash
 stays in the evidence log. Manual artefacts are evidence in their own right and
 carry no raw retention date. Pack retention (default 25 months) is computed by
-`app.evidence.expiry.pack_expires_at`; the purge of packs arrives with the
-worker in phase 10.
+`app.evidence.expiry.pack_expires_at`; the background worker purges the packs.
 """
 
 import asyncio

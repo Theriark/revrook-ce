@@ -1,4 +1,4 @@
-"""Carry-overs of the phase 9 checks (THE-321, THE-322) and ROLE=all (phase 10).
+"""Carry-overs of the checks of the web pages, and ROLE=all.
 
 These tests need PostgreSQL (DATABASE_URL) and are skipped without it. They use
 synthetic data only; the only process they start is this application, on 127.0.0.1.

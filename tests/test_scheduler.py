@@ -1,4 +1,4 @@
-"""The scheduler, the worker loop, the stale banner and the schedules API (phase 10).
+"""The scheduler, the worker loop, the stale banner and the schedules API.
 
 These tests need PostgreSQL (DATABASE_URL), like the other worker tests. Time is a
 fake clock and the jobs are counters or fakes: nothing here reaches the network.

@@ -1,4 +1,4 @@
-"""The pages of phase 9 over HTTP: the flow, the filter, the status words, the refusals.
+"""The web pages over HTTP: the flow, the filter, the status words, the refusals.
 
 These tests need PostgreSQL (DATABASE_URL) and are skipped without it. They use
 synthetic data only and no network.

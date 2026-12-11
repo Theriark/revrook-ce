@@ -75,7 +75,7 @@ SURFACE_ONLY_TOKENS = (*STATUS_TOKENS, "--rv-text-secondary")
 # carries meaning need 3 to 1 against what they sit on, in both themes. Each pair
 # is (where, foreground token, background token). --rv-line-strong is not in the
 # list: it draws decoration only (a dashed border, the underline of a link, the
-# track of the busy indicator) and is 2.09 to 1 on the dark surface (THE-824).
+# track of the busy indicator) and is 2.09 to 1 on the dark surface.
 NON_TEXT_MINIMUM = 3.0
 NON_TEXT_PAIRS = (
     (
