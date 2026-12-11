@@ -92,7 +92,7 @@
 <div class="rv-builder-side">
 <section id="made-before" aria-labelledby="made-before-title">
 <div class="rv-section-head">
-<div><h3 id="made-before-title">Reports made before</h3>{% if snapshots %}<p class="rv-section-note" id="made-before-note">{% if snapshots|length == 1 %}The one report of this client. It opens as it was made.{% elif snapshots|length < snapshots_listed %}All {{ snapshots|length }} reports of this client, the newest first. Each one opens as it was made.{% else %}The {{ snapshots_listed }} newest reports of this client, the newest first. Each one opens as it was made.{% endif %}</p>{% endif %}</div>
+<div><h3 id="made-before-title">Reports made before</h3>{% if snapshots %}<p class="rv-section-note" id="made-before-note">{% if snapshots_more %}The {{ snapshots|length }} newest reports of this client, the newest first. Each one opens as it was made.{% elif snapshots|length == 1 %}The one report of this client. It opens as it was made.{% else %}All {{ snapshots|length }} reports of this client, the newest first. Each one opens as it was made.{% endif %}</p>{% endif %}</div>
 </div>
 {% if snapshots %}
 <table id="snapshots" class="rv-table-cards rv-snapshots">

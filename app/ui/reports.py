@@ -49,7 +49,6 @@ from app.reports.view import ReportContext, ReportError, ReportView, iso_date
 from app.scoring.snapshot import SnapshotError, parse_snapshot
 from app.security import with_no_transform
 from app.snapshots import (
-    MAX_LISTED,
     earlier_bytes,
     list_snapshots,
     load_observed,
@@ -235,7 +234,7 @@ async def builder_page(
             if client is None:
                 raise ClientNotFoundError("There is no client with this id.")
             draft = await load_draft(session, client_id)
-            lines = await list_snapshots(session, client_id)
+            listed = await list_snapshots(session, client_id)
             msp_name = await get_msp_name(session)
             history = await history_of(session, client_id, client.name, now, chosen)
         topics: list[tuple[Topic, str, bool]] = []
@@ -254,8 +253,10 @@ async def builder_page(
             "prepared_by": draft.prepared_by or display_name_of(user),
             "plan_text": "\n".join(draft.plan),
             "topics": topics,
-            "snapshots": lines,
-            "snapshots_listed": MAX_LISTED,
+            "snapshots": listed.lines,
+            # Whether older reports exist that the list leaves out: exactly
+            # MAX_LISTED reports are all listed, and the note says "All".
+            "snapshots_more": listed.more,
             "saved_at": draft.saved_at,
             "message": DETAILS_SAVED if saved == "1" else None,
             **history,

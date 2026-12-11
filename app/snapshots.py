@@ -159,8 +159,20 @@ async def earlier_bytes(
     return None if row is None else document_bytes(row.inputs)
 
 
-async def list_snapshots(session: AsyncSession, client_id: int) -> list[SnapshotLine]:
-    """The newest snapshots of the client, without their documents."""
+@dataclass(frozen=True)
+class SnapshotList:
+    """The newest snapshots of a client, and whether older ones are not listed."""
+
+    lines: list[SnapshotLine]
+    more: bool
+
+
+async def list_snapshots(session: AsyncSession, client_id: int) -> SnapshotList:
+    """The newest MAX_LISTED snapshots of the client, without their documents.
+
+    One row more than the list holds is read, so `more` tells a client with exactly
+    MAX_LISTED reports (all listed) from one with older reports left out.
+    """
     found = await session.execute(
         select(
             Snapshot.id,
@@ -171,9 +183,10 @@ async def list_snapshots(session: AsyncSession, client_id: int) -> list[Snapshot
         )
         .where(Snapshot.client_id == client_id)
         .order_by(Snapshot.id.desc())
-        .limit(MAX_LISTED)
+        .limit(MAX_LISTED + 1)
     )
-    return [
+    lines = [
         SnapshotLine(item_id, start, end, as_of, created)
         for item_id, start, end, as_of, created in found.all()
     ]
+    return SnapshotList(lines[:MAX_LISTED], more=len(lines) > MAX_LISTED)

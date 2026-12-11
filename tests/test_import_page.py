@@ -28,8 +28,10 @@ from helpers import (
     create_admin,
     create_test_client,
     csrf_from,
+    export_evidence,
     login,
     make_context,
+    upload,
 )
 
 CANDIDATES = [Candidate(adapter) for adapter in (*MICROSOFT, *GENERIC)]
@@ -300,6 +302,31 @@ async def test_a_schedule_saved_with_the_defaults_shows_only_the_extra_selectors
         }
     shown = await browser.get(f"/clients/{client_id}/evidence")
     assert 'maxlength="4000" value="k1"' in shown.text
+
+
+async def test_the_clients_list_counts_the_items_the_evidence_page_counts(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    web.state.dns_resolver = resolver_for(GOOD_DNS)
+    ran = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN},
+    )
+    assert ran.status_code == 303
+    # An internal test source: neither listed nor counted on the evidence page.
+    await upload(db_engine, ctx, client_id, export_evidence())
+    assert await items_of(db_engine, client_id) == ["dns-check", "reference-csv"]
+    evidence = await browser.get(f"/clients/{client_id}/evidence")
+    assert "<dt>Items imported</dt><dd>1</dd>" in evidence.text
+    assert "Everything imported (1 items)" in evidence.text
+    clients = await browser.get("/clients")
+    row = clients.text.split(f'data-bulk-row="{client_id}"', 1)[1].split("</tr>", 1)[0]
+    # The DNS result counts on both pages; the internal item on neither.
+    assert ", 1 export</span>" in row
 
 
 async def test_a_bad_mail_domain_is_refused_before_any_lookup(

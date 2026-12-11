@@ -39,7 +39,7 @@ from app.reports.completeness import MAX_SHORT, MAX_TEXT
 from app.reports.status import LABELS, StatusLabel
 from app.reports.view import ControlRow, Finding, ReportContext, ReportView, iso_date
 from app.snapshots import earlier_bytes
-from app.sources import DNS_SOURCE, is_shown, source_name
+from app.sources import DNS_SOURCE, INTERNAL_SOURCES, is_shown, source_name
 from app.textcheck import control_character, normalise_breaks
 from app.ui.auth import redirect
 from app.ui.charts import age_bars, band_counts
@@ -165,7 +165,15 @@ async def client_cards(request: Request, now: datetime) -> list[ClientCard]:
                 func.max(EvidenceItem.captured_at),
             )
             .select_from(Client)
-            .outerjoin(EvidenceItem, EvidenceItem.client_id == Client.id)
+            # The items a person sees, as the evidence page counts them: an
+            # internal test source is neither listed there nor counted here.
+            .outerjoin(
+                EvidenceItem,
+                and_(
+                    EvidenceItem.client_id == Client.id,
+                    EvidenceItem.source_code.not_in(INTERNAL_SOURCES),
+                ),
+            )
             .where(Client.archived_at.is_(None))
             .group_by(Client.id, Client.name)
             .order_by(Client.name, Client.id)
