@@ -249,7 +249,7 @@ for kind in qbr insurance; do
   [[ "${code}" == "200" ]] || fail "the ${kind} preview returned ${code}"
   grep -qi "^content-security-policy: default-src 'none'" "${work}/${kind}.txt" \
     || fail "the ${kind} preview has not got the strict policy"
-  grep -q 'This report summarises security settings observed on the stated date.' "${work}/${kind}.html" \
+  grep -q 'This report summarises the security settings shown by the evidence imported for this client, as of the pack date.' "${work}/${kind}.html" \
     || fail "the ${kind} preview has no disclaimer"
   if grep -qi '<script' "${work}/${kind}.html"; then fail "the ${kind} preview has a script"; fi
 done

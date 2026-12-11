@@ -114,7 +114,7 @@ done
 system_page="$(browser "${BASE_URL}/system")"
 [[ "${system_page}" == *"Worker running"* ]] || fail "the System page does not say the worker runs"
 [[ "${system_page}" != *'id="worker-banner"'* ]] || fail "the banner shows while the worker runs"
-[[ "${system_page}" == *"expiry-reminders"* && "${system_page}" == *"retention-purge"* ]] \
+[[ "${system_page}" == *"Expiry reminders"* && "${system_page}" == *"Retention clean-up"* ]] \
   || fail "the System page does not list the default schedules"
 code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/metrics")"
 [[ "${code}" == "404" ]] || fail "/metrics returned ${code} without METRICS_TOKEN, expected 404"
