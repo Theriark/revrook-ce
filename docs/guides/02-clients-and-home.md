@@ -2,8 +2,11 @@
 
 ## Home: where every client stands
 
-Signed in, you land on **Home**. It is read from the same stored reports and snapshots
-as the client pages; nothing on it is a check run on the fly.
+Signed in, you land on **Home**. Every time it loads, it works out each client from
+that client's newest evidence as it stands today, so an import changes it at once. Only
+the score chart, the sparklines and the change the stat cards show since the last
+reports (today's counts against the last stored report of each client) read the stored
+reports.
 
 ![Home at 1440 px, light theme](../images/home-1440.png)
 
@@ -22,13 +25,14 @@ From top to bottom:
    names it apart as not imported yet). Controls protected and controls that need work
    show the change since the last reports, and the first three a sparkline of their
    weeks.
-2. **Needs attention**: the gate controls first, then what is not protected, by weight,
-   across all clients. **Open** shows the control in a drawer over the page
+2. **Needs work**: the controls that are Not protected and those that need attention,
+   across all clients, the most urgent first (gate controls first, then Not protected
+   before Needs attention, then by weight). **Open** shows the control in a drawer over the page
    ([4. The checklist](04-checklist-and-control-notes.md#the-drawer-and-the-page-of-a-control)).
    A client with an open exception for that control says so on the row. The five most
    urgent are listed; the link under them leads to the clients that need work.
 3. **Score over time** from the stored reports of the last 7, 30 or 90 days, beside
-   Needs attention from 1280 px. **Show the numbers** opens the table behind the chart.
+   Needs work from 1280 px. **Show the numbers** opens the table behind the chart.
    Point at a mark, or reach it with Tab and the arrow keys, for its exact values; a
    mark opens that report. The name of each client stands at the end of its line, tied
    to it by a short leader when names are moved apart so they do not overlap.
@@ -41,10 +45,11 @@ From top to bottom:
    below. **How the score works** opens the mean of every client and the colour key.
    The pictures of this guide show the 3D view switched on.
 5. **Controls by domain** as one bar per domain, beside **Recent changes** from 1280 px:
-   the newest entries of the audit trail that changed a client, its evidence or its
-   reports, with who made each change. A deleted client is named by its number. This
-   row is not pictured: on the shared Development installation Recent changes names a
-   seeded sign-in account (see the [capture manifest](../images/README.md)).
+   the newest entries of the audit trail that changed a client, its evidence, its
+   exceptions or its reports, or the settings of the business, with who made each
+   change. A deleted client is named by its number. This
+   row is not pictured: on the test installation Recent changes names a test sign-in
+   account (see the [capture manifest](../images/README.md)).
 
 The picture above is the page at 1440 px wide down to the score drivers, ending above
 Controls by domain and Recent changes. On a tablet the navigation wraps on two rows at
@@ -69,8 +74,9 @@ scoring engine, so the parts add up to a hundred exactly and nothing is estimate
    driver that costs the most points on average. When it counts a client whose evidence
    is too thin for a score, it says that the mean is a lower bound.
 2. **The bar and its legend**: **Earned** (the points the evidence shows), **Not
-   protected**, **Partly met** and **Not checked** (a status), **Evidence type** (a
-   manual artefact or an attestation counts for less than an automatic export),
+   protected**, **Partly met** and **Not checked** (a status), **Evidence type**
+   (manual artefacts and attestations are recorded but not scored in this version, so
+   this part stays empty),
    **Evidence age** (evidence past its maximum age counts for less) and **Gate cap** (a
    gate control that is not met holds the score down). Solid fills are a status,
    lighter fills the evidence and a dashed box the gate cap, so no driver is told by
@@ -100,7 +106,7 @@ empty plot:
   mark there, and the note names that report and its date.
 - Switching every client off in the legend says so and how to bring a line back.
 
-![Needs attention and Score over time at 1440 px, light theme](../images/home-1440-score-over-time.png)
+![Needs work and Score over time at 1440 px, light theme](../images/home-1440-score-over-time.png)
 
 ## Clients: the list
 
@@ -139,22 +145,24 @@ client opens its overview.
 ## The overview of a client
 
 The overview opens with the name of the client (the breadcrumb above it leads back to
-**Clients**), the two actions **Review flagged controls** and **Prepare a report**, and
+**Clients**), the two actions **Review what changed** and **Prepare a report**, and
 the tabs **Overview**, **Checklist**, **Evidence and imports**, **Exceptions**,
 **Reports** and **Export history** on a line under the name. On a phone the tabs are a
 strip that scrolls sideways, with a chevron at its edge while more tabs lie beyond it.
 
 ![The overview of a client at 1440 px, light theme](../images/client-overview-1440.png)
 
-- The period picker at the top chooses the quarter a report would cover; **Show this
-  period** reloads the page for it. The evidence is always read as it is today.
+- The period picker at the top has two date fields, **The period starts** and **The
+  period ends**: the period a report would cover, by default the last full calendar
+  quarter, at most 400 days and never ending in the future. **Show this period**
+  reloads the page for it. The evidence is always read as it is today.
 - **Where the client stands** is the posture ring with the band, the coverage, the
   exports to refresh, the sources **Not imported yet** (shown only when a source has
   never been imported) and the change since the last report, with the summary sentence
   the report would print.
 - **Controls by status** is the bar and the four pills; **Open the checklist** leads to
   every control with its evidence.
-- **Needs attention** lists the controls to fix first for this client.
+- **Needs work** lists the controls to fix first for this client.
 - **Coverage by domain** holds the stage of the domain keep (hidden until **Show the
   3D view** is pressed), one block per domain as wide as its weight in the score and
   built of its controls in layers by status, above one bar per domain with its weight

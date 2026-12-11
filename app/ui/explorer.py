@@ -1,9 +1,9 @@
-"""The Evidence Explorer preview (Development only): every client and every control
-at once (the companies ring, the page without `?client_id=`), or one client's
-evidence sources and the controls they feed (the evidence wall, `?client_id=N`),
-drawn as a scene and listed as tables.
+"""The Evidence Explorer, an optional view of every installation: every client and
+every control at once (the client ring, the page without `?client_id=`), or one
+client's evidence sources and the controls they feed (the evidence wall,
+`?client_id=N`), drawn as a scene and listed as tables.
 
-The companies ring reads every active client the way Home does
+The client ring reads every active client the way Home does
 (`app.ui.home.read_clients`, one live evaluation per client) and hands the rows to
 `build_portfolio`. Its scene draws from the page itself, the rows of its tables and
 the card templates, so nothing is read twice and it has no JSON.
@@ -54,7 +54,7 @@ DATA_PATH = PATH + "/data"
 TITLE = "Evidence Explorer"
 NAV = "explorer"
 TEMPLATE = "evidence_explorer.html"
-# The stylesheet and the scene script of the preview, under app/static. They are not
+# The stylesheet and the scene script of the Explorer, under app/static. They are not
 # in the shell (app/ui/brand.py, ASSET_FILES): the page links them itself with their
 # own digest as the `v` query, for the same reason the shell does.
 EXPLORER_ASSETS = (
@@ -96,7 +96,7 @@ async def active_clients(session: AsyncSession) -> list[tuple[int, str]]:
 
 def chosen_client(request: Request, clients: list[tuple[int, str]]) -> int:
     """The client of `?client_id=`, or the first by name when none is asked for
-    (the data of the scene; the page without one is the companies ring).
+    (the data of the scene; the page without one is the client ring).
 
     A value that is not a whole number is refused with 422; a number that is not an
     active client with 404. `clients` is not empty here.
@@ -136,7 +136,7 @@ async def load_explorer(
 
 
 async def load_companies(request: Request, user: AppUser) -> dict[str, Any]:
-    """The companies ring today: every active client read once, as Home reads it."""
+    """The client ring today: every active client read once, as Home reads it."""
     now = clock_of(request)()
     async with session_factory(request)() as session:
         today = await read_clients(request, user, session, now)
@@ -156,7 +156,7 @@ def page_context(
     view: ExplorerView | None,
     companies: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """The page: the companies ring when `companies` is given, else the evidence
+    """The page: the client ring when `companies` is given, else the evidence
     wall of `view` (or the empty state when there is no client)."""
     context: dict[str, Any] = {
         "title": TITLE,
@@ -189,7 +189,7 @@ async def explorer_page(request: Request) -> Response:
             clients = await active_clients(session)
         if not clients:
             return page(request, TEMPLATE, user, page_context(clients, None))
-        # Without a client the page is the companies ring; ?client_id=N (the link
+        # Without a client the page is the client ring; ?client_id=N (the link
         # of a client's evidence page) is that client's evidence wall.
         if not request.query_params.get("client_id", "").strip():
             companies = await load_companies(request, user)

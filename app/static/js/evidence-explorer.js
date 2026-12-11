@@ -1,5 +1,5 @@
 /*
- * revrook Evidence Explorer, a Development preview (docs/evidence-explorer-preview.md).
+ * revrook Evidence Explorer, an optional view (docs/evidence-explorer-preview.md).
  * An ES module loaded by its page alone. Same origin, no eval, nothing from outside:
  * three.js r186 is vendored in /static/vendor/three (hashes in PINNED.json) and is
  * imported only after the browser has shown it offers WebGL 2, so a browser without
@@ -10,7 +10,7 @@
  * - the evidence wall of one client (?client_id=N, its data read as JSON): an office
  *   block per evidence source on an inner ring, a tile per control on an outer ring
  *   grouped by domain, a beam from a source to each control that reads it;
- * - the companies ring (the page without a client, read from the page itself: the
+ * - the client ring (the page without a client, read from the page itself: the
  *   rows of its tables and the lists of its card templates): an office per client
  *   on the inner ring, every control on the outer ring in the worst status it has
  *   at any client, and a link from every client to every control in the status of
@@ -49,7 +49,7 @@ const CARD_URL = "./scene-card.js" + new URL(import.meta.url).search;
 let officeBuilding = null;
 let office = null;
 let sceneCard = null;
-// The Kenney models of the companies ring (office.js, loadModels), read once when
+// The Kenney models of the client ring (office.js, loadModels), read once when
 // the ring is first shown; an office whose model failed is built in code.
 let city = new Map();
 
@@ -81,7 +81,7 @@ const BAND_LIGHT = {
   weak: STATUS_COLOR["not-protected"],
   critical: STATUS_COLOR["not-protected"],
 };
-// The links of the companies ring, per status: faint until a node is chosen, lit
+// The links of the client ring, per status: faint until a node is chosen, lit
 // when one of their ends is, dimmed when another node is. Not applicable has none.
 const LINK_OPACITY = { faint: 0.22, lit: 0.95, dim: 0.05 };
 const LINKED = ["protected", "needs-attention", "not-protected", "not-checked"];
@@ -93,7 +93,7 @@ const LABEL_WORDS = {
   "not-applicable": "not applicable",
 };
 
-// The finish of the companies ring: domain sectors a step apart on two quiet tints
+// The finish of the client ring: domain sectors a step apart on two quiet tints
 // (never a status colour), links as thin tubes, dots and a glow in the not
 // protected red.
 const SECTOR_TINT = [0x323856, 0x2b3c46];
@@ -145,7 +145,7 @@ const WORDS = {
   empty: "There is nothing to draw yet: this client has no evidence source and no control.",
   closed: "The 3D view is off. The tables below show the same facts.",
   off: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as the evidence wall.",
-  offCompanies: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as the companies ring.",
+  offCompanies: "The 3D view is off. The tables below show the same facts; Show the 3D view draws them as the client ring.",
 };
 
 // The choice of the scenes of every page (app/static/js/scenes.js, HIDE_KEY).
@@ -185,7 +185,7 @@ function clamp(value, low, high) {
   return Math.min(high, Math.max(low, value));
 }
 
-// Which names over the companies ring stand in this frame, and where.
+// Which names over the client ring stand in this frame, and where.
 // `items` are the labels with their box on the stage (`left`, `top`, `width`,
 // `height`, already kept inside it), whether they are behind the camera, their
 // depth and whether they are a domain. The chosen name comes first, then the
@@ -280,7 +280,7 @@ async function loadData(url) {
   return body;
 }
 
-// The companies ring, read from the page: the rows of its two tables and the
+// The client ring, read from the page: the rows of its two tables and the
 // clients listed on each control card (the server drew them all, so nothing is
 // fetched and no client is read twice).
 function readCompanies(page) {
@@ -342,7 +342,7 @@ function layout(data) {
   }));
   const codes = data.domains.map((domain) => domain.code);
   const names = new Map(data.domains.map((domain) => [domain.code, domain.name]));
-  // The companies ring sets its domains clearly apart; the wall keeps its own gap.
+  // The client ring sets its domains clearly apart; the wall keeps its own gap.
   const gap = data.companies ? COMPANY_GAP : SECTOR_GAP;
   const byDomain = new Map(codes.map((code) => [code, []]));
   for (const control of data.controls) {
@@ -533,7 +533,7 @@ function buildWall(THREE, root, data, options) {
   const signal = controller.signal;
   const companies = Boolean(data.companies);
   const plan = layout(data);
-  // The order Left and Right step through in the companies ring: clients, then
+  // The order Left and Right step through in the client ring: clients, then
   // controls.
   const entries = new Map();
   plan.sources.forEach((entry) => entries.set(entry.id, entry));
@@ -551,11 +551,12 @@ function buildWall(THREE, root, data, options) {
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
   canvas.setAttribute("aria-roledescription", "scene");
+  const counted = (count, one, many) => count + " " + (count === 1 ? one : many);
   canvas.setAttribute(
     "aria-label",
     companies
-      ? "The companies ring: " + plan.clients.length + " clients and " + plan.controls.length + " controls. Left and Right choose a client or a control, Enter opens it, Escape closes its card, the brackets turn the ring, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
-      : "The evidence wall of " + data.client_name + ": " + data.sources.length + " evidence sources and " + data.controls.length + " controls. Left and Right turn it, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
+      ? "The client ring: " + counted(plan.clients.length, "client", "clients") + " and " + counted(plan.controls.length, "control", "controls") + ". Left and Right choose a client or a control, Enter opens it, Escape closes its card, the brackets turn the ring, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
+      : "The evidence wall of " + data.client_name + ": " + counted(data.sources.length, "evidence source", "evidence sources") + " and " + counted(data.controls.length, "control", "controls") + ". Left and Right turn it, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
   );
   canvas.setAttribute("aria-describedby", "explorer-detail");
   stage.insertBefore(canvas, stage.firstChild);
@@ -582,7 +583,7 @@ function buildWall(THREE, root, data, options) {
   const home = { yaw: HOME.yaw, pitch: HOME.pitch, distance: HOME.distance };
   const view = { yaw: home.yaw, pitch: home.pitch, distance: home.distance };
 
-  // The companies ring reflects a room built in code and fades into the ground at
+  // The client ring reflects a room built in code and fades into the ground at
   // its far rim; the wall keeps its plain light.
   let environment = companies ? environmentMap(THREE, renderer) : null;
   if (environment) {
@@ -619,7 +620,7 @@ function buildWall(THREE, root, data, options) {
   floor.position.y = -0.02;
   floor.receiveShadow = true;
   scene.add(floor);
-  // The companies ring widens each band outwards, where its domain's name stands,
+  // The client ring widens each band outwards, where its domain's name stands,
   // and tints it so a domain reads as one group.
   plan.sectors.forEach((sector) => {
     if (sector.length <= 0) {
@@ -681,7 +682,7 @@ function buildWall(THREE, root, data, options) {
     groups.set(entry.id, group);
   });
 
-  // The offices of the companies ring: one per client, as on Home's street: the
+  // The offices of the client ring: one per client, as on Home's street: the
   // Kenney model of its score's band (or as many floors as its score allows, built
   // in code, when the model failed), as wide as the company, its roof light the
   // band; in scaffolding with too little evidence for a score, an empty lot with
@@ -768,7 +769,7 @@ function buildWall(THREE, root, data, options) {
       });
     }
     entry.materials = [material];
-    // On the companies ring a not protected tile glows softly: an additive sprite
+    // On the client ring a not protected tile glows softly: an additive sprite
     // that dims with its tile and is never picked.
     if (glow && label === "not-protected") {
       const shine = new THREE.SpriteMaterial({
@@ -816,7 +817,7 @@ function buildWall(THREE, root, data, options) {
     });
   });
 
-  // The links of the companies ring: a thin tube from the roof of every client to
+  // The links of the client ring: a thin tube from the roof of every client to
   // every control, in the status of that pair. Each rises to the hub of its
   // control's domain, a point above that sector, and falls from there to its tile,
   // so the links of a domain travel together. The tubes of a status are one mesh
@@ -942,7 +943,7 @@ function buildWall(THREE, root, data, options) {
     flow.points.geometry.setDrawRange(0, n);
   }
 
-  // The names over the companies ring: an overlay of plain elements inside the
+  // The names over the client ring: an overlay of plain elements inside the
   // stage (aria-hidden: the tables say the same), a client's name and score over
   // its roof and a domain's name on the floor of its sector, moved to where the
   // camera sees them on every frame drawn. Its background is the vignette of the
@@ -1179,7 +1180,7 @@ function buildWall(THREE, root, data, options) {
   // The home distance that fits the whole ring to the stage as it is shaped now:
   // the outer corners of the tiles and the roofs of the inner ring stay inside the
   // view with a little air, whichever way the ring has turned (it is round, so the
-  // turn does not matter). The companies ring also keeps the hubs of its links, its
+  // turn does not matter). The client ring also keeps the hubs of its links, its
   // outer ground bands, the rim of its floor and every name inside the view, and
   // is lifted so it stands in the middle of the stage. A view a person moved
   // closer or away keeps its own.
@@ -1375,7 +1376,7 @@ function buildWall(THREE, root, data, options) {
     schedule();
   }
 
-  // Focus on the companies ring: the camera faces the chosen node and frames it
+  // Focus on the client ring: the camera faces the chosen node and frames it
   // with the nodes its shown links reach; no choice glides back to the whole ring.
   function frameChoice(entry) {
     if (!entry) {
@@ -1409,7 +1410,7 @@ function buildWall(THREE, root, data, options) {
     });
   }
 
-  // The card of the chosen office or tile of the companies ring (scene-card.js);
+  // The card of the chosen office or tile of the client ring (scene-card.js);
   // the evidence wall has none. A press on the buttons under the stage (a filter,
   // a turn) leaves it open.
   const card = companies
@@ -1492,7 +1493,7 @@ function buildWall(THREE, root, data, options) {
     invalidate();
   }
 
-  // Left and Right of the companies ring: the next client, then the next control.
+  // Left and Right of the client ring: the next client, then the next control.
   function step(delta) {
     const ids = Array.from(entries.keys());
     if (!ids.length) {
@@ -1592,7 +1593,7 @@ function buildWall(THREE, root, data, options) {
     },
     { signal }
   );
-  // The wall turns with Left and Right; the companies ring chooses with them, opens
+  // The wall turns with Left and Right; the client ring chooses with them, opens
   // the choice with Enter and turns with the brackets.
   function onKey(event) {
     const keys = {

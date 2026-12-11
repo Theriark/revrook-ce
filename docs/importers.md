@@ -68,10 +68,10 @@ makes its evidence younger or older:
   without a time, such as `2026-10-01`, is midnight UTC, so an age taken from it can
   be up to 24 hours older than the real event;
 - a date later than the capture time is kept as written. It means the capture time
-  or the clock of the tool is wrong. How the check engine treats such an age (below
-  zero) is not decided yet; it is an open point for the maintainers.
+  or the clock of the tool is wrong. The check engine cannot tell the age of such a
+  date (`within` of `app/checks/support.py`), so it never counts as recent.
 
-### Text that looks like an email address (carry-over N3)
+### Text that looks like an email address
 
 A short text field (a course name, an antivirus product) that contains something
 like an email address is not kept: the row is rejected with `<column> must not
@@ -88,7 +88,8 @@ the tables below). `POST /api/v1/clients/{id}/import-profiles` saves one
 (`name`, `source_code`, `mapping`) for a client; an upload names it with the form
 field `profile_id`. A mapping wins over name matching, applies to CSV only, and
 belongs to one client and one source (`app/importers/profiles.py`). It works for
-all eleven CSV sources, the six generic sources included.
+the ten sources that read CSV columns, the six generic sources included; the
+Conditional Access source reads JSON only and has no columns to map.
 
 ### The profile editor page
 
@@ -178,8 +179,9 @@ set, measured from the newest capture time, and the newest file's summary is kep
 checks of these sources read rows only). A file more than 35 days (the default maximum
 age of an automatic export) older than the newest file of its source no longer counts.
 Every other source keeps its newest file only. The Sources table of the evidence page
-shows such a source once, named with its tools ("Network export (aws, unnamed)"), as old
-as the oldest file that counts; the expiry reminders remind about the newest file of
+shows such a source once, named with its tools ("Network export (aws, another tool)",
+where a file that names no tool is "another tool"), as old as the oldest file that
+counts; the expiry reminders remind about the newest file of
 each tool on its own (`app/evidence/tools.py`).
 
 ## The five Microsoft sources
@@ -207,8 +209,9 @@ Graph `reports/authenticationMethods/userRegistrationDetails` as JSON, or a CSV.
 A JSON file must have `userPrincipalName`, `isMfaRegistered` and `isMfaCapable` in
 its first record. Facts: `entra.user` (flags, the number of methods, the update
 time; the user is a pseudonym). Summary: `users`, `admins`, `guests`,
-`mfa_registered`, `mfa_registered_known` (false for the CSV, which has no such
-column: the count is then not a measurement), `mfa_capable`,
+`mfa_registered`, `mfa_registered_known` (true only when the file has users and every
+user has an MFA registered value; false for a CSV without the optional `MFA Registered`
+column or with an empty cell in it: the count is then not a measurement), `mfa_capable`,
 `passwordless_capable`, `report_updated_at` (the newest update time).
 
 ### `secure-score` (prefix `secure_score`)
@@ -245,7 +248,9 @@ The Intune export job as CSV, or Graph `deviceManagement/managedDevices` as JSON
 | `encrypted` | IsEncrypted (INFERRED; also Encrypted) | `isEncrypted` | no |
 
 `DeviceName`, serial numbers, `imei`, `phoneNumber` and `activationLockBypassCode`
-are never read; the summary says `sensitive_fields_dropped` when the file had one.
+are never read. The summary says `sensitive_fields_dropped` when the file had `imei`,
+`phoneNumber` or `activationLockBypassCode` (a CSV column or a field of a JSON record);
+a device name or a serial number does not set it.
 The device id and the user are identifiers (pseudonyms). Facts: `intune.device`
 (compliance state from a fixed list, operating system family, version, management
 agent, owner type, encryption flag, last contact). Summary: `devices`, `compliant`,
@@ -423,9 +428,6 @@ space separates words):
   is never `restricted` by default, so a control that counts rules open to the
   internet (PC-NET-02) cannot pass on a rule it did not understand. `rules_any_source`
   counts the `any` rules only.
-
-Fixed before 27.0.0: earlier, only the exact words of the list were `any` and every
-other text, a list with `0.0.0.0/0` in it included, was `restricted`.
 
 Facts: `network.device`, `network.rule`, `network.ssid`. Summary: `devices`,
 `perimeter_devices`, `wan_admin_enabled`, `default_credentials`,

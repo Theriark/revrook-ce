@@ -309,7 +309,7 @@ def test_the_chart_script_is_linked_plain_and_first_party() -> None:
     script = '<script src="/static/js/charts.js?v={{ asset_version }}" defer></script>'
     assert script in BASE and BASE.index("revrook.js") < BASE.index("charts.js")
     sheet = 'href="/static/css/charts.css?v={{ asset_version }}">'
-    assert sheet in BASE and BASE.index("revrook-retest.css") < BASE.index(sheet)
+    assert sheet in BASE and BASE.index("revrook-layout.css") < BASE.index(sheet)
     assert "js/charts.js" in ASSET_FILES and "css/charts.css" in ASSET_FILES
     assert '"use strict"' in SCRIPT
     for forbidden in ("eval(", "http", "fetch(", "XMLHttpRequest", "innerHTML"):

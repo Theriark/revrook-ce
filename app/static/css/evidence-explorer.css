@@ -1,12 +1,12 @@
 /*
- * revrook Evidence Explorer preview (docs/evidence-explorer-preview.md). Loaded by
- * its page only, after revrook.css, with the same tokens: no colour literal for
+ * revrook Evidence Explorer, an optional view (docs/evidence-explorer-preview.md).
+ * Loaded by its page only, after revrook.css, with the same tokens: no colour literal for
  * text, no image, nothing external. The stage is the one surface with a colour of
  * its own in both themes: the brand charcoal, the same dark ground as the rail,
  * because the scene draws its own light and status colours on it (the dark-theme
  * status values, which reach 4.5 to 1 on that ground). Every word on the page sits
  * on the surface or the canvas with the roles of revrook.css, except the names over
- * the companies ring: white on a dark chip, an aria-hidden overlay the tables repeat.
+ * the client ring: white on a dark chip, an aria-hidden overlay the tables repeat.
  */
 
 /* The view chooser at the top of the scene card (All companies, or one client): a
@@ -78,7 +78,7 @@
   outline-offset: -3px;
 }
 
-/* The names over the companies ring (evidence-explorer.js): an aria-hidden layer
+/* The names over the client ring (evidence-explorer.js): an aria-hidden layer
    over the canvas, under the state note and the card, that the script fills with
    a chip per client (its name and score over its roof) and a name per domain on
    the floor of its sector, moved on every frame and hidden when behind the camera
@@ -220,7 +220,7 @@
   display: none;
 }
 
-/* The status filters of the companies ring: a pressed button shows the links of
+/* The status filters of the client ring: a pressed button shows the links of
    its status. Pico draws every role="group" as a joined bar the full width of its
    row; this one keeps the size of its buttons and wraps */
 .rv-explorer-tools .rv-explorer-filters {

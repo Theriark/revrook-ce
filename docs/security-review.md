@@ -11,8 +11,8 @@ limits in `docs/operations.md`.
 **What this is.** A review of the code and the running application by reading it and by
 automated tests that start the real application against PostgreSQL, with synthetic data.
 **What it is not.** It is not a penetration test, not an audit by an outside party and
-not a certification; nothing in revrook claims one. Human product QA is separate and
-is done by the maintainers.
+not a certification; nothing in revrook claims one. Testing the product by hand is
+separate.
 
 Severity: High (a stranger can read or change data, or take over an account), Medium (a
 signed-in user or a burst of requests can stop the service, or a control is missing
@@ -31,14 +31,14 @@ limited per token; every route under `/api/v1` needs a valid token, and the sess
 cookie is not accepted there; a burst of parallel sign-ins cannot use up the database
 connections.
 
-**Result:** sound after one fix. N3 (Medium): a database connection was held while
+**Result:** sound after one fix. SR-1 (Medium): a database connection was held while
 Argon2 checked a password with nothing in front of it, so many parallel sign-ins could
 use up the pool. Fixed: at most four sign-ins are checked at once per process, the
 others get 429 with `Retry-After: 5` and nothing is checked or written. Recorded as
 Low: a signed cookie cannot be revoked before it expires (no session table; HttpOnly,
 12 hours); an attacker who knows the administrator name can lock that account for five
 minutes at a time (the cost of the lockout); an account name can be told from the
-lockout (N2, the installation holds one administrator account, made on its first run).
+lockout (SR-7, the installation holds one administrator account, made on its first run).
 
 **Test:** `tests/test_security_review.py::test_every_api_route_refuses_a_token_that_is_not_valid`
 (every API route is read from the application and called with a wrong token),
@@ -57,7 +57,7 @@ without the token of the session with 403; the token comes from the form field o
 is refused; the token is renewed at sign-in and sign-out; only the API skips the check,
 and only with a Bearer token, which a third-party page cannot send.
 
-**Result:** sound after one fix. N5 (Low): a Bearer header on any path skipped the check,
+**Result:** sound after one fix. SR-6 (Low): a Bearer header on any path skipped the check,
 also on a page that uses the cookie. Not exploitable from another site (a page cannot
 set `Authorization` without a CORS preflight, and revrook sends no CORS headers), but it
 was wider than it needed to be. Fixed: only a path under `/api/` is exempt.
@@ -188,28 +188,29 @@ of one process, so with several web processes each applies its own; revrook CE r
 ## 10. Resource limits
 
 **Checked:** the numbers that bound what one request can cost, and that each one is
-enforced and refused with a readable status:
+enforced and refused with a readable status (a MB is 1,048,576 bytes, as on the
+screens):
 
 | What | Limit |
 | --- | --- |
-| An evidence upload | 20 MiB by default (`IMPORT_MAX_BYTES`), refused before it is read |
+| An evidence upload | 20 MB by default (`IMPORT_MAX_BYTES`), all the files of one import together, refused before it is read |
 | Rows of one imported file | 200,000 |
-| Any other request body | 1 MiB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
+| Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
 | An id in an address or a body | 1 to 9223372036854775807, else 422; a value the database still refuses is 422 |
 | A report period | 400 days, not in the future (422) |
-| The data export | 256 MiB of CSV text before compression, streamed (413) |
+| The data export | 256 MB of CSV text before compression, streamed (413) |
 | API requests | 120 requests a minute per token |
 | Sign-ins checked at once | 4 per process |
 | A password | at most 256 characters |
 
 **Result:** sound after fixes. Medium, fixed: only evidence uploads were capped, so any
-other POST body could be as large as the sender liked (now 1 MiB for every POST, PUT,
+other POST body could be as large as the sender liked (now 1 MB for every POST, PUT,
 PATCH and DELETE); the data export was built whole in memory (now streamed through a
-64 KiB buffer into a temporary file and capped at 256 MiB). Low, fixed: an API id
+64 KiB buffer into a temporary file and capped at 256 MB). Low, fixed: an API id
 past 2^63 - 1 reached the database and gave a 500 (now bounded in the route, with a
 handler that turns a database data error into 422 as a net, and logs only the class of
 the error). A report period over 400 days is refused with 422 and is now tested over
-HTTP. Medium, fixed after the independent review (P11-11): a request that carried
+HTTP. Medium, fixed (SR-5): a request that carried
 `Transfer-Encoding: chunked` next to a small `Content-Length` passed the size check,
 because the HTTP parser (h11) frames the body by Transfer-Encoding and uvicorn hands
 both headers on; any Transfer-Encoding is now refused with 411, and the test sends the
@@ -230,53 +231,53 @@ request through a real uvicorn socket.
 
 | ID | Item | Severity | What | Status |
 | --- | --- | --- | --- | --- |
-| N3 | Authentication | Medium | Parallel sign-ins could use up the database connections | Fixed |
-| P11-1 | Resource limits | Medium | Request bodies other than uploads had no size cap | Fixed |
-| P11-2 | Resource limits | Medium | The data export was built whole in memory | Fixed |
-| P11-3 | Resource limits | Low | An API id past 2^63 - 1 gave a 500 | Fixed |
-| P11-11 | Resource limits | Medium | A chunked body with a small Content-Length passed the size check | Fixed |
-| N5 | CSRF | Low | A Bearer header on a page skipped the CSRF check | Fixed |
-| N2 | Authentication | Low | An account name can be told from the lockout | Accepted |
-| P11-4 | Authentication | Low | A signed cookie cannot be revoked before it expires (12 hours) | Accepted |
-| P11-5 | Authentication | Low | Five wrong passwords lock an account for five minutes, which an attacker can repeat | Accepted |
-| P11-6 | Rate limits | Low | The API limit and the sign-in gate are per process | Accepted |
-| P11-7 | Resource limits | Low | A 500 is produced outside the middleware and has no security headers | Accepted |
-| P11-8 | Secrets | Low | `scripts/restore_check.sh` shows the database URL in the host process list while it runs | Documented |
-| P11-9 | Secrets | Low | `GET /metrics` has no rate limit; its token length is its protection | Documented |
-| P11-10 | XSS | Info | A byte order mark is written as a literal in three files that read or test one | Accepted |
-| P11-12 | Authentication | Low | Four sign-ins at once fill the sign-in gate, so a sender can keep real sign-ins at 429 | Accepted |
-| P11-13 | Extension API | Low | A plugin runs in the process with full rights, and an error it raises as `ExtensionError` is shown as written | Accepted |
-| P11-14 | Resource limits | Low | The temporary file of a data export is closed when it is garbage collected, not at once, if the client disconnects before the answer starts | Accepted |
-| P11-15 | Resource limits | Low | Writes to the temporary file of a data export are synchronous on the event loop | Accepted |
+| SR-1 | Authentication | Medium | Parallel sign-ins could use up the database connections | Fixed |
+| SR-2 | Resource limits | Medium | Request bodies other than uploads had no size cap | Fixed |
+| SR-3 | Resource limits | Medium | The data export was built whole in memory | Fixed |
+| SR-4 | Resource limits | Low | An API id past 2^63 - 1 gave a 500 | Fixed |
+| SR-5 | Resource limits | Medium | A chunked body with a small Content-Length passed the size check | Fixed |
+| SR-6 | CSRF | Low | A Bearer header on a page skipped the CSRF check | Fixed |
+| SR-7 | Authentication | Low | An account name can be told from the lockout | Accepted |
+| SR-8 | Authentication | Low | A signed cookie cannot be revoked before it expires (12 hours) | Accepted |
+| SR-9 | Authentication | Low | Five wrong passwords lock an account for five minutes, which an attacker can repeat | Accepted |
+| SR-10 | Rate limits | Low | The API limit and the sign-in gate are per process | Accepted |
+| SR-11 | Resource limits | Low | A 500 is produced outside the middleware and has no security headers | Accepted |
+| SR-12 | Secrets | Low | `scripts/restore_check.sh` shows the database URL in the host process list while it runs | Documented |
+| SR-13 | Secrets | Low | `GET /metrics` has no rate limit; its token length is its protection | Documented |
+| SR-14 | XSS | Info | A byte order mark is written as a literal in three files that read or test one | Accepted |
+| SR-15 | Authentication | Low | Four sign-ins at once fill the sign-in gate, so a sender can keep real sign-ins at 429 | Accepted |
+| SR-16 | Extension API | Low | A plugin runs in the process with full rights, and an error it raises as `ExtensionError` is shown as written | Accepted |
+| SR-17 | Resource limits | Low | The temporary file of a data export is closed when it is garbage collected, not at once, if the client disconnects before the answer starts | Accepted |
+| SR-18 | Resource limits | Low | Writes to the temporary file of a data export are synchronous on the event loop | Accepted |
 
 ## Accepted exceptions
 
-- **N2, P11-4, P11-5.** revrook CE has one organisation and one administrator account,
+- **SR-7, SR-8, SR-9.** revrook CE has one organisation and one administrator account,
   made on its first run; the names are not secret, the cookie lasts 12 hours and is HttpOnly, and
   a lockout that can be repeated is the price of a lockout that cannot be skipped. A
   server-side session table and a lockout per address belong with the roles and single
   sign-on of the later edition.
-- **P11-6.** One web process per installation is the supported shape; the limits would
+- **SR-10.** One web process per installation is the supported shape; the limits would
   need a shared store to hold across processes.
-- **P11-7.** Starlette answers an unhandled error from outside the middleware; the body
+- **SR-11.** Starlette answers an unhandled error from outside the middleware; the body
   is a fixed text with no data in it. No handler was added because the error is already
   the failure path.
-- **P11-12.** The gate (4 sign-ins checked at once per process) protects the database
+- **SR-15.** The gate (4 sign-ins checked at once per process) protects the database
   connections from Argon2 work. A sender who keeps four sign-ins running can make real
   sign-ins wait and get 429, but cannot get in, read data or lock an account. Closing it
   needs a limit per address or a queue, which belong with a reverse proxy or the later
   edition.
-- **P11-13.** A plugin is installed by the person who runs revrook and runs in the same
+- **SR-16.** A plugin is installed by the person who runs revrook and runs in the same
   process with the same rights; nothing in Python can isolate it. The loader names the
   plugin and the class of an error it raises and drops the error itself from the
   chain, but an `ExtensionError` that a plugin raises on its own is the plugin's text
   and is shown. Install only plugins you trust.
-- **P11-14, P11-15.** Noted by the code review of the security checklist. The export is
+- **SR-17, SR-18.** The export is
   work that needs a sign-in, on an installation with one administrator account; its size is
-  capped at 256 MiB of CSV text, which bounds both the disk the file can use
+  capped at 256 MB of CSV text, which bounds both the disk the file can use
   until the garbage collector closes it and the time a write can block the loop. A
   streaming writer on a worker thread would remove both and is not needed at this size.
-- **P11-10.** A byte order mark is a real part of how the importers read files, and the
+- **SR-14.** A byte order mark is a real part of how the importers read files, and the
   tests that write one need it. `tests/test_operations_followup.py` allows it in those
   three files only and refuses it, and every hidden or reordering character, anywhere
   else.
@@ -286,4 +287,4 @@ request through a real uvicorn socket.
 Live deployment settings (TLS, the reverse proxy, the host, backups of a real
 installation), dependencies beyond what `pip-audit` and the licence audit check in CI,
 and anything that needs a real tenant or customer data. Those belong to the people who
-deploy revrook, and to the product QA that the maintainers do.
+deploy revrook, and to testing the product by hand.

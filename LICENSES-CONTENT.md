@@ -7,8 +7,8 @@ SHA-256 of the file. `tests/test_content_licences.py` also fails a row whose has
 not the hash of the committed file. Code dependencies are listed in
 `docs/licences.md`.
 
-The datasets are the control library and two sets of NIST
-reference names. The NIST names are credited wherever they are shown (see
+The datasets are the control library, the vendors' end-of-support dates
+(`data/lifecycle.yaml`) and two sets of NIST reference names. The NIST names are credited wherever they are shown (see
 `app/checks/reference.py`, `credit_lines`).
 
 The models of the scenes (the offices, road tiles, street lamps and trees of Home's

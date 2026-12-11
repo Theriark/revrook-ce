@@ -18,8 +18,8 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-ADMIN_USER="phase09-admin"
-ADMIN_PASSWORD="phase09-e2e-throwaway-password-0001"
+ADMIN_USER="webui-admin"
+ADMIN_PASSWORD="webui-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 fail() { echo "::error::web_interface: FAIL: $*" >&2; exit 1; }
@@ -76,7 +76,7 @@ async def main() -> None:
                 )
                 session.add(user)
                 await session.flush()
-            print(await issue_api_token(session, user, "phase09-e2e"))
+            print(await issue_api_token(session, user, "webui-e2e"))
     finally:
         await engine.dispose()
 
@@ -116,7 +116,7 @@ code="$(browser -o /dev/null -w '%{http_code}' --data-urlencode "name=No Token C
 echo "web_interface: a POST without the CSRF token is 403"
 
 # The flow starts: add the client on the clients page.
-client_name="Phase 09 E2E Client"
+client_name="Web interface E2E Client"
 code="$(browser -o /dev/null -D "${work}/created.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \
   --data-urlencode "name=${client_name}" "${BASE_URL}/clients")"
 [[ "${code}" == "303" ]] || fail "adding the client returned ${code}, expected 303"
@@ -124,7 +124,7 @@ client_id="$(location_of "${work}/created.txt" | sed 's#.*/##')"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "no client id in the redirect"
 echo "web_interface: client ${client_id} added on the clients page"
 
-other_name="Phase 09 Other Client"
+other_name="Web interface Other Client"
 code="$(browser -o /dev/null -D "${work}/other.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \
   --data-urlencode "name=${other_name}" "${BASE_URL}/clients")"
 [[ "${code}" == "303" ]] || fail "adding the second client returned ${code}"
@@ -196,12 +196,12 @@ echo "web_interface: the evidence page names the backup export to refresh"
 # A control page, and an autosaved note (htmx: the CSRF token travels in a header).
 control="PC-ACC-01"
 code="$(browser -o "${work}/note.html" -w '%{http_code}' -H 'HX-Request: true' -H "X-CSRF-Token: ${csrf}" \
-  --data-urlencode "did=Phase 09 e2e note" --data-urlencode "recommend=Enforce it" \
+  --data-urlencode "did=Web interface e2e note" --data-urlencode "recommend=Enforce it" \
   "${BASE_URL}/clients/${client_id}/controls/${control}/note")"
 [[ "${code}" == "200" ]] || fail "the autosave returned ${code}: $(cat "${work}/note.html")"
 grep -q 'Saved at' "${work}/note.html" || fail "the autosave did not say it saved"
 control_page="$(browser "${BASE_URL}/clients/${client_id}/controls/${control}")"
-[[ "${control_page}" == *"Phase 09 e2e note"* ]] || fail "the saved note is not on the control page"
+[[ "${control_page}" == *"Web interface e2e note"* ]] || fail "the saved note is not on the control page"
 echo "web_interface: a note autosaved and read back"
 
 # The control drawer: asked for with the drawer target, the control comes without its shell.
@@ -225,7 +225,7 @@ code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" -d "contr
   -d "owner=" -d "reason=" -d "review_date=not-a-date" "${BASE_URL}/clients/${client_id}/exceptions")"
 [[ "${code}" == "422" ]] || fail "a bad exception returned ${code}, expected 422"
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" \
-  --data-urlencode "msp_name=Phase 09 MSP" "${BASE_URL}/settings")"
+  --data-urlencode "msp_name=Web interface MSP" "${BASE_URL}/settings")"
 [[ "${code}" == "303" ]] || fail "saving the settings returned ${code}, expected 303"
 echo "web_interface: exception added, a bad one refused (422), MSP name saved"
 
@@ -249,7 +249,7 @@ for kind in qbr insurance; do
   [[ "${code}" == "200" ]] || fail "the ${kind} preview returned ${code}"
   grep -qi "^content-security-policy: default-src 'none'" "${work}/${kind}.txt" \
     || fail "the ${kind} preview has not got the strict policy"
-  grep -q 'This report summarises security settings observed on the stated date.' "${work}/${kind}.html" \
+  grep -q 'This report summarises the security settings shown by the evidence imported for this client, as of the pack date.' "${work}/${kind}.html" \
     || fail "the ${kind} preview has no disclaimer"
   if grep -qi '<script' "${work}/${kind}.html"; then fail "the ${kind} preview has a script"; fi
 done
@@ -279,7 +279,7 @@ qbr_id="${export_ids[0]}"
 code="$(browser -o "${work}/download.html" -D "${work}/download.txt" -w '%{http_code}' \
   "${BASE_URL}/clients/${client_id}/exports/${qbr_id}/download")"
 [[ "${code}" == "200" ]] || fail "the download returned ${code}"
-grep -qi '^content-disposition: attachment; filename="qbr-phase-09-e2e-client-' "${work}/download.txt" \
+grep -qi '^content-disposition: attachment; filename="qbr-web-interface-e2e-client-' "${work}/download.txt" \
   || fail "the download is not an attachment with the expected name"
 digest="$(sha256sum "${work}/download.html" | awk '{print $1}')"
 [[ "${history}" == *"${digest}"* ]] || fail "the SHA-256 of the download is not the one in the history"

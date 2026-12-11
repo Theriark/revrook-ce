@@ -2,21 +2,39 @@
  * Print stylesheet: "Save as PDF" from a browser prints a report from the
  * HTML. The cover is a sheet of its own, the appendix and the last page (the notice
  * in full) start on a new sheet, and the sections between them follow one another,
- * so a short section does not leave a sheet empty. A section has its
- * footer at its end only, so a sheet in the middle of a long section does not carry
- * the disclaimer: the full text is on the last page. The foot of every sheet carries
- * its number.
+ * so a short section does not leave a sheet empty. The foot of every sheet carries
+ * the disclaimer and the product line (a page-margin box, filled from
+ * app/reports/disclaimer.py by base.html) and the sheet number, in the bottom margin,
+ * so no content runs under them; the footers of the sections are for the screen.
+ * The last page has the disclaimer in full.
  * Flat rules only, like report.css.
  */
 
 @page {
   size: A4;
-  margin: 12mm 12mm 16mm;
+  margin: 12mm 12mm 30mm;
+
+  @bottom-left {
+    width: 160mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid var(--rv-stone);
+    font-size: 6.5pt;
+    line-height: 1.35;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-wrap;
+  }
 
   @bottom-right {
     content: counter(page) " / " counter(pages);
+    padding-top: 3mm;
     font-size: 9pt;
+    vertical-align: top;
   }
+}
+
+.page-footer {
+  display: none;
 }
 
 body {

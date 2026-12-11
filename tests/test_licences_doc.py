@@ -63,7 +63,7 @@ def test_dnspython_is_recorded_as_permissive() -> None:
 
 
 def test_httpx_is_not_a_runtime_dependency() -> None:
-    # httpx requires certifi (MPL-2.0); see the open decision in docs/licences.md.
+    # httpx requires certifi (MPL-2.0); see the known limit in docs/licences.md.
     assert "httpx" not in direct_dependencies(ROOT / "requirements.in")
     assert "httpx" in direct_dependencies(ROOT / "requirements-dev.in")
 

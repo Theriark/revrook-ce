@@ -8,10 +8,10 @@ once and revrook recognises each file by its columns. Two other ways remain: the
 and the API (`POST /api/v1/clients/{id}/evidence`, used by `scripts/demo.sh`). Which
 exports exist and what each column means is in [importers](../importers.md).
 
-Two sources are not files: the public DNS check runs from the evidence page of a
-client ([11. The public DNS check](11-public-dns-check.md)), and the six Microsoft 365
-files are written for you by a script ([10. Export Microsoft 365 with the
-script](10-microsoft-365-export.md)) and then dropped on this page like any other.
+One source is not a file: the public DNS check runs from the evidence page of a
+client ([11. The public DNS check](11-public-dns-check.md)). The six Microsoft 365 files
+are files like the others: a script writes them for you ([10. Export Microsoft 365 with
+the script](10-microsoft-365-export.md)) and you drop them on this page.
 
 ## The import page
 
@@ -46,9 +46,10 @@ The links above the table open the evidence page or the checklist of the client.
 Every control that reads a source takes its status from the newest export of that
 source (for devices, backups and the network, the newest export of each tool, see
 [12. Export the cloud accounts with scripts](12-cloud-exports.md#import-the-files));
-the others keep their status until their own export is imported. The score
-on the clients list and on Home comes from the newest report, so make a report to
-carry the change there ([6. Reports and exports](06-reports-and-exports.md)).
+the others keep their status until their own export is imported. Home and the client
+overview are scored on today's evidence, so they change at once. The score on the
+clients list comes from the newest report, so make a report to carry the change there
+([6. Reports and exports](06-reports-and-exports.md)).
 
 **Supported exports**, under the form, lists every source a file can feed and
 what kind of file each one is (CSV, JSON from Microsoft Graph, or either), with the **Microsoft 365 export script** button in
@@ -59,15 +60,15 @@ its head.
 ## The profile editor, for an export with other column names
 
 A tool whose export has other column names than the ones revrook expects is mapped
-once in the **Profile editor** (in the Evidence group). The saved mapping is then
-recognised on Import evidence from then on, so the next export of that tool is
-dropped there like any other; for its source, the saved mapping wins over name
-matching.
+once per client in the **Profile editor** (in the Evidence group). The mapping is saved
+for that client and recognised on Import evidence from then on, so the client's next
+export of that tool is dropped there like any other; for its source, the saved mapping
+wins over name matching. Another client with the same tool needs its own mapping.
 
 ![The profile editor at 1440 px](../images/profile-editor-1440.png)
 
 1. **Client, source and file.** Choose the client, the source the file comes from
-   (for example `leavers-csv: a leavers list`) and drop the vendor export on the import
+   (for example **Leavers list**) and drop the vendor export on the import
    area or choose it. CSV only, at most 20 MB. Press **Read the file**. The preview only
    reads the file; nothing is stored until step 5.
 2. **Map the columns.** For each column of the source, choose the column of your file
@@ -114,7 +115,7 @@ Open the client and its tab **Evidence and imports**.
   same number as **Items imported** in the verdict band; open it for every evidence
   item, newest first, with its type, capture date, state, revisions and
   size. A revision is a later import of the same export.
-- **Open in Evidence Explorer (preview)**, at the top of the page, opens the explorer
+- **Open in Evidence Explorer**, at the top of the page, opens the explorer
   on this client ([8. The Evidence Explorer](08-scenes-rail-and-explorer.md#the-evidence-explorer)).
 
 ## Check the hash chains
@@ -130,7 +131,7 @@ before it, so a record changed or removed afterwards breaks the chain at that po
    deletion itself can be proved; while they are intact they are folded into one line
    under the table, which opens to list them.
 
-![Evidence integrity after a check at 1440 px: the twelve clients listed, every chain intact, and under the table the folded line of the 26 clients deleted on the installation pictured](../images/evidence-integrity-1440.png)
+![Evidence integrity after a check at 1440 px: the twelve clients listed, all 50 chains intact with 387 records, and under the table the folded line of the 38 clients deleted on the installation pictured](../images/evidence-integrity-1440.png)
 
 What the check proves: that nothing in the log changed after it was written. It does
 not prove that the data in the source system was true, and it cannot see records cut

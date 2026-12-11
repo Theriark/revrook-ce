@@ -17,6 +17,11 @@
    date; 0.6 for an attestation).
 5. The open exceptions of the control are attached. They never change the status.
 
+The engine supports manual evidence and not-applicable decisions (steps 1, 2 and
+4), but 27.0.0 never feeds them to it: it records manual evidence (manual artefacts
+and attestations, through the API) and has no way to mark a control not applicable;
+neither counts in the score yet.
+
 Nothing here reads a clock, a database or the network. Thresholds, windows and
 maximum ages are read from the control file; the only numbers in the rules are
 the structure of a rule itself (zero, one, a half).

@@ -37,7 +37,10 @@ any other path (a page that uses the session cookie) does not exempt it
 ## Response headers
 
 Every response carries: `Content-Security-Policy: default-src 'self'; base-uri
-'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'`,
+'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'` (except the
+preview of a report, which sends its own, stricter policy: `default-src 'none';
+style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action
+'none'; frame-ancestors 'none'`),
 `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`,
 `X-Content-Type-Options: nosniff`, a restrictive `Permissions-Policy`, and
 `Strict-Transport-Security` when `BASE_URL` is https. HTML pages also send
@@ -48,9 +51,10 @@ set to `false`).
 ## API tokens
 
 `app/auth.py` issues tokens (`rvk_` plus 32 random bytes, URL-safe). Only the
-SHA-256 hash and a 12-character prefix are stored; the token is shown once.
-`GET /api/v1/whoami` authenticates with `Authorization: Bearer <token>` and is
-limited to 120 requests a minute per token (in memory, per process). There is no
+SHA-256 hash and a 12-character prefix are stored; the token is shown once. Every
+route under `/api/v1` (`GET /api/v1/whoami` among them) authenticates with
+`Authorization: Bearer <token>` and is limited to 120 requests a minute per token (in
+memory, per process). There is no
 page to create, list or revoke tokens: the Community Edition issues one only through
 `scripts/demo.sh` (which keeps it in a shell variable and never prints it) or through
 the `issue_api_token` function of `app/auth.py`, and the web interface does not manage
@@ -60,7 +64,7 @@ them ([quick-start.md](quick-start.md#6-clean-up) says what that means for the d
 
 `app/crypto.py` encrypts single values with Fernet and `FERNET_KEY`. Each client
 gets a random 32-byte key at creation, stored Fernet-encrypted in
-`client.pseudonym_key_encrypted` (decision I6, no `PSEUDONYM_KEY_SEED`).
+`client.pseudonym_key_encrypted`; no key is derived from a shared seed.
 Deleting the client deletes the key.
 
 ## Append-only tables
@@ -121,7 +125,7 @@ An importer reads a file the MSP exported from a tool. The file is untrusted.
 ## The browser that prints a report
 
 A PDF of a report is printed by a headless Chromium the image installs
-(`app/reports/pdf.py`, [pdf-spike.md](pdf-spike.md)). It is started for one file and
+(`app/reports/pdf.py`, [reports.md](reports.md#the-pdf-of-a-report)). It is started for one file and
 stopped after it, at most one at a time, by a signed-in person only.
 
 - The file it reads is the report revrook rendered. A policy inside the file forbids
@@ -136,8 +140,8 @@ stopped after it, at most one at a time, by a signed-in person only.
 
 ## Known limits
 
-- Sign-out clears the cookie but cannot revoke a stolen signed cookie before it
-  expires (there is no server-side session table).
+- Sign-out replaces the session cookie with a signed-out one but cannot revoke a
+  stolen signed cookie before it expires (there is no server-side session table).
 - There is no limit on sign-in attempts for unknown usernames, and the lockout is
   per account, not per address.
 - The in-memory API rate limit is per process.
@@ -145,13 +149,12 @@ stopped after it, at most one at a time, by a signed-in person only.
   not carry the security headers.
 - Evidence uploads are capped (`IMPORT_MAX_BYTES`, refused before the body is
   read) and every other POST, PUT, PATCH and DELETE body is capped at
-  1 MiB the same way (`app/limits.py`).
-- N2, accepted (low): account existence can be learned from the lockout (a known
-  account answers as locked after five failures, an unknown name never does). The
-  installation has one account, which the MSP created itself, so the name is not a
-  secret; see `docs/security-review.md`.
-- N3, fixed before 27.0.0: at most four sign-ins are checked at once per process; the
-  others get 429 with `Retry-After: 5` and nothing is checked or written
-  (`app/ratelimit.py`, `app/ui/auth.py`).
-- N5, fixed before 27.0.0: only a request under `/api/` skips the CSRF check with a
-  Bearer header.
+  1 MB the same way (`app/limits.py`).
+- Account existence can be learned from the lockout (a known account answers as
+  locked after five failures, an unknown name never does; SR-7 in
+  `docs/security-review.md`, accepted). The installation has one account, which the
+  MSP created itself, so the name is not a secret.
+- At most four sign-ins are checked at once per process; the others get 429 with
+  `Retry-After: 5` and nothing is checked or written (`app/ratelimit.py`,
+  `app/ui/auth.py`).
+- Only a request under `/api/` skips the CSRF check with a Bearer header.

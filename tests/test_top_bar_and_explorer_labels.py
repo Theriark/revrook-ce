@@ -1,4 +1,4 @@
-"""The top bar theme button, the companies ring names, the sources table.
+"""The top bar theme button, the client ring names, the sources table.
 
 1: the theme button of the top bar shrank from 40px to its icon under the
 pointer, so a click on its right half did nothing. The square was set only through
@@ -6,7 +6,7 @@ pointer, so a click on its right half did nothing. The square was set only throu
 auto }` won. After the top bar changed the theme, the Account page kept its old
 choice until a reload.
 
-2: at phone width the names over the companies ring of the Evidence Explorer
+2: at phone width the names over the client ring of the Evidence Explorer
 ran into one another and three were missing. A domain now goes by its first word on
 a phone-sized stage, the domains are placed before the client chips, no name may
 touch a domain's name, and a domain's name steps a line up or down before it gives
@@ -73,7 +73,7 @@ def test_the_account_page_follows_the_theme_the_top_bar_sets() -> None:
     assert "choice.checked = true;" in body
 
 
-# --- 2: the names over the companies ring -------------------------------------------
+# --- 2: the names over the client ring -------------------------------------------
 
 
 def test_on_a_phone_a_domain_of_the_ring_goes_by_its_first_word() -> None:
@@ -146,7 +146,7 @@ def test_the_top_bar_with_its_account_menu_lies_above_the_page() -> None:
     # the skip link (20) and a chart's tip (30).
     sheets = "".join(
         (STATIC_DIR / f"css/{name}.css").read_text(encoding="utf-8")
-        for name in ("revrook", "bulk-actions", "charts", "scenes", "revrook-retest")
+        for name in ("revrook", "bulk-actions", "charts", "scenes", "revrook-layout")
     )
     levels = sorted({int(z) for z in re.findall(r"z-index:\s*(\d+);", sheets)})
     assert levels == [1, 5, 10, 20, 30]

@@ -375,7 +375,7 @@ async def test_the_administration_pages_carry_their_own_layout(
     html = glossary.text
     assert glossary.status_code == 200 and structure_problems(html) == []
     links, ids = TERM_LINK.findall(html), TERM_ID.findall(html)
-    assert len(links) == len(ids) == 14 and links == ids
+    assert len(links) == len(ids) == 15 and links == ids
     assert html.index('id="glossary-index"') < html.index('<dl id="glossary"')
 
 

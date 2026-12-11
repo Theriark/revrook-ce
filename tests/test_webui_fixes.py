@@ -1,14 +1,15 @@
-"""The corrective fixes of the web UI retest.
+"""The clients list, the page for an unknown address, the result of an import, the
+focus ring of a details summary, the strips that scroll sideways, the trend chart
+and the profile editor.
 
-Seen on Development at 1440, 768 and 390px: the clients list broke its last report
-one letter a line at 768px and pushed the page sideways; an address no page answers
-was raw JSON; the result of an import did not say why most of the checklist stayed
-unchecked; the summary of a details element had no visible focus ring; the
-navigation and the client tabs scrolled sideways with nothing to show it; and the
-trend chart was an unreadable thumbnail on a phone, its labels on the dates of the
-axis when several clients scored 0. Also the profile editor skipped step 3 when the
-file was refused, and opened on the first client instead of the one it was called
-for.
+At 768px the clients list shows cards that keep the band and the date of the last
+report whole and never push the page sideways. An address no page answers is a
+page, not raw JSON. The result of an import says why most of the checklist stays
+unchecked. The summary of a details element has a visible focus ring. The
+navigation and the client tabs show when they scroll sideways. On a phone the
+trend chart is drawn for its width, and its labels stay clear of the dates of the
+axis when several clients score 0. The profile editor keeps step 3 when the file
+is refused and opens on the client it is called for.
 
 The page tests need PostgreSQL (DATABASE_URL) and are skipped without it.
 """
@@ -90,14 +91,14 @@ def render_result(**context: object) -> str:
     return templates.get_template(RESULT_TEMPLATE).render({**base, **context})
 
 
-# --- 1: the clients list between 768 and 1023px ---------------------------------------
+# --- the clients list between 768 and 1023px ------------------------------------------
 
 
 def test_the_clients_list_is_cards_below_the_sidebar_two_a_row_at_768() -> None:
-    # The five columns had 704px at 768px: the band of the last report broke one
-    # letter a line and the page overflowed. The cards now start where the
-    # sidebar ends, two to a row from 768px, one on a phone; the band and the
-    # date never break; beside the sidebar the row actions wrap until 1280px.
+    # Five columns in 704px at 768px would break the band of the last report one
+    # letter a line. The cards start where the sidebar ends, two to a row from
+    # 768px, one on a phone; the band and the date never break; beside the
+    # sidebar the row actions wrap until 1280px.
     cards = media("(max-width: 1023px)")
     assert "main table.rv-clients" in cards and "display: block;" in cards
     assert re.search(r"\.rv-clients thead \{[^}]*clip: rect\(0 0 0 0\);", cards)
@@ -114,7 +115,7 @@ def test_the_clients_list_is_cards_below_the_sidebar_two_a_row_at_768() -> None:
     assert re.search(r"\.rv-row-actions \{[^}]*white-space: normal;", beside)
 
 
-# --- 2: an address no page answers --------------------------------------------------
+# --- an address no page answers -----------------------------------------------------
 
 
 async def test_an_unknown_address_is_the_problem_page_signed_out_and_in(
@@ -139,14 +140,14 @@ async def test_an_unknown_address_is_the_problem_page_signed_out_and_in(
     assert wrong.headers["content-type"].startswith("text/html")
     assert "GET" in wrong.headers["allow"]
     assert "does not accept" in wrong.text
-    # The API, the probes and the static files are not pages: JSON as before.
+    # The API, the probes and the static files are not pages: they answer JSON.
     for path in ("/api/v1/no-such", "/static/css/no-such.css"):
         answer = await ui_browser.get(path)
         assert answer.status_code == 404, path
         assert answer.headers["content-type"].startswith("application/json"), path
 
 
-# --- 3: what an import changes --------------------------------------------------------
+# --- what an import changes -----------------------------------------------------------
 
 
 def test_the_controls_that_read_a_source_are_listed() -> None:
@@ -180,6 +181,11 @@ def test_the_import_result_says_which_controls_the_export_reaches() -> None:
     link = 'href="/clients/7/controls/PC-GOV-04">Leavers lose their access</a>'
     assert link in html and 'href="/clients/7/checklist"' in html
     assert "make a report to carry the change there" in html
+    # Home and the client overview are scored on today's evidence; only the
+    # clients list shows the score of the newest report.
+    assert "Home and the client overview score this client on today's evidence" in html
+    assert "on the clients list comes from the newest report" in html
+    assert "on Home comes from the newest report" not in html
     none = render_result(
         imported={
             "item_id": 3,
@@ -194,18 +200,18 @@ def test_the_import_result_says_which_controls_the_export_reaches() -> None:
     assert "rv-import-controls" not in none
 
 
-# --- 4: the focus ring of a details summary -------------------------------------------
+# --- the focus ring of a details summary ----------------------------------------------
 
 
 def test_a_details_summary_keeps_the_focus_ring() -> None:
-    # Pico's details summary:focus-visible:not([role]) outranked the shared ring
-    # and drew a hairline in the (transparent) focus colour instead.
+    # Pico's details summary:focus-visible:not([role]) would outrank the shared
+    # ring and draw a hairline in the (transparent) focus colour instead.
     ring = rule("html details summary:focus-visible:not([role])")
     assert "outline: 3px solid var(--rv-focus);" in ring
     assert "outline-offset: 2px;" in ring
 
 
-# --- 5: the strips that scroll sideways ---------------------------------------------
+# --- the strips that scroll sideways ------------------------------------------------
 
 
 def test_the_scrolling_strips_fade_their_last_link_as_the_cue() -> None:
@@ -230,7 +236,7 @@ def test_the_scrolling_strips_fade_their_last_link_as_the_cue() -> None:
     assert "scrollbar-width: thin;" in rule("main nav")
 
 
-# --- 7: the trend chart on a phone ----------------------------------------------------
+# --- the trend chart on a phone -------------------------------------------------------
 
 
 def test_the_trend_chart_has_a_narrow_drawing_for_a_phone() -> None:
@@ -271,7 +277,7 @@ def test_the_trend_chart_has_a_narrow_drawing_for_a_phone() -> None:
 
 def test_a_stack_of_labels_never_sits_on_the_dates_of_the_axis() -> None:
     # Six clients at a score of 0 end their lines at the floor of the plot; their
-    # labels, pushed apart by 14 units, reached the dates under the chart.
+    # labels, pushed apart by 14 units, must stay above the dates under the chart.
     names = {number: f"Client {number}" for number in range(1, 7)}
     chart = trend_chart([point(number, 0) for number in names], names, AS_OF)
     labels = sorted(float(line.label_y) for line in chart.lines)
@@ -301,7 +307,7 @@ def test_the_home_template_draws_both_charts_and_a_legend() -> None:
     assert phone is not None and "display: none;" in phone.group(1)
 
 
-# --- 8 and 9: the profile editor ----------------------------------------------------
+# --- the profile editor -------------------------------------------------------------
 
 
 def test_step_three_is_always_there_so_the_numbers_never_skip() -> None:

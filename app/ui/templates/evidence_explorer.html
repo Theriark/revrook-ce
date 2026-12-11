@@ -3,7 +3,7 @@
 {% import "_status.html" as s %}
 {% import "_company_card.html" as cc %}
 {#- The Evidence Explorer (docs/evidence-explorer-preview.md). Two views on one
-    page: without a client the companies ring (`portfolio`: every active client and
+    page: without a client the client ring (`portfolio`: every active client and
     every control, the scene drawn from the rows of the tables and the card
     templates below), with ?client_id=N the evidence wall of that client (`view`:
     the scene drawn from the same view model served as JSON at data_url). The tables
@@ -51,7 +51,7 @@
 <form class="rv-explorer-choose rv-inline-form" id="explorer-choose" method="get" action="/experiments/evidence-explorer">
 <label for="client_id">View</label>
 <select id="client_id" name="client_id">
-<option value=""{% if portfolio %} selected{% endif %}>All companies</option>
+<option value=""{% if portfolio %} selected{% endif %}>All clients</option>
 {% for client_id, name in clients %}
 <option value="{{ client_id }}"{% if view and client_id == view.client_id %} selected{% endif %}>{{ name }}</option>
 {% endfor %}
@@ -59,7 +59,7 @@
 <button type="submit" class="rv-button-quiet">Show</button>
 </form>
 <div class="rv-scene-bar">
-<h2 id="explorer-title" class="rv-card-title">{% if portfolio %}Every company and every control{% else %}The evidence wall of {{ view.client_name }}{% endif %}</h2>
+<h2 id="explorer-title" class="rv-card-title">{% if portfolio %}Every client and every control{% else %}The evidence wall of {{ view.client_name }}{% endif %}</h2>
 <button type="button" class="rv-button-quiet rv-button-small" id="explorer-toggle" hidden>Show the 3D view</button>
 </div>
 {% if portfolio %}
@@ -87,7 +87,7 @@
 <p class="rv-explorer-detail" id="explorer-detail" aria-live="polite">{% if portfolio %}Choose an office or a tile{% else %}Choose a block or a tile{% endif %}, or Show in scene on a row below.</p>
 {% if portfolio %}
 <ul class="rv-legend rv-explorer-legend" aria-label="What the shapes mean">
-<li><span>Each office is a client: as tall as its score, as wide as the company, its roof light the band; in scaffolding with too little evidence for a score, an empty lot with none.</span></li>
+<li><span>Each office is a client: as tall as its score, as wide as its number of people or devices, its roof light the band; in scaffolding with too little evidence for a score, an empty lot with none.</span></li>
 <li><span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Protected</span> <span class="rv-text-secondary">flat tile, green link</span></li>
 <li><span class="rv-status-needs-attention"><span class="rv-status-icon" aria-hidden="true">&#9650;</span> Needs attention</span> <span class="rv-text-secondary">tile with a ring, amber link</span></li>
 <li><span class="rv-status-not-protected"><span class="rv-status-icon" aria-hidden="true">&#10007;</span> Not protected</span> <span class="rv-text-secondary">tile cut through, red link</span></li>
@@ -95,14 +95,14 @@
 <li><span class="rv-status-not-applicable"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> Not applicable</span> <span class="rv-text-secondary">small disc, no link</span></li>
 </ul>
 </section>
-<h2 id="explorer-companies-title">Companies</h2>
+<h2 id="explorer-companies-title">Clients</h2>
 <p class="rv-text-secondary">One row per active client: its score today and how many of the {{ portfolio.controls|length }} controls stand at each status.</p>
-<div class="rv-table-scroll rv-explorer-scroll" role="region" aria-label="Companies table" tabindex="0">
+<div class="rv-table-scroll rv-explorer-scroll" role="region" aria-label="Clients table" tabindex="0">
 <table id="explorer-companies" class="rv-table-cards rv-explorer-table" aria-labelledby="explorer-companies-title">
 <caption>Every active client, its score and its controls per status today</caption>
 <thead>
 <tr>
-<th scope="col">Company</th>
+<th scope="col">Client</th>
 <th scope="col">Score</th>
 {% for label in portfolio.labels %}<th scope="col" class="rv-numeric">{{ label.text }}</th>
 {% endfor %}<th scope="col"><span class="rv-sr-only">Scene</span></th>
@@ -121,7 +121,7 @@
 </tbody>
 </table>
 </div>
-<h2 id="explorer-controls-title">Controls across the companies</h2>
+<h2 id="explorer-controls-title">Controls across the clients</h2>
 <p class="rv-text-secondary">Every control of {{ portfolio.ruleset }} with how many clients stand at each status for it today. A tile of the scene takes the worst of them.</p>
 <div class="rv-table-scroll rv-explorer-scroll" role="region" aria-label="Controls table" tabindex="0">
 <table id="explorer-controls" class="rv-table-cards rv-explorer-table" aria-labelledby="explorer-controls-title">
@@ -138,7 +138,7 @@
 {% for control in portfolio.controls %}
 <tr data-node="control:{{ control.control_id }}" data-domain="{{ control.domain }}" data-domain-name="{{ control.domain_name }}" data-label="{{ control.worst.key }}" data-title="{{ control.title }}"{% if control.pairs %} data-href="/clients/{{ control.pairs[0].client_id }}/controls/{{ control.control_id }}"{% endif %}>
 <th scope="row"><span class="rv-explorer-id">{{ control.control_id }}</span> {{ control.title }}</th>
-<td data-label="Domain">{{ control.domain }}</td>
+<td data-label="Domain">{{ control.domain_name }}</td>
 {% for label in portfolio.labels %}<td data-label="{{ label.text }}" class="rv-numeric">{{ control.counts[loop.index0] }}</td>
 {% endfor %}<td data-label="Scene"><button type="button" class="rv-button-quiet rv-button-small rv-explorer-pick" data-node="control:{{ control.control_id }}" aria-pressed="false" hidden>Show in scene</button></td>
 </tr>
@@ -233,7 +233,7 @@
 {% for control in view.controls %}
 <tr data-node="control:{{ control.control_id }}" data-domain="{{ control.domain }}">
 <th scope="row"><span class="rv-explorer-id">{{ control.control_id }}</span> {{ control.title }}{% if control.gate %} <span class="rv-chip rv-chip-off rv-explorer-gate">Gate</span>{% endif %}</th>
-<td data-label="Domain">{{ control.domain }}</td>
+<td data-label="Domain">{{ control.domain_name }}</td>
 <td data-label="Status"><span class="rv-status-{{ control.label }}"><span class="rv-status-icon" aria-hidden="true">{% if control.label_icon == "check" %}&#10003;{% elif control.label_icon == "alert" %}&#9650;{% elif control.label_icon == "cross" %}&#10007;{% elif control.label_icon == "question" %}?{% else %}&#8211;{% endif %}</span> {{ control.label_text }}</span></td>
 <td data-label="Evidence">{{ control.evidence_state }}{% if control.evidence_at %} <span class="rv-cell-note">(<time datetime="{{ control.evidence_at }}">{{ control.evidence_at[:10] }}</time>)</span>{% endif %}</td>
 <td data-label="Reads">{% if control.sources %}{% for code in control.sources %}{{ names.get(code, code) }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="rv-text-secondary">Manual evidence (no export)</span>{% endif %}</td>

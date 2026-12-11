@@ -1,8 +1,8 @@
 # 8. Scenes, the folded rail and the Evidence Explorer
 
 Three pages carry a scene drawn in the browser: the client street on **Home**, the
-domain keep on the overview of a client, and the **Evidence Explorer** (the ring of
-every company, or the evidence wall of one client). Each scene draws facts the page already shows: the cards, the bars and the
+domain keep on the overview of a client, and the **Evidence Explorer** (the client
+ring, or the evidence wall of one client). Each scene draws facts the page already shows: the cards, the bars and the
 tables under it stay the record, and a scene adds nothing to a report. The scenes
 start hidden: a page opens on its cards and bars, with the button **Show the 3D
 view** above the stage, and nothing is drawn (and no scene library loaded) until you
@@ -26,8 +26,8 @@ left and the stage on its right. On the stage the clients stand as offices along
 street, with a road, a pavement, trees and street lamps (models of Kenney's City Kits,
 www.kenney.nl, CC0). Each office is as tall as its score: a low building below 25, a
 three-storey one from 25, a taller one from 50, a tower from 75 and the tallest towers
-from 90. It is as wide as the company (its people in the newest Entra export, else its
-devices). The light round its roof is its band: green for strong or good, amber for
+from 90. It is as wide as its number of people or devices (the people in its newest Entra
+export, else its devices). The light round its roof is its band: green for strong or good, amber for
 fair, red for weak or critical. A building in scaffolding means the evidence is too thin
 for a score (its height is then a lower bound); an empty, fenced lot means nothing is
 imported yet; and every small red lit window on the street side is a control that needs
@@ -53,7 +53,7 @@ and the scene still works.
 Choosing an office opens its company card beside it, inside the stage: the client's
 name (a link to the client), its score and band (**at least** and **Insufficient
 evidence** when the evidence is too thin), **Needs work** with its three most urgent
-controls in the order of Home's **Needs attention**, each a link to the control,
+controls in the order of Home's **Needs work**, each a link to the control,
 **Exports to refresh** with the number of its exports that are expired or stale (a
 link to its evidence page), followed by **not imported yet** and the number of sources
 never imported when there are any, and the buttons **Open client**, **Checklist**
@@ -123,8 +123,8 @@ Home, the client overview and the Evidence Explorer together.
 
 From 1024 px the navigation is a rail on the left. The button with the arrow at its
 top, **Fold the rail**, folds it to a 72 px column of icons, so a wide table, a chart
-or a scene gets the room. Point at an icon, or reach it with Tab, to read its name as
-a tooltip; the current page keeps its mark. The same button, now **Open the rail**,
+or a scene gets the room. Point at an icon to read its name (a screen reader reads it
+when Tab reaches the icon); the current page keeps its mark. The same button, now **Open the rail**,
 opens it again. The choice is remembered in this browser, so the next page is drawn
 folded or open from the start. Below 1024 px the navigation is a bar at the top (its
 links wrap onto more rows; on a phone they drop their icons) and the button is not
@@ -144,14 +144,14 @@ same charcoal in both themes; the pictures of this guide show both.
 
 ## The Evidence Explorer
 
-Press **Evidence Explorer** in the rail (under Evidence). The page opens on the ring
-of every company; **View** at the top of the scene card chooses **All companies** or
+Press **Evidence Explorer** in the rail (under Evidence). The page opens on the client
+ring; **View** at the top of the scene card chooses **All clients** or
 one client, whose evidence wall shows which evidence exports feed which controls and
-where the evidence behind a status is stale or missing. **Open in Evidence Explorer
-(preview)** at the top of the **Evidence and imports** tab of a client opens that
+where the evidence behind a status is stale or missing. **Open in Evidence Explorer**
+at the top of the **Evidence and imports** tab of a client opens that
 client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-preview.md)).
 
-### The companies ring
+### The client ring
 
 1. Press **Show the 3D view** in the head of the card (the same choice as the other
    scenes). Every client stands as an office on an inner ring, the same building as on
@@ -169,18 +169,19 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
 4. From the keyboard: Tab to the stage, then **Left** and **Right** step through the
    clients and then the controls, **Enter** opens the chosen one, **Escape** closes the
    card, **[** and **]** turn the ring, **+** and **-** move closer and away, **Home**
-   resets the view. **Turn left**, **Turn right**, **Reset view** and **Turn by itself**
-   work as on the wall. The card never covers the chosen client's name: it stands
+   resets the view. As on the wall, the ring turns slowly by itself from the start (not
+   under reduced motion), and **Turn left**, **Turn right**, **Reset view** and **Turn
+   by itself** work the same way. The card never covers the chosen client's name: it stands
    beside the name, or under or over it when the stage is too narrow beside it. On a
    phone, and on a stage lower than 480 px (a tablet), the card stands under the
    stage.
-5. Under the scene, **Companies** and **Controls across the companies** carry the same
+5. Under the scene, **Clients** and **Controls across the clients** carry the same
    numbers as text: each client's score and its controls per status, each control's
    clients per status. **Show in scene** on a row chooses that office or tile.
 
-![The companies ring of the Evidence Explorer as the page opens, at 1440 px, light theme](../images/evidence-explorer-1440.png)
+![The client ring of the Evidence Explorer as the page opens, at 1440 px, light theme](../images/evidence-explorer-1440.png)
 
-![The companies ring at 768 px (tablet view), light theme](../images/evidence-explorer-768.png)
+![The client ring at 768 px (tablet view), light theme](../images/evidence-explorer-768.png)
 
 ### The evidence wall of one client
 
@@ -190,14 +191,17 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
    between sources and controls.
 3. **The evidence wall of** the client opens with **Show the 3D view** in the head of its card (the
    same choice as the scenes of Home and the client overview): an inner ring of office
-   blocks, one per evidence source, as tall as the number of controls it feeds, its roof
-   light the state of its newest export (an empty lot when it was never imported); an
+   blocks, one per evidence source, as tall as the number of controls it feeds and
+   lower when its newest export is stale (about half) or expired (about a third), its
+   roof light the state of that export (an empty lot when it was never imported); an
    outer ring of tiles, one per control, grouped by domain; a faint beam from a source to
    every control that reads it. The public DNS check is a block of its own, joined to
    the three mail controls. The legend under the buttons names every shape.
-4. Hover over a block or a tile to name it; select it to light its beams. A drag,
-   **Turn left**, **Turn right** and **Reset view** turn the wall; **Turn by itself**
-   lets it turn slowly until you touch it (not under reduced motion).
+4. Hover over a block or a tile to name it; select it to light its beams. The wall
+   turns slowly by itself from the start (not under reduced motion); a drag, **Turn
+   left**, **Turn right** or choosing a block or a tile stops it and turns the wall
+   yourself, **Turn by itself** starts or stops it again, and **Reset view** brings
+   back the first view, turning.
 5. Under the scene, **Evidence sources** and the table of the controls carry the same
    facts as text; **Show in scene** on a row turns the wall to that source or control.
 
@@ -207,8 +211,7 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
 
 ## Known limits
 
-- The scenes were checked in a headless Chrome with a software renderer on the
-  Development site, and the pictures of this guide were taken there in a headless Chrome
-  with a hardware GPU; no phone or touch screen has been measured.
+- The scenes have been tested in desktop Chrome; they have not yet been measured on a
+  phone or a touch screen.
 
 Back to the [guides](README.md).

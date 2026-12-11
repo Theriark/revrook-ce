@@ -15,6 +15,14 @@ fail, unknown and na 0. A control that only a manual artefact can show (the 8
 manual-only controls) can therefore earn at most 0.9 of its weight, and a test says
 so.
 
+The engine supports manual evidence and not-applicable decisions, but in 27.0.0 the
+application passes neither to it: `load_live` of `app/posture.py` builds the evidence
+from the imported sources, the open exceptions and the lifecycle table only. A manual
+artefact or an attestation can be recorded through the API but is not scored, and
+27.0.0 has no way to mark a control not applicable, so the 8 manual-only controls and
+the 7 controls CE cannot measure automatically stay Not checked, and reports do not
+read manual evidence ([controls.md](controls.md#the-check-engine)).
+
 ## The sensitivity harness
 
 `tools/sensitivity.py` runs inside the normal test run (`tests/test_sensitivity.py`,
@@ -34,8 +42,8 @@ The pre-registered thresholds of the scoring design are 0.90 for
 both. The clients are twelve synthetic sets of evidence drawn from a fixed seed
 (20261018); every result comes from the real check engine run on a stored vector, and
 each client has its own overall level and its own level per domain so that the weights
-have something to disagree about. The score is the raw one of section 3.5 (weight x r
-x q, no freshness, no gate cap).
+have something to disagree about. The score is the raw one of the scoring design
+(weight x r x q, no freshness, no gate cap).
 
 ### Result (ruleset PC-RULES v0.1, seed 20261018, 12 synthetic clients)
 
@@ -70,6 +78,5 @@ python3 tools/sensitivity.py            # writes build/sensitivity-report.json
 python3 -m pytest tests/test_sensitivity.py -s
 ```
 
-If a CI artifact upload of `build/sensitivity-report.json` is wanted, the workflow
-needs one `actions/upload-artifact` step after the tests; the workflow does not
-have that step yet.
+CI does not keep `build/sensitivity-report.json` as an artifact; the summary is in the
+test output of the run.

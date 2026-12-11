@@ -1,6 +1,6 @@
 # CI/CD flow
 
-The application is in the repository, so `STRICT` is `"true"`: every check runs and a skipped check fails the merge gate (see below). GitHub Actions itself builds, publishes and deploys, using the deployment model of the two reference repositories: one image built once, the immutable digest deployed to Dokploy.
+The application is in the repository, so `STRICT` is `"true"`: every check runs and a skipped check fails the merge gate (see below). GitHub Actions itself builds, publishes and deploys: one image is built once, and its immutable digest is deployed to Dokploy.
 
 **Development deployment is switched on by a repository variable.** The job `deploy-development` runs only when the repository variable `DEPLOY_DEVELOPMENT_ENABLED` is `true`; unset, a merge into `development` runs the merge gate and deploys nothing and pushes no image. The variable cannot be read from the repository files. The Development site is deployed by this job after every merge into `development`, so on this repository it is set; a repository admin set it once the Development prerequisites were in place (host capacity, the database, environment and volume, the GHCR package with Dokploy pull access). Setting the variable is a human action; no workflow sets it.
 
@@ -8,7 +8,7 @@ The application is in the repository, so `STRICT` is `"true"`: every check runs 
 
 ## The three workflows
 
-This repository has exactly three workflows: `CI`, `Promote - Stage` and `Release`. `Promote - Stage` and `Release` are one button each: `workflow_dispatch` on `development` with no required input and one optional boolean `dry_run` (default false). A maintainer dispatches `promote-stage.yml` to promote what Development runs to Stage, and dispatches `release.yml` once Stage has been checked; that dispatch is the maintainer's decision and no GitHub environment review is added. The former `Release candidate` workflow (`prepare-rc.yml`, typed inputs) was folded into `Promote - Stage` and deleted on 2026-11-17. `tests/test_publishing_workflows.py` pins the set.
+This repository has exactly three workflows: `CI`, `Promote - Stage` and `Release`. `Promote - Stage` and `Release` are one button each: `workflow_dispatch` on `development` with no required input and one optional boolean `dry_run` (default false). A maintainer dispatches `promote-stage.yml` to promote what Development runs to Stage, and dispatches `release.yml` once Stage has been checked; that dispatch is the maintainer's decision and no GitHub environment review is added. `tests/test_publishing_workflows.py` pins the set.
 
 | Workflow | File | What it does |
 |----------|------|--------------|
@@ -16,7 +16,7 @@ This repository has exactly three workflows: `CI`, `Promote - Stage` and `Releas
 | `Promote - Stage` | `promote-stage.yml` | Takes the commit and digest Development runs, runs the test suite on that commit, tags the next release candidate, tags the same digest in GHCR, deploys it to Stage and verifies it (see "Flow"). It does not move `stage`. |
 | `Release` | `release.yml` | Releases what Stage runs without a rebuild: GHCR tag of the version, annotated stable tag, GitHub Release (see "Release"). It does not move `main`. No Production deployment (CE). |
 
-**No workflow moves `stage` or `main`.** GitHub refuses the Actions token (`GITHUB_TOKEN`) when it moves a branch to a commit that changes files under `.github/workflows`, and those moves would hit that every time a pull request changes a workflow. Both branches are moved outside the workflows, with a token that may push them: after a successful `Promote - Stage` run `stage` is fast-forwarded to the new candidate tag, and right before `Release` is dispatched `stage` is merged into `main` (a merge commit with Stage's files). `tests/test_publishing_workflows.py` fails if a workflow writes a branch ref, merges or pushes.
+**No workflow moves `stage` or `main`.** GitHub refuses the Actions token (`GITHUB_TOKEN`) when it moves a branch to a commit that changes files under `.github/workflows`, and those moves would hit that every time a pull request changes a workflow. Both branches are moved outside the workflows, with a token that may push them: after a successful `Promote - Stage` run `stage` is fast-forwarded to the new candidate tag, and right before `Release` is dispatched `stage` is merged into `main` (a merge commit with Stage's files). `tests/test_publishing_workflows.py` fails if `Promote - Stage` or `Release` writes a branch ref, merges or pushes, and if `CI` touches `stage` or `main`.
 
 With `dry_run=true` both workflows check every precondition and change nothing: no tag, no image tag, no deployment, no release. Their run summary says what a real run does: the commit, the digest, the candidate tag and the release notes. The only traces of a dry run are the run itself and GitHub's record that the job used the `stage` environment (for the Dokploy read credentials).
 
@@ -31,7 +31,7 @@ With `dry_run=true` both workflows check every precondition and change nothing: 
 
 ### How a deployment is verified (`.github/actions/dokploy-deploy`)
 
-It fails closed, in this order: the image must match `ghcr.io/theriark/revrook-ce@sha256:<64 hex>`; the Dokploy application must carry the expected domain (`domain.byApplicationId`) and return the given application id; the previous image is read and written to the step output and summary; `application.update` sets the digest and `application.deploy` starts the deployment (POST requests are never retried); the NEW Dokploy deployment must reach `done` (`error` or `cancelled` fails); the health URL must answer HTTP 200 twice in a row; Dokploy must report exactly the requested digest. When a deployment fails after the update, the previous image is redeployed (not for a rollback run). The Cloudflare Access headers and the Dokploy key come from the repository secrets `DOKPLOY_URL`, `DOKPLOY_API_KEY`, `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`; nothing is created or deleted in Dokploy.
+It fails closed, in this order: the image must match `ghcr.io/theriark/revrook-ce@sha256:<64 hex>`; the Dokploy application must carry the expected domain (`domain.byApplicationId`) and return the given application id; the previous image is read and written to the step output and summary; `application.update` sets the digest and `application.deploy` starts the deployment (POST requests are never retried); the NEW Dokploy deployment must reach `done` (`error` or `cancelled` fails); the health URL must answer HTTP 200 twice in a row; Dokploy must report exactly the requested digest. When a deployment fails after the update, the previous image is redeployed. The Cloudflare Access headers and the Dokploy key come from the repository secrets `DOKPLOY_URL`, `DOKPLOY_API_KEY`, `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`; nothing is created or deleted in Dokploy.
 
 ## Release (`release.yml`)
 
@@ -74,7 +74,7 @@ No workflow runs on a push to a feature branch (`feat/**`, `feature/**`, `fix/**
 
 ### Branch protection and ownership (optional hardening, human action)
 
-Branch protection cannot be set from YAML and has NOT been verified or changed. The two reference repositories have none, so nothing here blocks on it. A repository admin (human action, not done here) should also set required reviewers and a deployment-branch policy on the `development`, `stage` and `production` environments, so only the matching branch can deploy to each. Recommended for `development` and `main`:
+Branch protection cannot be set from YAML and has NOT been verified or changed; nothing here blocks on it. A repository admin (human action, not done here) should also set required reviewers and a deployment-branch policy on the `development`, `stage` and `production` environments, so only the matching branch can deploy to each. Recommended for `development` and `main`:
 
 - Require only the check `Merge gate summary`. Never require the individual jobs: a skipped required job counts as passing.
 - Require a pull request and a code-owner review for changes under `.github/`, with a `.github/CODEOWNERS` entry `/.github/ @<owner>` (the owner handle or team must be supplied by a human; an unknown owner makes GitHub ignore the rule, so no file is added here).
@@ -82,14 +82,14 @@ Branch protection cannot be set from YAML and has NOT been verified or changed. 
 ## Guard rails
 
 - GitHub-hosted `ubuntu-latest` only. No self-hosted runner, no paid overage.
-- Least privilege: `contents: read`, plus `packages: write` only in the image build job (`deploy-development`), the `promote` job of `Promote - Stage` and `Release` (image tags) and `contents: write` only in the lock job, the `promote` job of `Promote - Stage` and `Release` (for tags and the release, never a branch; plus `actions: read` to verify earlier runs). `pull_request`, never `pull_request_target`; CI needs no secrets.
+- Least privilege: `contents: read`, plus `packages: write` only in the image build job (`deploy-development`), the `promote` job of `Promote - Stage` and `Release` (image tags) and `contents: write` only in the lock job, the `promote` job of `Promote - Stage` and `Release` (for tags and the release, never a branch; plus `actions: read` to verify earlier runs). `pull_request`, never `pull_request_target`; pull request runs need no secrets.
 - PR runs: one group per ref with cancel-in-progress true (they build nothing that is published and deploy nothing, so cancelling them is safe). Every other run (merge to `development`, manual merge gate, lock, `Promote - Stage`, `Release`) uses the one group `revrook-ce-delivery` with cancel-in-progress false, so a running deployment is never cancelled and two deployments of this repository never overlap. This serializes this repository only; cross-repository serialization is not provided by this YAML.
 - Queue depth is one. A concurrency group holds one running and one pending run; a newer pending run replaces the older pending one. Two quick merges can therefore leave the middle commit without an image. Promote only a source SHA whose `sha-<SHA>` image exists (`Promote - Stage` fails when it does not). A running deployment is never cancelled.
 - A cancelled or missing run is uncertain. GitHub keeps only ONE pending run per concurrency group and cancels an older pending run when a newer one queues, so a queued `Promote - Stage` or `Release` dispatch can be cancelled by a later queued run of the repository without ever starting. Read the run, the tags, what Stage runs and `main` before deciding; never redispatch blindly. Both workflows reconcile what exists, so a re-run after a reconciled failure is safe.
 - Deployment secrets are referenced only as `${{ secrets.NAME }}`, never printed, and passed to the composite action as inputs (masked by GitHub). Identity of the target (domain and application id) is checked before any write.
 - There is no production workflow. Workflow files that are not on the default branch cannot be dispatched.
 - CI-only database credentials are throwaway values that protect nothing.
-- Dependabot (`.github/dependabot.yml`) proposes weekly GitHub Actions updates.
+- Dependabot (`.github/dependabot.yml`) proposes weekly updates of the GitHub Actions and of the PostgreSQL image digest in `docker-compose.yml`.
 - GHCR: the `deploy-development` job publishes with the repository `GITHUB_TOKEN` only, one tag `sha-<full SHA>` (plus the aliases `<version>-rc.<n>` and `stage` from `Promote - Stage` and `<version>` from `Release`, all of the existing digest), never `latest`. The repository is public, so a package published from it may inherit public visibility; GITHUB_TOKEN cannot change package visibility, so a human checks the package settings. Dokploy must be able to pull the image (registry access configured in Dokploy); a pull failure shows as a failed Dokploy deployment.
 
 ## Lock files (the lock job of CI)
@@ -106,31 +106,32 @@ infrastructure as code (IaC). Datadog runs the scans itself through its GitHub
 connection; nothing in the workflows runs them. Every push to a branch is
 scanned. The results per branch are under Code Security, Repositories,
 `theriark/revrook-ce`, using the branch selector. The default view shows `main`,
-which holds only the workflow definitions, so read `development` for the
-application. This adds to check 5 (`pip-audit`); it does not replace it.
+which holds the last release; read `development` for the newest code. This adds to
+check 5 (`pip-audit`); it does not replace it.
 
 The PostgreSQL image is pinned to a digest (`postgres:16@sha256:…`) in
-`docker-compose.yml` and in the two service containers of `ci.yml`. Dependabot
-(`docker-compose`) proposes a newer digest for the compose file; move the two `ci.yml`
+`docker-compose.yml` and in three service containers of the workflows: the two of
+`ci.yml` (checks 3 and 4) and the one of the test job of `promote-stage.yml`. Dependabot
+(`docker-compose`) proposes a newer digest for the compose file; move the three workflow
 lines to the same digest in that pull request, since Dependabot does not update service
 containers of a workflow.
 
 ## Known gaps
 
-- `Promote - Stage` and `Release` have run on GitHub only as dry runs. On 2026-11-17 (before this change) the `Release` dry run passed every read and plan step, and the `Promote - Stage` dry run stopped at its former check that `stage` could be moved without a workflow-file change; that check is gone, and only the read-only forward-only check remains. Their tag, image-tag, deployment and release steps are verified by `tests/test_publishing_workflows.py` (one-button inputs as a dispatch reads them, dry-run guards, concurrency, write order, no branch writes, bash syntax and the tag arithmetic of `.github/scripts/release_tags.sh` on throwaway repositories), not yet by a real run.
-- Both workflows must exist on `main` to be dispatchable (the run itself uses the file on `development`). A maintainer copies a workflow file from `development` to `main` once its latest change came from a merged pull request; `ci.yml`, `promote-stage.yml` and `release.yml` are there (all three registered on 2026-11-17). Nothing on `main` is deleted that way, so the old `prepare-rc.yml` stays on `main` as an unused definition.
+- Outside a run on GitHub, the tag, image-tag, deployment and release steps of `Promote - Stage` and `Release` are checked by `tests/test_publishing_workflows.py`: the one-button inputs as a dispatch reads them, the dry-run guards, concurrency, the write order, no branch writes, bash syntax and the tag arithmetic of `.github/scripts/release_tags.sh` on throwaway repositories.
+- Both workflows must exist on `main` to be dispatchable (the run itself uses the file on `development`). A maintainer copies a workflow file from `development` to `main` once its latest change came from a merged pull request; `ci.yml`, `promote-stage.yml` and `release.yml` are there.
 - The branch moves happen outside the workflows: if `stage` is not fast-forwarded after a promotion, `Release` refuses (the Stage digest is not `sha-<stage head>`) until it does; if `stage` is not merged into `main`, a real `Release` run refuses before any write (a dry run only reports it).
 - Every `uses:` line in `.github/workflows` names a full 40-character commit SHA with the major version tag in a comment. Each SHA was resolved from the tag in the action's own repository; the comment records the major tag, not a patch release. Dependabot proposes updates.
-- `pip-audit` is pinned to `==2.10.1` (upstream tag `v2.10.1`). The tag was verified in the pypa/pip-audit repository; publication of that version on PyPI was not checked directly and is first exercised by check 5 once the application exists.
+- `pip-audit` is pinned to `==2.10.1` (upstream tag `v2.10.1`, verified in the pypa/pip-audit repository); check 5 installs it from PyPI on every run.
 - The rule "no development package in the final image" is checked by `scripts/check_image_packages.sh`, which check 9 runs through `scripts/e2e/base.sh`.
 - Branch protection and `.github/CODEOWNERS` are optional hardening and need a human (see above).
-- No `actionlint` or `shellcheck` run was available. The merge gate, lock and `deploy-development` jobs of `CI` and `.github/actions/dokploy-deploy` have run on GitHub (Development is deployed after every merge into `development`). The Dokploy API shapes (`application.one`, `application.update`, `application.deploy`, `deployment.allByType`, `domain.byApplicationId`) follow the reference repository helper; `sourceType` is sent as `docker` on update, and a rejected payload fails the run.
+- No `actionlint` or `shellcheck` run was available. The merge gate, lock and `deploy-development` jobs of `CI` and `.github/actions/dokploy-deploy` have run on GitHub (Development is deployed after every merge into `development`). The action uses the Dokploy API calls `application.one`, `application.update`, `application.deploy`, `deployment.allByType` and `domain.byApplicationId`; `sourceType` is sent as `docker` on update, and a rejected payload fails the run.
 - `/healthz` returns only `{"status": "ok"}`; the application shows its source revision on the System page (`REVROOK_REVISION`), not there. `Promote - Stage` and `Release` read the revision label of the exact digest instead. The deployment check proves identity through the new Dokploy deployment reaching `done` and Dokploy reporting the exact digest, plus two healthy responses. If `/healthz` (or a version endpoint at the same URL) later returns `revision` or `source_sha`, the action compares it with the source SHA and fails on a mismatch.
 - Production: no production Dokploy application, GitHub environment use or deployment exists; no workflow deploys to production.
 - The 95 percent coverage floor is an aggregate over the four core packages (nested subpackages included). A per-module floor for nested subpackages is not enforced.
 
-## Workflow differences from the reference repositories
+## Deployment choices
 
-- Deployment follows the model of the two reference repositories (GitHub Actions builds, pushes to GHCR and deploys to Dokploy). Where they differ, the website reference version was chosen: the Stage image is the Development image with a `stage` tag, and `Promote - Stage` is one button that promotes what Development runs. Differences kept from the CE reference: the immutable digest (not a tag) is what Dokploy is configured with, and the image is verified through the Dokploy API.
-- Not adopted: the CE reference's AWS ledger, its network-isolated Stage test run and its AWS role, because this product has none of them and no credential may be added here. The website reference's webhook-based Stage trigger is replaced by the Dokploy API call with the Cloudflare Access headers.
-- The Dokploy application ids and hosts are the ones registered for this product, set in the workflows; none is copied from another repository.
+- GitHub Actions builds the image once, pushes it to GHCR and deploys it to Dokploy. The Stage image is the Development image with a `stage` tag, and `Promote - Stage` is one button that promotes what Development runs.
+- Dokploy is configured with the immutable digest, never a tag, and every deployment is verified through the Dokploy API, with the Cloudflare Access headers (see "How a deployment is verified").
+- The Dokploy application ids and hosts are repository secrets (`DOKPLOY_APP_ID_DEV`, `DOKPLOY_APP_ID_STAGE`, `DEV_HOST`, `STAGE_HOST`), beside `DOKPLOY_URL`, `DOKPLOY_API_KEY`, `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`; no workflow file holds one.

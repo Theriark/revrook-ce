@@ -55,19 +55,11 @@ the new image with the same environment and the same volumes, watch the log, run
 
 ## The database password
 
-Only for an installation made from the `development` branch before 2026-11-12: since then the compose file reads the database password from `POSTGRES_PASSWORD`
-in `.env`, like the two keys, and stops with "copy .env.example to .env" when it is
-missing. An installation made before that keeps the password its database volume was
-created with, because PostgreSQL reads `POSTGRES_PASSWORD` only when the volume is
-new. Before the upgrade, add that password to `.env`:
-
-```bash
-echo "POSTGRES_PASSWORD=local-dev-only-not-a-secret" >> .env
-```
-
-(or the password you put in the compose file yourself). To change it to a password of
-your own afterwards, set it in the database first and then in `.env`, and recreate the
-services:
+The compose file reads the database password from `POSTGRES_PASSWORD` in `.env`, like
+the two keys, and stops with "copy .env.example to .env" when it is missing. PostgreSQL
+reads `POSTGRES_PASSWORD` only when its volume is new, so changing the line in `.env`
+alone does not change the password of an existing database. To change it, set it in the
+database first, then in `.env`, and recreate the services:
 
 ```bash
 NEW="$(openssl rand -hex 24)"
@@ -111,6 +103,6 @@ The version of the package in `pyproject.toml` and the constant `__version__` in
 `app/__init__.py` are both `27.0.0`, the first release.
 `revrook_build_info{version}` on the [metrics](operations.md#watching-it) page shows the
 second one, not `pyproject.toml`, and `tests/test_packages.py` pins both and fails when
-they differ. A later release sets both, and that test, in a reviewed change before its
-final release candidate, because `Release` releases the image Stage runs without
+they differ. A later release sets both, and that test, in a reviewed change before it
+is promoted to Stage, because `Release` releases the image Stage runs without
 rebuilding it ([ci-cd.md](ci-cd.md), [release-candidate.md](release-candidate.md)).

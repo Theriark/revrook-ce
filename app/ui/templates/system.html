@@ -44,10 +44,10 @@
 <tbody>
 {% for line in schedules %}
 <tr>
-<th scope="row">{{ line.name }}</th>
-<td data-label="Kind">{{ line.kind }}</td>
+<th scope="row">{{ line.title }}</th>
+<td data-label="Kind">{{ line.kind_text }}</td>
 <td data-label="Client">{{ line.client_name or "All" }}</td>
-<td data-label="When"><code>{{ line.cron }}</code></td>
+<td data-label="When">{% if line.when_is_expression %}<code>{{ line.when_text }}</code>{% else %}{{ line.when_text }}{% endif %}</td>
 <td data-label="On">{% if line.enabled %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Yes</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> No</span>{% endif %}</td>
 <td data-label="Last run" class="rv-date">{% if line.last_run_at %}{{ line.last_run_at.strftime("%Y-%m-%d %H:%M") }}{% else %}Never{% endif %}</td>
 <td data-label="Next run" class="rv-date">{% if not line.enabled %}None, switched off{% elif line.next_run_at %}{{ line.next_run_at.strftime("%Y-%m-%d %H:%M") }}{% else %}None{% endif %}</td>
@@ -79,7 +79,7 @@
 <section class="rv-card" id="your-data" aria-labelledby="your-data-title">
 <h2 id="your-data-title" class="rv-card-title">Your data</h2>
 <p class="rv-card-subtitle">A zip of CSV files: everything revrook holds except user accounts, typed names and kept files.</p>
-<p class="rv-card-text">For a full backup that can be restored, copy the database and the evidence folder as described in the backup guide.</p>
+<p class="rv-card-text">For a full backup that can be restored, copy the database and the evidence folder as described in the operations guide, docs/operations.md, section Backup.</p>
 <form id="export-form" method="post" action="/system/export">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 <div class="rv-actions">

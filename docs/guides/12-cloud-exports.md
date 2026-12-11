@@ -138,7 +138,7 @@ public firmware list is always checked.
 
 | File | What it holds |
 | --- | --- |
-| `network-export-unifi.csv` | The gateway: its firmware release date (from Ubiquiti's public firmware list), whether a management port (22, 80, 443, 8443) is open from the internet, and its syslog target ("this controller only" is none). One `rule` line per enabled port forward (its internet port and allowed source) and per enabled allow policy from the External zone (return traffic and ICMP, which opens no port, are left out). One `ssid` line per Wi-Fi network: its security mode, guest when its network is in the Guest or Hotspot zone, and isolated unless a policy you made lets that zone reach an internal zone. |
+| `network-export-unifi.csv` | The gateway: its firmware release date (from Ubiquiti's public firmware list), whether a management port (22, 80, 443, 8443) is open from the internet, and its syslog target ("this controller only" is none). One `rule` line per enabled port forward (its internet port and allowed source) and per enabled allow policy from the External zone (return traffic and ICMP, which opens no port, are left out). One `ssid` line per Wi-Fi network: its security mode, guest when its network is in the Guest or Hotspot zone, and, for a guest network only, isolated unless a policy you made lets its zone reach an internal zone. |
 
 Every line names its tool as `unifi:<gateway name>`, so the files of two consoles of one
 client count together. A UniFi OS console has an owner account from its setup, so the
@@ -191,7 +191,9 @@ firewall and a cloud for the network, or two clouds. For the device, backup and 
 sources the checks read the newest file of each tool together, so importing the AWS file
 does not push out the firewall's file: it replaces only the previous AWS file. A file
 without a `tool` column counts as one more tool, so the firewall export of another
-product needs no change. Ages are measured from the newest of these files. A tool's file
+product needs no change. The checks measure the age of the evidence from the newest of
+these files; the **Sources** table of the evidence page shows the source as old as the
+oldest file that still counts, the first to go stale. A tool's file
 stops counting once it is more than 35 days older than the newest file of its kind (the
 default maximum age of an export), so a tool the client no longer uses drops out by
 itself.

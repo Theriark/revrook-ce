@@ -20,7 +20,7 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-ADMIN_PASSWORD="phase04-e2e-throwaway-password-0001"
+ADMIN_PASSWORD="genimport-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 fail() { echo "::error::generic_importers: FAIL: $*" >&2; exit 1; }
@@ -66,14 +66,14 @@ async def main() -> None:
         async with async_sessionmaker(engine)() as session, session.begin():
             if await count_users(session) == 0:
                 user = await create_first_admin(
-                    session, "phase04-admin", os.environ["ADMIN_PASSWORD"]
+                    session, "genimport-admin", os.environ["ADMIN_PASSWORD"]
                 )
             else:
                 found = await session.execute(
                     select(AppUser).order_by(AppUser.id).limit(1)
                 )
                 user = found.scalar_one()
-            print(await issue_api_token(session, user, "phase04-e2e"))
+            print(await issue_api_token(session, user, "genimport-e2e"))
     finally:
         await engine.dispose()
 
@@ -95,7 +95,7 @@ manifest="${fixtures}/manifest.json"
 [[ -s "${manifest}" ]] || fail "the fixture generator wrote no manifest"
 [[ "$(jq '.files | length' "${manifest}")" == "6" ]] || fail "the manifest does not list six files"
 
-client_name="Phase 04 E2E Client"
+client_name="Generic import E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
@@ -142,7 +142,7 @@ done
 vendor="${work}/vendor.csv"
 {
   echo 'Computer,Operating system,Last check-in,Patches,Critical updates,AV product,AV state,AV signatures,Encrypted'
-  echo 'phase04-vendor-host,Windows 11,2026-10-16T08:00:00,up_to_date,0,Synthetic Shield,protected,2026-10-15T08:00:00Z,true'
+  echo 'genimport-vendor-host,Windows 11,2026-10-16T08:00:00,up_to_date,0,Synthetic Shield,protected,2026-10-15T08:00:00Z,true'
 } > "${vendor}"
 code="$(upload "${vendor}" device-inventory)"
 [[ "${code}" == "422" ]] || fail "the vendor file without a profile returned ${code}, expected 422"
@@ -150,7 +150,7 @@ code="$(upload "${vendor}" device-inventory)"
   || fail "no readable message for the vendor file: $(cat "${work}/upload.json")"
 mapping='{"Computer":"hostname","Operating system":"os","Last check-in":"last_seen","Patches":"patch_status","Critical updates":"pending_critical_updates","AV product":"av_product","AV state":"av_status","AV signatures":"av_signature_date","Encrypted":"disk_encrypted"}'
 profile="$(api -X POST -H 'Content-Type: application/json' \
-  -d "{\"name\": \"Phase 04 vendor\", \"source_code\": \"device-inventory\", \"mapping\": ${mapping}}" \
+  -d "{\"name\": \"Generic import vendor\", \"source_code\": \"device-inventory\", \"mapping\": ${mapping}}" \
   "${BASE_URL}/api/v1/clients/${client_id}/import-profiles")"
 profile_id="$(jq -r .id <<<"${profile}")"
 [[ "${profile_id}" =~ ^[0-9]+$ ]] || fail "the mapping profile was not saved: ${profile}"
@@ -247,14 +247,14 @@ for needle in "$(jq -r .domain "${manifest}")" SERIAL-FIXTURE- FIXTURE-HOST- "Fi
   if grep -qF -- "${needle}" "${work}/editor.html"; then fail "the editor preview shows '${needle}'"; fi
 done
 
-code="$(editor_post save "${with_csrf[@]}" "${editor_required[@]}" -F "name=Phase 04 editor short")"
+code="$(editor_post save "${with_csrf[@]}" "${editor_required[@]}" -F "name=Generic import editor short")"
 [[ "${code}" == "422" ]] || fail "a profile without the column os returned ${code}, expected 422"
 grep -qF 'missing the column os' "${work}/editor.html" || fail "the editor does not name the missing column os"
 
-code="$(editor_post save "${editor_maps[@]}" -F "name=Phase 04 editor no token")"
+code="$(editor_post save "${editor_maps[@]}" -F "name=Generic import editor no token")"
 [[ "${code}" == "403" ]] || fail "an editor POST without the CSRF token returned ${code}, expected 403"
 
-code="$(editor_post save "${with_csrf[@]}" "${editor_maps[@]}" -F "name=Phase 04 editor")"
+code="$(editor_post save "${with_csrf[@]}" "${editor_maps[@]}" -F "name=Generic import editor")"
 [[ "${code}" == "201" ]] || fail "the editor did not save the profile (${code})"
 editor_profile="$(sed -n 's/.*data-profile-id="\([0-9]*\)".*/\1/p' "${work}/editor.html")"
 [[ "${editor_profile}" =~ ^[0-9]+$ ]] || fail "the editor shows no saved profile id"
@@ -269,7 +269,7 @@ want="$(jq -S -c '.files["device-inventory.csv"].expected' "${manifest}")"
 echo "generic_importers: profile editor: preview, missing column 422, no CSRF 403, profile ${editor_profile} saved, import equals the fixture counts"
 
 # A missing required column refuses the file and names the column.
-printf 'hostname,os\nphase04-short,Windows\n' > "${work}/short.csv"
+printf 'hostname,os\ngenimport-short,Windows\n' > "${work}/short.csv"
 code="$(upload "${work}/short.csv" device-inventory)"
 [[ "${code}" == "422" ]] || fail "a file without required columns returned ${code}, expected 422"
 message="$(jq -r .detail "${work}/upload.json")"
@@ -280,13 +280,13 @@ echo "generic_importers: missing column refused: ${message}"
 # not the upload; a field above the CSV limit and JSON are refused.
 header='hostname,os,last_seen,patch_status,pending_critical_updates,av_product,av_status,av_signature_date,disk_encrypted'
 row() { printf '%s,Windows 11,2026-10-16T08:00:00Z,up_to_date,0,%s,protected,2026-10-15T08:00:00Z,true\n' "$1" "$2"; }
-{ echo "${header}"; row phase04-formula "=cmd|' /C calc'!A0"; } > "${work}/formula.csv"
+{ echo "${header}"; row genimport-formula "=cmd|' /C calc'!A0"; } > "${work}/formula.csv"
 code="$(upload "${work}/formula.csv" device-inventory)"
 [[ "${code}" == "201" ]] || fail "the formula file returned ${code}: $(cat "${work}/upload.json")"
 product="$(fact_of "$(jq -r .item_id "${work}/upload.json")" "value->>'av_product'" "fact_key = 'inventory.device'")"
 [[ "${product}" == "'="* ]] || fail "the formula cell was not neutralised: ${product}"
 
-{ echo "${header}"; row phase04-leaky "contact ops@phase04.example.invalid"; row phase04-fine "Synthetic Shield"; } > "${work}/leaky.csv"
+{ echo "${header}"; row genimport-leaky "contact ops@genimport.example.invalid"; row genimport-fine "Synthetic Shield"; } > "${work}/leaky.csv"
 code="$(upload "${work}/leaky.csv" device-inventory)"
 [[ "${code}" == "201" ]] || fail "the email-like file returned ${code}: $(cat "${work}/upload.json")"
 item="$(jq -r .item_id "${work}/upload.json")"
@@ -310,7 +310,7 @@ echo "generic_importers: formula neutralised, email-like text rejected as a row,
 dump="${work}/dump.sql"
 docker exec "${db}" pg_dump -U revrook revrook > "${dump}"
 [[ -s "${dump}" ]] || fail "the database dump is empty"
-needles=("$(jq -r .domain "${manifest}")" "phase04.example.invalid" "phase04-vendor-host" "phase04-formula")
+needles=("$(jq -r .domain "${manifest}")" "genimport.example.invalid" "genimport-vendor-host" "genimport-formula")
 while IFS= read -r value; do needles+=("${value}"); done < <(jq -r '.unread_values[]' "${manifest}")
 for needle in "${needles[@]}"; do
   hits="$(grep -cF -- "${needle}" "${dump}" || true)"

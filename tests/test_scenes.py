@@ -34,7 +34,7 @@ CARD_SCRIPT = (STATIC_DIR / "js/scene-card.js").read_text(encoding="utf-8")
 OFFICE_SCRIPT = (STATIC_DIR / "js/office.js").read_text(encoding="utf-8")
 MODELS = STATIC_DIR / "models/kenney"
 CSS = (STATIC_DIR / "css/scenes.css").read_text(encoding="utf-8")
-SHELL_CSS = (STATIC_DIR / "css/revrook-retest.css").read_text(encoding="utf-8")
+SHELL_CSS = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
 PICO = (STATIC_DIR / "vendor/pico/pico.min.css").read_text(encoding="utf-8")
 SHELL_SCRIPT = (STATIC_DIR / "js/revrook.js").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")
@@ -140,7 +140,7 @@ def test_the_scene_module_has_every_fallback_and_nothing_from_outside() -> None:
 
 def test_the_scene_card_is_cloned_from_the_page_by_the_shared_module() -> None:
     # The card is cloned from a template the server drew, never built from strings;
-    # the street and the companies ring of the Explorer share the module.
+    # the street and the client ring of the Explorer share the module.
     for needed in (
         "template.content.firstElementChild",
         "source.cloneNode(true)",

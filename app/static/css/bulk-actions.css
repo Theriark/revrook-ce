@@ -172,7 +172,7 @@ main .rv-clients tr.is-chosen > th {
    dialog as the veil of the whole window, at least as wide and as tall as it, so
    at 1440px the card filled the window: the minimums go and the card is as tall as
    its content, centred. Shown as a block only while open, as the drawer of
-   revrook-retest.css does: a rule on the closed state would show it. */
+   revrook-layout.css does: a rule on the closed state would show it. */
 dialog.rv-bulk-dialog {
   min-width: 0;
   height: fit-content;

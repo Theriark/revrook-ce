@@ -25,7 +25,7 @@ from ui_helpers import seed_client, sign_in
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "app/ui/templates"
-CSS = (ROOT / "app/static/css/revrook-retest.css").read_text(encoding="utf-8")
+CSS = (ROOT / "app/static/css/revrook-layout.css").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "app/static/js/revrook.js").read_text(encoding="utf-8")
 DRAWER = (TEMPLATES / "_drawer.html").read_text(encoding="utf-8")
 FRAGMENT = (TEMPLATES / DRAWER_TEMPLATE).read_text(encoding="utf-8")

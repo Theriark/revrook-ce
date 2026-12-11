@@ -59,7 +59,7 @@
 <th scope="col">Coverage</th>
 <th scope="col"{% if query.sort == "evidence" %} aria-sort="ascending"{% endif %}>Evidence dated</th>
 {% if has_owners %}<th scope="col">Owner</th>
-{% endif %}<th scope="col">Also needs a look</th>
+{% endif %}<th scope="col">Changed or needs a look</th>
 </tr>
 </thead>
 {#- In library order the controls of a domain stand together, so each domain is
@@ -83,7 +83,7 @@
 {% if has_owners %}<td data-label="Owner">{% if item.owner != not_assigned %}{{ item.owner }}{% endif %}</td>
 {% endif %}{#- The status is in its own column, so only what it does not say is listed -#}
 {% set extra = item.reasons|reject("equalto", item.row.label.text)|list %}
-<td data-label="Also needs a look">{% if item.changed or extra %}<ul class="rv-flags">{% if item.changed %}<li class="rv-flag-changed">Changed since the last report: it was {{ item.changed_from.text }}.</li>{% endif %}{% for reason in extra %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}</td>
+<td data-label="Changed or needs a look">{% if item.changed or extra %}<ul class="rv-flags">{% if item.changed %}<li class="rv-flag-changed">Changed since the last report: it was {{ item.changed_from.text }}.</li>{% endif %}{% for reason in extra %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

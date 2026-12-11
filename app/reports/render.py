@@ -1,11 +1,11 @@
 """The HTML of the two reports, from a `ReportView` and the Jinja2 templates.
 
-HTML is the shipping format (docs/pdf-spike.md): one file with its stylesheet inlined,
-a print stylesheet for "Save as PDF" from a browser, inline SVG charts with a table
-of the same numbers, and the disclaimer in the footer of every section (a page of the
-HTML) and in full on the last. Every text that came from a person (names, reasons,
-notes) goes through Jinja2 autoescape, so a hostile client name or exception text is
-printed as text.
+HTML is the shipping format (docs/reports.md, "The PDF of a report"): one file
+with its stylesheet inlined, a print stylesheet for "Save as PDF" from a browser,
+inline SVG charts with a table of the same numbers, and the disclaimer in the
+footer of every section (a page of the HTML) and in full on the last. Every text
+that came from a person (names, reasons, notes) goes through Jinja2 autoescape, so a
+hostile client name or exception text is printed as text.
 
 The typeface of the interface (Inter, app/static/vendor/inter) travels inside the
 file as a data: font, since a report is opened far from the installation: it adds
@@ -173,6 +173,15 @@ def _numbers(view: ReportView) -> dict[str, str]:
     }
 
 
+def running_footer() -> Markup:
+    """The disclaimer and the product line as a CSS string, for the foot of every
+    printed page (`@page` in base.html): a sheet in the middle of a long section
+    carries the disclaimer too, and the page margin keeps it clear of the content."""
+    text = f"{DISCLAIMER}\n{GENERATED_WITH}"
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\A ")
+    return Markup(f'"{escaped}"')
+
+
 def _render(name: str, view: ReportView, report_name: str, **more: object) -> bytes:
     template = _environment().get_template(name)
     html = template.render(
@@ -184,6 +193,7 @@ def _render(name: str, view: ReportView, report_name: str, **more: object) -> by
         font_css=_font_face(),
         css=_stylesheet("report.css"),
         print_css=_stylesheet("print.css"),
+        running_footer=running_footer(),
         not_entered=NOT_ENTERED,
         **more,
     )

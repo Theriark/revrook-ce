@@ -93,7 +93,8 @@ LEADER_SLACK = 2
 DASHES = ("", "6 3", "2 3", "9 3 2 3", "1 3", "12 4")
 NEEDS_WORK = (NOT_PROTECTED, NEEDS_ATTENTION)
 URGENCY = {NOT_PROTECTED: 0, NEEDS_ATTENTION: 1}
-# The audit actions that change a client, its evidence or its reports, in words.
+# The audit actions Recent changes lists, in words: those that change a client, its
+# evidence, its exceptions or its reports, and the settings of the business.
 EVENT_WORDS = {
     "client.created": "Client added",
     "client.deleted": "Client deleted",

@@ -2,7 +2,7 @@
 
 The repository has three workflows: CI, Promote - Stage and Release. The promotion to
 stage dispatches promote-stage.yml and the release dispatches release.yml, both on
-development with no inputs, so each takes only the optional boolean dry_run. No
+development with no required input: each takes only the optional boolean dry_run. No
 workflow moves the stage or main branch: that is done outside the workflows with a
 token that may push branches. The tests read the workflow files and run the release
 tag script on throwaway git repositories; nothing is dispatched and nothing needs a

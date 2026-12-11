@@ -13,8 +13,8 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-UPN_MARKER="phase02.e2e"
-ADMIN_PASSWORD="phase02-e2e-throwaway-password-0001"
+UPN_MARKER="evstore.e2e"
+ADMIN_PASSWORD="evstore-e2e-throwaway-password-0001"
 
 fail() { echo "::error::evidence_store: FAIL: $*" >&2; exit 1; }
 
@@ -55,9 +55,9 @@ async def main() -> None:
     try:
         async with async_sessionmaker(engine)() as session, session.begin():
             user = await create_first_admin(
-                session, "phase02-admin", os.environ["ADMIN_PASSWORD"]
+                session, "evstore-admin", os.environ["ADMIN_PASSWORD"]
             )
-            print(await issue_api_token(session, user, "phase02-e2e"))
+            print(await issue_api_token(session, user, "evstore-e2e"))
     finally:
         await engine.dispose()
 
@@ -70,10 +70,10 @@ PY
 api() { curl -sS --max-time 30 -H "Authorization: Bearer ${token}" "$@"; }
 
 who="$(api "${BASE_URL}/api/v1/whoami" | jq -r .username)"
-[[ "${who}" == "phase02-admin" ]] || fail "whoami returned '${who}'"
+[[ "${who}" == "evstore-admin" ]] || fail "whoami returned '${who}'"
 echo "evidence_store: token works"
 
-client_name="Phase 02 E2E Client"
+client_name="Evidence store E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
@@ -123,7 +123,7 @@ echo "evidence_store: chain intact, ${records} records"
 
 # No synthetic user name survives in any stored fact: the whole dump is searched.
 # Fixed-string match on the whole UPN domain: the marker's dot must not act as a
-# regex wildcard (it would match the API token label phase02-e2e).
+# regex wildcard (it would match the API token label evstore-e2e).
 dump="${work}/dump.sql"
 docker exec "${db}" pg_dump -U revrook revrook > "${dump}"
 [[ -s "${dump}" ]] || fail "the database dump is empty"

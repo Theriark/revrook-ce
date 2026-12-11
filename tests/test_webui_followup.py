@@ -1,18 +1,17 @@
-"""The follow-up of the web UI retest.
+"""The layout rules of the shell and the messages after a redirect.
 
-Seen on Development after the first corrections of the retest: at 768px the client tabs
-showed a fade with every tab in view and the cut link of the navigation got only a
-faint cue; adding or closing an exception and saving the details of a report gave
-no message after the redirect; the export history and the schedules broke a file
-name, a SHA-256 or a cron expression into columns of six letters at 768px; the
-summary of an opened delete disclosure was grey on charcoal at 390px. From the code
-review: an address no page answers gave a 500 when the database was down, a link
-that keyboard focus scrolled into view could land under the fade, and `/api`
-without a slash got the problem page instead of JSON.
+At 768px the fade of the client tabs and of the navigation shows only while a
+strip has more to scroll, and a link that keyboard focus scrolls into view never
+lands under it. Adding or closing an exception and saving the details of a report
+say so after the redirect. The export history, the schedules, the checklist and
+the exceptions register never break a file name, a SHA-256 or a cron expression
+into narrow columns or push the page sideways beside the sidebar. The summary of
+an opened delete disclosure is white on charcoal. An address no page answers is
+the problem page even with the database down, and `/api` without a slash answers
+JSON.
 
-The rules of the follow-up are in app/static/css/revrook-retest.css, loaded after
-revrook.css, which is unchanged. The page tests need PostgreSQL (DATABASE_URL) and
-are skipped without it.
+These rules are in app/static/css/revrook-layout.css, loaded after revrook.css.
+The page tests need PostgreSQL (DATABASE_URL) and are skipped without it.
 """
 
 import logging
@@ -56,17 +55,17 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app/static"
 TEMPLATES = ROOT / "app/ui/templates"
 CSS = (STATIC / "css/revrook.css").read_text(encoding="utf-8")
-FOLLOW_UP = (STATIC / "css/revrook-retest.css").read_text(encoding="utf-8")
+LAYOUT = (STATIC / "css/revrook-layout.css").read_text(encoding="utf-8")
 SCRIPT = (STATIC / "js/revrook.js").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")
 STYLESHEET = 'href="/static/css/revrook.css?v={{ asset_version }}"'
-FOLLOW_UP_LINK = 'href="/static/css/revrook-retest.css?v={{ asset_version }}"'
+LAYOUT_LINK = 'href="/static/css/revrook-layout.css?v={{ asset_version }}"'
 CONTROL = "PC-ACC-01"
 # A PostgreSQL address nothing listens on (tests/test_health.py uses the same).
 UNREACHABLE = "postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook"
 
 
-def rule(selector: str, css: str = FOLLOW_UP) -> str:
+def rule(selector: str, css: str = LAYOUT) -> str:
     """The declarations of the (last) rule with exactly this selector."""
     found = re.findall(rf"\n{re.escape(selector)} \{{([^}}]*)\}}", css)
     assert found, selector
@@ -77,26 +76,26 @@ def without_comments(css: str) -> str:
     return re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
 
 
-def media_blocks(until: int, css: str = FOLLOW_UP) -> list[str]:
+def media_blocks(until: int, css: str = LAYOUT) -> list[str]:
     """The bodies of the blocks from 768px up to this width."""
     query = rf"@media \(min-width: 768px\) and \(max-width: {until}px\) "
     return re.findall(query + r"\{(.*?)\n\}\n", css, re.DOTALL)
 
 
-# --- the follow-up stylesheet -----------------------------------------------------
+# --- the layout stylesheet --------------------------------------------------------
 
 
-def test_the_follow_up_stylesheet_is_linked_after_the_main_one_and_versioned() -> None:
-    assert "css/revrook-retest.css" in ASSET_FILES
-    assert BASE.index(STYLESHEET) < BASE.index(FOLLOW_UP_LINK)
+def test_the_layout_stylesheet_is_linked_after_the_main_one_and_versioned() -> None:
+    assert "css/revrook-layout.css" in ASSET_FILES
+    assert BASE.index(STYLESHEET) < BASE.index(LAYOUT_LINK)
     # Like revrook.css: tokens only, no colour literal, no image, nothing external.
-    rules = without_comments(FOLLOW_UP)
+    rules = without_comments(LAYOUT)
     assert "#" not in rules
     for forbidden in ("url(", "data:", "@import", "http"):
         assert forbidden not in rules, forbidden
 
 
-# --- defect 5 at 768px: the cue of the scrolling strips -----------------------------
+# --- the cue of the scrolling strips at 768px --------------------------------------
 
 
 def test_the_strip_fade_is_steeper_as_wide_as_its_tail_and_scroll_aware() -> None:
@@ -129,21 +128,21 @@ def test_the_strip_fade_is_steeper_as_wide_as_its_tail_and_scroll_aware() -> Non
         assert forbidden not in SCRIPT, forbidden
 
 
-# --- R1 (review of the follow-up): the end padding of the scroller counts -----------
+# --- the end padding of the scroller counts ----------------------------------------
 
 
 def test_a_strip_is_at_its_end_only_past_the_end_padding_of_its_scroller() -> None:
     # The navigation bar keeps 16px of end padding after its 48px tail (revrook.css),
     # so its true end is 64px after the last link; with the tail alone the fade
-    # stayed over the last link for the last 16px of scrolling. The tabs have none.
+    # would stay over the last link for the last 16px of scrolling. The tabs have
+    # none.
     assert "padding: 0 16px 4px;" in rule(".rv-header nav,\n.rv-nav", CSS)
     assert "padding" not in rule("main nav", CSS)
     assert "padding" not in rule(".rv-tabs-strip > nav", CSS)
-    # F4 of the live retest: the script measures the last link against
-    # the visible box of the element that scrolls (the padding is inside that
-    # box), so neither the tail nor the padding is a constant that can drift from
-    # the stylesheet, and the 4px gap before the tail counts too (with the
-    # constants the cue went 3px late at the client tabs).
+    # The script measures the last link against the visible box of the element
+    # that scrolls (the padding is inside that box), so neither the tail nor the
+    # padding is a constant that can drift from the stylesheet, and the 4px gap
+    # before the tail counts too.
     assert "STRIP_TAIL" not in SCRIPT
     assert "paddingRight" not in SCRIPT
     assert "var box = scroller.getBoundingClientRect();" in SCRIPT
@@ -155,7 +154,7 @@ def test_a_strip_is_at_its_end_only_past_the_end_padding_of_its_scroller() -> No
     assert "var atEnd = true;\n      if (links.length > 0) {" in SCRIPT
 
 
-# --- R2 (review of the follow-up): the message after a redirect is read out ---------
+# --- the message after a redirect is read out --------------------------------------
 
 
 def test_the_message_after_a_redirect_is_focused_and_its_query_cleared() -> None:
@@ -172,7 +171,7 @@ def test_the_message_after_a_redirect_is_focused_and_its_query_cleared() -> None
     # The script moves focus to the message (a status region already on the page
     # when it loads is often not read out) and takes the named query off the
     # address in place, so a reload does not repeat the message. Without the
-    # script the redirect and the message are as before: the server draws them.
+    # script the server draws the redirect and the message.
     assert 'document.querySelectorAll("[data-clear-query]")' in SCRIPT
     assert 'var name = message.getAttribute("data-clear-query");' in SCRIPT
     assert "message.focus();" in SCRIPT
@@ -182,7 +181,7 @@ def test_the_message_after_a_redirect_is_focused_and_its_query_cleared() -> None
     )
 
 
-# --- defect 10: a message that survives the redirect --------------------------------
+# --- a message that survives the redirect ------------------------------------------
 
 
 async def test_adding_and_closing_an_exception_and_saving_details_say_so(
@@ -247,12 +246,12 @@ async def test_adding_and_closing_an_exception_and_saving_details_say_so(
     assert fragment.status_code == 200 and "Saved at" in fragment.text
 
 
-# --- defect 11: hash, file and cron cells at 768px ----------------------------------
+# --- hash, file and cron cells at 768px --------------------------------------------
 
 
 def test_the_export_history_and_the_schedules_are_cards_below_the_sidebar() -> None:
     # The export history fits as a table beside the sidebar, so its cards end at
-    # 1023px; the schedules have their own block, to 1099px (the live retest).
+    # 1023px; the schedules have their own block, to 1099px.
     narrow = media_blocks(1023)
     assert len(narrow) == 1
     cards = narrow[0]
@@ -290,10 +289,13 @@ def test_the_export_history_and_the_schedules_are_cards_below_the_sidebar() -> N
     assert 'class="rv-table-cards rv-exports"' in exports
     assert '<td data-label="SHA-256"><code class="rv-digest">' in exports
     assert 'class="rv-table-cards rv-schedules"' in system
-    assert '<td data-label="When"><code>{{ line.cron }}</code></td>' in system
+    assert (
+        '<td data-label="When">{% if line.when_is_expression %}'
+        "<code>{{ line.when_text }}</code>" in system
+    )
 
 
-# --- defect 12: the opened delete disclosure at 390px -------------------------------
+# --- the opened delete disclosure at 390px -----------------------------------------
 
 
 def test_an_opened_delete_disclosure_is_white_on_charcoal() -> None:
@@ -306,7 +308,7 @@ def test_an_opened_delete_disclosure_is_white_on_charcoal() -> None:
     assert "background-color: var(--rv-ink);" in open_summary
     white, charcoal = VARIABLES["--rv-white"], VARIABLES["--rv-charcoal"]
     assert contrast_ratio(white, charcoal) >= BODY_MINIMUM
-    # The grey Pico used (the muted colour) fails on charcoal, so the rule is needed.
+    # Pico's grey (the muted colour) fails on charcoal, so the rule is needed.
     grey = VARIABLES["--rv-text-secondary"]
     assert contrast_ratio(grey, charcoal) < BODY_MINIMUM
     # The closed summary and its hover are unchanged in revrook.css.
@@ -350,8 +352,8 @@ async def test_an_unknown_address_is_the_problem_page_with_the_database_down(
     assert structure_problems(missing.text) == []
     assert wrong.status_code == 405 and "GET" in wrong.headers["allow"]
     assert 'class="rv-nav"' not in wrong.text
-    # R3 (review of the follow-up): the outage leaves one warning a request, naming
-    # the class of the error and nothing of the statement or the address.
+    # The outage leaves one warning a request, naming the class of the error and
+    # nothing of the statement or the address.
     warnings = [r for r in caplog.records if r.name == "revrook.web"]
     assert len(warnings) == 2
     for record in warnings:
@@ -470,9 +472,9 @@ def test_the_counts_of_an_import_scroll_inside_their_card() -> None:
 
 def test_the_checklist_fits_between_768_and_1079px() -> None:
     # Six columns need 747px; the page gives 720px at 768px and 712px beside the
-    # sidebar at 1024px (the live retest), so the padding is reduced to 1079px:
-    # 6px a side (the review of that fix: with a classic 15px scrollbar the page
-    # is 697px at 1024px, and 8px cells, 699px, overflowed it by 2px).
+    # sidebar at 1024px, so the padding is reduced to 1079px: 6px a side (with a
+    # classic 15px scrollbar the page is 697px at 1024px, and 8px cells, 699px,
+    # would overflow it by 2px).
     checklist = [block for block in media_blocks(1079) if "rv-checklist" in block]
     assert len(checklist) == 1
     assert re.search(
@@ -549,7 +551,7 @@ def test_stacked_trend_labels_keep_air_between_them() -> None:
     assert min(float(line.label_y) for line in stacked.lines) >= stacked.top
 
 
-# --- F1 (live retest): the exceptions register from 768px to 1279px -----------------
+# --- the exceptions register from 768px to 1279px ----------------------------------
 
 
 def test_the_exceptions_register_never_widens_the_page() -> None:
@@ -587,18 +589,17 @@ def test_the_exceptions_register_never_widens_the_page() -> None:
         assert f'<td data-label="{label}"' in exceptions, label
 
 
-# --- After the deploy of F1: the other wide tables beside the sidebar ---------------
+# --- the other wide tables beside the sidebar --------------------------------------
 
-# Measured on Development after the deploy of F1, in the sweep of every page at
-# 320, 390, 768, 769, 800, 1024 and 1440px: from 1024px the page is 312px
-# narrower than the window (712px at 1024px, with the sidebar), and two tables
-# that fit from 768px to 1023px pushed the page sideways there: the schedules by
-# 24px and the checklist by 3px. The width of each table at its narrowest is a
-# measurement; the window the sidebar appears at, the width of the sidebar, the
-# gutters of the page and the last window width of each block are read from the
-# stylesheets (the review of that fix asked that no breakpoint be copied). A
-# classic scrollbar (Windows, or Linux without overlay scrollbars) takes 15px
-# off the page, and every block leaves it that room.
+# From 1024px the page is 312px narrower than the window (712px at 1024px, with
+# the sidebar), so a table that fits from 768px to 1023px can still push the page
+# sideways beside the sidebar: the schedules by 24px and the checklist by 3px
+# without their rules. The width of each table at its narrowest is a measurement;
+# the window the sidebar appears at, the width of the sidebar, the gutters of the
+# page and the last window width of each block are read from the stylesheets, so
+# no breakpoint is copied here. A classic scrollbar (Windows, or Linux without
+# overlay scrollbars) takes 15px off the page, and every block leaves it that
+# room.
 WIDE_TABLES = {"rv-schedules": 768, "rv-exceptions": 804}
 CHECKLIST = 747
 CLASSIC_SCROLLBAR = 15
@@ -627,7 +628,7 @@ def page_width(window: int) -> int:
     return window - beside - 2 * gutter
 
 
-def block_end(marker: str, css: str = FOLLOW_UP) -> int:
+def block_end(marker: str, css: str = LAYOUT) -> int:
     """The last window width of the 768px-and-up block that holds this text."""
     blocks = re.findall(
         r"@media \(min-width: 768px\) and \(max-width: (\d+)px\) \{(.*?)\n\}\n",
@@ -641,8 +642,8 @@ def block_end(marker: str, css: str = FOLLOW_UP) -> int:
 
 def test_the_shell_geometry_is_read_from_the_stylesheet() -> None:
     assert shell_geometry() == (1024, 248, 32)
-    # The measured page widths of the live retest: 704px at 768px, 712px beside
-    # the sidebar at 1024px, 968px at 1280px.
+    # The page widths measured in a browser: 704px at 768px, 712px beside the
+    # sidebar at 1024px, 968px at 1280px.
     assert (page_width(768), page_width(1024), page_width(1280)) == (704, 712, 968)
 
 
@@ -674,14 +675,14 @@ def test_the_wide_tables_are_cards_until_the_page_beside_the_sidebar_fits() -> N
     assert len(narrow) == 1 and "main table.rv-exports," in narrow[0]
     for other in ("rv-schedules", "rv-checklist", "rv-exceptions"):
         assert other not in narrow[0], other
-    # No template changed for this: the tables keep the classes the rules address.
+    # The tables carry the classes the rules address.
     system = (TEMPLATES / "system.html").read_text(encoding="utf-8")
     checklist = (TEMPLATES / "checklist.html").read_text(encoding="utf-8")
     assert '<table id="schedules" class="rv-table-cards rv-schedules">' in system
     assert '<table id="checklist" class="rv-checklist">' in checklist
 
 
-# --- F2 (live retest): the border of a field against the canvas ---------------------
+# --- the border of a field against the canvas -------------------------------------
 
 
 def test_the_border_of_a_field_reaches_3_to_1_on_the_canvas_and_on_white() -> None:
@@ -694,7 +695,7 @@ def test_the_border_of_a_field_reaches_3_to_1_on_the_canvas_and_on_white() -> No
     # only just above it on white), so the rule is needed; revrook.css keeps it.
     assert contrast_ratio(VARIABLES["--rv-gray"], VARIABLES["--rv-canvas"]) < 3
     assert "--pico-form-element-border-color: var(--rv-gray);" in rule(light, CSS)
-    # The active border and the focus ring are as before.
+    # The active border and the focus ring stay those of revrook.css.
     assert "--pico-form-element-active-border-color" not in rule(light)
     assert "outline: 3px solid var(--rv-focus);" in rule(
         "html :is(a, button, input, select, textarea, summary, [tabindex])"
@@ -703,7 +704,7 @@ def test_the_border_of_a_field_reaches_3_to_1_on_the_canvas_and_on_white() -> No
     )
 
 
-# --- F3 (live retest): the result of an import at 390px -----------------------------
+# --- the result of an import at 390px ---------------------------------------------
 
 
 def test_the_result_of_the_profile_editor_is_announced_after_the_swap() -> None:
@@ -752,11 +753,11 @@ def test_the_result_of_the_profile_editor_is_announced_after_the_swap() -> None:
     assert 'tabindex="-1" data-announce data-item-id="5"' in html
 
 
-# --- The lows of the reviews of the live retest -------------------------------------
+# --- the import area, the sticky head and the scrolling regions --------------------
 
 
 def test_the_import_area_border_reaches_3_to_1_and_stays_dashed() -> None:
-    # L-A: the dashed gray boundary of the file control was 2.9:1 on the canvas.
+    # The dashed gray boundary of revrook.css is under 3:1 on the canvas.
     assert rule(".rv-dropzone").strip() == "border-color: var(--rv-text-secondary);"
     border = VARIABLES["--rv-text-secondary"]
     assert contrast_ratio(border, VARIABLES["--rv-canvas"]) >= LARGE_MINIMUM
@@ -769,7 +770,7 @@ def test_the_import_area_border_reaches_3_to_1_and_stays_dashed() -> None:
 
 
 def test_the_exceptions_head_sticks_to_the_page_from_1280px() -> None:
-    # L-B: a scroll box makes the sticky head stick to the box, not the page.
+    # A scroll box makes the sticky head stick to the box, not the page.
     # From the first window where the register is a table and fits its page,
     # the region stops clipping; below it the rows are cards, with no head.
     table_from = block_end("main table.rv-exceptions,") + 1
@@ -778,7 +779,7 @@ def test_the_exceptions_head_sticks_to_the_page_from_1280px() -> None:
     visible = re.search(
         r"@media \(min-width: (\d+)px\) \{\n  \.rv-exceptions-scroll \{\n"
         r"    overflow-x: visible;\n  \}\n\}",
-        FOLLOW_UP,
+        LAYOUT,
     )
     assert visible is not None and int(visible.group(1)) == table_from
     assert "overflow-x: auto;" in rule(".rv-table-scroll", CSS)
@@ -786,7 +787,7 @@ def test_the_exceptions_head_sticks_to_the_page_from_1280px() -> None:
 
 
 def test_a_scrolling_region_is_a_tab_stop_only_while_it_scrolls() -> None:
-    # L-C: the templates keep tabindex="0" (without the script the keyboard
+    # The templates keep tabindex="0" (without the script the keyboard
     # always reaches a region); the script drops it while nothing scrolls.
     exceptions = (TEMPLATES / "exceptions.html").read_text(encoding="utf-8")
     result = (TEMPLATES / "_profile_editor_result.html").read_text(encoding="utf-8")

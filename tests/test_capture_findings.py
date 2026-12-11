@@ -156,7 +156,7 @@ def test_f4_a_date_of_the_checklist_is_never_broken_on_a_tablet() -> None:
     found = rules_of(TABLET)
     date = found['main .rv-checklist td[data-label="Evidence dated"]']
     assert date.strip() == "white-space: nowrap;"
-    retest = (STATIC_DIR / "css/revrook-retest.css").read_text(encoding="utf-8")
+    retest = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
     band = retest.split(f"@media {TABLET} {{", 1)[1].split("\n}", 1)[0]
     assert ".rv-checklist .rv-coverage {\n    white-space: normal;" in band
     checklist = (TEMPLATES / "checklist.html").read_text(encoding="utf-8")

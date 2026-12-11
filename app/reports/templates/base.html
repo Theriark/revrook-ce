@@ -9,7 +9,11 @@
 {{ font_css }}{{ css }}
 </style>
 <style media="print">
-{{ print_css }}
+{{ print_css }}@page {
+  @bottom-left {
+    content: {{ running_footer }};
+  }
+}
 </style>
 </head>
 <body>

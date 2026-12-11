@@ -95,7 +95,7 @@
     }
     // The strip is at its end once the right edge of its last link is inside
     // the visible box of the scroller. Measured, not assumed: the space after
-    // the last link (revrook-retest.css), the gap before that space and the end
+    // the last link (revrook-layout.css), the gap before that space and the end
     // padding of the scroller (16px on the navigation bar, none on the tabs)
     // count as they are, so no constant can drift from the stylesheet. One
     // pixel of slack covers a fractional scroll position.
@@ -138,7 +138,7 @@
   // to the page and at 390px the result of an import stayed off screen. The
   // fragment marks its message data-announce (with tabindex="-1"): focus moves
   // to it, then it is scrolled to the top of the view (scroll-margin-top in
-  // revrook-retest.css keeps the heading of its card in view).
+  // revrook-layout.css keeps the heading of its card in view).
   function announceSwapped(event) {
     var target = event.target;
     if (!target || !target.querySelector) {

@@ -1,5 +1,5 @@
 """The Evidence Explorer preview (docs/evidence-explorer-preview.md): the view model,
-the page (the companies ring without a client, a client's evidence wall with one),
+the page (the client ring without a client, a client's evidence wall with one),
 the JSON the wall reads, the vendored three.js build and the fallbacks.
 
 The view model tests use the worked clients of the report tests and need no
@@ -159,7 +159,7 @@ def explorer_for(name: str = "A"):
 
 
 def portfolio_for(*names: str):
-    """The companies ring of worked clients, ids 7, 8, ... in the order given."""
+    """The client ring of worked clients, ids 7, 8, ... in the order given."""
     clients = []
     for index, name in enumerate(names):
         view = build_view(
@@ -244,6 +244,7 @@ def test_the_json_is_plain_data_the_scene_can_read() -> None:
         "control_id",
         "title",
         "domain",
+        "domain_name",
         "gate",
         "label",
         "label_text",
@@ -647,8 +648,8 @@ def test_the_page_renders_with_every_status_as_an_icon_and_its_words() -> None:
     assert f"?v={EXPLORER_VERSION}" in html
     assert html.count('aria-current="page"') == 2  # the rail and the breadcrumb
     assert "Evidence Explorer</span></a>" in html
-    # The view chooser offers the companies ring first; the wall is not it.
-    assert '<option value="">All companies</option>' in html
+    # The view chooser offers the client ring first; the wall is not it.
+    assert '<option value="">All clients</option>' in html
     assert 'data-explorer-view="companies"' not in html
 
     empty = render_page(None, [])
@@ -674,7 +675,7 @@ def test_the_companies_ring_page_has_its_tables_cards_and_filters() -> None:
     html = render_page(None, [(7, "Alpha"), (8, "Beta")], companies)
     assert structure_problems(html) == []
     assert 'data-explorer-view="companies"' in html and "data-explorer-url" not in html
-    assert '<option value="" selected>All companies</option>' in html
+    assert '<option value="" selected>All clients</option>' in html
     assert html.count('aria-current="page"') == 2  # the rail and the breadcrumb
     # The record: a row per client and per control, each with its Show in scene.
     assert CLIENT_ROW.findall(html) == ["7", "8"]
@@ -713,6 +714,43 @@ def test_the_companies_ring_page_has_its_tables_cards_and_filters() -> None:
     assert html.count('data-domain-name="Identity and MFA"') == sum(
         1 for control in ring.controls if control.domain == "ACC"
     )
+    # The Domain cell shows the name, never the code.
+    assert html.count('<td data-label="Domain">Identity and MFA</td>') == sum(
+        1 for control in ring.controls if control.domain == "ACC"
+    )
+    assert '<td data-label="Domain">ACC</td>' not in html
+    # The page says client, as every other page does; the scene keeps its name.
+    for words in (
+        "Every client and every control",
+        '<h2 id="explorer-companies-title">Clients</h2>',
+        'aria-label="Clients table"',
+        '<th scope="col">Client</th>',
+        "Controls across the clients",
+        "as wide as its number of people or devices",
+    ):
+        assert words in html, words
+    visible = re.sub(r"<[^>]+>", " ", html.split("<main", 1)[1])
+    assert "ompan" not in visible
+
+
+def test_the_wall_names_the_domain_of_each_control() -> None:
+    view = explorer_for("B")
+    names = {domain.code: domain.name for domain in LIBRARY.domains}
+    assert all(
+        control.domain_name == names[control.domain] for control in view.controls
+    )
+    html = render_page(view, [(7, view.client_name)])
+    assert '<td data-label="Domain">Identity and MFA</td>' in html
+    assert '<td data-label="Domain">ACC</td>' not in html
+
+
+def test_the_scene_label_counts_one_and_many_in_words() -> None:
+    assert 'counted(plan.clients.length, "client", "clients")' in SCRIPT
+    assert 'counted(plan.controls.length, "control", "controls")' in SCRIPT
+    assert (
+        'counted(data.sources.length, "evidence source", "evidence sources")' in SCRIPT
+    )
+    assert '" clients and "' not in SCRIPT and '" evidence sources and "' not in SCRIPT
 
 
 async def test_the_page_and_its_data_show_the_same_client(
@@ -1075,8 +1113,11 @@ def test_the_card_never_covers_the_chosen_name_at_1440_and_768(tmp_path: Path) -
 
 def test_the_off_note_names_the_scene_of_its_view() -> None:
     # The note while the 3D view is off names the scene the button would draw, in
-    # the words the page uses: the companies ring or the evidence wall of a client.
+    # the words the page uses: the client ring or the evidence wall of a client.
     assert "draws them as the evidence wall." in SCRIPT
-    assert "draws them as the companies ring." in SCRIPT
+    assert "draws them as the client ring." in SCRIPT
+    # The scene is the client ring in every visible or spoken text of the script.
+    assert '"The client ring: "' in SCRIPT
+    assert "companies ring" not in SCRIPT.lower()
     assert 'setState("note", companies ? WORDS.offCompanies : WORDS.off);' in SCRIPT
     assert "as a wall." not in SCRIPT

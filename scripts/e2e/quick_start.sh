@@ -13,9 +13,9 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-ADMIN_USER="phase11-admin"
-ADMIN_PASSWORD="phase11-e2e-throwaway-password-0001"
-CLIENT_NAME="Phase 11 Demo Client"
+ADMIN_USER="quickstart-admin"
+ADMIN_PASSWORD="quickstart-e2e-throwaway-password-0001"
+CLIENT_NAME="Quick start Demo Client"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 LIMIT_SECONDS=600
 
@@ -70,7 +70,7 @@ async def main() -> None:
                 )
                 session.add(user)
                 await session.flush()
-            print(await issue_api_token(session, user, "phase11-e2e"))
+            print(await issue_api_token(session, user, "quickstart-e2e"))
     finally:
         await engine.dispose()
 
@@ -84,7 +84,7 @@ who="$(api "${BASE_URL}/api/v1/whoami" | jq -r .username)"
 [[ "${who}" == "${ADMIN_USER}" ]] || fail "the token does not work (whoami '${who}')"
 
 # 1. The demo script: an unknown account is refused, the right one gets a client.
-if bash "${ROOT}/scripts/demo.sh" "no-such-account-phase-11" >"${work}/refused.txt" 2>&1; then
+if bash "${ROOT}/scripts/demo.sh" "no-such-account-quick-start" >"${work}/refused.txt" 2>&1; then
   fail "scripts/demo.sh accepted an account that does not exist"
 fi
 grep -q "no account named\|could not make an API token" "${work}/refused.txt" \
@@ -117,7 +117,7 @@ csrf="$(csrf_of <<<"${clients}")"
 [[ -n "${csrf}" ]] || fail "the clients page has no CSRF token"
 # The report names the MSP on its cover, so the export needs the name from Settings.
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" \
-  --data-urlencode "msp_name=Phase 11 MSP" "${BASE_URL}/settings")"
+  --data-urlencode "msp_name=Quick start MSP" "${BASE_URL}/settings")"
 [[ "${code}" == "303" ]] || fail "saving the settings returned ${code}, expected 303"
 overview="$(browser "${BASE_URL}/clients/${client_id}")"
 [[ "${overview}" == *'id="summary"'* ]] || fail "the client overview did not open"
@@ -156,7 +156,7 @@ for kind in qbr insurance; do
   [[ "${code}" == "200" ]] || fail "the ${kind} preview returned ${code}"
   grep -qi "^content-security-policy: default-src 'none'" "${work}/${kind}.txt" \
     || fail "the ${kind} preview has not got the strict policy"
-  grep -q 'This report summarises security settings observed on the stated date.' "${work}/${kind}.html" \
+  grep -q 'This report summarises the security settings shown by the evidence imported for this client, as of the pack date.' "${work}/${kind}.html" \
     || fail "the ${kind} preview has no disclaimer"
 done
 

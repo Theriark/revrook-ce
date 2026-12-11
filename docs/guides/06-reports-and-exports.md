@@ -20,7 +20,8 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
    evidence is still read as it is today. A period may not be longer than 400 days or
    end in the future.
 2. **Write the details.** **Prepared by** goes on the cover; **Plan for next quarter**
-   is one line per step and becomes the numbered plan at the end of the review; the
+   is one line per step and becomes the numbered plan under **Remediation roadmap and
+   next quarter** in the review; the
    insurance topics and the owner of each go into the pack. Everything here is saved as
    you type (the line under the form says "Not edited yet." until then, and when it was
    saved); without script a **Save the details** button posts it instead. The notes for each control are written on its own page
@@ -31,9 +32,11 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
    within 30 seconds opens the report the first press made instead of storing another.
 
 The three steps are joined by a line down their left side. **Reports made before**
-lists up to the 20 newest reports of this client, the newest first, with its period and pack date;
-its note says **All N reports** while every report is listed, and **The 20 newest** once older
-ones are left out;
+lists up to the 20 newest reports of this client, the newest first, each with its
+period and pack date. Its note says **The one report of this client** when there is
+one, **All N reports of this client** while every report is listed (up to and
+including 20), and **The 20 newest reports of this client** once there are more and
+older ones are left out; a client without a report has no note, only the empty list.
 **Preview and export** opens each from the snapshot it was made from. From 1280 px it
 stands beside the steps. **Score over time**, under them, draws the score of this client
 at every report made before (90 days, a year or all reports); a point opens that
@@ -51,16 +54,17 @@ report.
 - The paper sheet, white in both themes and set in a charcoal frame, shows the cover and the summary as the client receives them:
   the dark head with your logo, your business, the client and the period, the score dial with its band, who prepared it and when,
   the summary sentences and the controls by status as one bar above their counts. The whole file is what **Preview** opens.
-- **Download PDF** saves the report as a PDF file: the cover is a sheet of its own, every sheet carries its number and the
-  colours are kept. It is the preview, printed for you ([how](../pdf-spike.md)). The PDF is not kept by revrook; the copy that
+- **Download PDF** saves the report as a PDF file: the cover is a sheet of its own, every sheet carries the disclaimer and
+  its number at its foot, the last page has the disclaimer in full, and the colours are kept. It is the preview, printed for you ([how](../reports.md#the-pdf-of-a-report)). The PDF is not kept by revrook; the copy that
   is kept, with its hash, is the export.
 - **The reports**: for each of the two, **Preview** opens the file as it would be sent,
   and **Export the quarterly security review** or **Export the cyber insurance
   evidence pack** keeps an unchangeable copy and its SHA-256 and opens the export
   history.
 - A file is made from the stored snapshot together with what is current when it is
-  made: the details of step 2, the open exceptions of the client and the date it is
-  generated. A preview or an export made later of the same report therefore shows an
+  made: the details of step 2, the notes written for each control, the name of your
+  business and the logo in Settings, the open exceptions of the client and the date it
+  is generated. A preview or an export made later of the same report therefore shows an
   exception recorded after the snapshot, and the band counts it. The same snapshot,
   details, exceptions and date give the same bytes, and the export history keeps every
   exported file exactly as it was sent.
@@ -101,8 +105,10 @@ sideways. A table that is still wider than the screen scrolls inside its own fra
 swipe it, or give it focus with Tab and use the arrow keys. Its caption stays whole at
 the left edge while the columns move, and a date in a table is never broken across
 lines. Printed, or saved as a PDF from the browser, the report keeps the A4 layout:
-the cover is a sheet of its own, short sections follow one another, every sheet
-carries its number and the colours print without the background option.
+the cover is a sheet of its own, short sections follow one another, every printed page
+carries the disclaimer and its number at its foot (the PDF and a print from Chrome or
+Edge), the last page has the disclaimer in full, and the colours print without the
+background option.
 
 ![The cover of the quarterly security review on a phone at 390 px](../images/report-preview-file-390.png)
 

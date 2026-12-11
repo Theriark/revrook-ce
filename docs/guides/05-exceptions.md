@@ -18,7 +18,7 @@ Open a client and its tab **Exceptions**.
 - The table lists the exceptions, open first, the earliest review date at the top:
   the control, the owner, the reason, the compensating control, the review date with
   how many days are left or late, and the state (**Open**, **Overdue** after the review
-  date, **Closed**). From 768 px to 1279 px each exception is a card.
+  date, **Closed**). Below 1280 px each exception is a card.
 
 ## Add an exception
 
