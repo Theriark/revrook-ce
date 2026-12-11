@@ -151,7 +151,7 @@ margin beside the page number, so no content runs under it and a sheet in the mi
 of a long section carries it too; the PDF of the report and a print from Chrome or
 Edge draw it (a browser without page-margin boxes prints the full text on the last
 page only); every
-section starts with the report heading, and the last page has the full text. The MSP name is on the cover, under the logo of the MSP when one is set in
+section starts with the report heading, and the last page has the full text. The business name is on the cover, under the logo of the business when one is set in
 Settings (a PNG, JPEG or WebP file of at most 200 KB, known by its first bytes, never
 SVG; it travels inside the report as a `data:` picture, on a white plate so that a
 dark mark is seen on the dark head, and the preview policy allows `img-src data:` and

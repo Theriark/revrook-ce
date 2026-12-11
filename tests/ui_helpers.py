@@ -182,7 +182,7 @@ def sample_path(template: str, values: Mapping[str, str] = SAMPLE_VALUES) -> str
 async def make_report(
     browser: httpx.AsyncClient, csrf: str, client_id: int, msp: bool = True
 ) -> str:
-    """Set the MSP name, make a report for the last quarter and return its address."""
+    """Set the business name, make a last-quarter report and return its address."""
     if msp:
         saved = await browser.post(
             "/settings", data={"csrf_token": csrf, "msp_name": "Synthetic MSP Ltd"}

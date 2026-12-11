@@ -83,7 +83,7 @@ The layer `revamp.css` adds these tokens, with the same light, dark and system b
 | `--rv-rail-quiet` | `#5a5e6b` | `#a9a69e` | The group labels of the rail |
 | `--rv-rail-strong` | `#1f2029` | `#ffffff` | Strong words in the rail |
 | `--rv-rail-hover` | `#e4e2db` | `#262833` | A link of the rail under the pointer |
-| `--rv-rail-current` | `#ffffff` | `#2d3040` | The pill of the current page in the rail, and the avatar there |
+| `--rv-rail-current` | `#ffffff` | `#2d3040` | The pill of the current page in the rail |
 | `--rv-rail-line` | `#dcd9d1` | `#2a2d38` | The edge of the rail |
 | `--rv-keep` | charcoal | `#111218` | The keep: the panel of Home, the scene cards and the card round the report sheet, dark in both themes |
 | `--rv-keep-raised` | `#32343e` | `#1b1c24` | The canvas and the fields inside a keep surface |
@@ -139,9 +139,9 @@ place, 320 ms on a curve that starts fast and settles (`--rv-motion-enter`,
 `--rv-ease-out`): the control drawer as it opens, and a list that opens a page (the
 stat cards of Home, the rows of a Needs work list), row by row. The focal moment,
 720 ms (`--rv-motion-focal`): the arc of the gauge of Home and of the large ring of a
-client draws from nothing to its value once (the rings of a table row do not), and on
-the client overview the bar of Controls by status and the domain bars grow from their
-left end, the domains 40 ms apart. A chart answers in 120 ms (a tooltip, a segment
+client draws from nothing to its value once (the rings of a table row do not), and the
+domain bars of Home and of the client overview and the bar of Controls by status grow
+from their left end, the domains 40 ms apart. A chart answers in 120 ms (a tooltip, a segment
 that steps back) and a swapped drawing rises in 180 ms (Charts, below). A loading
 skeleton pulses and the busy indicator turns while they are shown. A page change
 cross-fades the page column in about 220 ms while the rail and the top bar stay where
@@ -569,8 +569,10 @@ How a chart answers:
   Escape. The element is fixed to the view, so a hidden tooltip near the right
   edge never widens the page, and a scroll or a resize moves it with its mark (a
   wheel that brings a mark under a still pointer keeps its tip). The same words
-  are the `<title>` of the mark, so a screen reader hears them and the tooltip
-  itself is hidden from it. A band chip of the clients list carries its words as a
+  are the `<title>` of a mark of the score over time and of a bar segment, so a
+  screen reader hears them and the tooltip itself is hidden from it; the week marks
+  of a stat card's sparkline have no `<title>`, because the sparkline's own label
+  reads every week and its value (`Stat.spark_label` in `app/ui/dashboard.py`). A band chip of the clients list carries its words as a
   plain `title` (`BandCount.tip`); the age bar of a source has no tooltip, since the
   words beside it say what it shows.
 - Keyboard: the marks of one chart are one tab stop (`data-roving`); Left and Right
@@ -633,7 +635,9 @@ How a chart answers:
   fold and focuses the row; a segment of the overview opens the checklist with a
   third chip that names the narrowing (`a.rv-chip-narrowed`) and takes it away.
 - Motion: 120 ms for a tooltip or a stepped-back segment, 180 ms for a swapped
-  drawing, on a person's action only; nothing moves on load.
+  drawing, on a person's action only. On load the only bars that move are the domain
+  bars of Home and of the client overview and the bar of Controls by status, which
+  grow once from their left end (`rv-bar-in`, Motion above).
 - Status: never colour alone. A segment carries its words in the tooltip, the title
   and the table, a band chip in its name and title; the age bars take the state token of the export
   as their fill with the state in words beside them, and the stale date as a mark in
@@ -1010,7 +1014,7 @@ no scroll box, so its head stays sticky: the control is the row heading with its
 id and "gate control" under it, the status a pill, the coverage and the date in
 tabular figures, the owner, and the flags as a short dotted list (`ul.rv-flags`). A
 row whose status changed since the last report carries the violet mark of the rail on
-its heading cell, and its last column ("Changed or needs a look") opens with "Changed
+its heading cell, and its last column ("What changed or needs a look") opens with "Changed
 since the last report: it was ..." and the earlier status. Below 768 px every row is a
 card whose facts run as short lines, each cell naming its column but the status chip,
 which needs no label; a row with nothing to flag drops that cell. The flagged view with nothing in it is an empty state that says what

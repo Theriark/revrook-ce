@@ -4,7 +4,7 @@ D1: the label at the end of a score line was cut to "Design Review Samp": it was
 broken at 20 characters, and those 20 characters were 153 units wide in the bold
 system face of Chrome on Linux against 140 units of room. The labels are now fitted
 by their drawn width (app/ui/textfit.py) and charts.js shortens a line a browser
-still draws too wide. A month at the right end of the review horizon crossed the
+still draws too wide. A month at the right end of the time axis crossed the
 border of its card. D2: after a lost graphics context was restored the sky of a
 scene was black. D4: the dates of the evidence freshness table of a client
 overview broke. The pure functions are tested here; the pages need PostgreSQL

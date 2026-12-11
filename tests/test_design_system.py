@@ -182,7 +182,7 @@ COMPONENTS = (
     ".rv-glossary",
     ".rv-problem",
     ".rv-problem-code",
-    # The corrective fixes of the retest
+    # The scrolling strips of a phone, the chart legend and the import reach
     ".rv-nav-strip",
     ".rv-tabs-strip",
     ".rv-chart-legend",

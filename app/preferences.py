@@ -1,6 +1,6 @@
 """Settings of the installation that a person can change.
 
-The MSP name is printed on every report. The reminder address
+The business name is printed on every report. The reminder address
 is where the expiry reminders go; the mail relay itself is set in the environment.
 """
 
@@ -60,14 +60,14 @@ async def _save(
 async def set_msp_name(
     session: AsyncSession, name: str, *, user_id: int | None, now: datetime
 ) -> str:
-    """Save the MSP name. Raises ValueError with a readable message when it is bad."""
+    """Save the business name; a bad one raises ValueError with a readable message."""
     cleaned = name.strip()
     if not cleaned:
-        raise ValueError("The MSP name cannot be empty.")
+        raise ValueError("The business name cannot be empty.")
     if len(cleaned) > MAX_SHORT:
-        raise ValueError(f"The MSP name is longer than {MAX_SHORT} characters.")
+        raise ValueError(f"The business name is longer than {MAX_SHORT} characters.")
     if control_character(cleaned) is not None:
-        raise ValueError("The MSP name contains a control character.")
+        raise ValueError("The business name contains a control character.")
     await _save(session, MSP_NAME_KEY, {"name": cleaned}, user_id, now)
     add_audit_event(
         session,

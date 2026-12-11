@@ -9,7 +9,7 @@
 #   - pick a period on the overview, read the checklist (the filter shows only rows that
 #     changed or need a look) and the evidence page (the old export is named in the list
 #     of exports to refresh);
-#   - autosave a note, set the MSP name, make the report, preview it (strict policy),
+#   - autosave a note, set the business name, make the report, preview it (strict policy),
 #     export the quarterly review and the insurance pack, read the export history and
 #     download the kept copy (its SHA-256 equals the one in the history);
 #   - a POST without the CSRF token is 403, a page without a session goes to the sign-in
@@ -215,7 +215,7 @@ grep -q 'Open as a page' "${work}/drawer.html" || fail "the drawer answer does n
 grep -q 'id="control-drawer"' "${work}/checklist-all.html" || fail "the checklist has no drawer"
 echo "web_interface: the control drawer answers with the control without its shell"
 
-# An exception, then the settings: the MSP name that goes on the cover.
+# An exception, then the settings: the business name that goes on the cover.
 review_date="$(date -u -d '+1 year' +%Y-%m-%d)"
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" -d "control_id=${control}" \
   --data-urlencode "owner=Office manager" --data-urlencode "reason=Accepted for the e2e test" \
@@ -227,7 +227,7 @@ code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" -d "contr
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" \
   --data-urlencode "msp_name=Web interface MSP" "${BASE_URL}/settings")"
 [[ "${code}" == "303" ]] || fail "saving the settings returned ${code}, expected 303"
-echo "web_interface: exception added, a bad one refused (422), MSP name saved"
+echo "web_interface: exception added, a bad one refused (422), business name saved"
 
 # Make the report for the period, preview it and export both reports.
 code="$(browser -o /dev/null -D "${work}/snapshot.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \

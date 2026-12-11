@@ -392,7 +392,7 @@ async def test_the_overview_shows_the_posture_the_domains_and_the_changes(
         assert f'id="{part}"' in html, part
     assert html.count('aria-current="page"') == 3  # the rail, the tabs, the breadcrumb
     assert 'href="/clients">Clients</a>' in html
-    assert "Review what changed" in html and "Prepare a report" in html
+    assert "Review what changed or needs a look" in html and "Prepare a report" in html
     assert "Open Changed or needs a look" not in html
     assert len(STATUS_SPAN.findall(html)) == len(STATUS.findall(html))
     assert 'id="posture-ring-title"' in html and "No earlier report" in html
@@ -427,7 +427,7 @@ async def test_the_checklist_has_the_filter_chips_and_the_control_its_verdict(
     assert '<table id="checklist" class="rv-checklist">' in html
     headings = html.count('<th scope="row"><a class="rv-control-link"')
     assert headings == len(LIBRARY.controls)
-    assert html.count('<td data-label="Changed or needs a look"></td>') > 0
+    assert html.count('<td data-label="What changed or needs a look"></td>') > 0
     # No topic owner is set, so the Owner column is left out
     assert 'data-label="Owner"' not in html
     assert '<ul class="rv-flags">' in html and ", gate control</span>" in html
@@ -438,7 +438,7 @@ async def test_the_checklist_has_the_filter_chips_and_the_control_its_verdict(
     )
     assert narrowed.status_code == 200 and structure_problems(narrowed.text) == []
     assert 'id="show-flagged" class="rv-chip" href="/clients/' in narrowed.text
-    assert 'aria-current="true">Changed or needs a look' in narrowed.text
+    assert 'aria-current="true">What changed or needs a look' in narrowed.text
     # The status has its own column: it is not repeated as a reason
     assert "<li>Not protected</li>" not in narrowed.text
 

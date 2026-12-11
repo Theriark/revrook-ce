@@ -250,7 +250,7 @@ def test_a_refined_list_keeps_every_choice_and_offers_a_reset() -> None:
     # Development: "of not protected", "name, a to z").
     assert 'id="checklist-empty"' in page and "No control matches" in page
     text = 'No control has "mfa" in its name, id, domain or owner'
-    within = "within Identity, not protected and Changed or needs a look."
+    within = "within Identity, not protected and What changed or needs a look."
     assert f"{text}, {within}" in page
     assert 'Searched for "mfa".' in page and "Order: Name, A to Z." in page
     # No match is not good news: a search icon, not the check of a clean list.
@@ -268,7 +268,7 @@ def test_a_narrowing_alone_keeps_the_words_of_its_chip() -> None:
     )
     assert "owner, within Not protected.</p>" in searched
     flagged = render(ChecklistQuery(show="flagged", q="zz"), [])
-    assert "owner, within Changed or needs a look.</p>" in flagged
+    assert "owner, within What changed or needs a look.</p>" in flagged
     plain = render(ChecklistQuery(q="zz"), [])
     assert 'has "zz" in its name, id, domain or owner.</p>' in plain
 

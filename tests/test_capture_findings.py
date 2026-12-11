@@ -150,14 +150,14 @@ def test_f3_in_the_drawer_the_verdict_stacks_its_status_over_two_facts_a_row() -
 
 def test_f4_a_date_of_the_checklist_is_never_broken_on_a_tablet() -> None:
     # Measured on Development d0a2e9fe at 768px: the column of the date was 82px
-    # and "2026-10-23" broke at its hyphens. The retest sheet lets .rv-coverage
+    # and "2026-10-23" broke at its hyphens. The layout sheet lets .rv-coverage
     # wrap in this band, and the date shares the class; the date cell is named
-    # by its column, which the retest rule is not, so this rule wins.
+    # by its column, which the layout rule is not, so this rule wins.
     found = rules_of(TABLET)
     date = found['main .rv-checklist td[data-label="Evidence dated"]']
     assert date.strip() == "white-space: nowrap;"
-    retest = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
-    band = retest.split(f"@media {TABLET} {{", 1)[1].split("\n}", 1)[0]
+    layout = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
+    band = layout.split(f"@media {TABLET} {{", 1)[1].split("\n}", 1)[0]
     assert ".rv-checklist .rv-coverage {\n    white-space: normal;" in band
     checklist = (TEMPLATES / "checklist.html").read_text(encoding="utf-8")
     assert '<table id="checklist" class="rv-checklist">' in checklist
