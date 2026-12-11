@@ -1,5 +1,5 @@
 /*
- * revrook Evidence Explorer, a Development preview (docs/evidence-explorer-preview.md).
+ * revrook Evidence Explorer, an optional view (docs/evidence-explorer-preview.md).
  * An ES module loaded by its page alone. Same origin, no eval, nothing from outside:
  * three.js r186 is vendored in /static/vendor/three (hashes in PINNED.json) and is
  * imported only after the browser has shown it offers WebGL 2, so a browser without
@@ -551,11 +551,12 @@ function buildWall(THREE, root, data, options) {
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
   canvas.setAttribute("aria-roledescription", "scene");
+  const counted = (count, one, many) => count + " " + (count === 1 ? one : many);
   canvas.setAttribute(
     "aria-label",
     companies
-      ? "The companies ring: " + plan.clients.length + " clients and " + plan.controls.length + " controls. Left and Right choose a client or a control, Enter opens it, Escape closes its card, the brackets turn the ring, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
-      : "The evidence wall of " + data.client_name + ": " + data.sources.length + " evidence sources and " + data.controls.length + " controls. Left and Right turn it, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
+      ? "The companies ring: " + counted(plan.clients.length, "client", "clients") + " and " + counted(plan.controls.length, "control", "controls") + ". Left and Right choose a client or a control, Enter opens it, Escape closes its card, the brackets turn the ring, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
+      : "The evidence wall of " + data.client_name + ": " + counted(data.sources.length, "evidence source", "evidence sources") + " and " + counted(data.controls.length, "control", "controls") + ". Left and Right turn it, plus and minus move closer and away, Home resets the view. The tables below carry the same facts."
   );
   canvas.setAttribute("aria-describedby", "explorer-detail");
   stage.insertBefore(canvas, stage.firstChild);

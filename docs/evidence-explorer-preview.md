@@ -2,19 +2,14 @@
 
 A page at `/experiments/evidence-explorer`, in the rail (Evidence, after Evidence
 integrity), in two views. Without a client it is the **companies ring**: every active
-client against every control. With `?client_id=N` (the link "Open in Evidence Explorer
-(preview)" of a client's evidence page, and the **View** chooser at the top of the
+client against every control. With `?client_id=N` (the link "Open in Evidence
+Explorer" of a client's evidence page, and the **View** chooser at the top of the
 scene card) it is the **evidence wall** of that client: which evidence exports feed
-which controls, and where the evidence behind a status is stale or missing. A link
-made before the companies ring, with a client, opens exactly what it did; the page
-without one used to show the first client and now shows the ring. It began as an
-experiment on the
-Development installation to judge a scene drawn in the browser; after the maintainers
-saw it, the same direction was taken to Home and the client overview
-([design-system.md](design-system.md), Scenes), and the page is now an optional view
-of the interface. It is not part of any report, it stores nothing, and it loads
-nothing from outside the installation. The address keeps its first form so that no
-link or bookmark breaks.
+which controls, and where the evidence behind a status is stale or missing. The page
+is an optional view of the interface, drawn like the scenes of Home and the client
+overview ([design-system.md](design-system.md), Scenes). It is not part of any report,
+it stores nothing, and it loads nothing from outside the installation. Its address
+keeps the `/experiments/` path so that no link or bookmark breaks.
 
 ![The Evidence Explorer at 1440 px, dark theme](images/evidence-explorer-1440-dark.png)
 
@@ -195,13 +190,9 @@ themes; the colours on it are the dark-theme status values of
 
 ## Limits
 
-The scene has been checked in a headless browser with a software renderer
-(SwiftShader) on the Development site, and in headless Chrome on a desktop GPU for
-the pictures of 2026-11-12; no WebGPU, phone or touch screen has been measured. The 51 controls and up to 12 sources of a client are a
-small scene. The companies ring merges its links per status, so a portfolio of
-hundreds of clients adds vertices, not draw calls; it was checked with four clients,
-where a frame took about 2 ms of script, in a desktop browser on Windows
-with the page measured as a background page (no frame timing from a visible GPU
-compositor). The page keeps its own script (`evidence-explorer.js`) while the
+Tested in desktop browsers; not yet measured on a phone or a touch screen. The 51
+controls and up to 12 sources of a client are a small scene. The companies ring merges
+its links per status, so a portfolio of hundreds of clients adds vertices, not draw
+calls. The page keeps its own script (`evidence-explorer.js`) while the
 client street of Home and the domain keep share `scenes.js`; they share the office models
 (`office.js`, with the Kenney models it reads) and the card (`scene-card.js`).

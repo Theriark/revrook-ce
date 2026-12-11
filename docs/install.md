@@ -17,7 +17,7 @@ repository does today.
 | `/data` | A volume for the kept files (exports of reports and, if you keep them, raw files). |
 
 The image holds a headless Chromium, used only to print a report to PDF
-([pdf-spike.md](pdf-spike.md)); it needs nothing beyond the `/tmp` the stack already
+([reports.md](reports.md#the-pdf-of-a-report)); it needs nothing beyond the `/tmp` the stack already
 mounts.
 
 The image can also run web and worker as two processes of one container (`ROLE=all`,

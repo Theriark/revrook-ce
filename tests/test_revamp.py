@@ -59,7 +59,7 @@ def test_the_layer_is_in_the_shell_after_every_other_stylesheet() -> None:
     link = '<link rel="stylesheet" href="/static/css/revamp.css?v={{ asset_version }}">'
     assert link in BASE
     assert BASE.index("css/scenes.css") < BASE.index(link)
-    assert BASE.index("css/revrook-retest.css") < BASE.index(link)
+    assert BASE.index("css/revrook-layout.css") < BASE.index(link)
 
 
 def test_the_layer_loads_nothing_and_writes_colours_only_as_tokens() -> None:

@@ -3,7 +3,7 @@
   "schemaNote": "Schema 4 (introduced with pull request #63 and kept by every recapture since): one capture set, taken on one candidate; fields common to every picture are given once at the top. Schema 3 and earlier, with several capture identities, are history (see history).",
   "product": "revrook-ce",
   "repository": "Theriark/revrook-ce",
-  "documentationRevision": "the branch of pull request #169, from development at 102918854d5dd4c566415296b0ce498502ba327c (the merge of pull request #168): the 62 pictures as docs/images/README.md lists them (38 of 2026-12-07 on ec65799, one on 15d10a9 and three on 55c214d, one of 2026-11-28 on 686cfc8, six of 2026-11-14 on 56e697d and fd6e0f9, 13 of 2026-11-13 on 0f705ca). History: the set of 2026-11-13 and 2026-11-14 was first recorded on docs/report-page-picture-pdf, branched from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
+  "documentationRevision": "the 62 pictures as docs/images/README.md lists them: 38 of 2026-12-07 on ec65799, one on 15d10a9 and three on 55c214d, one of 2026-11-28 on 686cfc8, six of 2026-11-14 on 56e697d and fd6e0f9, and 13 of 2026-11-13 on 0f705ca. History: the set of 2026-11-13 and 2026-11-14 was first recorded on a documentation branch from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
   "candidate": {
     "source": "development 0f705ca, the Development deployment",
     "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
@@ -14,44 +14,122 @@
     "image": "ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94",
     "deployedAt": "2026-11-13, between the push of the commit at 22:08 UTC and the capture at 22:40 UTC",
     "target": "the Development site",
-    "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 0f705cace6f1, role all, during the session (pictured in system-1440.png); the running service was read as image digest sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94 for the Stage promotion of the same commit (v27.0.0-rc.10)",
-    "browserAcceptance": "none claimed by this set: these are documentation pictures of the Development site, not a product acceptance",
+    "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 0f705cace6f1, role all, during the session of 2026-11-13 (system-1440.png now shows build 55c214d7161f, taken again on 2026-12-07); the running service was read as image digest sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94 for the Stage promotion of the same commit (v27.0.0-rc.10)",
+    "browserCheck": "none claimed: these are documentation pictures of the Development site; taking them does not test the product",
     "allPicturesOnThisCandidate": false,
-    "later": {
-      "source": "development 56e697d, the Development deployment",
-      "commit": "56e697d499efc101c1013079f32b0594c5fc97e4",
-      "imageDigest": "sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
-      "image": "ghcr.io/theriark/revrook-ce@sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
+    "later": [
+      {
+        "source": "development 56e697d, the Development deployment",
+        "commit": "56e697d499efc101c1013079f32b0594c5fc97e4",
+        "imageDigest": "sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 56e697d499ef, before the pictures were taken",
+        "pictures": [
+          "report-preview-file-1440.png",
+          "report-preview-file-390-table.png",
+          "report-preview-file-390.png",
+          "report-preview-file-full-1440.png",
+          "settings-1440.png"
+        ]
+      },
+      {
+        "source": "development fd6e0f9, the Development deployment",
+        "commit": "fd6e0f95f75868d7e38b3261241a61e59377279c",
+        "imageDigest": "sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0.dev0, build fd6e0f95f758, before the picture was taken",
+        "pictures": [
+          "report-preview-1440.png"
+        ]
+      },
+      {
+        "source": "development 686cfc8, the Development deployment",
+        "commit": "686cfc864555873dedcd1d15102a2d09b0907433",
+        "target": "the Development site",
+        "evidence": "the build 686cfc8 of the Development deployment (see applicationVersionShown)",
+        "pictures": [
+          "profile-editor-preview-1440.png"
+        ]
+      },
+      {
+        "source": "development ec65799, the Development deployment",
+        "commit": "ec65799cc7a5927e8352eef0d864f15d76c7a51e",
+        "target": "the Development site",
+        "evidence": "see recapture20261207",
+        "pictures": [
+          "checklist-1440-tools.png",
+          "checklist-1440.png",
+          "checklist-390.png",
+          "checklist-768-tools.png",
+          "client-overview-1440-keep-chosen-dark.png",
+          "client-overview-1440-rail-folded-dark.png",
+          "client-overview-1440.png",
+          "client-overview-390-keep-dark.png",
+          "client-overview-390-keep.png",
+          "client-overview-768-keep-dark.png",
+          "client-overview-768-keep.png",
+          "clients-1440-delete-dialog.png",
+          "clients-1440-filtered.png",
+          "clients-1440-report-dialog.png",
+          "clients-1440-selected.png",
+          "clients-1440.png",
+          "clients-390-selected.png",
+          "clients-390.png",
+          "clients-768.png",
+          "control-1440.png",
+          "control-drawer-1440.png",
+          "evidence-1440-dns-check.png",
+          "evidence-explorer-1440-dark.png",
+          "evidence-explorer-1440.png",
+          "evidence-explorer-390.png",
+          "home-1440-dark.png",
+          "home-1440-drivers-dark.png",
+          "home-1440-drivers.png",
+          "home-1440-rail-folded-dark.png",
+          "home-1440-rook-chosen-dark.png",
+          "home-1440-scenes-hidden-dark.png",
+          "home-1440-score-over-time.png",
+          "home-1440.png",
+          "home-390-rookery-dark.png",
+          "home-390-rookery.png",
+          "home-390.png",
+          "home-768-dark.png",
+          "home-768.png"
+        ]
+      },
+      {
+        "source": "development 15d10a9, the Development deployment",
+        "commit": "15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec",
+        "target": "the Development site",
+        "evidence": "see recapture20261207b",
+        "pictures": [
+          "evidence-1440-dns-check-done.png"
+        ]
+      }
+    ],
+    "latest": {
+      "source": "development 55c214d, the Development deployment",
+      "commit": "55c214d7161ffbcad72dc0416e0b09c4c73ee63c",
       "target": "the Development site",
-      "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 56e697d499ef, before the pictures were taken",
+      "evidence": "the System page of the site showed revrook 27.0.0, build 55c214d7161f, role all (pictured in system-1440.png); see recapture20261207c",
       "pictures": [
-        "report-preview-file-1440.png",
-        "report-preview-file-390-table.png",
-        "report-preview-file-390.png",
-        "report-preview-file-full-1440.png",
-        "settings-1440.png"
+        "evidence-1440.png",
+        "evidence-explorer-768.png",
+        "system-1440.png"
       ]
     },
-    "latest": {
-      "source": "development fd6e0f9, the Development deployment",
-      "commit": "fd6e0f95f75868d7e38b3261241a61e59377279c",
-      "imageDigest": "sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
-      "image": "ghcr.io/theriark/revrook-ce@sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
-      "target": "the Development site",
-      "evidence": "the System page of the site showed revrook 27.0.0.dev0, build fd6e0f95f758, before the picture was taken",
-      "pictures": [
-        "report-preview-1440.png"
-      ]
-    }
+    "note": "candidate is the set of 2026-11-13 (13 pictures still current); later lists the Development deployments of every later picture, oldest first, and latest the newest of them"
   },
-  "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the candidate tag (v27.<minor>.<patch>-rc.<n>) and Release the release tag v27.0.0. History: v27.0.0-rc.1 to v27.0.0-rc.10 name earlier candidates; rc.10 was application commit 0f705cac, with the pictures of 2026-11-13",
-  "applicationVersionShown": "27.0.0, build 55c214d7161f on the System page as pictured on 2026-12-07 at 22:33 (system-1440.png); 27.0.0.dev0, build 0f705cace6f1 for the set of 2026-11-13; build 56e697d499ef for the five pictures of 2026-11-14; build af35cfa59234 for report-preview-1440.png; build fd6e0f95f758 for the second report-preview-1440.png of 2026-11-14; build 686cfc8 for profile-editor-preview-1440.png of 2026-11-28; build ec65799cc7a5 (27.0.0) for the 38 current pictures of 2026-12-07 16:30 to 16:42; build 15d10a9 for evidence-1440-dns-check-done.png",
+  "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the candidate tag (v27.<minor>.<patch>-rc.<n>) and Release the release tag v27.0.0. History: v27.0.0-rc.1 to v27.0.0-rc.21 name the candidates so far; rc.10 was application commit 0f705cac, with the pictures of 2026-11-13",
+  "applicationVersionShown": "27.0.0, build 55c214d7161f on the System page as pictured on 2026-12-07 at 22:33 (system-1440.png); 27.0.0.dev0, build 0f705cace6f1 for the set of 2026-11-13; build 56e697d499ef for the five pictures of 2026-11-14; build af35cfa59234 for report-preview-1440.png; build fd6e0f95f758 for the second report-preview-1440.png of 2026-11-14; build 686cfc8 for profile-editor-preview-1440.png of 2026-11-28; build ec65799cc7a5 (27.0.0) for the 38 current pictures of 2026-12-07 16:30 to 16:42; build 15d10a933a4b for evidence-1440-dns-check-done.png",
   "environment": "Development: the Development deployment of revrook CE (web and worker in one process, role all) with the installation's own PostgreSQL and its synthetic test data; reached over its public address",
-  "role": "administrator: revrook-admin (user id 1), the test administrator of the Development seed, signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py; no password was typed anywhere and none is in any frame",
+  "role": "administrator: revrook-admin (user id 1), the first-run administrator of the Development installation. For the set of 2026-11-13 and the pictures of 2026-11-14 it was signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py, so no password was typed; for the pictures of 2026-12-07 it signed in on the sign-in page (recapture20261207, recapture20261207b and recapture20261207c). No frame shows a password",
   "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
-  "timezone": "Europe/Lisbon, UTC+00:00 in November, so the capture times equal UTC",
-  "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures; five pictures on 2026-11-14 04:16:19 to 04:16:29 (see candidate.later); report-preview-1440.png on 2026-11-14 16:17:21 (see candidate.latest); report-preview-1440.png once more on 2026-11-14 19:20:30 (see candidate.latest); profile-editor-preview-1440.png on 2026-11-28 at 05:58:42; 41 pictures on 2026-12-07 16:30:57 to 16:42:06, 38 of them still current (see recapture20261207); evidence-1440-dns-check-done.png once more on 2026-12-07 at 19:13:17 (see recapture20261207b); evidence-1440.png, evidence-explorer-768.png and system-1440.png on 2026-12-07 at 22:33 to 22:34 (see recapture20261207c)",
-  "data": "synthetic test data of the Development installation only: the four Seed clients (Seed Tidy, Seed Gaps, Seed Stale and Seed Empty Ltd (synthetic), ids 20 to 23) and eight Mock clients (ids 30 to 37) whose evidence is the synthetic export packs of the Mock Platform; the business name Sample MSP and the reminder address reminders@example.test (a reserved test domain); one open exception and one kept export of Seed Tidy; 26 test clients deleted earlier, whose hash chains remain by design. The files imported on the import page are invented (two leavers at seed.example.invalid and a Conditional Access and an Intune export written by the Development seed builders of app/devdata.py for the tidy profile at 22:40:16, so that they are new revisions, and a help-desk CSV that matches no source); the profile editor read the same two leavers under a vendor's own column names; the DNS check was run for example.com, a reserved documentation domain",
+  "timezone": "Europe/Lisbon, UTC+00:00 in November and December, so the capture times equal UTC",
+  "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures; five pictures on 2026-11-14 04:16:19 to 04:16:29 (see candidate.later); report-preview-1440.png on 2026-11-14 16:17:21 (replaced at 19:20); report-preview-1440.png once more on 2026-11-14 19:20:30 (see candidate.later); profile-editor-preview-1440.png on 2026-11-28 at 05:58:42 (see candidate.later); 41 pictures on 2026-12-07 16:30:57 to 16:45:50 (system-1440.png last, at 16:45:50), 38 of them still current (see recapture20261207); evidence-1440-dns-check-done.png once more on 2026-12-07 at 19:13:17 (see recapture20261207b); evidence-1440.png, evidence-explorer-768.png and system-1440.png on 2026-12-07 at 22:33 to 22:34 (see recapture20261207c); report-builder-1440.png, evidence-integrity-1440.png, clients-1440-filtered.png and report-preview-file-full-1440.png on 2026-12-11 at 16:06:55 to 16:07:08 (see recapture20261211)",
+  "data": "synthetic test data of the Development installation only: the four Seed clients (Seed Tidy, Seed Gaps, Seed Stale and Seed Empty Ltd (synthetic), ids 20 to 23) and eight Mock clients (ids 30 to 37) whose evidence comes from synthetic export packs; the business name Sample MSP and the reminder address reminders@example.test (a reserved test domain); one open exception and one kept export of Seed Tidy; 26 test clients deleted before 2026-11-13 and one more before the session of 2026-12-07 (27 in all), whose hash chains remain by design. The files imported on the import page are invented (two leavers at seed.example.invalid and a Conditional Access and an Intune export written by the Development seed builders of app/devdata.py for the tidy profile at 22:40:16, so that they are new revisions, and a help-desk CSV that matches no source); the profile editor read the same two leavers under a vendor's own column names; the DNS check was run for example.com, a reserved documentation domain",
   "privacy": {
     "checked": "before every capture the visible text of the frame was read for an e-mail address and for ticket-style identifiers (a project key, a hyphen and a number; control ids such as PC-ACC-01 aside): none was found in any frame (SHA-256 is the only other match); after the run the pictures were opened and judged. The one address in a picture is reminders@example.test in the reminder field of Settings, a reserved test domain. The account named in the top bar, in Recent changes of the client overview and as Prepared by is revrook-admin",
     "excluded": [
@@ -68,7 +146,7 @@
   },
   "stateChanges": [
     "Prepared by of Seed Tidy Ltd (synthetic) was written as revrook-admin on its report builder, and two reports were made (17 and 18); report 18, the newer, for the period 2026-07-01 to 2026-09-30, is the one pictured",
-    "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Seed Gaps Ltd (synthetic) and Seed Tidy Ltd (synthetic) at about 22:39, so that their evidence is current (Seed Gaps 18.8 Critical, Seed Tidy 72.3 Good) and their Recent changes name the test administrator",
+    "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Seed Gaps Ltd (synthetic) and Seed Tidy Ltd (synthetic) at about 22:39, so that their evidence is current (Seed Gaps 18.8 Critical, Seed Tidy 72.3 Good) and their Recent changes name revrook-admin",
     "a first run of the capture script at 22:33:14 to 22:37:08 was discarded (the client overview was cut above the keep and the seed evidence was stale); it made the same changes as the run kept: one import of the three files, one DNS check, one check of the chains",
     "on the import page, three synthetic files written again at 22:40:16 were imported for Seed Tidy Ltd (synthetic) at 22:43:58: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (10 facts), each a new revision of a source already imported; helpdesk-tickets.csv was refused as not recognised and nothing of it was stored",
     "the public DNS check of Seed Gaps Ltd (synthetic) was run for example.com at 22:44:08 with the weekly box unticked; it stored one more dns-check item and did not change the weekly schedule of that client, which stays off",
@@ -77,11 +155,11 @@
     "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
     "the control drawer of PC-ACC-01 was opened (reads only)",
     "preferences: the theme was switched with the toggle of the top bar (Dark for the dark pictures, then Light; it is stored on the revrook-admin row and in a cookie) and put back to Dark, as it was, at 22:49; the rail folded and opened again with its button (a cookie), and the 3D view shown with Show the 3D view (rv-scenes in the capture profile's storage); on the signed-out sign-in page Light was pressed (a cookie only)",
-    "2026-11-14: two reports of Seed Gaps Ltd (synthetic) were made as revrook-admin for the period 2026-07-01 to 2026-09-30: report 19 while pull request #138 was checked on Development, report 20 after pull request #139 was deployed; report 20 is the one the four pictures of the rendered review show",
-    "2026-11-14: while pull request #138 was checked, a made-up test logo was uploaded on Settings and removed again in the same session; Settings holds no logo, as before",
+    "2026-11-14: two reports of Seed Gaps Ltd (synthetic) were made as revrook-admin for the period 2026-07-01 to 2026-09-30: report 19 earlier that day and report 20 on the Development deployment of 56e697d; report 20 is the one the four pictures of the rendered review show",
+    "2026-11-14: a made-up test logo was uploaded on Settings and removed again in the same session; Settings holds no logo, as before",
     "2026-11-14: the theme of revrook-admin was switched to Light for the picture of Settings and put back to Dark afterwards",
     "2026-11-14 16:17: the theme of revrook-admin was switched to Light for the picture of Preview and export and put back to Dark afterwards; a new session of that test account was made on the Development server, because a session lasts twelve hours; nothing else was changed",
-    "2026-11-14 19:20: the theme of revrook-admin was switched to Light for the picture of Preview and export and put back to Dark afterwards; earlier that evening a picture was set on that account and removed again, to check pull request #143; nothing else was changed"
+    "2026-11-14 19:20: the theme of revrook-admin was switched to Light for the picture of Preview and export and put back to Dark afterwards; earlier that evening a picture was set on that account and removed again; nothing else was changed"
   ],
   "notCaptured": [
     {
@@ -149,7 +227,7 @@
     "the four pictures of the rendered review show the report of Seed Gaps Ltd (synthetic), a client with open findings; the pictures of the report builder, of Preview and export and of the export history before and after them show Seed Tidy Ltd (synthetic), as on 2026-11-13"
   ],
   "history": {
-    "note": "Earlier capture sets are history and are not shown as the current interface. The pictures replaced here are kept, byte for byte, in git at the base commit (git show 0f705cace6f1d91c950693a2f1d67552904a2744:docs/images/<file>); each replaced picture keeps its earlier sha256 under replaces.",
+    "note": "Earlier capture sets are history and are not shown as the current interface. Each picture keeps the sha256 of the picture it replaced under replaces, and that picture is kept byte for byte in git at the commit the new picture was taken on (see replacesNote): 0f705ca for the 11 of 2026-11-13, 56e697d for the four of 2026-11-14, fd6e0f9 for report-preview-1440.png, 686cfc8 for profile-editor-preview-1440.png, ec65799 for the 37 of recapture20261207 still current, 15d10a9 for evidence-1440-dns-check-done.png and 55c214d for the three of recapture20261207c and 7019f9c for the four of recapture20261211 (git show <commit>:docs/images/<file>).",
     "previousManifest": "docs/images/MANIFEST.json schema 4 at 0f705cace6f1d91c950693a2f1d67552904a2744: all 62 pictures captured on 2026-11-12 22:22-22:35 UTC on a local build of 544b166 plus the Evidence Explorer table fix (pull request #115; see recapture20261112Night)",
     "recapture20261112Morning": {
       "date": "2026-11-12",
@@ -469,7 +547,7 @@
     "F": "full-page capture of the browser"
   },
   "perPictureDetail": "capture is the file name the capture script wrote (each picture was written straight into docs/images, with no separate browser capture); shows says what the frame holds; usedBy lists every Markdown file of the repository that links the picture",
-  "replacesNote": "replaces is the sha256 of the picture of the same name at 0f705cace6f1d91c950693a2f1d67552904a2744 (the set captured on 544b166); for the five pictures of 2026-11-14, of the picture of the same name at 56e697d499efc101c1013079f32b0594c5fc97e4 (the picture of 2026-11-13); for report-preview-1440.png, of the picture of the same name at af35cfa59234ffafd435deaeecc0058fb2ab18de (the picture of 2026-11-13); for report-preview-1440.png, a second time, of the picture of the same name at fd6e0f95f75868d7e38b3261241a61e59377279c (the picture of 16:17); for the 41 pictures of 2026-12-07 (recapture20261207), of the picture of the same name at ec65799cc7a5; for evidence-1440-dns-check-done.png of recapture20261207b, of the picture of 2026-12-07 16:42; for the three pictures of recapture20261207c, of the picture of the same name at 55c214d",
+  "replacesNote": "replaces is the sha256 of the picture of the same name in git at the commit the new picture was taken on: for the 11 pictures of 2026-11-13 still current, at 0f705cace6f1d91c950693a2f1d67552904a2744 (the set captured on 544b166); for the four pictures of 2026-11-14 still current, at 56e697d499efc101c1013079f32b0594c5fc97e4 (the picture of 2026-11-13); for report-preview-1440.png, at fd6e0f95f75868d7e38b3261241a61e59377279c (the picture of 2026-11-14 16:17, which had replaced the picture of 2026-11-13 kept at af35cfa59234ffafd435deaeecc0058fb2ab18de); for profile-editor-preview-1440.png, at 686cfc864555873dedcd1d15102a2d09b0907433 (the picture of 2026-11-13); for the 37 current pictures of 2026-12-07 (recapture20261207), at ec65799cc7a5927e8352eef0d864f15d76c7a51e; for evidence-1440-dns-check-done.png of recapture20261207b, at 15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec (the picture of 2026-12-07 16:42); for the three pictures of recapture20261207c, at 55c214d7161ffbcad72dc0416e0b09c4c73ee63c (the pictures of 2026-12-07 16:30 to 16:45); for the four pictures of 2026-12-11 (recapture20261211), at 7019f9c6fb1c12c086315eff37b5075f912687ae (the pictures they replaced).",
   "recapture": {
     "date": "2026-11-13",
     "reason": "pull requests #127 to #135 revamped the interface in place after the set of 544b166: Inter, shipped with the installation, as the typeface of every page and of the exported reports; the 28 px page title; motion (a page change that keeps the rail and the top bar still, lists and arcs that arrive); the attention list read as text; the clients table fitted to the wider typeface; on the client overview, How fresh is the evidence and Recent changes in a column beside Coverage by domain; one page frame, so nothing shifts between two pages. All 62 pictures were therefore captured again, this time on the Development site with the 3D view shown, so that they show the product as it is deployed, with its scenes",
@@ -483,7 +561,7 @@
       "rcSource": "the source of the release candidate is the merge commit of this pull request into development; it changes documentation only (the pictures, this manifest and the texts that describe them), so the application it builds is the one pictured"
     },
     "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
-    "role": "administrator: revrook-admin (user id 1), the test administrator of the Development seed, signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py; no password was typed anywhere and none is in any frame",
+    "role": "administrator: revrook-admin (user id 1), the first-run administrator of the Development installation, signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py; no password was typed anywhere and none is in any frame",
     "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures",
     "pictures": [
       "home-1440-scenes-hidden-dark.png",
@@ -551,7 +629,7 @@
     ],
     "stateChanges": [
       "Prepared by of Seed Tidy Ltd (synthetic) was written as revrook-admin on its report builder, and two reports were made (17 and 18); report 18, the newer, for the period 2026-07-01 to 2026-09-30, is the one pictured",
-      "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Seed Gaps Ltd (synthetic) and Seed Tidy Ltd (synthetic) at about 22:39, so that their evidence is current (Seed Gaps 18.8 Critical, Seed Tidy 72.3 Good) and their Recent changes name the test administrator",
+      "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Seed Gaps Ltd (synthetic) and Seed Tidy Ltd (synthetic) at about 22:39, so that their evidence is current (Seed Gaps 18.8 Critical, Seed Tidy 72.3 Good) and their Recent changes name revrook-admin",
       "a first run of the capture script at 22:33:14 to 22:37:08 was discarded (the client overview was cut above the keep and the seed evidence was stale); it made the same changes as the run kept: one import of the three files, one DNS check, one check of the chains",
       "on the import page, three synthetic files written again at 22:40:16 were imported for Seed Tidy Ltd (synthetic) at 22:43:58: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (10 facts), each a new revision of a source already imported; helpdesk-tickets.csv was refused as not recognised and nothing of it was stored",
       "the public DNS check of Seed Gaps Ltd (synthetic) was run for example.com at 22:44:08 with the weekly box unticked; it stored one more dns-check item and did not change the weekly schedule of that client, which stays off",
@@ -679,17 +757,17 @@
     {"file": "clients-1440-selected.png", "sha256": "e7fab862404f7abb91e07dc37fbe9824c83bb9150782377ed521d571893599ce", "bytes": 233888, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:32:58+00:00", "capture": "clients-1440-selected.png", "usedBy": ["README.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "dfa7cbffb02c7bbe3b224d0073046e8af4440edc85d478037a1f0091e46e29d8", "shows": "three clients chosen (Seed Empty, Seed Gaps, Seed Stale), the bulk bar at the foot with Make reports, Download as CSV, Delete and Clear the selection", "candidate": "development ec65799, the Development deployment"},
     {"file": "clients-1440-report-dialog.png", "sha256": "fa9351327b833e6d6b9462e8017cd9dfd4e24e17cc974e2d3f7d1f8dd7d72507", "bytes": 228663, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:33:03+00:00", "capture": "clients-1440-report-dialog.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "171ece340e6d44e1912cbdb2695c737a3b2ba12af1a3e50c0290a8a0204eefb3", "shows": "the Make reports dialog of the bulk actions, three clients chosen (closed with Cancel)", "candidate": "development ec65799, the Development deployment"},
     {"file": "clients-1440-delete-dialog.png", "sha256": "7adcf719a428d078738154e9843bcf714f449c735942759b6e40ee2ffb331c60", "bytes": 231071, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:33:10+00:00", "capture": "clients-1440-delete-dialog.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "55e885a55165685fa0c73a6713fc96e78a925c2076b5ed41adbc91fadced3c69", "shows": "the Delete dialog of the bulk actions, three clients chosen (closed with Cancel, nothing typed or deleted)", "candidate": "development ec65799, the Development deployment"},
-    {"file": "clients-1440-filtered.png", "sha256": "a951a9729a804f129f3414999f8156da536dfc728bbee817e770fc69667a40e6", "bytes": 128109, "px": "1440x1000", "page": "/clients?q=Seed&show=needs-work", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:33:16+00:00", "capture": "clients-1440-filtered.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "43c80b4823a8d202d926560a1baac081c534b21f730e78a4b7a1fa2337357ccd", "shows": "the filters in use as chips (search Seed, Needs work)", "candidate": "development ec65799, the Development deployment"},
+    {"file": "clients-1440-filtered.png", "sha256": "e3050f72af1f77409c84cacf9c85c9862c498830b02a776f134ad48dab75e72e", "bytes": 127700, "px": "1440x1000", "page": "/clients?q=Seed&show=needs-work", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-11T16:07:06+00:00", "capture": "clients-1440-filtered.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "a951a9729a804f129f3414999f8156da536dfc728bbee817e770fc69667a40e6", "shows": "the filters in use as chips (search Seed, Needs work)", "candidate": "development ec65799, the Development deployment"},
     {"file": "client-overview-1440.png", "sha256": "c583460bf489a82f20b6068e39b1a85f6507fb5ab80cbe62a4c54a5f07418281", "bytes": 495580, "px": "1440x2945", "page": "/clients/21", "window": "1440x2945", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-07T16:33:29+00:00", "capture": "client-overview-1440.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "59c415fc01d88efabc3e8642f7823b1c69a91828dbb38395a39048d9c26e3774", "shows": "Seed Gaps Ltd (synthetic), whole page: Insufficient evidence (lower bound 12.6), the keep shown, How fresh is the evidence and Recent changes (revrook-admin only) beside Coverage by domain", "candidate": "development ec65799, the Development deployment"},
     {"file": "checklist-1440.png", "sha256": "a6f4af4792d46d8bb4838f5650b9d7a6199ee72d03684d561ebf545272515ff8", "bytes": 181713, "px": "1440x1000", "page": "/clients/21/checklist", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:33:52+00:00", "capture": "checklist-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "b5526df93ce3d4ac30b44328f05150bcbbf15cd7f534df9e6f3adf6259d80044", "shows": "the checklist of Seed Gaps Ltd (synthetic) from the top", "candidate": "development ec65799, the Development deployment"},
     {"file": "checklist-1440-tools.png", "sha256": "9e2aee2f0c768006f937bf81d616ae141349f89bee2b3e5a12e7a83a3304e192", "bytes": 120544, "px": "1440x1000", "page": "/clients/21/checklist?q=backup&status=not-protected&sort=evidence", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:33:56+00:00", "capture": "checklist-1440-tools.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "506850f3c5ae9a359037b63296ca1476e069c4b235eae2a65cdd94705d809689", "shows": "the search, Status and Order tools in use", "candidate": "development ec65799, the Development deployment"},
     {"file": "control-drawer-1440.png", "sha256": "a33b338869e0d20da1eff595f2ba58a1ce76ac08b744f44680f9f64cb7bce70c", "bytes": 209210, "px": "1440x900", "page": "/clients/21/checklist", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-07T16:34:23+00:00", "capture": "control-drawer-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "9fa156b8746dfca46decdf028e26c6cf0b784a06d9626ba2ab3c72d113df38d2", "shows": "the control drawer of PC-ACC-01 opened from the checklist of Seed Gaps Ltd (synthetic)", "candidate": "development ec65799, the Development deployment"},
     {"file": "control-1440.png", "sha256": "0b6de3cd11cff06cb14ab27ff2ce904423fc318e3448d5f47ffaedc8bc29b309", "bytes": 196470, "px": "1440x1334", "page": "/clients/21/controls/PC-ACC-01", "window": "1440x1334", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-07T16:34:30+00:00", "capture": "control-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "39c212e18c4bc61a56d08069dc0be4a9c19ea81a79cced734f8c1667a6d2583e", "shows": "the page of a control (PC-ACC-01, 8 of 11 pass), whole page", "candidate": "development ec65799, the Development deployment"},
     {"file": "exceptions-1440.png", "sha256": "75b7e9cc4f4455c182a7ed2bdad203f781865f762a51ff9092e68698eba6e8a1", "bytes": 183705, "px": "1440x1379", "page": "/clients/20/exceptions", "window": "1440x1379", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-11-13T22:43:23+00:00", "capture": "exceptions-1440.png", "usedBy": ["docs/guides/05-exceptions.md"], "replaces": "434389689a2ee088187ae487d860dd1a466b40689fb5e8b3f39311307c128ba4", "shows": "the exceptions register of Seed Tidy Ltd (synthetic), whole page: one open exception (PC-BCK-01, review date 2027-01-31), the reviews of the coming year and Add an exception", "candidate": "development 0f705ca, the Development deployment"},
-    {"file": "report-builder-1440.png", "sha256": "bf5f458d97c5e07b49819cafdb99bdf1e1a97c6d2838bc6663a690ad91f710d8", "bytes": 297795, "px": "1440x2381", "page": "/clients/20/reports", "window": "1440x2381", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-11-13T22:43:25+00:00", "capture": "report-builder-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "bfea986d277027671b2e6538da33180a9df4b59d780c1d18baf5c6e14aa4c70e", "shows": "the report builder of Seed Tidy Ltd (synthetic), whole page; Prepared by reads revrook-admin", "candidate": "development 0f705ca, the Development deployment"},
+    {"file": "report-builder-1440.png", "sha256": "626128761b7d1acbc6447a846c080e55cbf8f4ee2c26fed12487f864d9801cc0", "bytes": 301294, "px": "1440x2405", "page": "/clients/20/reports", "window": "1440x2405", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-11T16:06:55+00:00", "capture": "report-builder-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "bf5f458d97c5e07b49819cafdb99bdf1e1a97c6d2838bc6663a690ad91f710d8", "shows": "the report builder of Seed Tidy Ltd (synthetic), whole page; Prepared by reads revrook-admin; Reports made before reads All 5 reports of this client", "candidate": "development 0f705ca, the Development deployment"},
     {"file": "report-preview-1440.png", "sha256": "d03a014ab169639d551246381ce4703908cd5fab8ae7cff1cb7a23c1e104ddf6", "bytes": 282339, "px": "1440x1584", "page": "/clients/20/reports/18", "window": "1440x1584", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-11-14T19:20:30+00:00", "capture": "report-preview-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "105b240e429186f9e14f3a04f8360f7382ec11e29a2f8d8f081ddd05df360a71", "shows": "the preview and export page of the newest report of Seed Tidy Ltd (synthetic) (report 18), whole page: Ready to export, and the paper sheet drawn as the file is: the dark head (Sample MSP, the client, the period), the score dial (72.3 out of 100, Good) beside who prepared it and the data sources, the summary and the controls by status as one bar above their counts; the card of the reports offers Preview, Download PDF and the export for each of the two reports", "candidate": "development fd6e0f9, the Development deployment"},
     {"file": "report-preview-file-1440.png", "sha256": "39c29afc0a2cbbc82b65e9e0151a9090c10a385af6ded8ddadb53cfdf5c08ab5", "bytes": 93245, "px": "1440x900", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-11-14T04:16:23+00:00", "capture": "report-preview-file-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "d651e294a0e626a836c25170d17eec74fe061ad9cf6c303b9fc4925822e9c1ba", "shows": "the cover of the rendered quarterly security review of Seed Gaps Ltd (synthetic), report 20: the charcoal head (Sample MSP, the report, the client, the period) and under it the score dial (18.8 out of 100, Critical) beside who prepared it, the dates and the data sources", "candidate": "development 56e697d, the Development deployment"},
-    {"file": "report-preview-file-full-1440.png", "sha256": "ca6515c4d578b0880d3a37cf7e3b1bb22a6e5fa6fef251350b50f09cc731be47", "bytes": 1865736, "px": "1440x14461", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-11-14T04:16:25+00:00", "capture": "report-preview-file-full-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "dd063507e711281702f54f784523fdf91f91103e665f17dd1e49848a3114bbeb", "shows": "the whole rendered quarterly security review of Seed Gaps Ltd (synthetic), report 20 (full-page capture): the cover, the summary with the status bar, the coverage by domain, five top findings each with What was checked and Usual next step, What could not be checked, the evidence, the exceptions, the appendix of each domain and the notice", "candidate": "development 56e697d, the Development deployment"},
+    {"file": "report-preview-file-full-1440.png", "sha256": "f77bff25fabf7ed8f91bbe3a7737f98346d23af3c7ef7830beba16465873bc32", "bytes": 1860643, "px": "1440x14433", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-11T16:07:08+00:00", "capture": "report-preview-file-full-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "ca6515c4d578b0880d3a37cf7e3b1bb22a6e5fa6fef251350b50f09cc731be47", "shows": "the whole rendered quarterly security review of Seed Gaps Ltd (synthetic), report 20 (full-page capture), with no notes written for other controls", "candidate": "development 56e697d, the Development deployment"},
     {"file": "export-history-1440.png", "sha256": "a325034bc134d387b7e87267f9c4a65a12d22a66e3d139ef3f0ac58e538c54f1", "bytes": 111793, "px": "1440x900", "page": "/clients/20/exports", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-11-13T22:43:34+00:00", "capture": "export-history-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "9c5dda0da54dbd35627e06274edbf1330f4baed3ff28daa637ef9e9fe3f9c402", "shows": "the export history of Seed Tidy Ltd (synthetic): one kept file, the quarterly review exported on 2026-10-24 by revrook-admin", "candidate": "development 0f705ca, the Development deployment"},
     {"file": "settings-1440.png", "sha256": "14dfa1a31c22642d0bbec7f1bcb1a37c382ab7ce29bd5585a81f30b67c318c4d", "bytes": 197865, "px": "1440x1218", "page": "/settings", "window": "1440x1218", "theme": "light", "rail": "open", "frame": "C", "capturedAt": "2026-11-14T04:16:29+00:00", "capture": "settings-1440.png", "usedBy": ["docs/guides/01-first-start.md", "docs/guides/07-settings-system-and-glossary.md"], "replaces": "2bfae0577a93cf2ef5244685928db6f6af8b88735f47e80d5fe7c9e00f9719e3", "shows": "window ends 13 px above the weights card and Users and mappings: the business name (Sample MSP) and the reminder address (reminders@example.test, a reserved test domain) with the cover as a report prints it, the block Your logo (no logo is saved on this installation), the disclaimer, retention and limits", "candidate": "development 56e697d, the Development deployment"},
     {"file": "system-1440.png", "sha256": "e2091af6b49106ac8c777179af932d714bf474f0db81c8544ba61a9dc3f99ae8", "bytes": 232671, "px": "1440x1435", "page": "/system", "window": "1440x1435", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-07T22:33:46+00:00", "capture": "system-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "4ab30c48cb08563041b1dc813c29ddadf461c71ff812e21506bfee0254577046", "shows": "the System page from the top, whole page: revrook 27.0.0, build 55c214d7161f, role all; the worker running, three schedules (the weekly DNS check of Seed Gaps switched off, with no next run), the connections, Your data and Delete a client with the twelve clients", "candidate": "development 55c214d, the Development deployment"},
@@ -703,23 +781,23 @@
     {"file": "evidence-1440.png", "sha256": "ddc509b5fdfe3d1319ae199f84d0d07af7f48e79869400cddd0e742faed91e93", "bytes": 383392, "px": "1440x2179", "page": "/clients/20/evidence", "window": "1440x2179", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-07T22:33:33+00:00", "capture": "evidence-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "6752bacf2e83c2f3ed36df721c26dc7934e8783538204372fe35897d0eb94e7a", "shows": "Evidence and imports of Seed Tidy Ltd (synthetic), whole page: the tiles including Not imported yet, Items imported 58 as in Everything imported (58 items), the Public DNS check card and the Sources table with its Age column", "candidate": "development 55c214d, the Development deployment"},
     {"file": "evidence-1440-dns-check.png", "sha256": "38e8f134e32c1e9eea042040d0cd40dc8bbafef0f3dda91a3f76d1c75e1bbf72", "bytes": 170054, "px": "1440x900", "page": "/clients/21/evidence", "window": "1440x900", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-07T16:41:48+00:00", "capture": "evidence-1440-dns-check.png", "usedBy": ["docs/guides/11-public-dns-check.md"], "replaces": "3f33327fb77c3cba185e6a2abbc0dd18b0becaff401cde33f1ed4ec87a4a9182", "shows": "scrolled to the Public DNS check card of Seed Gaps Ltd (synthetic), example.com typed in Mail domains, Extra DKIM selectors empty, the weekly box unticked, before Run the DNS check", "candidate": "development ec65799, the Development deployment"},
     {"file": "evidence-1440-dns-check-done.png", "sha256": "be984164815e2b9dec8b11f9cfd29feb2647493975861aa4bfb3a03da5a0ef64", "bytes": 165052, "px": "1440x900", "page": "/clients/21/evidence?done=dns", "window": "1440x900", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-07T19:13:17+00:00", "capture": "evidence-1440-dns-check-done.png", "usedBy": ["docs/guides/11-public-dns-check.md"], "replaces": "bfd86d6ca2bbeb4a0693f00d2079f7bd47c2c994fa547a6dbb94f286894a244f", "shows": "the Public DNS check card after Run the DNS check for example.com (not weekly, no extra selector): the done message over the client's saved weekly check (example.com, no extra selector, switched off), so Mail domains reads example.com and Extra DKIM selectors stays empty", "candidate": "development 15d10a9, the Development deployment"},
-    {"file": "evidence-integrity-1440.png", "sha256": "da67d3ec92afb0d4637ea2140a540b5ffdcb5d816d54f43c952604ada610133b", "bytes": 199512, "px": "1440x1240", "page": "/evidence/integrity", "window": "1440x1240", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-11-13T22:44:12+00:00", "capture": "evidence-integrity-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "a065890bcb8fc83a102847e9fc2a6c98b9fbc8aba26aebd4d02676ea663673a1", "shows": "after Check all chains, whole page: all 38 chains intact, 301 records; the twelve clients listed and, under the table, the folded line 26 deleted clients: all chains are intact", "candidate": "development 0f705ca, the Development deployment"},
+    {"file": "evidence-integrity-1440.png", "sha256": "c4b7ea820ec7b88349771d32d12b0cd244cb922dcb4932fead7658a68f45214b", "bytes": 213476, "px": "1440x1240", "page": "/evidence/integrity", "window": "1440x1240", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-11T16:07:01+00:00", "capture": "evidence-integrity-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "da67d3ec92afb0d4637ea2140a540b5ffdcb5d816d54f43c952604ada610133b", "shows": "after Check all chains, whole page: all 50 chains intact, 387 records; the twelve clients listed and, under them, the intact chains of 38 deleted clients folded into one line", "candidate": "development 0f705ca, the Development deployment"},
     {"file": "sign-in-1440.png", "sha256": "1321bdf6ff2bc537ce9568b3e56be6f1088006998054274e22ec4b66e7fcb277", "bytes": 69005, "px": "1440x900", "page": "/login", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-11-13T22:44:16+00:00", "capture": "sign-in-1440.png", "usedBy": ["docs/guides/01-first-start.md"], "replaces": "a55b93e50202506c03fe7f1fd145b6fe623ade0b5fa502ba2ce7357dd381a25f", "shows": "the sign-in page in a browser context without a session (nobody signed out); Light pressed on its theme switch (theme cookie light); the rook of the wordmark in the link colour", "candidate": "development 0f705ca, the Development deployment"},
     {"file": "sign-in-390.png", "sha256": "337af7dd4d12ba607fc8c0c1c065e3a6d1bc9c27a6b3a9fa9e78382382ecbaf4", "bytes": 35184, "px": "390x844", "page": "/login", "window": "390x844", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-11-13T22:44:20+00:00", "capture": "sign-in-390.png", "usedBy": ["docs/guides/01-first-start.md"], "replaces": "950f681223445c803956552aa11cd883d6b50a3a55b6d967d9ec0a127fbc7ff8", "shows": "the sign-in page on a phone, in the same context, full page", "candidate": "development 0f705ca, the Development deployment"}
   ],
   "recapture20261207": {
     "date": "2026-12-07",
-    "reason": "the documentation QA of 2026-12-07 found guide 2 mixing two data sets (Home at 1440 and 768 px with 13 clients, the other Home pictures with 12), the companies ring pictured with names that overlap, the evidence wall pictured without Turn by itself (taken with reduced motion), the company card of Home cut by the stage and the DNS card pictured with selector1 and selector2 typed as extra selectors. Every picture of guides 2, 4, 8, 9 and 11 was therefore captured again in one session, so that each of those guides shows one data set; System was captured again in the same way, because its list of clients to delete named a test client deleted before the session",
+    "reason": "the pictures no longer matched the interface or one another: guide 2 mixed two data sets (Home at 1440 and 768 px with 13 clients, the other Home pictures with 12), the companies ring was pictured with names that overlap, the evidence wall without Turn by itself (taken with reduced motion), the company card of Home cut by the stage and the DNS card with selector1 and selector2 typed as extra selectors. Every picture of guides 2, 4, 8, 9 and 11 was therefore captured again in one session, so that each of those guides shows one data set; System was captured again in the same way, because its list of clients to delete named a test client deleted before the session",
     "candidate": {
       "source": "development ec65799, the Development deployment",
       "commit": "ec65799cc7a5927e8352eef0d864f15d76c7a51e",
       "evidence": "the System page of the Development site showed revrook 27.0.0, build ec65799cc7a5, role all (pictured in system-1440.png)"
     },
     "browser": "Chrome driven by Playwright, CSS-pixel scale, with motion allowed (prefers-reduced-motion not set) and the theme of the account left to the system, the light and dark themes chosen with the colour scheme of the browser",
-    "role": "administrator: revrook-admin, the test administrator of the Development seed, signed in on the sign-in page; no frame shows the sign-in page or a password",
+    "role": "administrator: revrook-admin, the first-run administrator of the Development installation, signed in on the sign-in page; no frame shows the sign-in page or a password",
     "captureWindow": "2026-12-07 16:30:57 to 16:42:06 Europe/Lisbon (UTC+00:00, so the same as UTC), in one browser session, and system-1440.png at 16:45:50 in the same session",
     "stateChanges": [
-      "the test client QA run 2026-11-23 (synthetic) was deleted from System before the session, so the installation holds the twelve clients of the set (the four Seed clients and eight Mock clients); its audit entry and its hash chain remain",
+      "a test client was deleted from System before the session, so the installation holds the twelve clients of the set (the four Seed clients and eight Mock clients); its audit entry and its hash chain remain",
       "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
       "the control drawer of PC-ACC-01 was opened (reads only)",
       "Show the 3D view was pressed once, Hide the 3D view once for home-1440-scenes-hidden-dark.png and Show the 3D view again; the rail was folded for the two pictures with the rail folded and unfolded again",
@@ -790,7 +868,7 @@
   },
   "recapture20261207c": {
     "date": "2026-12-07",
-    "reason": "the readiness check of 2026-12-07 on 55c214d found three pictures behind the application: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
+    "reason": "three pictures no longer matched 55c214d: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
     "candidate": {
       "source": "development 55c214d, the Development deployment",
       "commit": "55c214d7161ffbcad72dc0416e0b09c4c73ee63c",
@@ -808,5 +886,19 @@
       "system-1440.png"
     ],
     "unchanged": "the other 59 pictures are as they were, byte for byte"
+  },
+  "recapture20261211": {
+    "date": "2026-12-11",
+    "reason": "four pictures no longer matched the Development site: the report builder note, the evidence integrity counts, the newest evidence of the filtered clients list and the rendered review of Seed Gaps, whose control notes were cleared",
+    "commit": "7019f9c6fb1c12c086315eff37b5075f912687ae",
+    "build": "7019f9c6fb1c",
+    "window": "2026-12-11 16:06:55 to 16:07:08 UTC",
+    "pictures": [
+      "clients-1440-filtered.png",
+      "evidence-integrity-1440.png",
+      "report-builder-1440.png",
+      "report-preview-file-full-1440.png"
+    ],
+    "session": "signed in on the sign-in page as revrook-admin, light theme, rail open"
   }
 }

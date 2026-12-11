@@ -1,6 +1,6 @@
 /*
  * revrook chart stylesheet (docs/design-system.md, Charts), loaded after
- * revrook.css and revrook-retest.css. Every chart is still the server's SVG
+ * revrook.css and revrook-layout.css. Every chart is still the server's SVG
  * and its table; these rules draw what app/static/js/charts.js adds on top (the
  * tooltip, the pressed range, the series toggles, the focus of a mark) and the
  * chart that is new (the age of each export). Role

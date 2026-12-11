@@ -38,7 +38,7 @@ from ui_helpers import sign_in
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "app/ui/templates"
 CSS = (ROOT / "app/static/css/revrook.css").read_text(encoding="utf-8")
-FOLLOW_UP = (ROOT / "app/static/css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (ROOT / "app/static/css/revrook-layout.css").read_text(encoding="utf-8")
 SCRIPT = (ROOT / "app/static/js/revrook.js").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")
 NAV = (TEMPLATES / "_nav.html").read_text(encoding="utf-8")

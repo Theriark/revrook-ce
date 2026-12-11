@@ -180,6 +180,11 @@ def test_the_import_result_says_which_controls_the_export_reaches() -> None:
     link = 'href="/clients/7/controls/PC-GOV-04">Leavers lose their access</a>'
     assert link in html and 'href="/clients/7/checklist"' in html
     assert "make a report to carry the change there" in html
+    # Home and the client overview are scored on today's evidence; only the
+    # clients list shows the score of the newest report.
+    assert "Home and the client overview score this client on today's evidence" in html
+    assert "on the clients list comes from the newest report" in html
+    assert "on Home comes from the newest report" not in html
     none = render_result(
         imported={
             "item_id": 3,

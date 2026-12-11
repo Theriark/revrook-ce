@@ -15,12 +15,13 @@ Every signed-in page opens with the top bar, above the page header.
 
 - **The breadcrumb** on the left says where you are: Home alone on Home; Home and the
   place in the rail on the other pages; on a page of one client, Home, Clients, the
-  client, its tab and, deeper, the control or the report. Every step but the last is a
+  client, its tab (none on the overview) and, deeper, the control or the report. Every step but the last is a
   link; the last is the page you are on.
 - **Search clients** on the right searches the clients by name and opens the clients
   list with what you typed. From anywhere outside a field, press **/** to put the
   cursor in it (from 1024 px the key is shown inside the field), type part of a name and
-  press Enter.
+  press Enter. The clients list itself has no top-bar search: it has its own **Search
+  by name**, and **/** goes there.
 - Below 768 px the search takes its own row under the breadcrumb, and a long client
   name wraps instead of being cut.
 
@@ -89,7 +90,7 @@ the System page, you type the name of every client you delete.
 
 1. Choose at most ten clients and press **Delete**.
 2. The dialog has one field per client, **Type** *name* **to delete it** (for
-   example "Type Seed Tidy Ltd (synthetic) to delete it"). Type each name exactly as
+   example "Type Example Client Ltd to delete it"). Type each name exactly as
    it is shown. The red button stays disabled until every name matches;
    then Enter or the button confirms. **Cancel** or Escape leaves everything as it was.
 3. The server checks each name again and deletes the clients one after another. The

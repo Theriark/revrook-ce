@@ -23,19 +23,19 @@ A variable that is empty counts as not set.
 | `EVIDENCE_DIR` | `/data/evidence` | Where the kept files live. It must be on a volume that survives the container. |
 | `RAW_RETENTION_DAYS` | `0` | How long a raw export is kept after it is read, 0 to 35 days. 0 deletes it as soon as it is parsed. A manual artefact is always kept. |
 | `PACK_RETENTION_MONTHS` | `25` | How long snapshots and exported reports are kept, 1 to 120 months. |
-| `IMPORT_MAX_BYTES` | `20971520` | The largest evidence file, in bytes (20 MiB), at most 1073741824. |
+| `IMPORT_MAX_BYTES` | `20971520` | The largest upload, in bytes (20 MB): one evidence file through the API or the profile editor, or all the files of one import on **Import evidence** together. At most 1073741824. |
 | `IMPORT_MAX_ROWS` | `200000` | The most rows of one imported file, at most 10000000. |
 | `LOG_LEVEL` | `info` | `critical`, `error`, `warning`, `info` or `debug`. |
 | `METRICS_TOKEN` | unset | Turns on `GET /metrics` (Prometheus format) behind `Authorization: Bearer`. Use at least 32 random characters: the path has no rate limit. Without it the path answers 404. |
-| `SMTP_HOST` | unset | The mail relay for the expiry reminders. Reminders need `SMTP_HOST` and `SMTP_FROM`, and an address in **Settings**. The connection always uses STARTTLS and checks the certificate. |
+| `SMTP_HOST` | unset | The mail relay for the expiry reminders. Reminders need `SMTP_HOST`, a sender (`SMTP_FROM`, or `SMTP_USER` when `SMTP_FROM` is not set) and the reminder address in **Settings**. The connection always uses STARTTLS and checks the certificate. |
 | `SMTP_PORT` | `587` | The port of the relay, 1 to 65535. |
 | `SMTP_USER` | unset | The login of the relay, if it wants one. |
 | `SMTP_PASSWORD` | unset | The password of the relay. Never logged. |
-| `SMTP_FROM` | unset | The sender address of the reminders. |
+| `SMTP_FROM` | unset | The sender address of the reminders. Without it, `SMTP_USER` is the sender. |
 | `HEARTBEAT_URL` | unset | An `http://` or `https://` address of a dead-man's-switch service. The worker that holds the lock sends one plain `GET` a minute. It may hold a secret, so it is never logged. |
-| `DNS_RESOLVER` | unset | Who answers the [public DNS check](dns-check.md): not set for the system resolvers, an IP address for one nameserver, or an `https://` URL for DNS over HTTPS. Anything else stops the start. |
+| `DNS_RESOLVER` | unset | Who answers the [public DNS check](dns-check.md): not set for the system resolvers, an IP address for one nameserver, or an `https://` URL for DNS over HTTPS. Anything else stops the web role and the worker when they start (see [Reading a start error](#reading-a-start-error)). |
 
-Limits that are not settings (a request body of 1 MiB, 120 API requests a minute, five
+Limits that are not settings (a request body of 1 MB, 120 API requests a minute, five
 failed sign-ins) are listed in [operations.md](operations.md#limits).
 
 ## Set outside these settings
@@ -103,8 +103,9 @@ encoded 32-byte key`. Under compose, `docker compose logs web` shows it. The val
 variable is never in the line.
 
 The exception is `DNS_RESOLVER`. Its text is checked later, when the web role builds the
-application, and not when the settings are read. A value that is neither an IP address
-nor an `https://` address therefore stops the start with a Python traceback that ends in
+application and when the worker builds its jobs, and not when the settings are read. A
+value that is neither an IP address nor an `https://` address therefore stops either
+role at its start with a Python traceback that ends in
 a `ValueError` (`DNS_RESOLVER must be an IP address or an https:// URL`, or a line about
 the DNS-over-HTTPS URL), not with the line above and not with exit code 2. The error
 text names the variable and does not repeat the value.

@@ -2,7 +2,8 @@
 
 The notes of the releases of revrook CE, newest first. The candidates before the first
 release are kept below as history; they name the workflows of their time, which were
-replaced on 2026-11-11 ([release-candidate.md](release-candidate.md)). The full list of
+replaced on 2026-11-11 and 2026-11-17
+([release-candidate.md](release-candidate.md#release-workflows)). The full list of
 changes is the [CHANGELOG](../CHANGELOG.md).
 
 ## 27.0.0
@@ -10,7 +11,9 @@ changes is the [CHANGELOG](../CHANGELOG.md).
 The first release of the Community Edition. It is the release candidate that Stage runs,
 released without a rebuild: the GitHub Release names its
 candidate tag `v27.0.0-rc.N`, the commit and the image digest. The application reports
-`27.0.0`, with the build commit beside it on the System page.
+`27.0.0`, with the build commit beside it on the System page. The date of 27.0.0 in
+the CHANGELOG, 2026-12-11, is the day of the last change it holds; the tag `v27.0.0`
+and the GitHub Release carry the day the release is made.
 
 What changed since the candidate of 2026-11-11:
 
@@ -44,23 +47,39 @@ What changed since the candidate of 2026-11-11:
   selector1 and selector2 (they are always asked, never shown); **Items imported** counts
   the same items as **Everything imported**; **Who can sign in** leaves out a
   deactivated account; and the Development seed runs only on the host it is given.
-- The documentation was inspected against the running application before the release.
+- Plainer words in the interface: the System schedules, the sources of the profile
+  editor, the cover of the report preview, **Needs work** on Home, the glossary and the
+  Evidence Explorer; the glossary and the score drivers say that manual evidence is
+  recorded but not yet scored.
 
-Known limits:
+### Known limits
 
-1. **The mapping rows are unverified.** None of the 321 rows to outside frameworks is
-   verified, so no report prints an outside identifier
-   ([mapping-verification.md](mapping-verification.md)).
-2. **Seven controls have no importer.** `PC-ACC-06`, `PC-ACC-07`, `PC-BCK-02`,
-   `PC-DEV-06`, `PC-END-03`, `PC-END-05` and `PC-GOV-06` read fields no Community
-   Edition importer provides: they are Not checked unless a person records manual
-   evidence for them ([controls.md](controls.md#the-check-engine)).
-3. **One account, no recovery command.** The Community Edition has one administrator,
-   made on the first-run page. There is no command to add an account or reset a lost
-   password; keep the password in a password manager.
-4. **No page for API tokens.** The web interface cannot list or revoke an API token
+The same list is in the [README](../README.md#known-limits) and the
+[CHANGELOG](../CHANGELOG.md).
+
+1. The 321 mapping rows to outside frameworks are unverified, so no report prints an
+   outside identifier ([mapping-verification.md](mapping-verification.md)).
+2. Seven controls (`PC-ACC-06`, `PC-ACC-07`, `PC-BCK-02`, `PC-DEV-06`, `PC-END-03`,
+   `PC-END-05` and `PC-GOV-06`) read fields no Community Edition importer provides
+   ([controls.md](controls.md#the-check-engine)).
+3. Manual evidence (manual artefacts and attestations) and not-applicable decisions are
+   recorded but do not count in the scoring or the reports yet, so those seven controls
+   and the eight manual-only controls stay Not checked.
+4. The Community Edition has one administrator account and no command to add an
+   account or reset a lost password.
+5. The web interface cannot list or revoke an API token
    ([security.md](security.md#api-tokens)).
-5. **Branch protection on the repository** has not been set.
+6. A preview reads the open exceptions of today, so a later preview of an older report
+   prints an exception recorded after its snapshot; the export history keeps each
+   exported file as it was sent ([reports.md](reports.md)).
+7. The bulk actions of the clients list run one client after another in the browser,
+   and a deletion takes ten clients at most.
+8. The score drivers and the scores on Home are worked out from today's evidence, not
+   read from a stored report; the clients list and Score over time show the stored
+   reports.
+9. The run of the Microsoft 365 export script is not pictured: it runs on the MSP's own
+   machine against a tenant ([guide 10](guides/10-microsoft-365-export.md)).
+10. Branch protection on the repository has not been set.
 
 ## Candidate of 2026-11-11
 
@@ -69,7 +88,7 @@ Known limits:
 | Application build documented and captured | commit `99aaf21b26a93a54b6db1aa5534e602c6e2e8541` (merge of pull request #90), image `ghcr.io/theriark/revrook-ce@sha256:6bd4e84cbbabccfd8b96ad5f44e9ed714262412bb81cceb61fdedb9c75967e6c` (deployed to the Development site at 2026-11-11T20:01:55Z, read before the captures and verified against the image's revision label). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Version shown | `27.0.0.dev0`, with the build commit beside it on the System page |
 | Screenshot capture source | the same commit and image: every picture of the set, the two of the sign-in page included, was captured on 2026-11-11 between 20:28 and 20:49 Europe/Lisbon (UTC+00:00, so the same as UTC) in one browser session; 62 pictures, 6 of them new for the import page and the DNS check ([capture manifest](images/README.md)) |
-| Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
+| Release candidate label | set by the `prepare-rc` job; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
 | Documentation | the [guides](guides/README.md), with the rewritten [guide 3](guides/03-import-evidence.md) for the import page and the new [guide 10](guides/10-microsoft-365-export.md) (the Microsoft 365 export script) and [guide 11](guides/11-public-dns-check.md) (the public DNS check), and the README preview |
 
 ### What changed since the candidate of 2026-10-27
@@ -111,7 +130,7 @@ This section is history: the candidate of 2026-10-27.
 | Layout fixes on top | commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84), image `ghcr.io/theriark/revrook-ce@sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a` (deployed at 2026-10-27T04:41:02Z): style rules only, fixing the five layout findings of the first capture |
 | Chosen-row fix on top | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86): one style rule, the links of a chosen client row let its tint through. Its pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that build; documentation only, so the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b` (deployed at 2026-10-28T10:37:26Z) |
 | Screenshot capture source | every picture of a signed-in page was captured again, and the set of 56 holds them as the manifest counts them: 45 taken on 2026-10-27 between 01:56 and 02:32 Europe/Lisbon (UTC+00:00, so the same as UTC) on `d0a2e9fe`, the picture of the profile editor after reading a file included; 5 that showed a layout finding taken between 04:53 and 05:02 on `f6fc7085`; the 4 that show chosen rows taken on 2026-10-28 between 10:51 and 10:53 on `ab870e4d`; the two of the sign-in page were compared byte for byte with a fresh capture and kept ([capture manifest](images/README.md)) |
-| Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
+| Release candidate label | set by the `prepare-rc` job; the tags `v27.0.0-rc.1` to `v27.0.0-rc.4` name earlier candidates (`v27.0.0-rc.4` is commit `8aa84591`, before the revamp) |
 | Documentation | the [guides](guides/README.md) and the README preview, every picture taken from the revamped interface |
 
 ### What changed since the candidate of 2026-10-25
@@ -150,7 +169,7 @@ This section is history: the candidate of 2026-10-25.
 | --- | --- |
 | Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e`, image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5` (deployed to the Development site at 2026-10-25T10:45:58Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Screenshot capture source | the same commit and image: every picture of a signed-in page but one was captured again on 2026-10-25, between 11:03 and 11:43 Europe/Lisbon (UTC+00:00 after that morning's clock change), and the two of the sign-in page were compared byte for byte with a fresh capture; the picture of the profile editor after reading a file is still the one of 2026-10-24, without the top bar ([capture manifest](images/README.md#known-limits-of-this-set)) |
-| Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1`, `v27.0.0-rc.2` and `v27.0.0-rc.3` name earlier candidates |
+| Release candidate label | set by the `prepare-rc` job; the tags `v27.0.0-rc.1`, `v27.0.0-rc.2` and `v27.0.0-rc.3` name earlier candidates |
 | Documentation | the [guides](guides/README.md), with the new [guide 9](guides/09-top-bar-filters-and-bulk-actions.md) for the top bar, the filters in use and the bulk actions, and the README preview |
 
 ### What changed since the candidate of 2026-10-24
@@ -188,7 +207,7 @@ This section is history: the candidate of 2026-10-24.
 | --- | --- |
 | Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523`, image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6` (deployed to the Development site at 2026-10-24T09:11:03Z, read before and after the captures). Later documentation-only commits are deployed on top with the same application code; the deployed head is read from the revision label of the running image. |
 | Screenshot capture source | the same commit and image: every picture of the guides was captured again on 2026-10-24, 11:01 to 11:10 Europe/Lisbon ([capture manifest](images/README.md)) |
-| Release candidate label | set by the `prepare-rc` job after the independent review of this documentation; the tags `v27.0.0-rc.1` and `v27.0.0-rc.2` name earlier candidates |
+| Release candidate label | set by the `prepare-rc` job; the tags `v27.0.0-rc.1` and `v27.0.0-rc.2` name earlier candidates |
 | Documentation | the [guides](guides/README.md), with the new [guide 8](guides/08-scenes-rail-and-explorer.md) for the scenes, the folded rail, the theme switch and the Evidence Explorer, and the README preview |
 
 ### What changed since the candidate of 2026-10-21
@@ -229,7 +248,7 @@ day.
 | --- | --- |
 | Deployed Development candidate on 2026-10-21 | commit `f143e3db58fced1d8c993fe891174a8bb6f12873`, image `ghcr.io/theriark/revrook-ce@sha256:b5d6faed26e29c9137851f6fcbc45aa892a96788baec97ceebb7527dd923e2a0` (deployed to the Development site at 2026-10-21T12:55:26Z, re-read on 2026-10-21) |
 | Screenshot capture source | commit `c41125fd4d2676e7bbed7e1bc5aee14c39c8bdac`, image `sha256:d7be83099de1fd230c5997461b28e785348d69b57fe24dce710df268c9a13333`: what the Development site ran when the pictures of the guides were taken, earlier the same day. A different identity from the deployed candidate; no match between the two is claimed ([release-candidate.md](release-candidate.md)). Four pictures (Settings, the preview page and the two of the rendered quarterly review) were captured again later that day while the deployed candidate was running; the capture manifest marks them with its commit and digest |
-| Release candidate label | No tag exists in the repository (checked on 2026-10-21). The planned form is `v27.<minor>.<patch>-rc.<n>`, minted by the automatic candidate step; the labels `v27.0.0-rc.<n>` used so far named review copies of the documentation, not tags |
+| Release candidate label | No tag exists in the repository (checked on 2026-10-21). The planned form is `v27.<minor>.<patch>-rc.<n>`, minted by the automatic candidate step; the labels `v27.0.0-rc.<n>` used so far named copies of the documentation, not tags |
 | Documentation | The [guides](guides/README.md) with the live screenshots of the Development site and their [capture manifest](images/README.md) |
 
 ### What the candidate holds
@@ -253,11 +272,12 @@ These are visible in the product and in the documentation; none is hidden by a l
    ([mapping-verification.md](mapping-verification.md)).
 2. **No importer for `PC-END-03` and `PC-END-05`.** They need the threat list and the
    installed software of a device, which no Community Edition importer reads; both are
-   Not checked until an importer exists ([controls.md](controls.md#open-points-for-the-maintainers),
+   Not checked until an importer exists ([controls.md](controls.md#known-limits-of-the-library),
    [importers.md](importers.md#fields-no-ce-importer-reads)).
 3. **No PDF export.** Both reports are one HTML file with a print stylesheet; print it to
-   PDF from the browser ([pdf-spike.md](pdf-spike.md)). Closed on 2026-11-14: the
-   application prints the PDF itself (**Download PDF**).
+   PDF from the browser. Closed on 2026-11-14: the
+   application prints the PDF itself (**Download PDF**,
+   [reports.md](reports.md#the-pdf-of-a-report)).
 4. **The copyright holder of the MIT licence.** Closed on 2026-11-27: the holder is
    Theriark, as the [LICENSE](../LICENSE) names it.
 5. **Branch protection is open.** Branch protection and `.github/CODEOWNERS` on the
@@ -271,7 +291,7 @@ These are visible in the product and in the documentation; none is hidden by a l
 
 ### Before a first release
 
-The steps are listed in [release-candidate.md](release-candidate.md#how-the-first-release-was-made):
+The steps are listed in [release-candidate.md](release-candidate.md#how-the-first-release-is-made):
 the maintainers' authorisation, the decision on verified mapping rows, the version guard
 and the production deployment step, the protected `production` environment, the
 licence page and the version number.

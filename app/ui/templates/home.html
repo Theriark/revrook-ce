@@ -58,7 +58,7 @@
 
 <div class="rv-dash-row rv-dash-row-trend">
 <section class="rv-card" id="needs-attention" aria-labelledby="attention-title">
-<h2 id="attention-title" class="rv-card-title">Needs attention</h2>
+<h2 id="attention-title" class="rv-card-title">Needs work</h2>
 <p class="rv-card-subtitle">Gate controls first, then by weight. {{ attention_total }} across all clients.</p>
 {% if attention %}
 <ol class="rv-attention">
@@ -76,7 +76,7 @@
 {% else %}
 <div class="rv-empty" id="attention-empty">
 {{ i.icon("check", "xl") }}
-<p class="rv-empty-title">Nothing needs attention</p>
+<p class="rv-empty-title">Nothing needs work</p>
 <p class="rv-empty-text">{% if with_evidence %}Every checked control is protected. Controls that were not checked are counted by domain below.{% else %}Import the first export: the controls it shows as not protected appear here, most urgent first.{% endif %}</p>
 </div>
 {% endif %}
@@ -123,7 +123,7 @@
 </div>
 {% endif %}
 </div>
-{{ sc.stage("rookery-scene", "rookery", "rookery-list", "The client street: one office per client, as tall as its score. Left and Right choose a client, Enter opens it, the brackets turn the street, plus and minus move closer and away, Home resets the view. The bars below carry the same facts.", "Choose a building, or a card below, to see its details here.", "One office per client: as tall as its score, as wide as the company, its roof light the band. A building in scaffolding has too little evidence for a score, an empty lot has none; each red window is a control that needs work.") }}
+{{ sc.stage("rookery-scene", "rookery", "rookery-list", "The client street: one office per client, as tall as its score. Left and Right choose a client, Enter opens it, the brackets turn the street, plus and minus move closer and away, Home resets the view. The bars below carry the same facts.", "Choose a building, or a card below, to see its details here.", "One office per client: as tall as its score, as wide as its number of people or devices, its roof light the band. A building in scaffolding has too little evidence for a score, an empty lot has none; each red window is a control that needs work.") }}
 </div>
 {% if portfolio %}
 {% set mean = portfolio.drivers %}
@@ -215,7 +215,7 @@
 <div class="rv-table-scroll">
 <table>
 <caption>Controls by domain and status across all clients</caption>
-<thead><tr><th scope="col">Domain</th><th scope="col" class="rv-numeric">Protected</th><th scope="col" class="rv-numeric">Attention</th><th scope="col" class="rv-numeric">Not protected</th><th scope="col" class="rv-numeric">Not checked</th><th scope="col" class="rv-numeric">All</th></tr></thead>
+<thead><tr><th scope="col">Domain</th><th scope="col" class="rv-numeric">Protected</th><th scope="col" class="rv-numeric">Needs attention</th><th scope="col" class="rv-numeric">Not protected</th><th scope="col" class="rv-numeric">Not checked</th><th scope="col" class="rv-numeric">All</th></tr></thead>
 <tbody>
 {% for bar in domains %}
 <tr id="domain-row-{{ bar.code }}" tabindex="-1">
@@ -233,7 +233,7 @@
 <section id="recent-changes" aria-labelledby="changes-title">
 <div class="rv-section-head">
 <h2 id="changes-title">Recent changes</h2>
-<p class="rv-section-note">Clients, evidence and reports.</p>
+<p class="rv-section-note">Clients, evidence, reports and settings.</p>
 </div>
 {% if changes %}
 <ol class="rv-timeline">

@@ -15,8 +15,8 @@ container names.
 | `all` (the image default) | The web role on port 8080 and the worker, as two processes of one container. | Ready only when the database answers **and** a worker has reported within the last 90 seconds. |
 
 `ROLE=all` is the whole product in one container. Its `/readyz` answers 503 with
-`{"status": "not ready", "database": "ok", "worker": "never" | "stale"}` while the
-worker is missing, so an orchestrator does not send people to an installation whose
+`{"status": "not ready", "database": "ok", "worker": "never" | "stale" | "unknown"}`
+while the worker is missing (`unknown` when its state cannot be read), so an orchestrator does not send people to an installation whose
 background jobs have stopped. If either process ends, the other is stopped and the
 container exits (and is restarted by its supervisor); a role that ends on its own is a
 failure. The compose stack runs `web` and `worker` as two containers instead, and
@@ -137,8 +137,8 @@ export history, schedules, the audit trail and the hash chain, with `manifest.cs
 rows of each file) and `README.txt`. It leaves out what could name a person: user
 accounts, password hashes, API tokens, the user behind an audit event, the pseudonym key
 of a client, texts typed by people (reviewer names, notes, exception owner and reason)
-and the kept files. A text cell that starts with `=`, `+`, `-` or `@` gets a leading
-apostrophe so a spreadsheet does not run it. Each export is an audit event (`data.exported`).
+and the kept files. A text cell that starts with `=`, `+`, `-`, `@`, a tab or a
+carriage return gets a leading apostrophe so a spreadsheet does not run it. Each export is an audit event (`data.exported`).
 
 The export is for reading and moving data, not for restoring: use the backup below for
 that.
@@ -148,22 +148,23 @@ zip through a buffer of 64 KiB, in a temporary file that stays in memory up to 8
 and then goes to `/tmp`, and the answer is sent from that file in pieces. Memory use
 is therefore about 8 MiB plus one buffer, whatever the size of the data (the compose
 stack mounts `/tmp` as a tmpfs, so a large export uses memory there until it has been
-sent). The CSV text of one export may not exceed 256 MiB before compression: past that
+sent). The CSV text of one export may not exceed 256 MB before compression: past that
 the export is refused with 413 and nothing is audited. An installation that large takes
 a database backup instead (below).
 
 ## Limits
 
-Every number below is enforced in code and has a test (`docs/security-review.md`).
+Every number below is enforced in code and has a test (`docs/security-review.md`). A
+MB here is 1,048,576 bytes, as on the screens.
 
 | What | Limit | Over it |
 | --- | --- | --- |
-| An evidence upload (API, Import evidence or profile editor; on Import evidence all its files together) | `IMPORT_MAX_BYTES`, 20 MiB by default, plus 64 KiB of form overhead; it must declare its size in `Content-Length` | 413 over the limit; 411 without a size or with any `Transfer-Encoding` |
+| An evidence upload (API, Import evidence or profile editor; on Import evidence all its files together) | `IMPORT_MAX_BYTES`, 20 MB by default, plus 64 KiB of form overhead; it must declare its size in `Content-Length` | 413 over the limit; 411 without a size or with any `Transfer-Encoding` |
 | Rows of one imported file | `IMPORT_MAX_ROWS`, 200,000 | the file is refused |
-| Any other request body (POST, PUT, PATCH, DELETE) | 1 MiB by `Content-Length`; a request with neither `Content-Length` nor `Transfer-Encoding` sends no body | 413 over the limit; 411 with any `Transfer-Encoding`, whatever its `Content-Length` says |
+| Any other request body (POST, PUT, PATCH, DELETE) | 1 MB by `Content-Length`; a request with neither `Content-Length` nor `Transfer-Encoding` sends no body | 413 over the limit; 411 with any `Transfer-Encoding`, whatever its `Content-Length` says |
 | An id in an address or a request body | 1 to 9223372036854775807 | 422 (a value the database still refuses is also 422) |
 | A report period | 400 days, and it may not end in the future | 422 |
-| The data export | 256 MiB of CSV text before compression | 413 |
+| The data export | 256 MB of CSV text before compression | 413 |
 | API requests | 120 requests a minute per token | 429 with `Retry-After` |
 | Sign-ins checked at once | 4 in one process (each holds a database connection while Argon2 runs) | 429 with `Retry-After: 5`, nothing is checked or written |
 | Failed sign-ins | 5 lock the account for 5 minutes | 429 |
@@ -273,8 +274,10 @@ keeps running), (4) copies the evidence folder out of the web container and chec
 every kept file is there, that its content has the SHA-256 in its name and that the
 copy equals the folder, and (5) runs `verify-chain` against the restored database and
 requires the same chains, record counts and head hashes as the live database. It needs
-`docker`, a running stack (the same one `tests/e2e/run.sh` uses), and takes about half a
-minute. It never reads or writes anything of the live database except the dump.
+`docker` and `sha256sum`, a running stack (the same one `tests/e2e/run.sh` uses), and
+takes about half a minute. It never writes to the live database; it reads it only
+through the dump, the row counts (`SELECT count(*)`, before and after the dump) and
+`verify-chain`.
 
 The script gives the database URL, password included, to the web container as an
 environment argument of `docker exec -e DATABASE_URL=...` (it runs `verify-chain` twice

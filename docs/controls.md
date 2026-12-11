@@ -14,13 +14,13 @@ from stored facts.
 | `id`, `domain`, `title` | `PC-<domain>-<number>`, one of the 8 domain codes, our wording |
 | `weight`, `gate` | 3 critical, 2 important, 1 baseline; a gate failure caps the overall score |
 | `manual_only`, `artefact` | the control is judged from a dated manual artefact, which is named |
-| `max_age_days` | freshness maximum age, `automatic` and `manual`; empty (null) where the report names none |
+| `max_age_days` | freshness maximum age, `automatic` and `manual`; empty (null) where the scoring design names none |
 | `sources` | source codes G, X, R, B, N, D, T, H, M (see the file) |
 | `fields` | the fields the rule reads; each is a key of `field_map` or `unavailable` |
-| `rule` | `text` is the report's rule; `kind` share, count or manual add exact numbers (`pass`, `partial`), `state` is written out in `text` only |
+| `rule` | `text` is the rule in words, as the ruleset states it; `kind` share, count or manual add exact numbers (`pass`, `partial`), `state` is written out in `text` only |
 | `automatic_unavailable` | CE cannot compute the automatic measure (licence tier, a permission outside the verified list, no importer): the control is unknown with reason `licence_or_scope`, never pass and never fail |
 | `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own |
-| `manual_alternative` | an automatic control accepts a dated manual artefact at quality 0.9 |
+| `manual_alternative` | the check engine accepts a dated manual artefact for an automatic control, at quality 0.9 (in 27.0.0 the application passes no manual evidence to the engine, see below) |
 | `mappings` | external framework identifiers, identifiers only, each with `verified: false` |
 
 `field_map` says which importer column carries each field, and `unavailable` lists
@@ -53,10 +53,18 @@ end-to-end script `scripts/e2e/control_library.sh` runs it inside the image.
 
 `app/checks/engine.py` and the rule modules next to it (`identity.py`, `devices.py`,
 `email.py`, `backup.py`, `network.py`, `monitoring.py`) are pure functions. They read
-`Evidence` (`app/checks/model.py`): the stored facts of each source, the manual
-evidence and not-applicable decisions a person recorded, the exceptions, the vendor
-lifecycle table and the pack date as an injected value. They read no database, no
-clock and no network, so the same evidence always gives the same results.
+`Evidence` (`app/checks/model.py`): the stored facts of each source, manual evidence
+and not-applicable decisions, the exceptions, the vendor lifecycle table and the pack
+date as an injected value. They read no database, no clock and no network, so the same
+evidence always gives the same results.
+
+**Manual evidence and not-applicable decisions are recorded but not scored in 27.0.0.**
+The engine supports both (steps 1, 2 and 4 below), but the application does not pass
+them to it: `load_live` of `app/posture.py` builds the evidence from the imported
+sources, the open exceptions and the lifecycle table only. A manual artefact, an
+attestation or a not-applicable decision is stored and changes no result, so the 8
+manual-only controls and the 7 `automatic_unavailable` controls always stay Not
+checked, and a report never reads manual evidence.
 
 Of the 51 controls, 8 are manual-only, 36 are measured from facts by a rule and 7
 are `automatic_unavailable` (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03,
@@ -70,18 +78,19 @@ the age of the evidence and whether it is past its maximum age. It decides in th
 order:
 
 1. A not-applicable decision with a reason and a named reviewer makes the control
-   `na`. A GATE control needs a second reviewer who is another person; without one
+   `na` (not passed by the application in 27.0.0). A GATE control needs a second reviewer who is another person; without one
    the decision is refused, a note says why, and the control is evaluated as if it
    had not been made.
 2. A manual-only control is judged from its artefact. Without one it is `unknown`
-   with the reason `no_artefact`.
+   with the reason `no_artefact`, which in 27.0.0 is always the case in the
+   application.
 3. An automatic control that CE cannot measure is `unknown` with the reason
    `licence_or_scope`. Otherwise its rule reads the facts. A field that is absent is
    never `pass` and never `fail`: it is `unknown` with `licence_or_scope`; so is an
    export that holds no row of the kind a rule reads. An empty population inside an
    export that does have the field is `unknown` with `empty_population` for a share
    rule, and `pass` for a rule where nothing is wanted (no administrator, no shared
-   mailbox, no leaver past the grace period), as the report says.
+   mailbox, no leaver past the grace period), as the scoring design says.
    A value that cannot be told (a flag that is missing, a lookup that failed) is
    `unknown` with `unresolved_values` or `lookup_failed` and is never read kindly: it
    cannot lift a failure and cannot complete a pass.
@@ -95,9 +104,10 @@ order:
    certainly not a pass (a failed backup job, an end-of-support firewall) still fails
    whatever its other values. PC-NET-04 treats a Wi-Fi security mode the importer did
    not recognise (`other`) like a missing one: unknown, not a pass.
-4. When the automatic result is `unknown` and a person recorded a manual artefact or
-   an attestation for the control, that judgement is used, at the quality of the
-   manual evidence.
+4. When the automatic result is `unknown` and the engine is given a manual artefact
+   or an attestation for the control, that judgement is used, at the quality of the
+   manual evidence. In 27.0.0 the application gives it none, so the result stays
+   `unknown`.
 5. The open exceptions of the control are attached to the result.
 
 A result is stale when the age of its evidence is past the maximum age of the
@@ -112,7 +122,8 @@ with its SHA-256, a named reviewer and a date (`manual_alternative_quality`), an
 lacks its hash or its reviewer counts as an attestation. `control_score` is `r x q`
 with `r` 1 for a pass, one half for a partial and 0 otherwise, so a manual-only
 control can earn at most 0.9 of its weight (`contribution`). Both quality factors
-are in the control file.
+are in the control file. They are the engine's rules for manual evidence; in 27.0.0
+the application scores no manual evidence, so they apply to nothing it shows.
 
 ### The exceptions register
 
@@ -157,7 +168,7 @@ identifier, not its framework label, not its NIST name or credit. A test renders
 CIS Controls, ISO 27001, Cyber Essentials, NIS2 and the NIST identifiers are
 navigation aids to our own wording. Nothing from CIS, the Secure Controls Framework,
 ISO text, the CSA CCM or SIG is embedded. Every mapping row ships `verified: false`
-(`uncertain: true` is the report's [U] marker). A report prints an external
+(`uncertain: true` marks a mapping the scoring design itself calls uncertain). A report prints an external
 identifier only for a row a person has verified, and must take its identifiers from
 `app.checks.library.visible_mappings`.
 
@@ -168,28 +179,24 @@ and licence, and a row in `LICENSES-CONTENT.md`. Only the identifiers the file m
 to are included. A NIST name is shown only for a verified row, with the credit
 (`app.checks.reference.credit_lines`).
 
-## Open points for the maintainers
+## Known limits of the library
 
-- Where the report names one freshness age for an automatic control (for example F7)
-  it does not name the manual age; the file leaves it empty.
+- Where the scoring design names one freshness age for an automatic control, it does
+  not name the manual age; the file leaves that age empty.
 - `PC-ACC-07` and `PC-BCK-02` are marked `automatic_unavailable` because their
   measure needs a field no CE importer reads (guest sign-in activity and the
-  invitation setting; the licensed mailbox and site counts). The maintainers should confirm.
+  invitation setting; the licensed mailbox and site counts).
 - `PC-END-03` needs `R.threats` and `PC-END-05` needs `R.installed_software`; no
   importer yields them and none was invented. Both are unknown with
-  `licence_or_scope` until the maintainers decide whether to add an importer. The reason on the
-  *field* `R.installed_software` is `shipped_list` (it would be compared with a table
-  we ship) while the reason on the *control* is `licence_or_scope` (no importer): the
-  two describe different things, the scoring design names neither word, and the
-  current behaviour is kept. Question for the maintainers: should the control carry the field's
-  reason?
+  `licence_or_scope`. The reason on the *field* `R.installed_software` is
+  `shipped_list` (it would be compared with a table we ship) while the reason on the
+  *control* is `licence_or_scope` (no importer): the two describe different things,
+  and the scoring design names neither word.
 - `PC-BCK-01` (a GATE) lists the licensed mailboxes `G.licensedMailboxes` among its
   fields, which no CE importer reads, and is not flagged unavailable. The engine
   reads the servers of the RMM inventory as the in-scope assets and leaves mailboxes
-  out; the GATE can therefore pass without any mailbox being backed up. The scoring
-  design says "in-scope assets from R servers and G licensed mailboxes". Question for the maintainers:
-  keep servers only in CE, or make the control unknown until the mailbox count is
-  imported?
+  out; the GATE can therefore pass without any mailbox being backed up, although the
+  scoring design names "in-scope assets from R servers and G licensed mailboxes".
 - `PC-LOG-02` reads no import field: it reads our own versioned log-retention table
   (passed to the engine as `licence_log_retention_days`) and a manual artefact. That
   table does not exist yet; without it and without an artefact the control is
@@ -213,15 +220,18 @@ to are included. A NIST name is shown only for a verified row, with the credit
 
 ## Known gaps
 
-- A naive `Evidence.as_of` (no time zone) raises `TypeError` when it is compared
-  with a capture time, which is always timezone aware. Whoever builds the evidence
-  must pass an aware `as_of`; the scoring step builds it and is the place
-  to reject a naive one with a clear error.
-- The reason and the reviewer of a not-applicable decision (`NaReview`) have no
-  length limit and the reason is copied into `result.detail`. The report escapes it when
-  it renders HTML (Jinja2 autoescape; `tests/test_reports.py` prints a hostile reason
-  and finds it as text) and its completeness check refuses a reason, a reviewer or a
-  second reviewer longer than 2000 characters before a report is exported.
+- The check engine itself does not check `Evidence.as_of`: a naive one (no time
+  zone) raises `TypeError` when it is compared with a capture time, which is always
+  timezone aware. The scoring entry point (`score_evidence` of
+  `app/scoring/engine.py`) refuses a naive `as_of` with a `ValueError` before any
+  control is evaluated, and the application always passes an aware one.
+- The reason and the reviewers of a not-applicable decision (`NaReview`) have no
+  length limit in the engine, and the reason is copied into `result.detail`. The report
+  escapes it when it renders HTML (Jinja2 autoescape; `tests/test_reports.py` prints a
+  hostile reason and finds it as text), and its completeness check refuses a reason or
+  a reviewer longer than 2000 characters before a report is exported; the second
+  reviewer is not length-checked. In 27.0.0 the application passes no not-applicable
+  decision to the engine, so none reaches a report.
 - A firewall rule source such as `0.0.0.0/0 - LAN` (an address and a name around a
   spaced dash) is read as one word and is unknown. This is not fail-open (an unknown
   source never counts as restricted), but it is less exact than before the spaces

@@ -35,10 +35,10 @@ data of that installation only: the import result was taken on 2026-11-13, the o
 pictures on 2026-12-07 ([capture manifest](docs/images/README.md)).
 
 **Home**: the title and the one primary action on the page, the four stat cards as one
-ledger, **Needs attention** beside the score over time, and under **What moves the
-score** the gauge of the mean score beside the client street, one office per client as
-tall as its score and as wide as the company. The 3D view opens hidden and is drawn once
-**Show the 3D view** is pressed, as here
+ledger, **Needs work** beside the score over time, and under **What moves the
+score** the gauge of the mean score beside the client street, one office per client,
+its building picked by the band of its score and as wide as the company. The 3D view
+opens hidden and is drawn once **Show the 3D view** is pressed, as here
 ([guide 2](docs/guides/02-clients-and-home.md),
 [guide 8](docs/guides/08-scenes-rail-and-explorer.md)).
 
@@ -100,17 +100,16 @@ card and table row takes the whole width
 | [docs/scoring-engine.md](docs/scoring-engine.md) | The scoring engine and snapshots |
 | [docs/importers.md](docs/importers.md) | How each source is exported and imported |
 | [docs/dns-check.md](docs/dns-check.md) | The public SPF, DKIM and DMARC check |
-| [docs/reports.md](docs/reports.md) | The two reports and their export |
+| [docs/reports.md](docs/reports.md) | The two reports, their export and their PDF |
 | [docs/mapping-verification.md](docs/mapping-verification.md) | Mapping policy, source versions and the register of verified rows |
 | [docs/extension-api.md](docs/extension-api.md) | Extension API version 1 |
 | [docs/licences.md](docs/licences.md) | Licences of the dependencies |
 | [docs/development.md](docs/development.md) | Development guide |
 | [docs/design-system.md](docs/design-system.md) | Tokens, shell and components of the web interface |
-| [docs/evidence-explorer-preview.md](docs/evidence-explorer-preview.md) | The Evidence Explorer, the scene of one client's evidence sources and the controls they feed |
+| [docs/evidence-explorer-preview.md](docs/evidence-explorer-preview.md) | The Evidence Explorer: it opens on the companies ring of every client against every control, and shows the evidence wall of one client |
 | [docs/testing.md](docs/testing.md) | Testing notes |
 | [docs/ci-cd.md](docs/ci-cd.md) | CI/CD flow and known gaps |
-| [docs/pdf-spike.md](docs/pdf-spike.md) | How a report becomes a PDF, and the earlier PDF spike |
-| [docs/release-candidate.md](docs/release-candidate.md) | Status, how the first release was made and the history of the release candidates |
+| [docs/release-candidate.md](docs/release-candidate.md) | Status, how the first release is made and the history of the release candidates |
 | [docs/release-notes.md](docs/release-notes.md) | The notes of each release (27.0.0 is the first), what it holds and its known limits, with the earlier candidates as history |
 | [docs/guides/README.md](docs/guides/README.md) | Step-by-step guides for every flow, including the import page, the Microsoft 365 export script, the public DNS check, the scenes, the folded rail, the Evidence Explorer, the top bar, the checklist tools, the score drivers and the bulk actions, with live screenshots ([docs/images](docs/images/README.md)) |
 
@@ -118,7 +117,18 @@ Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## Known limits
 
-The release keeps these limits in the open ([docs/release-notes.md](docs/release-notes.md)): the 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier; seven controls (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03, PC-END-05 and PC-GOV-06) read fields no Community Edition importer provides and are Not checked unless a person records manual evidence; the Community Edition has one administrator account and no command to add an account or reset a lost password; the web interface cannot list or revoke an API token; and branch protection on the repository has not been set.
+The release keeps these limits in the open ([docs/release-notes.md](docs/release-notes.md#known-limits)):
+
+1. The 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier.
+2. Seven controls (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03, PC-END-05 and PC-GOV-06) read fields no Community Edition importer provides.
+3. Manual evidence (manual artefacts and attestations) and not-applicable decisions are recorded but do not count in the scoring or the reports yet, so those seven controls and the eight manual-only controls stay Not checked.
+4. The Community Edition has one administrator account and no command to add an account or reset a lost password.
+5. The web interface cannot list or revoke an API token.
+6. A preview reads the open exceptions of today, so a later preview of an older report prints an exception recorded after its snapshot; the export history keeps each exported file as it was sent.
+7. The bulk actions of the clients list run one client after another in the browser, and a deletion takes ten clients at most.
+8. The score drivers and the scores on Home are worked out from today's evidence, not read from a stored report; the clients list and Score over time show the stored reports.
+9. The run of the Microsoft 365 export script is not pictured: it runs on the MSP's own machine against a tenant.
+10. Branch protection on the repository has not been set.
 
 ## Contributing and security
 

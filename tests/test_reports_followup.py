@@ -135,29 +135,31 @@ async def test_a_client_cannot_be_created_with_a_control_character(
             await create_client(session, ui_ctx.cipher, name)
 
 
-# --- N1 / F1, N2, N3, N5, N4: the files and the documents ---------------------------
+# --- the files and the documents ------------------------------------------------
 
 
-def test_the_print_stylesheet_and_the_spike_claim_one_footer_per_section() -> None:
+def test_the_print_stylesheet_and_reports_doc_claim_one_footer_per_section() -> None:
     css = (ROOT / "app" / "reports" / "print.css").read_text(encoding="utf-8")
-    spike = (ROOT / "docs" / "pdf-spike.md").read_text(encoding="utf-8")
+    reports = " ".join(
+        (ROOT / "docs" / "reports.md").read_text(encoding="utf-8").split()
+    )
     assert "footer at its end only" in css
     assert "footer of every section" in (
         ROOT / "app" / "reports" / "disclaimer.py"
     ).read_text(encoding="utf-8")
-    assert "carries its footer" in spike and "on its last sheet only" in spike
+    assert "has its footer at its end only" in reports
 
 
-def test_the_documents_say_not_assessed_and_make_no_pyphen_statement() -> None:
-    for name in ("pdf-spike.md", "licences.md"):
+def test_the_documents_make_no_pyphen_statement_and_keep_the_pdf_facts() -> None:
+    for name in ("reports.md", "licences.md"):
         text = (ROOT / "docs" / name).read_text(encoding="utf-8")
         assert "Pyphen" not in text, name
         assert "gates failed" not in text, name
-    licences = (ROOT / "docs" / "licences.md").read_text(encoding="utf-8")
-    assert "were not assessed" in licences
-    assert "**not assessed**" in (ROOT / "docs" / "pdf-spike.md").read_text(
-        encoding="utf-8"
-    )
+    reports = (ROOT / "docs" / "reports.md").read_text(encoding="utf-8")
+    assert "## The PDF of a report" in reports
+    assert "chromium-headless-shell" in reports
+    assert "licences.md#system-packages-of-the-image" in reports
+    assert not (ROOT / "docs" / "pdf-spike.md").exists()
 
 
 def test_markupsafe_is_a_direct_dependency_with_a_row_in_the_licence_table() -> None:
@@ -172,13 +174,12 @@ def test_markupsafe_is_a_direct_dependency_with_a_row_in_the_licence_table() -> 
     assert "markupsafe==" in (ROOT / "requirements.txt").read_text(encoding="utf-8")
 
 
-def test_the_pdf_measurement_is_opt_in_and_the_workflow_set_is_known() -> None:
+def test_no_pdf_measurement_remains_and_the_workflow_set_is_known() -> None:
     reports_script = (ROOT / "scripts" / "e2e" / "reports.sh").read_text(
         encoding="utf-8"
     )
-    assert 'if [[ "${RUN_PDF_SPIKE:-0}" == "1" ]]' in reports_script
-    measure_call = reports_script.index("scripts/pdf-spike/measure.sh")
-    assert measure_call > reports_script.index("RUN_PDF_SPIKE")
+    assert "RUN_PDF_SPIKE" not in reports_script
+    assert not (ROOT / "scripts" / "pdf-spike").exists()
     workflows = sorted(
         path.name for path in (ROOT / ".github" / "workflows").glob("*.yml")
     )

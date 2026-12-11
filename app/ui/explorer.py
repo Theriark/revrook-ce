@@ -1,7 +1,7 @@
-"""The Evidence Explorer preview (Development only): every client and every control
-at once (the companies ring, the page without `?client_id=`), or one client's
-evidence sources and the controls they feed (the evidence wall, `?client_id=N`),
-drawn as a scene and listed as tables.
+"""The Evidence Explorer, an optional view of every installation: every client and
+every control at once (the companies ring, the page without `?client_id=`), or one
+client's evidence sources and the controls they feed (the evidence wall,
+`?client_id=N`), drawn as a scene and listed as tables.
 
 The companies ring reads every active client the way Home does
 (`app.ui.home.read_clients`, one live evaluation per client) and hands the rows to
@@ -54,7 +54,7 @@ DATA_PATH = PATH + "/data"
 TITLE = "Evidence Explorer"
 NAV = "explorer"
 TEMPLATE = "evidence_explorer.html"
-# The stylesheet and the scene script of the preview, under app/static. They are not
+# The stylesheet and the scene script of the Explorer, under app/static. They are not
 # in the shell (app/ui/brand.py, ASSET_FILES): the page links them itself with their
 # own digest as the `v` query, for the same reason the shell does.
 EXPLORER_ASSETS = (

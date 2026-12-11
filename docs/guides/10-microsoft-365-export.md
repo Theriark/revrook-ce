@@ -51,9 +51,12 @@ browser window PowerShell opens; no password, token or secret is written anywher
    A tenant may block sign-in by code (Microsoft answers with error 530035, as a
    Conditional Access or security-defaults rule); then run the script without the
    switch in a normal PowerShell window, where the sign-in window does appear.
-3. Sign in when Microsoft Graph asks, and again when Exchange Online asks. Exchange Online
-   signs in through your browser (module 3.7 or later). The script
-   prints each file with the number of records it holds, then `Done`.
+3. Sign in when Microsoft Graph asks, again when Exchange Online asks, and a third time
+   when Security & Compliance asks for the protection alerts (with `-UseDeviceCode`,
+   each of the three prints its own code). `-SkipAlerts` leaves the third sign-in out,
+   and `-SkipExchange` the second and the third. Exchange Online signs in through your
+   browser (module 3.7 or later). The script prints each file with the number of
+   records it holds, then `Done`.
 4. Open **Import evidence**, choose the client and drop the whole folder on the import
    area (or choose the six files). Each file is recognised by its content; the five
    JSON files keep the time they were made (`capturedAt`), so their evidence is dated
@@ -70,7 +73,7 @@ browser window PowerShell opens; no password, token or secret is written anywher
 | `intune-devices.json` | Graph `deviceManagement/managedDevices` | the managed devices, with their compliance, encryption and operating system; the fields are selected, so no serial number, IMEI or phone number is written |
 | `conditional-access.json` | Graph `identity/conditionalAccess/policies` | the Conditional Access policies and their state |
 | `directory-roles.json` | Graph `directoryRoles` with their members | the directory roles and who holds them |
-| `exchange-export.csv` | Exchange Online | DKIM signing per domain, the outbound and transport settings, the mailboxes by their directory id, the audit configuration and the protection alerts |
+| `exchange-export.csv` | Exchange Online, and Security & Compliance for the alerts | DKIM signing per domain, the Defender for Office 365 policies (anti-phishing, Safe Links, Safe Attachments) when the tenant has them, the outbound spam policy with its automatic forwarding setting, the mailboxes by their directory id with external forwarding and whether the account is enabled, the audit configuration and the protection alerts |
 
 A source the tenant has no licence for is skipped with a warning and the others are
 still written: the registration report and the Conditional Access policies need Entra

@@ -34,7 +34,7 @@ CARD_SCRIPT = (STATIC_DIR / "js/scene-card.js").read_text(encoding="utf-8")
 OFFICE_SCRIPT = (STATIC_DIR / "js/office.js").read_text(encoding="utf-8")
 MODELS = STATIC_DIR / "models/kenney"
 CSS = (STATIC_DIR / "css/scenes.css").read_text(encoding="utf-8")
-SHELL_CSS = (STATIC_DIR / "css/revrook-retest.css").read_text(encoding="utf-8")
+SHELL_CSS = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
 PICO = (STATIC_DIR / "vendor/pico/pico.min.css").read_text(encoding="utf-8")
 SHELL_SCRIPT = (STATIC_DIR / "js/revrook.js").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")

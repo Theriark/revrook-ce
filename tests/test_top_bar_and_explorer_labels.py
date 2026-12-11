@@ -146,7 +146,7 @@ def test_the_top_bar_with_its_account_menu_lies_above_the_page() -> None:
     # the skip link (20) and a chart's tip (30).
     sheets = "".join(
         (STATIC_DIR / f"css/{name}.css").read_text(encoding="utf-8")
-        for name in ("revrook", "bulk-actions", "charts", "scenes", "revrook-retest")
+        for name in ("revrook", "bulk-actions", "charts", "scenes", "revrook-layout")
     )
     levels = sorted({int(z) for z in re.findall(r"z-index:\s*(\d+);", sheets)})
     assert levels == [1, 5, 10, 20, 30]

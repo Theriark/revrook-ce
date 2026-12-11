@@ -60,6 +60,8 @@ class ExplorerControl:
     control_id: str
     title: str
     domain: str
+    # The name of its domain, as the tables show it.
+    domain_name: str
     gate: bool
     label: str
     label_text: str
@@ -151,6 +153,7 @@ def build_explorer(
     both ends exist, so the scene never points at a source the tables do not list.
     """
     adapters = adapters_of(library)
+    domain_names = {domain.code: domain.name for domain in library.domains}
     known = {source.code for source in sources}
     feeds: dict[str, list[str]] = {code: [] for code in known}
     controls: list[ExplorerControl] = []
@@ -165,6 +168,7 @@ def build_explorer(
                 control_id=row.control_id,
                 title=row.title,
                 domain=row.domain_code,
+                domain_name=domain_names.get(row.domain_code, row.domain_code),
                 gate=row.gate,
                 label=row.label.key,
                 label_text=row.label.text,
@@ -270,7 +274,7 @@ class PortfolioPair:
 
 @dataclass(frozen=True)
 class PortfolioClient:
-    """One client: an office on the inner ring, a row of the Companies table.
+    """One client: an office on the inner ring, a row of the Clients table.
     `counts` are its controls per status, in the order of LABELS."""
 
     posture: ClientPosture

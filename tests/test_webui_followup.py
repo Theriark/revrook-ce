@@ -10,7 +10,7 @@ review: an address no page answers gave a 500 when the database was down, a link
 that keyboard focus scrolled into view could land under the fade, and `/api`
 without a slash got the problem page instead of JSON.
 
-The rules of the follow-up are in app/static/css/revrook-retest.css, loaded after
+The rules of the follow-up are in app/static/css/revrook-layout.css, loaded after
 revrook.css, which is unchanged. The page tests need PostgreSQL (DATABASE_URL) and
 are skipped without it.
 """
@@ -56,11 +56,11 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app/static"
 TEMPLATES = ROOT / "app/ui/templates"
 CSS = (STATIC / "css/revrook.css").read_text(encoding="utf-8")
-FOLLOW_UP = (STATIC / "css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (STATIC / "css/revrook-layout.css").read_text(encoding="utf-8")
 SCRIPT = (STATIC / "js/revrook.js").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")
 STYLESHEET = 'href="/static/css/revrook.css?v={{ asset_version }}"'
-FOLLOW_UP_LINK = 'href="/static/css/revrook-retest.css?v={{ asset_version }}"'
+FOLLOW_UP_LINK = 'href="/static/css/revrook-layout.css?v={{ asset_version }}"'
 CONTROL = "PC-ACC-01"
 # A PostgreSQL address nothing listens on (tests/test_health.py uses the same).
 UNREACHABLE = "postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook"
@@ -87,7 +87,7 @@ def media_blocks(until: int, css: str = FOLLOW_UP) -> list[str]:
 
 
 def test_the_follow_up_stylesheet_is_linked_after_the_main_one_and_versioned() -> None:
-    assert "css/revrook-retest.css" in ASSET_FILES
+    assert "css/revrook-layout.css" in ASSET_FILES
     assert BASE.index(STYLESHEET) < BASE.index(FOLLOW_UP_LINK)
     # Like revrook.css: tokens only, no colour literal, no image, nothing external.
     rules = without_comments(FOLLOW_UP)
@@ -290,7 +290,10 @@ def test_the_export_history_and_the_schedules_are_cards_below_the_sidebar() -> N
     assert 'class="rv-table-cards rv-exports"' in exports
     assert '<td data-label="SHA-256"><code class="rv-digest">' in exports
     assert 'class="rv-table-cards rv-schedules"' in system
-    assert '<td data-label="When"><code>{{ line.cron }}</code></td>' in system
+    assert (
+        '<td data-label="When">{% if line.when_is_expression %}'
+        "<code>{{ line.when_text }}</code>" in system
+    )
 
 
 # --- defect 12: the opened delete disclosure at 390px -------------------------------

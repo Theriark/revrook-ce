@@ -1,6 +1,6 @@
 /*
- * revrook Evidence Explorer preview (docs/evidence-explorer-preview.md). Loaded by
- * its page only, after revrook.css, with the same tokens: no colour literal for
+ * revrook Evidence Explorer, an optional view (docs/evidence-explorer-preview.md).
+ * Loaded by its page only, after revrook.css, with the same tokens: no colour literal for
  * text, no image, nothing external. The stage is the one surface with a colour of
  * its own in both themes: the brand charcoal, the same dark ground as the rail,
  * because the scene draws its own light and status colours on it (the dark-theme

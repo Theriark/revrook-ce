@@ -9,8 +9,10 @@ second role.
 
 1. Open the address of the installation. A new installation sends you to the first-run
    page, **Create the administrator**.
-2. Choose a username and a password of 12 to 256 characters, repeat the password and
-   press **Create administrator**.
+2. Choose a username of 3 to 64 characters (lower-case letters, digits, dots, dashes
+   or underscores, starting with a letter or a digit; capitals are made lower-case) and
+   a password of 12 to 256 characters, repeat the password and press **Create
+   administrator**. You are signed in at once and land on **Home**.
 3. The page works only until the first account exists: afterwards `/setup` sends you
    to the sign-in page. Whoever reaches a new installation first can claim it, so do
    this before the installation is reachable by others ([security](../security.md)).
@@ -46,7 +48,8 @@ is not checked. The session is a signed cookie that lasts 12 hours and slides wi
 ## Sign out
 
 Open the account menu (your picture or initial at the right of the top bar) and press
-**Sign out**. Sign-out clears the cookie and issues a new CSRF token.
+**Sign out**. Sign-out replaces the session with a signed-out one that carries a new
+CSRF token, and takes you to the sign-in page.
 
 ## Your account
 

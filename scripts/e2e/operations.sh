@@ -15,8 +15,8 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-ADMIN_USER="phase10-admin"
-ADMIN_PASSWORD="phase10-e2e-throwaway-password-0001"
+ADMIN_USER="ops-admin"
+ADMIN_PASSWORD="ops-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 fail() { echo "::error::operations: FAIL: $*" >&2; exit 1; }
@@ -78,7 +78,7 @@ async def main() -> None:
                 )
                 session.add(user)
                 await session.flush()
-            print(await issue_api_token(session, user, "phase10-e2e"))
+            print(await issue_api_token(session, user, "ops-e2e"))
     finally:
         await engine.dispose()
 
@@ -123,7 +123,7 @@ code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/ready
 echo "operations: the worker reports, the System page lists its schedules, /metrics is off"
 
 # A client with the generic fixtures.
-client_name="Phase 10 E2E Client"
+client_name="Operations E2E Client"
 code="$(api -o "${work}/client.json" -w '%{http_code}' -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients")"
 [[ "${code}" == "201" ]] || fail "creating the client returned ${code}: $(cat "${work}/client.json")"
@@ -238,7 +238,7 @@ csrf="$(csrf_of <<<"${system_page}")"
 path="/system/clients/${client_id}/delete"
 code="$(browser -o /dev/null -w '%{http_code}' --data-urlencode "confirm=${client_name}" "${BASE_URL}${path}")"
 [[ "${code}" == "403" ]] || fail "a delete without a CSRF token returned ${code}, expected 403"
-code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" --data-urlencode "confirm=Phase 10" "${BASE_URL}${path}")"
+code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" --data-urlencode "confirm=Operations" "${BASE_URL}${path}")"
 [[ "${code}" == "422" ]] || fail "a delete with the wrong name returned ${code}, expected 422"
 [[ "$(sql "SELECT count(*) FROM client WHERE id = ${client_id}")" == "1" ]] || fail "the client went with a wrong confirmation"
 code="$(browser -o /dev/null -D "${work}/deleted.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \

@@ -470,7 +470,7 @@ async def test_a_new_client_reads_not_checked_yet_not_nothing_needs_attention(
     # Every control is Not checked: no check mark, no good news.
     assert 'id="attention-empty"' in overview.text
     assert "Not checked yet" in overview.text
-    assert "Nothing needs attention" not in overview.text
+    assert "Nothing needs work" not in overview.text
     # No source was ever imported: none of them needs a "fresh" export.
     assert "never been imported" in overview.text
     assert "a fresh export" not in overview.text

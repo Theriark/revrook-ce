@@ -2946,7 +2946,7 @@ main .rv-table-compact td {
 }
 
 /* No figures of one width here: a fact is a phrase, not a column, and in Inter
-   the date of "Unchanged since 2026-11-13" stood apart letter by letter */
+   the date of "Unchanged since" and a date would stand apart letter by letter */
 .rv-facts dd {
   margin: 2px 0 0;
   font-size: var(--rv-fs-md);

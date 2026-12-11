@@ -6,7 +6,7 @@
 {% include "_client_nav.html" %}
 <div class="rv-section-head rv-evidence-head">
 <div><h2 id="evidence-title">Evidence and imports</h2><p class="rv-section-note">Past its stale date an export counts for less; at twice that age, for nothing.</p></div>
-<a class="rv-head-link" href="/experiments/evidence-explorer?client_id={{ client_id }}">Open in Evidence Explorer (preview)</a>
+<a class="rv-head-link" href="/experiments/evidence-explorer?client_id={{ client_id }}">Open in Evidence Explorer</a>
 </div>
 
 <section class="rv-verdict" id="evidence-status" aria-labelledby="evidence-status-title">
@@ -115,7 +115,7 @@
 </div>
 {% if items %}
 <details class="rv-items-fold" id="items-fold">
-<summary>Everything imported ({{ items|length }} items)</summary>
+<summary>Everything imported ({{ items|length }} item{% if items|length != 1 %}s{% endif %})</summary>
 <table id="items" class="rv-table-cards rv-items">
 <caption>Every evidence item of this client, newest first</caption>
 <thead>

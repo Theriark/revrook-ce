@@ -1,8 +1,9 @@
 # Screenshots of the web interface
 
 The pictures the [guides](../guides/README.md) and the [README](../../README.md) use.
-Every one is a live capture of the Development site of revrook CE, signed in as the test
-administrator `revrook-admin`, with the synthetic test data of that installation only.
+Every one is a live capture of the Development site of revrook CE, signed in as
+`revrook-admin`, the first-run administrator of that installation, with the synthetic
+test data of that installation only.
 No picture is a mock-up or was edited, and none holds a credential, a real person or a
 real customer.
 
@@ -12,25 +13,25 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
+| 2026-12-11, 16:06 to 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `report-builder-1440.png`, `evidence-integrity-1440.png`, `clients-1440-filtered.png` and `report-preview-file-full-1440.png` |
 | 2026-12-07, 22:33 to 22:34 UTC | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` | `evidence-1440.png`, `evidence-explorer-768.png` and `system-1440.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:30 to 16:42 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 38: every other picture of guides 2, 4, 8, 9 and 11 |
+| 2026-12-07, 16:30 to 16:42 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 37: every other picture of guides 2, 4, 8, 9 and 11 |
 | 2026-11-28 | `686cfc8` | `profile-editor-preview-1440.png` |
-| 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, the four pictures of the rendered review and `report-preview-1440.png` |
-| 2026-11-13, 22:40 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 13 |
+| 2026-11-14 | `56e697d` and `fd6e0f9` | `settings-1440.png`, three pictures of the rendered review and `report-preview-1440.png` |
+| 2026-11-13, 22:40 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | the other 11 |
 
 ### The pictures of 2026-12-07
 
 On 2026-12-07 every picture of guides 2, 4, 8, 9 and 11 was captured again in one
 browser session, so that each of those guides shows one data set: the twelve clients
-of the installation as they were that day. Before the session the test client "QA run
-2026-11-23 (synthetic)" was deleted, so the installation holds the twelve clients of
-every other picture (the four Seed clients and eight Mock clients). The session also
-fixed what the documentation QA of 2026-12-07 found in the earlier pictures: the
-companies ring is taken at an angle where no two names overlap, the evidence wall shows
-**Turn by itself** (motion was not reduced), the DNS card is taken with only the mail
-domain typed, and the company card of Home is pictured as the stage draws it (its top,
-with the rest reached by scrolling the card). `system-1440.png` was captured in the same
+of the installation as they were that day. Before the session a test client was
+deleted, so the installation holds the twelve clients of every other picture (the four
+Seed clients and eight Mock clients). The session also brought the earlier pictures up
+to date: the companies ring is taken at an angle where no two names overlap, the
+evidence wall shows **Turn by itself** (motion was not reduced), the DNS card is taken
+with only the mail domain typed, and the company card of Home is pictured as the stage
+draws it (its top, with the rest reached by scrolling the card). `system-1440.png` was captured in the same
 session, because its list of clients to delete named the test client deleted before it,
 and taken again at 22:33 (see below).
 
@@ -147,8 +148,7 @@ seen; the pictures of the report builder, of Preview and export and of the expor
 history still show Seed Tidy Ltd (synthetic). The other 57 pictures were then those of
 2026-11-13, byte for byte. For these five, two reports of Seed Gaps were made on
 Development that day (19 and 20), a made-up test logo was uploaded on Settings and
-removed again while pull request #138 was checked (no logo is saved there, as the
-picture shows), and the theme of the test account was switched to Light and back.
+removed again the same day (no logo is saved there, as the picture shows), and the theme of the test account was switched to Light and back.
 
 At 16:17 UTC the same day a sixth picture followed, `report-preview-1440.png`, on the
 Development deployment of `af35cfa59234ffafd435deaeecc0058fb2ab18de` (the merge of pull request
@@ -164,10 +164,10 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 
 **Recent changes** on Home and **Users and mappings** in Settings stay out of the
 pictures: Home and Settings are pictured in a window that ends above them, because on
-the shared Development installation they can name its test accounts besides
+the Development installation they can name its test accounts besides
 `revrook-admin` (such as `seed-admin@example.test`). **Recent changes** of the client overview is pictured: on Seed Gaps
 Ltd (synthetic) its ten entries were all made by `revrook-admin`.
-Before every capture the text of the frame was read for an e-mail address and a
+Before every capture the text of the frame was read for an e-mail address and an
 issue-tracker key; none was found. The one address in a picture is
 `reminders@example.test` in the reminder field of Settings, a reserved test domain.
 The **Export history** of Seed Gaps Ltd (synthetic) stays out too: one of its rows names a
@@ -198,8 +198,8 @@ was switched for the dark and the light pictures and put back to dark, as it was
   other picture of a scene shows it after **Show the 3D view** was pressed, a choice the
   browser keeps for Home, the client overview and the Evidence Explorer together.
 - The Development installation holds twelve clients in every picture: the four Seed
-  clients and eight Mock clients, whose evidence is the synthetic export packs of the
-  Mock Platform. In the pictures of 2026-11-13 ten have a score (Seed Gaps 18.8 and 16.0
+  clients and eight Mock clients, whose evidence comes from synthetic export packs. In
+  the pictures of 2026-11-13 ten have a score (Seed Gaps 18.8 and 16.0
   at its last report, Seed Tidy 72.3, the Mock clients from 15.2 to 65.8) and two have
   evidence too thin for one (Seed Empty and Seed Stale, drawn in scaffolding with a
   lower bound). In the pictures of 2026-12-07 the same evidence has aged, so every
@@ -207,8 +207,9 @@ was switched for the dark and the light pictures and put back to dark, as it was
   bound (the gauge reads 23.7). Each picture shows the state of its day.
 - The business name of the installation pictured is "Sample MSP", a made-up name, so
   the report pictures print it and the preview says the report is ready to export. Seed
-  Tidy has one open exception and one kept export. 26 test clients were deleted on this
-  installation earlier, so the integrity page folds their chains into one line.
+  Tidy has one open exception and one kept export. 26 test clients had been deleted on
+  this installation before the pictures of 2026-11-13 (27 by 2026-12-07), so the
+  integrity page folds their chains into one line.
 - On the phone pictures the navigation wraps onto three rows, and the tabs of a client
   are a strip that scrolls sideways; the chevron at its right edge says more links lie
   beyond ([design system](../design-system.md)).
@@ -242,8 +243,18 @@ on `38da74b7` (Development), the set of 2026-11-11 (taken on `99aaf21b`, Develop
 the set of 2026-10-27 (taken on `d0a2e9fe`, `f6fc7085` and `ab870e4d`, schema 4), the
 set of 2026-10-25 (taken on `b4634182`, schema 4), the set of 2026-10-24 (taken on
 `314d239c`, schema 4) and the sets of 2026-10-21 and 2026-10-22 (taken on `c41125fd`,
-`f143e3db` and `6247addf`, schema 3). The pictures replaced here are kept byte for byte
-in git at the base commit of this set
-(`git show 0f705cace6f1d91c950693a2f1d67552904a2744:docs/images/<file>`),
-with their manifest. Each replaced
-picture keeps the hash of its predecessor in the manifest.
+`f143e3db` and `6247addf`, schema 3). Each picture keeps the hash of the one it replaced
+under `replaces` in the manifest, and that picture is kept byte for byte in git at the
+commit the new picture was taken on, which was committed before the new picture
+(`git show <commit>:docs/images/<file>`):
+
+| Pictures | The picture they replaced is in git at |
+| --- | --- |
+| the 11 of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |
+| the four of 2026-11-14 at 04:16 | `56e697d499efc101c1013079f32b0594c5fc97e4` |
+| `report-preview-1440.png` (2026-11-14, 19:20) | `fd6e0f95f75868d7e38b3261241a61e59377279c` |
+| `profile-editor-preview-1440.png` (2026-11-28) | `686cfc864555873dedcd1d15102a2d09b0907433` |
+| the 37 of 2026-12-07, 16:30 to 16:42 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
+| `evidence-1440-dns-check-done.png` (2026-12-07, 19:13) | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` |
+| the three of 2026-12-07, 22:33 | `55c214d7161ffbcad72dc0416e0b09c4c73ee63c` |
+| the four of 2026-12-11, 16:06 | `7019f9c6fb1c12c086315eff37b5075f912687ae` |

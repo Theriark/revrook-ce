@@ -32,17 +32,26 @@ mypy app
 
 ## Tests
 
-The tests need a PostgreSQL 16 database. Start one and point `DATABASE_URL` at it:
+The tests need a PostgreSQL 16 database of their own. Every database test empties
+the data tables first (`TRUNCATE ... CASCADE` in `tests/conftest.py`), so never point
+`DATABASE_URL` at the database of a stack whose data you keep. With the compose
+database, make a separate test database in it:
 
 ```bash
+cp .env.example .env     # compose refuses to start without .env
 docker compose up -d db
-export DATABASE_URL=postgresql+asyncpg://revrook:local-dev-only-not-a-secret@localhost:5432/revrook  # the POSTGRES_PASSWORD of .env
+docker compose exec db createdb -U revrook revrook_test
+export DATABASE_URL=postgresql+asyncpg://revrook:local-dev-only-not-a-secret@localhost:5432/revrook_test  # the POSTGRES_PASSWORD of .env
 ```
 
 Compose does not publish the database port; add a `ports` entry to the `db`
 service in a local override file if you run the tests from the host.
 
+The two three.js files the Evidence Explorer loads are not committed. Fetch and check
+them once before the tests (their tests fail without them):
+
 ```bash
+python tools/fetch_three.py && python tools/fetch_three.py --check
 pytest -q --cov=app --cov-report=term-missing
 ```
 

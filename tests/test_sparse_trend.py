@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "app/static"
 SCRIPT = (STATIC / "js/charts.js").read_text(encoding="utf-8")
 CHARTS_CSS = (STATIC / "css/charts.css").read_text(encoding="utf-8")
-FOLLOW_UP = (STATIC / "css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (STATIC / "css/revrook-layout.css").read_text(encoding="utf-8")
 TREND = (ROOT / "app/ui/templates/_trend_chart.html").read_text(encoding="utf-8")
 MARK = re.compile(r'<a class="rv-mark" href="(/clients/\d+/reports/\d+)" data-tip="')
 HALO = 'class="rv-mark-halo"'

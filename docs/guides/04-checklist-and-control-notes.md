@@ -11,16 +11,17 @@ report made today would show them, with the evidence behind each status.
   domain and the owner of each control, a **Status** menu, an **Order** menu and **Show
   controls** (see [Search, filter and order the checklist](#search-filter-and-order-the-checklist)).
 - Under the tools two chips with counts: **All controls** and **Changed or needs a
-  look** (the controls whose status changed since the last report or that need
-  attention). The line under them says how many rows are shown, the words searched for
+  look** (the controls whose status changed since the last report, and the controls
+  that are Not protected, Needs attention or Not checked, whose evidence has expired or
+  expires within 30 days, or that have an open exception). The line under them says how many rows are shown, the words searched for
   and the order in use.
 - In **Library order** the rows are grouped by domain, each group headed by a row
-  with the name of the domain and how many controls it holds.
+  with the name of the domain and how many of its controls are shown.
 - Each row: the control in plain language with its identifier and whether it is a gate
   control, the **Status** as an icon and words (Protected, Needs attention, Not
   protected, Not checked), the **Coverage** (how many pass of all that were checked,
   for example "9 of 10 pass", the same form for every rule), the date of the evidence, the **Owner** (a
-  column only once a topic owner is set) and **Also needs a look**: a change since the
+  column only once a topic owner is set) and **Changed or needs a look**: a change since the
   last report, old evidence or an open exception, never the status again.
 - A violet mark on a row means its status changed since the last report. The head of
   the table stays in view while you scroll; on a phone every control is a card whose

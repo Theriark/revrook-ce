@@ -3,7 +3,7 @@
 Two reports are built from a stored snapshot (`app/scoring/snapshot.py`): the quarterly
 security review (QBR) and the cyber insurance evidence pack. The shipping format is HTML
 with a print stylesheet. A PDF is that same file, printed on request by the browser of the
-image (`app/reports/pdf.py`, see `docs/pdf-spike.md`).
+image (`app/reports/pdf.py`, see [The PDF of a report](#the-pdf-of-a-report)).
 
 ## From snapshot to file
 
@@ -30,11 +30,18 @@ by `tests/test_reports.py`).
 
 ## A claim needs dated evidence
 
-A control is Protected only when its status is pass, its evidence has a date that is not
-after the pack date and the evidence is not out of date. Anything else is Not checked. So
-a Protected label without dated evidence cannot be produced (a property test draws 500
-random states of all 51 controls and checks it). The completeness check goes further and
-stops the export when the snapshot holds a result with no date, evidence dated after the
+Every counted control gets one of four labels (`label_for` of `app/reports/status.py`):
+
+- **Not checked** when its result is unknown, when its evidence has no date or a date
+  after the pack date, or when its evidence is older than its maximum age (expired),
+  whatever its result;
+- otherwise, with current dated evidence: **Protected** for a pass, **Needs
+  attention** for a partial result and **Not protected** for a fail.
+
+A control marked not applicable is listed as Not applicable and left out of every
+count. So a Protected label without dated, current evidence cannot be produced (a
+property test draws 500 random states of all 51 controls and checks it). The
+completeness check goes further and stops the export when the snapshot holds a result with no date, evidence dated after the
 pack date, a control marked not applicable with no reason (and no second reviewer for a
 gate control), a finding or exception that names no control, or details that are empty or
 too long.
@@ -66,9 +73,12 @@ that prints none. Where the technician wrote no recommendation, a finding prints
 **usual next step** of its control (`app/reports/advice.py`: one general sentence for
 each of the 51 controls, outside the ruleset; a control that passes on evidence grown
 old asks for a fresh export instead); what the technician recommends takes its place.
-The kinds
-of evidence are named as a client reads them (`PLAIN_SOURCES` of `app/reports/view.py`:
-"Microsoft 365 export", "Backup jobs export"), not by the shorthand of the library.
+The evidence
+a control is read from is named as the evidence page names it (`read_from` of
+`app/sources.py`): only the exports the control reads, for example "Microsoft Entra
+registration export" or "Backup jobs export", never the shorthand of the library. A
+control no export of this edition fills reads "No export of this edition". Manual
+evidence is recorded but does not count in 27.0.0, so a report never names it as read.
 **What could not be checked** lists the kinds of evidence the controls that were not
 checked read, the kind most of them wait for first; it is left out when every control
 was checked. The roadmap and the plan are printed only when something was written, so
@@ -88,12 +98,49 @@ PDF saved from the browser looks like the screen without the background option.
 The page **Preview and export** of the application draws its paper sheet the same way
 (`app/ui/templates/report.html`): the dark head of the cover, the dial (`dial_of`) and
 the status bar (`status_chart_of`) are the ones the file prints, so what a technician
-sees before exporting is the cover and the summary of the file. The card of the
-reports offers **Download PDF** for each report (`GET
-/clients/<id>/reports/<id>/pdf/<kind>`): the bytes of the preview, printed by the
-browser of the image, one request at a time. On a machine without a browser there is
-no button and the card says how to print the preview. A PDF is not kept and has no
-row in the export history: the export stays the HTML file and its hash.
+sees before exporting is the cover and the summary of the file.
+
+A report carries its typeface inside itself: the Latin file of Inter
+(`app/static/vendor/inter`, SIL Open Font License 1.1) as a `data:` font in front of
+the stylesheet (`app/reports/render.py`), so it looks the same on the client's machine
+as in revrook, on screen and in a PDF. It adds about 97 KB to every report (a report of
+a worked client is about 155 KB). A letter the Latin file does not hold is drawn in the
+system font. An export keeps the bytes it was made with.
+
+## The PDF of a report
+
+The card of the reports on **Preview and export** offers **Download PDF** for each
+report (`GET /clients/<id>/reports/<id>/pdf/<kind>`). No PDF library is used, and
+`scripts/e2e/reports.sh` checks that the image holds none.
+
+- **How it is made.** `app/reports/pdf.py` hands the HTML file of the report (the bytes
+  the preview shows) to `chromium-headless-shell`, the Debian package the image
+  installs (`Dockerfile`), and returns what it prints. The report is designed for print
+  (`app/reports/print.css`), so the PDF is what "Save as PDF" of a browser gives: A4,
+  the cover on its own sheet, every sheet numbered, colours kept, and tagged for screen
+  readers (a structure tree and `MarkInfo`, checked by `tests/test_report_pdf.py`).
+  Nothing is drawn a second time, so the PDF cannot drift from the report.
+- **What the browser may do.** It gets one file. A policy written into that file
+  forbids scripts and every address except the `data:` font and logo the report
+  carries; no host name is resolved; its profile and its home are a temporary folder
+  that is removed with the file. It runs without its own sandbox, because a container
+  gives it no user namespace: what it reads is the report revrook wrote, and the logo
+  an administrator uploaded is the only part of it that came from outside.
+- **One at a time.** A second request waits for the first, so the memory a browser
+  takes is taken once. After 60 seconds the browser is stopped and the page says to
+  print the preview instead.
+- **Without a browser.** An installation run from source on a machine without a
+  Chromium has no button; the card says how to print the preview.
+- **Not kept.** A PDF has no row in the export history: the export stays the HTML file
+  and its hash.
+- **What it costs.** The browser and its libraries make the image about 785 MB larger
+  on disk (335 MB to 1.12 GB) and 223 MB larger to download (78.6 MB to 301.7 MB), in
+  one layer that later versions share, so a host pulls it once. The browser is 230 MB
+  and its shared files 67 MB; LLVM, Mesa and Z3, which `libgbm1` pulls in and a browser
+  with its GPU off never uses, are 196 MB. The peak memory of a print is not measured.
+
+The licences of the browser and its libraries are in
+[licences.md](licences.md#system-packages-of-the-image).
 
 ## The disclaimer and the brand
 

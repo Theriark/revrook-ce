@@ -18,8 +18,9 @@ source. What is looked up, what leaves the installation and how a record is read
 
 ![The Public DNS check card on the evidence page at 1440 px, the mail domain typed, before the check runs](../images/evidence-1440-dns-check.png)
 
-The check runs while the page waits (a run asks at most 400 DNS questions and takes at
-most a minute, five seconds per lookup), then the page comes back with **The DNS check
+The check runs while the page waits (a run asks at most 400 DNS questions and takes
+about a minute at most: it stops starting lookups after a minute, and the last one may
+take up to five seconds more), then the page comes back with **The DNS check
 ran and its result is stored as evidence**. In the **Sources** table, **Public DNS
 check** is now current with today's date; in **Everything imported** the run is one
 more item of the source `dns-check`, in the hash chain of the client.

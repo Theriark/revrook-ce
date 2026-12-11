@@ -13,7 +13,7 @@
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
-ADMIN_PASSWORD="phase03-e2e-throwaway-password-0001"
+ADMIN_PASSWORD="msimport-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 fail() { echo "::error::microsoft_importers: FAIL: $*" >&2; exit 1; }
@@ -59,14 +59,14 @@ async def main() -> None:
         async with async_sessionmaker(engine)() as session, session.begin():
             if await count_users(session) == 0:
                 user = await create_first_admin(
-                    session, "phase03-admin", os.environ["ADMIN_PASSWORD"]
+                    session, "msimport-admin", os.environ["ADMIN_PASSWORD"]
                 )
             else:
                 found = await session.execute(
                     select(AppUser).order_by(AppUser.id).limit(1)
                 )
                 user = found.scalar_one()
-            print(await issue_api_token(session, user, "phase03-e2e"))
+            print(await issue_api_token(session, user, "msimport-e2e"))
     finally:
         await engine.dispose()
 
@@ -88,7 +88,7 @@ manifest="${fixtures}/manifest.json"
 [[ -s "${manifest}" ]] || fail "the fixture generator wrote no manifest"
 [[ "$(jq '.files | length' "${manifest}")" == "5" ]] || fail "the manifest does not list five files"
 
-client_name="Phase 03 E2E Client"
+client_name="Microsoft import E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
@@ -142,7 +142,7 @@ echo "microsoft_importers: wrong file refused: ${message}"
 
 # Hostile files: a formula cell is neutralised, deeply nested JSON is refused.
 formula="${work}/roles-formula.csv"
-printf 'User principal name,Role,Enabled\nformula@phase03.example.invalid,"=HYPERLINK(""http://x.invalid"")",true\n' > "${formula}"
+printf 'User principal name,Role,Enabled\nformula@msimport.example.invalid,"=HYPERLINK(""http://x.invalid"")",true\n' > "${formula}"
 code="$(upload "${formula}" directory-roles)"
 [[ "${code}" == "201" ]] || fail "the formula file returned ${code}: $(cat "${work}/upload.json")"
 role="$(sql "SELECT value->>'role' FROM fact WHERE evidence_item_id = $(jq -r .item_id "${work}/upload.json") AND fact_key = 'roles.assignment'")"
@@ -160,7 +160,7 @@ echo "microsoft_importers: formula neutralised, deep JSON refused"
 dump="${work}/dump.sql"
 docker exec "${db}" pg_dump -U revrook revrook > "${dump}"
 [[ -s "${dump}" ]] || fail "the database dump is empty"
-needles=("$(jq -r .domain "${manifest}")" "$(jq -r .device_name_prefix "${manifest}")" "phase03.example.invalid")
+needles=("$(jq -r .domain "${manifest}")" "$(jq -r .device_name_prefix "${manifest}")" "msimport.example.invalid")
 while IFS= read -r value; do needles+=("${value}"); done < <(jq -r '.sensitive_values[], .policy_names[]' "${manifest}")
 for needle in "${needles[@]}"; do
   hits="$(grep -cF -- "${needle}" "${dump}" || true)"

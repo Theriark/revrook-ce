@@ -1,11 +1,11 @@
 """The HTML of the two reports, from a `ReportView` and the Jinja2 templates.
 
-HTML is the shipping format (docs/pdf-spike.md): one file with its stylesheet inlined,
-a print stylesheet for "Save as PDF" from a browser, inline SVG charts with a table
-of the same numbers, and the disclaimer in the footer of every section (a page of the
-HTML) and in full on the last. Every text that came from a person (names, reasons,
-notes) goes through Jinja2 autoescape, so a hostile client name or exception text is
-printed as text.
+HTML is the shipping format (docs/reports.md, "The PDF of a report"): one file
+with its stylesheet inlined, a print stylesheet for "Save as PDF" from a browser,
+inline SVG charts with a table of the same numbers, and the disclaimer in the
+footer of every section (a page of the HTML) and in full on the last. Every text
+that came from a person (names, reasons, notes) goes through Jinja2 autoescape, so a
+hostile client name or exception text is printed as text.
 
 The typeface of the interface (Inter, app/static/vendor/inter) travels inside the
 file as a data: font, since a report is opened far from the installation: it adds

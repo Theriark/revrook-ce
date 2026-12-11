@@ -1,8 +1,8 @@
 """The edition badge beside the wordmark in the bar.
 
-Seen in the live acceptance on Development at 768px: the brand column beside the
-user block was 228px, the lockup shrank and the "Community Edition" badge lay
-over "rook" of the wordmark. The rule is in app/static/css/revrook-retest.css.
+Where the brand column is too narrow for both, the lockup keeps its width and the
+"Community Edition" badge is hidden rather than laid over "rook" of the wordmark.
+The rule is in app/static/css/revrook-layout.css.
 """
 
 import re
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "app/static/css/revrook.css").read_text(encoding="utf-8")
-FOLLOW_UP = (ROOT / "app/static/css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (ROOT / "app/static/css/revrook-layout.css").read_text(encoding="utf-8")
 BASE = (ROOT / "app/ui/templates/base.html").read_text(encoding="utf-8")
 # Tile 40, gap 10, wordmark 88 at 24px, gap 12 and the badge 149 (measured on
 # Development at 768px and 1000px).

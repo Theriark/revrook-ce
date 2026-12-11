@@ -10,6 +10,7 @@ By submitting a contribution you agree that it is licensed under the [MIT licenc
 
 - Never commit directly to `development`, `stage`, `production` or `main`.
 - Work on a feature branch named `feat/revrook-ce-<topic>` and open a draft pull request into `development` (or into another feature branch when stacked).
+- Commit messages, branch names and pull request titles are public: describe the change in plain words and never use an internal ticket key. Name the branch by its topic, for example `feat/revrook-ce-import-page`.
 - Keep one pull request to one reviewable change.
 - Mark the pull request ready only when the CI merge gate (`Merge gate summary`) is green and the checklist in the pull request template is complete.
 - The author of a pull request does not review it.

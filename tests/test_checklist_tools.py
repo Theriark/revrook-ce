@@ -38,7 +38,7 @@ from ui_helpers import ROW, seed_client, sign_in
 LIBRARY = load_library()
 ROOT = Path(__file__).resolve().parent.parent
 CHECKLIST = (ROOT / "app/ui/templates/checklist.html").read_text(encoding="utf-8")
-FOLLOW_UP = (STATIC_DIR / "css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
 # A placeholder for the CSRF field of a rendered template; not a real token.
 PLACEHOLDER_TOKEN = "x" * 32
 TITLE_LINK = re.compile(

@@ -25,7 +25,7 @@ TEMPLATES = ROOT / "app/ui/templates"
 TOPBAR = (TEMPLATES / "_topbar.html").read_text(encoding="utf-8")
 NAV = (TEMPLATES / "_nav.html").read_text(encoding="utf-8")
 BASE = (TEMPLATES / "base.html").read_text(encoding="utf-8")
-FOLLOW_UP = (STATIC_DIR / "css/revrook-retest.css").read_text(encoding="utf-8")
+FOLLOW_UP = (STATIC_DIR / "css/revrook-layout.css").read_text(encoding="utf-8")
 SCRIPT = (STATIC_DIR / "js/revrook.js").read_text(encoding="utf-8")
 LIBRARY = load_library()
 # A placeholder for the CSRF field of a rendered template; not a real token.

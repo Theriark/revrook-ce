@@ -23,7 +23,8 @@ repository.
 4. **Only a person marks a row verified.** That person has read the control in
    `data/controls.yaml` and the statement of the identifier in its primary source, and
    agrees that the pointer is useful and not misleading. A row recalled with doubt
-   carries `uncertain: true` (the `[U]` of the report); it needs the same reading.
+   carries `uncertain: true` (a mapping the scoring design itself calls uncertain); it
+   needs the same reading.
 5. **A verified row leaves a trace.** It has a line in the register below with the
    source and its version, the date it was read and the person who read it.
    `python -m app.cli verify-mappings` fails when a verified row has no line and when a
@@ -37,7 +38,7 @@ In 27.0.0 there are 321 mapping rows: csf 67, sp800-171 47, cis 61,
 iso27001 63, cyber-essentials 28, nis2 55. None is verified, and 63 of them are marked
 uncertain. No report prints any of them. 27.0.0 does not need verified
 rows (the README says that mappings are unverified unless marked); whether a later
-release waits for some is a decision for the maintainers.
+release will need some is not decided.
 
 ## The two checks
 

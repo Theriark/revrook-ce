@@ -42,7 +42,7 @@
 {% endfor %}
 </ul>
 {% endif %}
-{% if client_id %}<p class="rv-import-next">The item counts for this client from now on: see the <a href="/clients/{{ client_id }}/checklist">checklist</a> for the new status of these controls, or the <a href="/clients/{{ client_id }}/evidence">evidence of this client</a>. The score on the clients list and on Home comes from the newest report; make a report to carry the change there.</p>{% endif %}
+{% if client_id %}<p class="rv-import-next">The item counts for this client from now on: see the <a href="/clients/{{ client_id }}/checklist">checklist</a> for the new status of these controls, or the <a href="/clients/{{ client_id }}/evidence">evidence of this client</a>. Home and the client overview score this client on today's evidence, so they show the change at once; the score on the clients list comes from the newest report, so make a report to carry the change there.</p>{% endif %}
 </section>
 {% endif %}
 {% if preview %}

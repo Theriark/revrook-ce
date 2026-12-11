@@ -60,7 +60,8 @@ NOT_CHECKED = Driver(
 EVIDENCE_TYPE = Driver(
     "evidence-type",
     "Evidence type",
-    "a manual artefact counts 0.9 and an attestation 0.6 of an automatic export",
+    "manual artefacts and attestations are recorded but not scored in this version, "
+    "so this part stays empty",
 )
 EVIDENCE_AGE = Driver(
     "evidence-age",

@@ -630,7 +630,7 @@ def test_the_review_document_covers_every_item_and_leaves_nothing_open() -> None
     for line in text.splitlines():
         if line.startswith("|") and ("| High |" in line or "| Medium |" in line):
             assert "| Open |" not in line, line
-    for number in ("1 MiB", "256 MiB", "400 days", "120 requests", "20 MiB"):
+    for number in ("1 MB", "256 MB", "400 days", "120 requests", "20 MB"):
         assert number in text, number
 
 

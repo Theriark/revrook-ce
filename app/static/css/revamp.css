@@ -2022,9 +2022,9 @@ span.rv-status-not-applicable {
   }
 }
 
-/* From 768px to 1079px the checklist lets the coverage wrap (revrook-retest.css),
+/* From 768px to 1079px the checklist lets the coverage wrap (revrook-layout.css),
    and the date of the evidence shares its class, so at 768px its column
-   was 82px and "2026-10-23" broke at its hyphens. A date is never broken: the
+   would be 82px and a date would break at its hyphens. A date is never broken: the
    column takes the 96px it needs and the prose columns give it (measured at
    768px: the table still fits the 704px of the page) */
 @media (min-width: 768px) and (max-width: 1079px) {
@@ -2392,7 +2392,7 @@ html {
 }
 
 /* The control drawer arrives on the arrival curve (it opened in 150ms, the time
-   of a hover); the rule of revrook-retest.css keeps its name and its keyframes */
+   of a hover); the rule of revrook-layout.css keeps its name and its keyframes */
 dialog.rv-drawer[open] {
   animation-duration: 320ms;
   animation-timing-function: var(--rv-ease-out);

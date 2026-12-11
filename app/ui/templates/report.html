@@ -40,7 +40,7 @@
 {% if view.context.logo %}<img class="rv-sheet-logo" src="/settings/logo" alt="">
 {% endif %}<p class="rv-sheet-head"><span>{% if view.context.msp_name %}{{ view.context.msp_name }}{% else %}Your business{% endif %}</span><span>{{ view.context.client_name }}</span></p>
 <h3 id="sheet-title" class="rv-sheet-title">{% if view.context.msp_name %}{{ view.context.msp_name }}{% else %}Your business name goes here{% endif %}</h3>
-<p class="rv-sheet-subtitle">Security review for {{ view.context.client_name }}</p>
+<p class="rv-sheet-subtitle">{{ sheet_report_name }} for {{ view.context.client_name }}</p>
 <p class="rv-sheet-period">{{ view.context.period_start.isoformat() }} to {{ view.context.period_end.isoformat() }}</p>
 </div>
 <div class="rv-sheet-top">

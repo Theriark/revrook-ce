@@ -260,7 +260,7 @@ async def test_empty_extra_selectors_stay_empty_after_a_dns_check(
     assert 'name="selectors" type="text" maxlength="4000" value=""' in shown.text
     # The DNS result is one item in both counts of the page.
     assert "<dt>Items imported</dt><dd>1</dd>" in shown.text
-    assert "Everything imported (1 items)" in shown.text
+    assert "Everything imported (1 item)" in shown.text
     # An added selector is kept on its own, and a default typed in is left out.
     again = await browser.post(
         f"/clients/{client_id}/dns-check",
@@ -322,7 +322,7 @@ async def test_the_clients_list_counts_the_items_the_evidence_page_counts(
     assert await items_of(db_engine, client_id) == ["dns-check", "reference-csv"]
     evidence = await browser.get(f"/clients/{client_id}/evidence")
     assert "<dt>Items imported</dt><dd>1</dd>" in evidence.text
-    assert "Everything imported (1 items)" in evidence.text
+    assert "Everything imported (1 item)" in evidence.text
     clients = await browser.get("/clients")
     row = clients.text.split(f'data-bulk-row="{client_id}"', 1)[1].split("</tr>", 1)[0]
     # The DNS result counts on both pages; the internal item on neither.

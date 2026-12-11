@@ -64,7 +64,7 @@ ASSET_FILES = (
     "vendor/inter/inter.css",
     "vendor/pico/pico.min.css",
     "css/revrook.css",
-    "css/revrook-retest.css",
+    "css/revrook-layout.css",
     "css/charts.css",
     "css/scenes.css",
     "css/revamp.css",

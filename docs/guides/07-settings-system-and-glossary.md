@@ -42,8 +42,8 @@ Open **System** in the Administration group.
   process. The purpose line names the version the application reports
   (`27.0.0`) and, after it, the
   commit the image was built from (`build` and its first twelve characters).
-- **Schedules**: what the worker runs, all times UTC, with the cron expression, whether
-  it is on, and its last and next run. The two daily schedules, expiry reminders at
+- **Schedules**: what the worker runs, all times UTC, each with its name, its kind and when it
+  runs in words (for example Mondays at 05:00 UTC), whether it is on, and its last and next run. The two daily schedules, expiry reminders at
   06:00 and the retention purge at 03:30, are created by the worker
   ([operations](../operations.md#the-worker)); a `dns-check` schedule is added the first
   time a client's DNS check is run from its evidence page with the weekly box ticked; a
@@ -56,8 +56,8 @@ Open **System** in the Administration group.
   backup that restores, copy the database and the evidence folder instead
   ([operations](../operations.md#backup)). **Check the evidence hash chains** opens the
   integrity page ([3. Import evidence](03-import-evidence.md#check-the-hash-chains)).
-- **Delete a client**: a grid of buttons, one per client. Press **Delete** *client* (for example **Delete Seed Tidy Ltd
-  (synthetic)**) to open the confirmation, type the exact name of the client in the
+- **Delete a client**: a grid of buttons, one per client. Press **Delete** *client* (for example **Delete Example Client
+  Ltd**) to open the confirmation, type the exact name of the client in the
   field it shows and press **Delete** *client* **for good**. Its evidence, facts,
   reports, exports, kept files and pseudonym key go for good; only the audit entry and the hash chain remain. This cannot be undone.
 
@@ -74,9 +74,10 @@ link can open the glossary at that term.
 
 ## When a page does not exist
 
-An address that answers nothing, an id that was deleted or is not a number, or a
-method a page does not take shows the problem page with the status code, the message
-and two ways back (**Home** and **Back to the clients**). The API, the probes and the
+An address that answers nothing or an id that was deleted or is not a number (404), a
+method a page does not take (405), a form sent with a missing or out-of-date security
+token (403), a file that is too large (413) or a value a page cannot use (422) shows
+the problem page with the status code, the message and two ways back (**Home** and **Back to the clients**). The API, the probes and the
 static files keep their JSON answers.
 
 ![The problem page for a missing client at 1440 px](../images/not-found-1440.png)

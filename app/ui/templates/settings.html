@@ -35,7 +35,7 @@
 <p class="rv-cover-head">Cover of a report</p>
 {% if has_logo %}<img class="rv-cover-logo" src="/settings/logo" alt="Your logo">
 {% endif %}<p class="rv-cover-name{% if not msp_name %} rv-cover-empty{% endif %}">{% if msp_name %}{{ msp_name }}{% else %}Your business name goes here{% endif %}</p>
-<p class="rv-cover-sub">Security review for a client</p>
+<p class="rv-cover-sub">Quarterly security review for a client</p>
 <div class="rv-cover-rule" aria-hidden="true"></div>
 </div>
 <figcaption class="rv-cover-note" id="cover-caption">{% if errors %}The name as typed. It is not saved until the form is.{% elif msp_name %}The saved name, as the cover of every report prints it.{% else %}No name is saved yet, so no report can be exported.{% endif %}</figcaption>
