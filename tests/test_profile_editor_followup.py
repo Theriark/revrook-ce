@@ -24,6 +24,7 @@ from app.main import create_app
 from app.models import ImportProfile
 from app.settings import Settings
 from app.ui import profiles
+from app.ui.common import STALE_PAGE
 from helpers import (
     VENDOR_COLUMNS,
     VENDOR_REQUIRED,
@@ -245,6 +246,6 @@ async def test_an_htmx_request_that_is_refused_gets_a_message_not_json(
     plain = await post(browser, "preview", fields, data)
     assert plain.status_code == 403
     assert plain.headers["content-type"].startswith("text/html")
-    assert "Reload the page" in plain.text
+    assert STALE_PAGE in plain.text
     page = await browser.get(EDITOR)
     assert "(403|404|409|413|422|500)" in page.text
