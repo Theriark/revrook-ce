@@ -34,7 +34,6 @@ INTERNAL_SOURCES = frozenset({"reference-csv"})
 UNREAD_SOURCES = frozenset({"secure-score"})
 # What a control that takes a dated document or an attestation reads besides (or
 # instead of) an export.
-MANUAL_EVIDENCE = "Manual evidence (a dated document or an attestation)"
 # The mark drawn beside a source (app/ui/templates/_icons.html, source_mark): one
 # drawing per family of export, never a vendor logo. A code that is not listed
 # gets the generic list mark.
@@ -115,17 +114,17 @@ def control_sources(library: "Library") -> dict[str, tuple[str, ...]]:
 def read_from(library: "Library") -> dict[str, tuple[str, ...]]:
     """What each control reads, by control id, in the names of the evidence page.
 
-    The exports it reads (`control_sources`), by name, then manual evidence when the
-    library lists it among the control's sources, as the reports always named it.
+    Only the exports it reads (`control_sources`), by name. Manual evidence is
+    stored but never counts in this edition, so it is not named as read; a control
+    no export fills reads nothing here.
     """
     reads = control_sources(library)
     found: dict[str, tuple[str, ...]] = {}
     for control in library.controls:
         codes = reads[control.id]
-        names = sorted(source_name(code) for code in codes if is_shown(code))
-        if "M" in control.sources:
-            names.append(MANUAL_EVIDENCE)
-        found[control.id] = tuple(names)
+        found[control.id] = tuple(
+            sorted(source_name(code) for code in codes if is_shown(code))
+        )
     return found
 
 

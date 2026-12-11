@@ -44,7 +44,6 @@ from app.reports.view import (
 from app.scoring.model import ControlInput
 from app.scoring.snapshot import parse_snapshot, regenerate, render_snapshot
 from app.sources import (
-    MANUAL_EVIDENCE,
     SOURCE_NAMES,
     control_sources,
     source_name,
@@ -401,14 +400,14 @@ def test_a_control_reads_its_sources_by_the_names_of_the_evidence_page() -> None
     for control_id, row in rows.items():
         named = {source_name(code) for code in reads[control_id]}
         assert named <= set(row.sources), control_id
-        assert set(row.sources) <= {*SOURCE_NAMES.values(), MANUAL_EVIDENCE}
+        assert set(row.sources) <= set(SOURCE_NAMES.values())
     assert rows["PC-BCK-01"].sources == (
         "Backup jobs export",
         "Device inventory, patch and antivirus export",
     )
-    # A control the library reads from manual evidence names it; one that no
-    # export of this edition fills names nothing it does not read.
-    assert rows["PC-GOV-01"].sources == (MANUAL_EVIDENCE,)
+    # Manual evidence never counts in this edition, so it is never named as read:
+    # a manual-only control and one no export fills both read nothing.
+    assert rows["PC-GOV-01"].sources == ()
     assert rows["PC-ACC-06"].sources == ()
 
 
@@ -713,3 +712,15 @@ def test_the_report_depends_on_the_view_alone() -> None:
 def test_an_unknown_kind_is_refused() -> None:
     with pytest.raises(ValueError, match="not a kind of report"):
         render_report("deck", view_of("A"))
+
+
+def test_a_manual_only_control_is_not_read_from_manual_evidence() -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, "B"),
+        LIBRARY,
+        report_clients.context_for("B"),
+    )
+    html = render_report(QBR, view).decode("utf-8")
+    assert "Manual evidence (a dated document or an attestation)" not in html
+    row = next(row for row in view.rows if row.control_id == "PC-GOV-01")
+    assert row.sources == ()
