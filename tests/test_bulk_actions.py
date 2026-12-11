@@ -235,7 +235,7 @@ def test_the_bar_hides_itself_without_the_base_sheet() -> None:
 
 
 def test_a_chosen_card_keeps_its_tint_under_the_pointer_and_in_its_labels() -> None:
-    # Pictured at 390px on Development d0a2e9fe (finding F1): the chosen card
+    # At 390px, without these rules, a chosen card
     # kept a white strip above each value, the name of its column drawn on the
     # surface by revrook.css, and its cells went white again under the pointer,
     # since the hover rule of the cards (main .rv-clients tbody tr:hover > td) is
@@ -268,7 +268,7 @@ def test_a_chosen_card_keeps_its_tint_under_the_pointer_and_in_its_labels() -> N
 
 
 def test_the_links_of_a_chosen_row_stand_on_its_tint() -> None:
-    # Live check of f6fc7085 at 390px (finding F1): the links of a chosen card
+    # At 390px, without this rule, the links of a chosen card
     # kept the surface behind them, from main a:not([role="button"]) and its
     # :hover in revrook.css, so the name and the Checklist, Evidence and Reports
     # links stood on strips inside the tint. The rule of a chosen row is more
@@ -314,7 +314,7 @@ def test_the_dialog_is_a_card_not_the_whole_window() -> None:
 def test_the_list_of_names_leaves_room_for_the_focus_ring() -> None:
     # The list scrolls, so it clips what is drawn outside its box, and a name field
     # is as wide as the list: its focus ring (3px, offset 2px) showed only above and
-    # below (found on a live recheck). The list keeps 5px round its fields and
+    # below. The list keeps 5px round its fields and
     # gives them back with a negative margin, so the fields stay in line.
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     names = re.search(r"\n\.rv-bulk-dialog-list \{([^}]*)\}", plain)

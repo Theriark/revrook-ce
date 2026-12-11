@@ -136,8 +136,8 @@ def test_the_history_span_is_a_quarter_a_year_or_every_report() -> None:
 
 
 def test_the_dates_of_the_time_axis_divide_the_span_evenly() -> None:
-    # Seen on Development at 390px: over three days the middle date of the narrow
-    # drawing sat at a third of the axis and ran into the first one.
+    # At 390px, over three days, a middle date set at a third of the narrow drawing
+    # ran into the first one.
     now = AS_OF + timedelta(days=1)
     narrow = trend_chart([point(1, 60)], {1: "Alder"}, now, days=3, size=NARROW_CHART)
     assert [x for x, _, _ in narrow.x_ticks] == ["36.0", "170.0", "304.0"]

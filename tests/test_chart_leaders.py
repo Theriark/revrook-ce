@@ -1,6 +1,6 @@
 """The labels at the ends of the score lines and their leaders.
 
-On Development at 768px the labels of the Home chart were pushed apart
+Without leaders, at 768px the labels of the Home chart were pushed apart
 with nothing tying them to their lines: the label of Seed Gaps sat level with the
 end of the Seed Tidy line, and the Seed Tidy label sat about 60px above its own
 line although nothing crowded it. The whole stack had been lifted by the excess of
@@ -33,7 +33,7 @@ TEMPLATES = STATIC_DIR.parent / "ui" / "templates"
 CSS = (STATIC_DIR / "css/revrook.css").read_text(encoding="utf-8")
 ENV = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True)
 MACRO = '{% import "_chart.html" as c %}{{ c.score_chart(chart, "t", "p", "w") }}'
-# The four seeded clients of Development and where their lines ended at 0b6372b1.
+# The four seeded clients of the development data and where their lines end.
 SEEDED = {
     1: "Design Review Sample Client",
     2: "Seed Gaps Ltd (synthetic)",
@@ -106,7 +106,7 @@ def test_a_label_far_from_the_crowd_stays_at_the_end_of_its_line() -> None:
 
 
 def test_every_label_that_moved_is_tied_to_the_end_of_its_line() -> None:
-    # The ends seen on Development at 768px: 192, 163, 185 and 104 units down.
+    # Their ends at 768px: 192, 163, 185 and 104 units down.
     chart = trend_chart(history({1: 0, 2: 16, 3: 4, 4: 49}), SEEDED, AS_OF)
     lines = drawn(chart)
     moved = 0

@@ -105,8 +105,8 @@ def test_the_drawer_is_a_sheet_at_the_right_edge_that_fills_a_phone() -> None:
     assert "width: 38rem;" in sheet and "max-width: 100%;" in sheet
     assert "height: 100%;" in sheet and "padding: 0;" in sheet
     # Pico makes every dialog a centred flex box at least the whole window
-    # (min-width and min-height 100%); seen on Development at 1440px, the sheet
-    # filled the window. Both minimums are 0 and the open sheet is a block; the
+    # (min-width and min-height 100%), so at 1440px the sheet would fill the
+    # window. Both minimums are 0 and the open sheet is a block; the
     # closed state is left to Pico (display none), so no rule shows it.
     assert "min-width: 0;" in sheet and "min-height: 0;" in sheet
     assert "display:" not in sheet

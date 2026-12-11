@@ -1,15 +1,14 @@
-"""The findings of the deployed acceptance of 66448bd4, and their fixes.
+"""Labels fitted to their drawn width, the months of the horizon, a restored scene.
 
-D1: the label at the end of a score line was cut to "Design Review Samp": it was
-broken at 20 characters, and those 20 characters were 153 units wide in the bold
-system face of Chrome on Linux against 140 units of room. The labels are now fitted
-by their drawn width (app/ui/textfit.py) and charts.js shortens a line a browser
-still draws too wide. A month at the right end of the time axis crossed the
-border of its card. D2: after a lost graphics context was restored the sky of a
-scene was black. D4: the dates of the evidence freshness table of a client
-overview broke. The pure functions are tested here; the pages need PostgreSQL
-(DATABASE_URL) and are skipped without it; CI has no browser, so the scripts are
-read as text and the live check is in the task report.
+The label at the end of a score line is fitted by its drawn width
+(app/ui/textfit.py): broken at 20 characters, "Design Review Samp" was 153 units
+wide in the bold system face of Chrome on Linux against 140 units of room, and
+charts.js shortens a line a browser still draws too wide. A month at the right end
+of the time axis stays inside its card. After a lost graphics context is restored
+the sky of a scene is drawn again, not black. The dates of the evidence freshness
+table of a client overview do not break. The pure functions are tested here; the
+pages need PostgreSQL (DATABASE_URL) and are skipped without it; CI has no browser,
+so the scripts are read as text.
 """
 
 import re

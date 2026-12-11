@@ -276,7 +276,7 @@ def test_motion_is_short_and_respects_reduced_motion() -> None:
     assert base.index("css/revamp.css") < base.index(hold) < base.index("</head>")
     # A report preview takes no part in a page change (it is the client's file):
     # the page left for it cuts the change, or the browser writes an exception to
-    # the console of the preview (seen on Development febc6fd).
+    # the console of the preview.
     script = (ROOT / "app/static/js/page-change.js").read_text("utf-8")
     assert 'window.addEventListener("pageswap"' in script
     assert "event.viewTransition.skipTransition();" in script
@@ -307,7 +307,7 @@ def test_a_client_keeps_its_parts_over_a_page_change() -> None:
 
 def test_nothing_shifts_between_two_pages() -> None:
     revamp = (ROOT / "app/static/css/revamp.css").read_text("utf-8")
-    # Measured on a local build of 790c5c5 at 1920px: a page without a scrollbar
+    # At 1920px a page without a scrollbar
     # stood at 516px and one with it at 508.5px; the tabs of a client were at
     # 133px without actions beside its name and at 138.6px with them.
     assert re.search(r"\nhtml \{\s*scrollbar-gutter: stable;\s*\}", revamp)
@@ -339,7 +339,7 @@ def test_the_overview_puts_the_changes_beside_the_domains() -> None:
 
 
 def test_the_clients_table_fits_in_the_wider_letters_of_inter() -> None:
-    # Measured on a local build of f30b984: at 1024px the six columns needed 764px
+    # Without these rules, at 1024px the six columns needed 764px
     # of the 697px of the page (it scrolled sideways), and from 1440px the age of
     # the newest evidence broke under its date.
     tight = CSS.split("@media (min-width: 1024px) and (max-width: 1099px) {", 1)[1]
@@ -362,7 +362,7 @@ def test_the_typeface_is_served_by_the_installation() -> None:
 
 
 def test_the_narrow_bar_and_the_rail_make_room_for_the_sign_out_button() -> None:
-    # Seen on Development at 390px: the edition badge overlapped the sign-out
+    # Without these rules, at 390px the edition badge overlapped the sign-out
     # button; at 1440px the button beside the name cut the user name short.
     narrow = re.search(
         r"@media \(max-width: 599px\) \{\n  \.rv-app \.rv-edition \{([^}]*)\}", CSS
@@ -375,7 +375,7 @@ def test_the_narrow_bar_and_the_rail_make_room_for_the_sign_out_button() -> None
 def test_a_submit_button_is_as_wide_as_its_words() -> None:
     # Pico widens every submit button to its form (button[type="submit"]
     # { width: 100% }, specificity 0,1,1), which the :is() button rule of the
-    # design system cannot override. Seen on Development: the Search button
+    # design system cannot override. Without this rule they stretch: the Search button
     # across the toolbar beside a 54px search box, "Show this period" and "Add
     # client" across their cards. Only the block button of the sign-in pages and
     # the sign-out button of the rail take the whole line.
@@ -401,7 +401,7 @@ def test_the_toolbar_keeps_every_text_on_its_canvas() -> None:
 
 
 def test_the_chips_and_the_status_pills_keep_their_shape() -> None:
-    # Seen on Development: Pico marks every list item with a square (ul li
+    # Pico marks every list item with a square (ul li
     # { list-style: square }), which showed beside each filter chip; and a pill
     # in the narrow cell of the evidence freshness table broke "Not imported"
     # one letter a line, so the pill stays on one line and that table shares

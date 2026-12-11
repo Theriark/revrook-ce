@@ -16,9 +16,8 @@ way.
 card at 768 and 1024px, with the last column cut off. It now stands in a scroll
 region like the other wide tables, and fits at those widths.
 
-CI has no browser: the stylesheets and scripts are read as text here, the page is
-read through the application (PostgreSQL), and the live checks are in the pull
-request.
+CI has no browser: the stylesheets and scripts are read as text here, and the
+page is read through the application (PostgreSQL).
 """
 
 import re

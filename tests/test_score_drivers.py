@@ -330,7 +330,7 @@ def test_the_bar_is_an_image_told_in_words_never_by_colour_alone() -> None:
 def test_the_legend_keeps_each_name_and_its_words_together_at_the_top() -> None:
     # An item of the legend is a grid as tall as its row. Without align-content its
     # two rows shared the spare height, and a one-line description sat 9px lower
-    # than a two-line one beside it at 1440px (acceptance finding D6).
+    # than a two-line one beside it at 1440px.
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     item = re.search(r"\n\.rv-drv-legend li \{([^}]*)\}", plain)
     assert item is not None

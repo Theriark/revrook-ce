@@ -213,7 +213,7 @@ def test_every_chart_is_followed_by_a_table_of_its_numbers(name: str) -> None:
     chart = text.index('<svg class="chart"')
     after = text[chart:]
     assert "<title" in after and "<desc" in after
-    # The caption names the frame the table scrolls in (acceptance finding D3).
+    # The caption names the frame the table scrolls in.
     numbers = '<caption id="coverage-caption">Data for the chart'
     assert numbers in after[after.index("</svg>") :]
 

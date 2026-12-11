@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "app/static/css/revrook.css").read_text(encoding="utf-8")
 FOLLOW_UP = (ROOT / "app/static/css/revrook-layout.css").read_text(encoding="utf-8")
 BASE = (ROOT / "app/ui/templates/base.html").read_text(encoding="utf-8")
-# Tile 40, gap 10, wordmark 88 at 24px, gap 12 and the badge 149 (measured on
-# Development at 768px and 1000px).
+# Tile 40, gap 10, wordmark 88 at 24px, gap 12 and the badge 149 (measured at
+# 768px and 1000px).
 LOCKUP_AND_BADGE_PX = 299
 
 
