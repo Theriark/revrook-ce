@@ -605,6 +605,7 @@ async def test_a_period_that_cannot_be_used_is_shown_on_the_builder(
         # The builder itself, not the problem page, with the period as typed.
         assert 'id="period-form"' in answer.text, query
         assert 'class="rv-problem"' not in answer.text, query
+        assert 'class="rv-errors"' in answer.text, query
         for value in query.values():
             assert f'value="{value}"' in answer.text, query
     # Make the report with a period that cannot be used: the builder again.
@@ -614,6 +615,10 @@ async def test_a_period_that_cannot_be_used_is_shown_on_the_builder(
     )
     assert made.status_code == 422
     assert 'id="period-form"' in made.text and 'class="rv-problem"' not in made.text
+    assert "cannot end in the future" in made.text
+    # The date fields cannot be set past today.
+    assert 'id="period_end" name="period_end" type="date"' in made.text
+    assert 'max="' in made.text.split('id="period_end"', 1)[1].split(">", 1)[0]
     assert await count(db_engine, Snapshot) == 0
     # A period that can be used is a 200, as before.
     fine = await ui_browser.get(builder, params={"period_end": NOW.date().isoformat()})

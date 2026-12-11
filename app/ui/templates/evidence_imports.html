@@ -43,6 +43,7 @@
 <div><h3 id="dns-check-title">Public DNS check</h3><p class="rv-section-note">Reads public SPF, DKIM and DMARC records for PC-EML-01 to 03. Only DNS queries leave revrook.</p></div>
 </div>
 {% if done_message %}<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>{{ done_message }}</span></p>{% endif %}
+{% include "_errors.html" %}
 <form method="post" action="/clients/{{ client_id }}/dns-check">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 <div class="rv-field-row">

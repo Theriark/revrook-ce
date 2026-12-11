@@ -241,8 +241,10 @@ async def test_an_htmx_request_that_is_refused_gets_a_message_not_json(
     assert refused.headers["content-type"].startswith("text/html")
     assert 'class="rv-errors"' in refused.text
     assert "Reload the page" in refused.text
+    # Without htmx the page gets the problem page, never raw JSON.
     plain = await post(browser, "preview", fields, data)
     assert plain.status_code == 403
-    assert plain.headers["content-type"].startswith("application/json")
+    assert plain.headers["content-type"].startswith("text/html")
+    assert "Reload the page" in plain.text
     page = await browser.get(EDITOR)
     assert "(403|404|409|413|422|500)" in page.text

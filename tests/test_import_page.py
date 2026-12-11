@@ -372,6 +372,8 @@ async def test_a_refused_dns_check_stays_on_the_evidence_page_with_the_input(
     # The evidence page with the card of the check, not the problem page.
     assert f'action="/clients/{client_id}/dns-check"' in answer.text
     assert 'class="rv-problem"' not in answer.text
+    # The reason is shown on the evidence page, above the form.
+    assert 'class="rv-errors"' in answer.text
     # What was typed is kept in the form.
     typed = fields["domains"]
     assert f'required maxlength="4000" value="{typed}"' in answer.text
