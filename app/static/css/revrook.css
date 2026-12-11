@@ -1,7 +1,8 @@
 /*
  * revrook design system (docs/design-system.md), one file on top of the vendored
  * Pico CSS, which is kept only as a reset and for element defaults. No build
- * chain, system fonts only, nothing loaded from outside.
+ * chain and nothing loaded from outside: the typeface is Inter, served from
+ * vendor/inter, with the system fonts behind it.
  *
  * Two themes from one set of rules. The brand palette (the five approved colours)
  * never changes; every rule draws with a role token (text, surface, canvas, line,
@@ -21,7 +22,9 @@
  *
  * Scale: type six tokens (--rv-fs-xs to --rv-fs-2xl: 12, 14, 16, 20, 28, 40), the
  * body 15 and SVG text in its own units; spacing 4, 8, 12, 16, 24, 32, 48;
- * radius 8 (controls) and 12 (cards); two elevations; motion 150ms ease-out.
+ * radius 8 (controls) and 14 (cards, --rv-radius-card in revamp.css); three
+ * elevations (--rv-shadow-1, --rv-shadow-ledger in revamp.css, --rv-shadow-2);
+ * motion 150ms ease-out.
  */
 
 :root {

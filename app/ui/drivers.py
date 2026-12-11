@@ -17,10 +17,10 @@ freshness), and what it does not earn splits without a remainder:
 The first part is its status (not protected, partly met or not checked), charged
 to the status the pages show for the control (app/reports/status.py, label_for):
 a fail whose evidence expired is shown Not checked, so its points are lost to Not
-checked, never to Not protected. The second part is the type of its evidence (a
-manual artefact or an attestation counts for less than an automatic export), the
-third the age of that evidence. The sums are Fractions, so earned and lost always
-add up to a hundred.
+checked, never to Not protected. The second part is the type of its evidence (the
+engine supports a lower quality for a manual artefact or an attestation, but 27.0.0
+never feeds manual evidence to it), the third the age of that evidence. The sums
+are Fractions, so earned and lost always add up to a hundred.
 """
 
 from collections import defaultdict

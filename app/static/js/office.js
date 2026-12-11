@@ -1,7 +1,7 @@
 /*
  * The office buildings of the revrook scenes. Shared by the street of Home
  * (scenes.js: one office per client) and the Evidence Explorer
- * (evidence-explorer.js: one office per client on the companies ring, one block
+ * (evidence-explorer.js: one office per client on the client ring, one block
  * per export on a client's wall).
  *
  * office(THREE, models, spec) stands a client's office: a model of Kenney's City

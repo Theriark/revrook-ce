@@ -68,6 +68,23 @@ def test_the_glossary_expands_qbr_as_the_report_is_named() -> None:
     assert "business review" not in glossary
 
 
+def test_the_glossary_explains_the_needs_work_card() -> None:
+    # The card on Home and the client overview has a term of its own, beside the
+    # statuses it counts, in the index and with its own address.
+    glossary = template("glossary.html")
+    assert '["statuses", "needs-work", "exception"]' in glossary
+    assert '"needs-work": "Needs work",' in glossary
+    assert '<div id="term-needs-work"><dt>Needs work</dt>' in glossary
+    assert (
+        "<dd>The card on Home and on the overview of a client that lists the "
+        "controls whose status is Not protected or Needs attention, most urgent "
+        "first" in glossary
+    )
+    statuses = glossary.index('<div id="term-statuses"')
+    exception = glossary.index('<div id="term-exception"')
+    assert statuses < glossary.index('<div id="term-needs-work"') < exception
+
+
 def test_manual_evidence_is_said_to_be_recorded_and_not_scored() -> None:
     glossary = template("glossary.html")
     assert (
@@ -112,11 +129,25 @@ def test_the_flagged_view_has_one_name_everywhere() -> None:
     assert '<td data-label="Changed or needs a look">' in checklist
     assert "Also needs a look" not in checklist
     clients = (ROOT / "app" / "ui" / "clients.py").read_text(encoding="utf-8")
-    assert '"text": "Open Changed or needs a look"' in clients
+    # The client overview links to that view with a plain action label.
+    assert '"text": "Review what changed"' in clients
+    assert "Open Changed or needs a look" not in clients
     assert "Review flagged controls" not in clients
 
 
 # --- the profile editor, the System page and the report preview ---------------------
+
+
+def test_the_cover_preview_is_named_after_the_report_it_shows() -> None:
+    # The preview draws the cover of the quarterly security review, so its heading
+    # names that report and not reports in general.
+    settings = template("settings.html")
+    head = '<p class="rv-cover-head">Cover of the quarterly security review</p>'
+    assert head in settings
+    assert (
+        '<p class="rv-cover-sub">Quarterly security review for a client</p>' in settings
+    )
+    assert "Cover of a report" not in settings
 
 
 def test_the_profile_editor_lists_sources_by_name_only() -> None:

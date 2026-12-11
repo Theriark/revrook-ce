@@ -392,7 +392,8 @@ async def test_the_overview_shows_the_posture_the_domains_and_the_changes(
         assert f'id="{part}"' in html, part
     assert html.count('aria-current="page"') == 3  # the rail, the tabs, the breadcrumb
     assert 'href="/clients">Clients</a>' in html
-    assert "Open Changed or needs a look" in html and "Prepare a report" in html
+    assert "Review what changed" in html and "Prepare a report" in html
+    assert "Open Changed or needs a look" not in html
     assert len(STATUS_SPAN.findall(html)) == len(STATUS.findall(html))
     assert 'id="posture-ring-title"' in html and "No earlier report" in html
     assert "Evidence coverage" in html and "Controls that need work" in html

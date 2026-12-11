@@ -1,4 +1,4 @@
-"""The Evidence Explorer (a Development preview): the view model, pure functions.
+"""The Evidence Explorer: the view model, pure functions.
 
 One client at one moment, read the way its checklist reads it: every control of the
 library with the status label the report would give it today, every evidence source
@@ -10,7 +10,7 @@ Nothing here touches the database or a clock. `app.ui.explorer` loads the rows a
 serves the result twice from the same object: as the tables of the page and as the
 JSON the scene draws, so the two can never disagree.
 
-The companies ring (`build_portfolio`) is every active client at once: each client
+The client ring (`build_portfolio`) is every active client at once: each client
 with its label for every control, as Home reads them. Its page carries the facts
 the scene draws (the tables and the card templates), so it has no JSON.
 """
@@ -255,7 +255,7 @@ def explorer_json(view: ExplorerView) -> dict[str, Any]:
     return asdict(view)
 
 
-# --- the companies ring: every active client at once ----------------------------------
+# --- the client ring: every active client at once ----------------------------------
 
 # The worst status first: what a control tile of the ring shows, and the order of
 # the clients on its card. A control that is not applicable everywhere is the last.
@@ -299,7 +299,7 @@ class PortfolioControl:
 
 @dataclass(frozen=True)
 class PortfolioView:
-    """Everything the companies ring and its tables show."""
+    """Everything the client ring and its tables show."""
 
     as_of: str
     ruleset: str
@@ -316,7 +316,7 @@ def build_portfolio(
     sizes: Mapping[int, int],
     as_of: datetime,
 ) -> PortfolioView:
-    """The companies ring from each client's posture and its control rows (the
+    """The client ring from each client's posture and its control rows (the
     rows Home reads, `app.ui.home.read_clients`). Every control of the library is
     a tile, whether or not a client was read; a tile takes the worst label among
     its clients, and with no client at all it is not checked."""

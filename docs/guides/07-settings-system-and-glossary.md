@@ -15,7 +15,7 @@ is saved on the installation pictured.
 - **Your business**: the name printed on every report and the address the evidence
   expiry reminders go to. **Save** stores these two; the logo has its own **Upload
   logo** and **Remove logo** under **Your logo**. Everything else on the page is
-  read-only. Beside the form, **Cover of a report** shows the saved name as the cover of every
+  read-only. Beside the form, **Cover of the quarterly security review** shows the saved name as the cover of every
   report prints it.
 - **Fixed by the rules and the installation**, shown so you know what every report says
   and keeps: the disclaimer in every report, the retention and limits of the
@@ -43,10 +43,10 @@ Open **System** in the Administration group.
   (`27.0.0`) and, after it, the
   commit the image was built from (`build` and its first twelve characters).
 - **Schedules**: what the worker runs, all times UTC, each with its name, its kind and when it
-  runs in words (for example Mondays at 05:00 UTC), whether it is on, and its last and next run. The two daily schedules, expiry reminders at
-  06:00 and the retention purge at 03:30, are created by the worker
-  ([operations](../operations.md#the-worker)); a `dns-check` schedule is added the first
-  time a client's DNS check is run from its evidence page with the weekly box ticked; a
+  runs in words (for example Mondays at 05:00 UTC), whether it is on, and its last and next run. The two daily schedules, **Expiry reminders** at
+  06:00 UTC and **Retention clean-up** at 03:30 UTC, are created by the worker
+  ([operations](../operations.md#the-worker)); a weekly schedule shown as **Public DNS
+  check of** and the client's name is added the first time a client's DNS check is run from its evidence page with the weekly box ticked; a
   later run without the box switches it off, and it stays listed with no next run
   ([11. The public DNS check](11-public-dns-check.md)).
 - **Reminders and outside services**: one tile each for the mail relay, the reminder
@@ -65,8 +65,8 @@ Open **System** in the Administration group.
 
 Open **Glossary** in the account menu (your name at the top right): the words revrook uses, each explained
 once, in the order you meet them (pack date, evidence, the three evidence types,
-freshness, coverage, best case, lower bound, gate control, the four statuses,
-exception, QBR, MFA, SPF, DKIM and DMARC, snapshot), and what a report is. **Every
+freshness, coverage, best case, lower bound, gate control, the four statuses, Needs
+work, exception, QBR, MFA, SPF, DKIM and DMARC, snapshot), and what a report is. **Every
 term** on the left is an index in four chapters; each term has its own address, so a
 link can open the glossary at that term.
 

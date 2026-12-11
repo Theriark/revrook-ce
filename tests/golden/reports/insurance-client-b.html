@@ -567,12 +567,29 @@ td.date {
 <style media="print">
 @page {
   size: A4;
-  margin: 12mm 12mm 16mm;
+  margin: 12mm 12mm 30mm;
+
+  @bottom-left {
+    width: 160mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid var(--rv-stone);
+    font-size: 6.5pt;
+    line-height: 1.35;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-wrap;
+  }
 
   @bottom-right {
     content: counter(page) " / " counter(pages);
+    padding-top: 3mm;
     font-size: 9pt;
+    vertical-align: top;
   }
+}
+
+.page-footer {
+  display: none;
 }
 
 body {
@@ -620,12 +637,15 @@ tr,
 .finding,
 dl.figures,
 .chart,
-.mix,
-.page-footer {
+.mix {
   page-break-inside: avoid;
   break-inside: avoid;
 }
-
+@page {
+  @bottom-left {
+    content: "This report summarises the security settings shown by the evidence imported for this client, as of the pack date. Statuses come from automated checks of that evidence only: anything not in it was not reviewed, and items marked Not checked were not verified. Results are only as complete and accurate as the evidence imported. This report is not a certification, audit or attestation, does not confirm compliance with any standard or law, and is no guarantee that systems are secure or that incidents will not happen. It is not legal, insurance or financial advice. You are responsible for the accuracy of answers given to an insurer.\A Generated with revrook";
+  }
+}
 </style>
 </head>
 <body>

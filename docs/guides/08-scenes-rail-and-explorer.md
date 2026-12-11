@@ -1,8 +1,8 @@
 # 8. Scenes, the folded rail and the Evidence Explorer
 
 Three pages carry a scene drawn in the browser: the client street on **Home**, the
-domain keep on the overview of a client, and the **Evidence Explorer** (the ring of
-every company, or the evidence wall of one client). Each scene draws facts the page already shows: the cards, the bars and the
+domain keep on the overview of a client, and the **Evidence Explorer** (the client
+ring, or the evidence wall of one client). Each scene draws facts the page already shows: the cards, the bars and the
 tables under it stay the record, and a scene adds nothing to a report. The scenes
 start hidden: a page opens on its cards and bars, with the button **Show the 3D
 view** above the stage, and nothing is drawn (and no scene library loaded) until you
@@ -26,8 +26,8 @@ left and the stage on its right. On the stage the clients stand as offices along
 street, with a road, a pavement, trees and street lamps (models of Kenney's City Kits,
 www.kenney.nl, CC0). Each office is as tall as its score: a low building below 25, a
 three-storey one from 25, a taller one from 50, a tower from 75 and the tallest towers
-from 90. It is as wide as the company (its people in the newest Entra export, else its
-devices). The light round its roof is its band: green for strong or good, amber for
+from 90. It is as wide as its number of people or devices (the people in its newest Entra
+export, else its devices). The light round its roof is its band: green for strong or good, amber for
 fair, red for weak or critical. A building in scaffolding means the evidence is too thin
 for a score (its height is then a lower bound); an empty, fenced lot means nothing is
 imported yet; and every small red lit window on the street side is a control that needs
@@ -144,14 +144,14 @@ same charcoal in both themes; the pictures of this guide show both.
 
 ## The Evidence Explorer
 
-Press **Evidence Explorer** in the rail (under Evidence). The page opens on the ring
-of every company; **View** at the top of the scene card chooses **All clients** or
+Press **Evidence Explorer** in the rail (under Evidence). The page opens on the client
+ring; **View** at the top of the scene card chooses **All clients** or
 one client, whose evidence wall shows which evidence exports feed which controls and
 where the evidence behind a status is stale or missing. **Open in Evidence Explorer**
 at the top of the **Evidence and imports** tab of a client opens that
 client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-preview.md)).
 
-### The companies ring
+### The client ring
 
 1. Press **Show the 3D view** in the head of the card (the same choice as the other
    scenes). Every client stands as an office on an inner ring, the same building as on
@@ -179,9 +179,9 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
    numbers as text: each client's score and its controls per status, each control's
    clients per status. **Show in scene** on a row chooses that office or tile.
 
-![The companies ring of the Evidence Explorer as the page opens, at 1440 px, light theme](../images/evidence-explorer-1440.png)
+![The client ring of the Evidence Explorer as the page opens, at 1440 px, light theme](../images/evidence-explorer-1440.png)
 
-![The companies ring at 768 px (tablet view), light theme](../images/evidence-explorer-768.png)
+![The client ring at 768 px (tablet view), light theme](../images/evidence-explorer-768.png)
 
 ### The evidence wall of one client
 

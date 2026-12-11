@@ -1,6 +1,6 @@
 name: Release
 
-# One button: a maintainer dispatches this workflow on development with no inputs. It releases exactly what Stage runs and never rebuilds:
+# One button: a maintainer dispatches this workflow on development with no required input. It releases exactly what Stage runs and never rebuilds:
 # the stage branch head, the digest the Stage application runs and the release
 # candidate tag that seals both. In this order it makes (or finds, when a re-run
 # meets them already there) the GHCR tag <version> on the same digest, the annotated

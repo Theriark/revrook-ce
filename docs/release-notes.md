@@ -24,7 +24,7 @@ What changed since the candidate of 2026-11-11:
 - The **Account** page: display name, picture, password and theme.
 - The interface revamp: the Inter typeface, motion, one top bar with the theme button
   and the account menu, Home's street of offices with a company card per client, and
-  the companies ring of the Evidence Explorer.
+  the client ring of the Evidence Explorer.
 - **Export scripts** for AWS, Google Cloud, Cloudflare, UniFi, Checkmk and Xen
   Orchestra, which write the files Import evidence reads
   ([guide 12](guides/12-cloud-exports.md)). The UniFi and Xen Orchestra scripts check
@@ -41,7 +41,7 @@ What changed since the candidate of 2026-11-11:
   signing in returns to the page asked for, notes print for every control they were
   written for, a source never imported is counted apart as **Not imported yet**, and
   the problem page answers a malformed address.
-- The fixes of 2026-12-07: the names over the Evidence Explorer's companies ring never
+- The fixes of 2026-12-07: the names over the Evidence Explorer's client ring never
   overlap while it turns, and the company card of a chosen client never covers that
   client's name; **Extra DKIM selectors** of the public DNS check no longer fills in
   selector1 and selector2 (they are always asked, never shown); **Items imported** counts
@@ -62,9 +62,10 @@ The same list is in the [README](../README.md#known-limits) and the
 2. Seven controls (`PC-ACC-06`, `PC-ACC-07`, `PC-BCK-02`, `PC-DEV-06`, `PC-END-03`,
    `PC-END-05` and `PC-GOV-06`) read fields no Community Edition importer provides
    ([controls.md](controls.md#the-check-engine)).
-3. Manual evidence (manual artefacts and attestations) and not-applicable decisions are
-   recorded but do not count in the scoring or the reports yet, so those seven controls
-   and the eight manual-only controls stay Not checked.
+3. Manual evidence (manual artefacts and attestations) can be recorded through the API
+   but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a
+   control not applicable, so those seven controls and the eight manual-only controls
+   stay Not checked.
 4. The Community Edition has one administrator account and no command to add an
    account or reset a lost password.
 5. The web interface cannot list or revoke an API token
@@ -74,9 +75,9 @@ The same list is in the [README](../README.md#known-limits) and the
    exported file as it was sent ([reports.md](reports.md)).
 7. The bulk actions of the clients list run one client after another in the browser,
    and a deletion takes ten clients at most.
-8. The score drivers and the scores on Home are worked out from today's evidence, not
-   read from a stored report; the clients list and Score over time show the stored
-   reports.
+8. The score drivers and the scores on Home and the client overview are worked out from
+   today's evidence, not read from a stored report; the clients list and Score over time
+   show the stored reports.
 9. The run of the Microsoft 365 export script is not pictured: it runs on the MSP's own
    machine against a tenant ([guide 10](guides/10-microsoft-365-export.md)).
 10. Branch protection on the repository has not been set.

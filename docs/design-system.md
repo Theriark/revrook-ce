@@ -2,12 +2,16 @@
 
 The web interface is drawn by a few stylesheets on top of the vendored Pico CSS, which
 is kept only as a reset and for element defaults. `base.html` links the stylesheets of
-the shell on every page, in this order: `app/static/css/revrook.css` (the tokens, the
-shell and the components), `revrook-layout.css` (layout corrections of the shell, the
-tables and the control drawer), `charts.css`, `scenes.css` and `revamp.css` (the layer
-described under The keep). A page that needs more links its own after them: Home
-`drivers.css`, the clients list `filter-chips.css` and `bulk-actions.css`, the Evidence
-Explorer `evidence-explorer.css` (`app/ui/brand.py` lists them). There is no build
+the shell on every page, in this order: `app/static/vendor/inter/inter.css` (the
+project's own file with the `@font-face` rules of the vendored Inter files), Pico CSS
+(`app/static/vendor/pico/pico.min.css`), then `app/static/css/revrook.css` (the tokens,
+the shell and the components), `revrook-layout.css` (layout corrections of the shell,
+the tables and the control drawer), `charts.css`, `scenes.css` and `revamp.css` (the
+layer described under The keep); `ASSET_FILES` of `app/ui/brand.py` lists them. A page
+that needs more links its own after them: Home `drivers.css` and the clients list
+`filter-chips.css` and `bulk-actions.css` (both listed in `app/ui/brand.py`), the
+Evidence Explorer `evidence-explorer.css` (listed with its scripts in `EXPLORER_ASSETS`
+of `app/ui/explorer.py`). There is no build
 chain, the typeface (Inter) is served by the installation itself, nothing is loaded
 from outside the installation, and no page carries an inline style or script
 ([docs/security.md](security.md)). This page records the tokens, the shell and the
@@ -102,10 +106,11 @@ only, and the block for the system theme holds the same values.
 
 Type: Inter, one family for the words of every page, so a page looks the same on every
 machine. It is the variable upright face with the weight and optical-size axes (the
-large sizes draw with its display shapes), self-hosted in `app/static/vendor/inter`
-(SIL Open Font License 1.1, [docs/licences.md](licences.md)): `inter.css` holds the two
-`@font-face` rules, the Latin file (73 KB) and the Latin Extended file, which a browser
-fetches only for a page that needs it. The system stack (`system-ui`, `-apple-system`,
+large sizes draw with its display shapes), self-hosted in `app/static/vendor/inter`:
+the two font files are under the SIL Open Font License 1.1
+([docs/licences.md](licences.md)), and `inter.css`, the project's own file, holds their
+two `@font-face` rules. The Latin file is 73 KB; a browser fetches the Latin Extended
+file only for a page that needs it. The system stack (`system-ui`, `-apple-system`,
 Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif) stays behind it for any other
 script and while the file loads. Code, hashes and digests use the monospace stack
 (`ui-monospace`, SFMono-Regular, Menlo, Consolas, monospace). A table draws its figures
@@ -638,7 +643,7 @@ How a chart answers:
 ## Scenes
 
 Three pages carry a scene drawn in the browser: the client street of Home, the
-domain keep of a client overview and the Evidence Explorer, its companies ring and
+domain keep of a client overview and the Evidence Explorer, its client ring and
 the evidence wall of one client
 ([evidence-explorer-preview.md](evidence-explorer-preview.md)). Depth means the same
 thing in every one of them: height is a measure, footprint is weight, status is shape
@@ -696,7 +701,7 @@ models the street needs. The score picks the model by band:
 
 Each stands three quarters of the kit's size, turned so its entrance faces the street,
 the colormap a step darker and cooler (`TINT`) so it sits calmly on the charcoal; its
-width is the size of the company on a log scale (`data-size`: the people of its newest
+width is the client's number of people or devices on a log scale (`data-size`: the people of its newest
 Entra export, else the devices of its newest device export, `company_sizes` in
 `app/ui/home.py`), one scale for its width and depth within 0.6 to 1.3 of the model,
 never deeper than its plot. A light strip runs round the top of the model in the band's
@@ -725,7 +730,7 @@ The company card. Choosing an office (a press, or Left and Right on the canvas) 
 card beside it in the stage: the top of the office is projected to the stage with the
 camera and the card stands to its right, or to its left when there is no room, kept
 inside the stage; below 600px of stage width it stands under the stage, full width.
-On the companies ring of the Evidence Explorer the chosen client's name stands over
+On the client ring of the Evidence Explorer the chosen client's name stands over
 that office, so the card keeps 2 px clear of the name as it is drawn (`clearOfName`
 of `scene-card.js`, the card measured as drawn, rounded up): beside the name when the
 card fits there, else under or over it on the side with more room, no taller than
@@ -734,7 +739,7 @@ That card also stands under a stage lower than 480 px (`docksUnder`; a tablet's
 16 by 9 stage is about 360 px high), where the room over or under a name would be
 too small to read it.
 The server draws one `<template id="client-card-{id}">` per client with the macro of
-`_company_card.html` (Home and the companies ring of the Evidence Explorer share it), and
+`_company_card.html` (Home and the client ring of the Evidence Explorer share it), and
 `app/static/js/scene-card.js`, imported by both scripts with their own version like
 `office.js`, clones it, so no markup is built from strings: the name
 (a link to the client), the score and band with the status and score styles of the
@@ -751,7 +756,7 @@ Escape closes it and gives the canvas the focus back, as its Close button does; 
 outside it (but not in the control drawer it opened), Reset view and Hide the 3D view
 close it; the aria-live detail line keeps naming the choice. Home keeps the street.
 
-The companies ring (Evidence Explorer, the page without a client). Every active client
+The client ring (Evidence Explorer, the page without a client). Every active client
 is an office on an inner ring, the same Kenney model as on the street (the blocks of a
 client's evidence wall stay built in code), and every control of the library
 a tile on an outer ring by domain in the worst status any client has for it, in the
@@ -1204,7 +1209,10 @@ the report), so the keyboard reaches a table that scrolls and a screen reader na
 it. The table stays `display: table` (a table drawn as a block loses its rows and
 cells in some screen readers), and below 40em its caption is as wide as the frame and
 sticks to its left edge, so it wraps and is read whole while the columns scroll. The
-frame shows a focus outline. Print (`print.css`) lays the report out on A4.
+frame shows a focus outline. Print (`print.css`) lays the report out on A4: every
+printed page carries the disclaimer and the page number at its foot, in the bottom
+page margin (the PDF and a print from Chrome or Edge), and the last page has the
+disclaimer in full.
 
 A date in a report table is never broken across lines: every cell that holds a date
 is `td.date` (`white-space: nowrap`), the column grows instead, and on a phone the
@@ -1258,7 +1266,9 @@ card (`section.rv-problem`, `role="alert"`): the status code as a 40 px figure i
 link colour (`p.rv-problem-code`, with "Status" for assistive technology), the title
 as the `h1`, the message, the details where there are any, one line that says what to
 do, and two ways back, Home as the primary button and the clients list as the quiet
-one. A route that refuses (404, 409, 422) draws it through `problem`; a form sent with
+one. A route that refuses (404, 409, 413 for an evidence file over the size limit, 422)
+or whose evidence store fails (500, "The evidence store failed. Nothing was changed.")
+draws it through `problem`; a form sent with
 a missing or old CSRF token (403), an address no page answers (404), a method a page
 does not take (405), a body over the size limit (413) and an address or value of the
 wrong form (422) get the same page through `missing_page`, in the signed-out shell

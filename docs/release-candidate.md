@@ -23,7 +23,7 @@ deployed head is read from the revision label of the running image.
 | --- | --- |
 | Application build documented and captured | application build `2e6b540ecde7561141b897e3be471ba311e53e04` (merge of pull request #86), which adds one style rule (the links of a chosen client row let its tint through) to commit `f6fc70857e776629e13edb04e75a353bee6682fe` (merge of pull request #84, image `sha256:49ab77bf0718d3ee37cb477da54a1a1fd5ea9d2ceedd51fc406f952351e6045a`, deployed 2026-10-27T04:41:02Z), which adds style rules only to commit `d0a2e9fe8c769bb3fdb8ee884a3c16199dcc57a5` (merge of pull request #83, image `sha256:91c6b72cb44ddd4aba33b1c04c0b2b27283311ebab5f752eba92faa5b67183ef`, deployed 2026-10-26T14:27:34Z). The pictures were captured from the deployment of documentation commit `ab870e4dd8af940747344544be459f84d773227e` (merge of pull request #87 on that application build; it changes documentation only, so it runs the same application code), image `ghcr.io/theriark/revrook-ce@sha256:2b49e1635a8ebaccd629c65be3bf0ebc59ac20b9b954844626a178379deedf1b`, deployed 2026-10-28T10:37:26Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | 45 pictures taken on `d0a2e9fe` on 2026-10-27 between 01:56 and 02:32 Europe/Lisbon (UTC+00:00, so the same as UTC); 5 that showed a layout finding fixed by pull request #84 taken again on `f6fc7085` between 04:53 and 05:02; the 4 that show chosen rows taken again on `ab870e4d` on 2026-10-28 between 10:51 and 10:53; the 2 of the sign-in page kept after a byte-for-byte comparison with a fresh capture ([capture manifest](images/README.md)) |
-| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`), `v27.0.0-rc.3` (commit `bf22681a`) and `v27.0.0-rc.4` (commit `8aa84591`) exist as annotated tags made by the `prepare-rc` job; none names this candidate. The tag of this candidate is minted by that job, not by this page |
+| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`), `v27.0.0-rc.3` (commit `bf22681a`) and `v27.0.0-rc.4` (commit `8aa84591`) existed as annotated tags made by the `prepare-rc` job, the candidate job of that time; none named this candidate. Its tag was to be made by that job, not by this page |
 
 ## Update of 2026-10-25 (application build documented and captured, `b4634182`)
 
@@ -37,7 +37,7 @@ image.
 | --- | --- |
 | Application build documented and captured | commit `b4634182e0fd68d760c209fcc6051ff9adceea2e` (merge of pull request #74), image `ghcr.io/theriark/revrook-ce@sha256:cfcb12a8a3979bc10957ca220c59e26b28bbc7742669b868373a7451192ea7d5`, deployed 2026-10-25T10:45:58Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | the same commit and image: 53 pictures taken on 2026-10-25 between 11:03 and 11:43 Europe/Lisbon (UTC+00:00 after that morning's clock change, so the same as UTC), after that deployment and before any later one; the 2 of the sign-in page kept after a byte-for-byte comparison with a fresh capture; 1 picture of the profile editor kept from the set of 2026-10-24 and marked so ([capture manifest](images/README.md)) |
-| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`) and `v27.0.0-rc.3` (commit `bf22681a`) exist as annotated tags made by the `prepare-rc` job; none names this candidate. The tag of this candidate is minted by that job, not by this page |
+| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`), `v27.0.0-rc.2` (commit `742c2663`) and `v27.0.0-rc.3` (commit `bf22681a`) existed as annotated tags made by the `prepare-rc` job, the candidate job of that time; none named this candidate. Its tag was to be made by that job, not by this page |
 
 ## Update of 2026-10-24 (application build documented and captured, `314d239c`)
 
@@ -53,7 +53,7 @@ image.
 | --- | --- |
 | Application build documented and captured | commit `314d239c38965e5ea503ba6526c62d0d2ea7b523` (merge of pull request #62), image `ghcr.io/theriark/revrook-ce@sha256:30bf7d9727764d91b490a73d7b621d4284fc18397ac140e648290c4336581ca6`, deployed 2026-10-24T09:11:03Z on the Development site, the revision label of the image checked against the commit |
 | Screenshot capture source | the same commit and image: all 44 pictures were taken on 2026-10-24 between 11:01 and 11:10 Europe/Lisbon (10:01 to 10:10 UTC), after that deployment and before any later one ([capture manifest](images/README.md)) |
-| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`) and `v27.0.0-rc.2` (commit `742c2663`) exist as annotated tags made by the `prepare-rc` job; neither names this candidate. The tag of this candidate is minted by that job, not by this page |
+| Release candidate tags | `v27.0.0-rc.1` (commit `3d9c598e`) and `v27.0.0-rc.2` (commit `742c2663`) existed as annotated tags made by the `prepare-rc` job, the candidate job of that time; neither named this candidate. Its tag was to be made by that job, not by this page |
 
 Everything below this section is kept as it was written, as the history of earlier
 readings.
@@ -75,31 +75,32 @@ are recorded here and must not be confused:
 The capture-time commit and digest are what the site ran when the pictures were taken.
 The deployed candidate is a later `development` commit with its own image; the two are
 different identities and no match between them is claimed. The documentation commits
-merged after the candidate have no CI push run and no image of their own in the
+merged after the candidate had no CI push run and no image of their own in the
 deployment record (observed; the cause is not verified here), so nothing was
-redeployed for them. The commit and the digest that become the first release
-candidate are fixed only when the release candidate step runs, and are read then, not
-from this page. The findings below stand; what changed since the first reading:
+redeployed for them. The commit and the digest of the first release candidate were to
+be fixed only when the release candidate step ran, and read then, not from this page.
+The points below are those of 2026-10-21, kept as they were then; what had changed
+since the first reading:
 
 - Development is deployed automatically after every merge into `development` that
   changes the application ([ci-cd.md](ci-cd.md)); on that day the pages of the live
   site linked the stylesheets with the version query of the commit they ran.
-- The release path now has a release candidate step, on `development`: after the
+- The release path then had a release candidate step, on `development`: after the
   Development checks and the complete documentation set
   ([release-notes.md](release-notes.md), the [guides](guides/README.md) and the capture
-  manifest of the screenshots), the `prepare-rc` job of `ci.yml` creates an annotated tag
-  `v27.<minor>.<patch>-rc.<n>` and a GitHub prerelease for the exact tested commit and
-  image, without deploying Stage or publishing a stable version; `promote-stage.yml`
-  consumes that tag and `finalize-release.yml` turns it into the stable tag (the
-  "Release workflow check" below and [ci-cd.md](ci-cd.md)). No such tag exists in the
-  repository (checked on 2026-10-21): the labels `v27.0.0-rc.<n>` name copies
-  of the documentation, not tags, and none of these three
-  workflows has been executed. Stage promotion and the stable release stay separate
-  decisions, each its own maintainer dispatch.
-- The known limits of the candidate are listed in [release-notes.md](release-notes.md):
-  321 unverified mapping rows, no importer for `PC-END-03` and `PC-END-05`, no PDF
-  export, the open copyright holder name of the MIT licence, and the open branch
-  protection (the hardening note of [ci-cd.md](ci-cd.md)).
+  manifest of the screenshots), the `prepare-rc` job of `ci.yml` was to create an
+  annotated tag `v27.<minor>.<patch>-rc.<n>` and a GitHub prerelease for the exact
+  tested commit and image, without deploying Stage or publishing a stable version;
+  `promote-stage.yml` was to take that tag and `finalize-release.yml` to turn it into
+  the stable tag. On 2026-10-21 no such tag existed in the repository and none of
+  these three workflows had run. Stage promotion and the stable release were separate
+  decisions, each its own maintainer dispatch. The `prepare-rc` job and
+  `finalize-release.yml` are gone since: `Promote - Stage` tags the candidates and
+  `Release` releases them ([ci-cd.md](ci-cd.md)).
+- The known limits of that candidate were 321 unverified mapping rows, no importer for
+  `PC-END-03` and `PC-END-05`, no PDF export, the open copyright holder name of the
+  MIT licence, and the open branch protection. Several of them no longer hold; the
+  limits of 27.0.0 are in [release-notes.md](release-notes.md#known-limits).
 
 ## Status
 

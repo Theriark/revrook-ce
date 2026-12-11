@@ -23,8 +23,9 @@ from app.evidence.locking import lock_client
 from app.evidence.service import EvidenceContext
 from app.models import Client, ReportExport
 from app.reports.completeness import completeness_problems
+from app.reports.disclaimer import DISCLAIMER, GENERATED_WITH
 from app.reports.export import ExportNotFoundError, export_report, read_export
-from app.reports.render import QBR, render_report
+from app.reports.render import QBR, render_report, running_footer
 from app.reports.view import ReportError, ReportView, build_view
 from app.scoring.snapshot import parse_snapshot, render_snapshot
 from app.textcheck import control_character
@@ -138,16 +139,31 @@ async def test_a_client_cannot_be_created_with_a_control_character(
 # --- the files and the documents ------------------------------------------------
 
 
-def test_the_print_stylesheet_and_reports_doc_claim_one_footer_per_section() -> None:
+def test_every_printed_page_carries_the_disclaimer_at_its_foot() -> None:
     css = (ROOT / "app" / "reports" / "print.css").read_text(encoding="utf-8")
     reports = " ".join(
         (ROOT / "docs" / "reports.md").read_text(encoding="utf-8").split()
     )
-    assert "footer at its end only" in css
-    assert "footer of every section" in (
+    # The foot of every sheet is a page-margin box: the content never runs under it,
+    # and the footers of the sections are for the screen only.
+    assert "@bottom-left {" in css and "@bottom-right {" in css
+    assert re.search(r"\.page-footer \{\s*display: none;", css)
+    assert "foot of every printed page" in (
         ROOT / "app" / "reports" / "disclaimer.py"
     ).read_text(encoding="utf-8")
-    assert "has its footer at its end only" in reports
+    assert "every printed page carries the disclaimer" in reports
+    html = render_report(QBR, view_of()).decode("utf-8")
+    printed = html.split('<style media="print">', 1)[1].split("</style>", 1)[0]
+    footer = re.search(r"@bottom-left \{\s*content: (\"[^\n]*\");", printed)
+    assert footer is not None
+    expected = f"{DISCLAIMER}\\A {GENERATED_WITH}"
+    assert footer.group(1) == f'"{expected}"'
+
+
+def test_the_running_footer_escapes_what_a_css_string_cannot_hold() -> None:
+    assert running_footer().startswith('"This report summarises')
+    assert running_footer().endswith('\\A Generated with revrook"')
+    assert "\n" not in running_footer()
 
 
 def test_the_documents_make_no_pyphen_statement_and_keep_the_pdf_facts() -> None:

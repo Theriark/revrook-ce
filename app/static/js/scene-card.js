@@ -1,6 +1,6 @@
 /*
  * revrook scene card (docs/design-system.md, Scenes): the card of a node chosen in
- * a scene, shared by the Home street (scenes.js) and the companies ring of the
+ * a scene, shared by the Home street (scenes.js) and the client ring of the
  * Evidence Explorer (evidence-explorer.js). The card is a non-modal popover the
  * server drew into a <template> on the page; this module clones it, never builds
  * it from strings. It stands beside its node inside the stage, or, on a narrow
@@ -11,7 +11,7 @@
 // Below this stage width the card docks under the scene instead of standing
 // beside its node.
 const DOCK_WIDTH = 600;
-// A card that must keep clear of a name (the companies ring of the Evidence
+// A card that must keep clear of a name (the client ring of the Evidence
 // Explorer) also docks under a stage lower than this, where the room over or under
 // a name in the middle of the stage would cut the card below (DOCK_HEIGHT - 40) / 2
 // = 220 px; a tablet's 16 by 9 stage is about 360 px high. Home keeps its own rule.
@@ -35,7 +35,7 @@ function clamp(value, low, high) {
 }
 
 // Where the card stands so it keeps `air` pixels from a name it must not cover
-// (the companies ring of the Evidence Explorer draws the chosen client's
+// (the client ring of the Evidence Explorer draws the chosen client's
 // name over its office, where the card used to open). `card` is where the card
 // would stand ({ left, top, width, height }), `name` the box of the name as drawn,
 // `width` and `height` the stage. The card stays where it is when it already

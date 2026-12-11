@@ -46,8 +46,8 @@ question, and the domain is stored as the client's pseudonym.
 The DNS evidence goes stale after 35 days like any export. Tick **Run it again every
 Monday, so the evidence stays current** before pressing the button: the run happens
 now, and a `dns-check` schedule of the worker runs it again every Monday at 05:00 UTC
-with the same domains and selectors. The schedule appears on the **System** page with
-its last and next run ([7. Settings, System and the glossary](07-settings-system-and-glossary.md#system)),
+with the same domains and selectors. The schedule appears on the **System** page as
+**Public DNS check of** and the client's name, with its last and next run ([7. Settings, System and the glossary](07-settings-system-and-glossary.md#system)),
 and the message after the run says that it runs again every Monday.
 
 To stop it, run the check again with the box unticked: the schedule is switched off,

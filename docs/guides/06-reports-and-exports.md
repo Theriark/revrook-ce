@@ -54,8 +54,8 @@ report.
 - The paper sheet, white in both themes and set in a charcoal frame, shows the cover and the summary as the client receives them:
   the dark head with your logo, your business, the client and the period, the score dial with its band, who prepared it and when,
   the summary sentences and the controls by status as one bar above their counts. The whole file is what **Preview** opens.
-- **Download PDF** saves the report as a PDF file: the cover is a sheet of its own, every sheet carries its number and the
-  colours are kept. It is the preview, printed for you ([how](../reports.md#the-pdf-of-a-report)). The PDF is not kept by revrook; the copy that
+- **Download PDF** saves the report as a PDF file: the cover is a sheet of its own, every sheet carries the disclaimer and
+  its number at its foot, the last page has the disclaimer in full, and the colours are kept. It is the preview, printed for you ([how](../reports.md#the-pdf-of-a-report)). The PDF is not kept by revrook; the copy that
   is kept, with its hash, is the export.
 - **The reports**: for each of the two, **Preview** opens the file as it would be sent,
   and **Export the quarterly security review** or **Export the cyber insurance
@@ -105,8 +105,10 @@ sideways. A table that is still wider than the screen scrolls inside its own fra
 swipe it, or give it focus with Tab and use the arrow keys. Its caption stays whole at
 the left edge while the columns move, and a date in a table is never broken across
 lines. Printed, or saved as a PDF from the browser, the report keeps the A4 layout:
-the cover is a sheet of its own, short sections follow one another, every sheet
-carries its number and the colours print without the background option.
+the cover is a sheet of its own, short sections follow one another, every printed page
+carries the disclaimer and its number at its foot (the PDF and a print from Chrome or
+Edge), the last page has the disclaimer in full, and the colours print without the
+background option.
 
 ![The cover of the quarterly security review on a phone at 390 px](../images/report-preview-file-390.png)
 

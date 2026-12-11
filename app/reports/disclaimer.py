@@ -1,6 +1,7 @@
 """The disclaimer every report prints.
 
-It is printed in the footer of every section and in full on the last page. The
+It is printed at the foot of every printed page (a page-margin box, see print.css),
+in the footer of every section on screen and in full on the last page. The
 wording is final for 27.0.0. Changing it is a change of this file and of the
 golden reports.
 """

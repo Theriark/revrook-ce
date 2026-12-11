@@ -214,7 +214,7 @@ async def recent_events(session: AsyncSession) -> list[AuditEvent]:
 @dataclass(frozen=True)
 class ClientsToday:
     """Every active client read today, the way its overview reads it: what Home
-    shows, and what the companies ring of the Evidence Explorer draws."""
+    shows, and what the client ring of the Evidence Explorer draws."""
 
     postures: list[ClientPosture] = field(default_factory=list)
     attention: list[AttentionItem] = field(default_factory=list)

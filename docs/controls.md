@@ -58,13 +58,14 @@ and not-applicable decisions, the exceptions, the vendor lifecycle table and the
 date as an injected value. They read no database, no clock and no network, so the same
 evidence always gives the same results.
 
-**Manual evidence and not-applicable decisions are recorded but not scored in 27.0.0.**
-The engine supports both (steps 1, 2 and 4 below), but the application does not pass
-them to it: `load_live` of `app/posture.py` builds the evidence from the imported
-sources, the open exceptions and the lifecycle table only. A manual artefact, an
-attestation or a not-applicable decision is stored and changes no result, so the 8
-manual-only controls and the 7 `automatic_unavailable` controls always stay Not
-checked, and a report never reads manual evidence.
+**Manual evidence is recorded but not scored in 27.0.0, and no control can be marked
+not applicable.** The engine supports manual evidence and not-applicable decisions
+(steps 1, 2 and 4 below), but the application passes neither to it: `load_live` of
+`app/posture.py` builds the evidence from the imported sources, the open exceptions
+and the lifecycle table only. A manual artefact or an attestation can be recorded
+through the API and changes no result, and 27.0.0 has no way to mark a control not
+applicable, so the 8 manual-only controls and the 7 `automatic_unavailable` controls
+always stay Not checked, and a report never reads manual evidence.
 
 Of the 51 controls, 8 are manual-only, 36 are measured from facts by a rule and 7
 are `automatic_unavailable` (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03,
@@ -78,7 +79,7 @@ the age of the evidence and whether it is past its maximum age. It decides in th
 order:
 
 1. A not-applicable decision with a reason and a named reviewer makes the control
-   `na` (not passed by the application in 27.0.0). A GATE control needs a second reviewer who is another person; without one
+   `na` (27.0.0 has no way to make one). A GATE control needs a second reviewer who is another person; without one
    the decision is refused, a note says why, and the control is evaluated as if it
    had not been made.
 2. A manual-only control is judged from its artefact. Without one it is `unknown`
@@ -230,8 +231,8 @@ to are included. A NIST name is shown only for a verified row, with the credit
   escapes it when it renders HTML (Jinja2 autoescape; `tests/test_reports.py` prints a
   hostile reason and finds it as text), and its completeness check refuses a reason or
   a reviewer longer than 2000 characters before a report is exported; the second
-  reviewer is not length-checked. In 27.0.0 the application passes no not-applicable
-  decision to the engine, so none reaches a report.
+  reviewer is not length-checked. 27.0.0 has no way to make a not-applicable decision,
+  so none reaches the engine or a report.
 - A firewall rule source such as `0.0.0.0/0 - LAN` (an address and a name around a
   spaced dash) is read as one word and is unknown. This is not fail-open (an unknown
   source never counts as restricted), but it is less exact than before the spaces

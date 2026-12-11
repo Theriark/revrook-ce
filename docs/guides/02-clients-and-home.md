@@ -3,8 +3,10 @@
 ## Home: where every client stands
 
 Signed in, you land on **Home**. Every time it loads, it works out each client from
-that client's newest evidence as it stands today, so an import changes it at once; only
-the score chart and the sparklines read the stored reports.
+that client's newest evidence as it stands today, so an import changes it at once. Only
+the score chart, the sparklines and the change the stat cards show since the last
+reports (today's counts against the last stored report of each client) read the stored
+reports.
 
 ![Home at 1440 px, light theme](../images/home-1440.png)
 
@@ -23,8 +25,9 @@ From top to bottom:
    names it apart as not imported yet). Controls protected and controls that need work
    show the change since the last reports, and the first three a sparkline of their
    weeks.
-2. **Needs work**: the gate controls first, then what is not protected, by weight,
-   across all clients. **Open** shows the control in a drawer over the page
+2. **Needs work**: the controls that are Not protected and those that need attention,
+   across all clients, the most urgent first (gate controls first, then Not protected
+   before Needs attention, then by weight). **Open** shows the control in a drawer over the page
    ([4. The checklist](04-checklist-and-control-notes.md#the-drawer-and-the-page-of-a-control)).
    A client with an open exception for that control says so on the row. The five most
    urgent are listed; the link under them leads to the clients that need work.
@@ -142,7 +145,7 @@ client opens its overview.
 ## The overview of a client
 
 The overview opens with the name of the client (the breadcrumb above it leads back to
-**Clients**), the two actions **Open Changed or needs a look** and **Prepare a report**, and
+**Clients**), the two actions **Review what changed** and **Prepare a report**, and
 the tabs **Overview**, **Checklist**, **Evidence and imports**, **Exceptions**,
 **Reports** and **Export history** on a line under the name. On a phone the tabs are a
 strip that scrolls sideways, with a chevron at its edge while more tabs lie beyond it.

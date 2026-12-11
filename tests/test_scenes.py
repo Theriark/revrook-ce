@@ -140,7 +140,7 @@ def test_the_scene_module_has_every_fallback_and_nothing_from_outside() -> None:
 
 def test_the_scene_card_is_cloned_from_the_page_by_the_shared_module() -> None:
     # The card is cloned from a template the server drew, never built from strings;
-    # the street and the companies ring of the Explorer share the module.
+    # the street and the client ring of the Explorer share the module.
     for needed in (
         "template.content.firstElementChild",
         "source.cloneNode(true)",

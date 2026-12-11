@@ -38,8 +38,8 @@ Every counted control gets one of four labels (`label_for` of `app/reports/statu
 - otherwise, with current dated evidence: **Protected** for a pass, **Needs
   attention** for a partial result and **Not protected** for a fail.
 
-A control marked not applicable is listed as Not applicable and left out of every
-count. So a Protected label without dated, current evidence cannot be produced (a
+A control marked not applicable (27.0.0 has no way to mark one yet) is listed as Not
+applicable and left out of every count. So a Protected label without dated, current evidence cannot be produced (a
 property test draws 500 random states of all 51 controls and checks it). The
 completeness check goes further and stops the export when the snapshot holds a result with no date, evidence dated after the
 pack date, a control marked not applicable with no reason (and no second reviewer for a
@@ -101,7 +101,7 @@ the status bar (`status_chart_of`) are the ones the file prints, so what a techn
 sees before exporting is the cover and the summary of the file.
 
 A report carries its typeface inside itself: the Latin file of Inter
-(`app/static/vendor/inter`, SIL Open Font License 1.1) as a `data:` font in front of
+(`app/static/vendor/inter`, the font file under the SIL Open Font License 1.1) as a `data:` font in front of
 the stylesheet (`app/reports/render.py`), so it looks the same on the client's machine
 as in revrook, on screen and in a PDF. It adds about 97 KB to every report (a report of
 a worked client is about 155 KB). A letter the Latin file does not hold is drawn in the
@@ -145,10 +145,12 @@ The licences of the browser and its libraries are in
 ## The disclaimer and the brand
 
 The disclaimer (`app/reports/disclaimer.py`, its final wording for 27.0.0) is in the footer
-of every section of the report (each is one `.page` of the HTML) and in full on the
-last page, with the line "Generated with revrook". A section that is longer than one printed sheet has its footer at its end
-only, so a middle sheet of a long section does not carry the disclaimer, and a footer
-is never split across two sheets; every
+of every section of the report on screen (each is one `.page` of the HTML) and in full on
+the last page, with the line "Generated with revrook". In print, every printed page carries the disclaimer and the line at its foot, in the bottom page
+margin beside the page number, so no content runs under it and a sheet in the middle
+of a long section carries it too; the PDF of the report and a print from Chrome or
+Edge draw it (a browser without page-margin boxes prints the full text on the last
+page only); every
 section starts with the report heading, and the last page has the full text. The MSP name is on the cover, under the logo of the MSP when one is set in
 Settings (a PNG, JPEG or WebP file of at most 200 KB, known by its first bytes, never
 SVG; it travels inside the report as a `data:` picture, on a white plate so that a

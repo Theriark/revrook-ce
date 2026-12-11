@@ -1,5 +1,5 @@
 """The Evidence Explorer preview (docs/evidence-explorer-preview.md): the view model,
-the page (the companies ring without a client, a client's evidence wall with one),
+the page (the client ring without a client, a client's evidence wall with one),
 the JSON the wall reads, the vendored three.js build and the fallbacks.
 
 The view model tests use the worked clients of the report tests and need no
@@ -159,7 +159,7 @@ def explorer_for(name: str = "A"):
 
 
 def portfolio_for(*names: str):
-    """The companies ring of worked clients, ids 7, 8, ... in the order given."""
+    """The client ring of worked clients, ids 7, 8, ... in the order given."""
     clients = []
     for index, name in enumerate(names):
         view = build_view(
@@ -648,7 +648,7 @@ def test_the_page_renders_with_every_status_as_an_icon_and_its_words() -> None:
     assert f"?v={EXPLORER_VERSION}" in html
     assert html.count('aria-current="page"') == 2  # the rail and the breadcrumb
     assert "Evidence Explorer</span></a>" in html
-    # The view chooser offers the companies ring first; the wall is not it.
+    # The view chooser offers the client ring first; the wall is not it.
     assert '<option value="">All clients</option>' in html
     assert 'data-explorer-view="companies"' not in html
 
@@ -730,7 +730,7 @@ def test_the_companies_ring_page_has_its_tables_cards_and_filters() -> None:
     ):
         assert words in html, words
     visible = re.sub(r"<[^>]+>", " ", html.split("<main", 1)[1])
-    assert "ompan" not in visible.replace("companies ring", "")
+    assert "ompan" not in visible
 
 
 def test_the_wall_names_the_domain_of_each_control() -> None:
@@ -1113,8 +1113,11 @@ def test_the_card_never_covers_the_chosen_name_at_1440_and_768(tmp_path: Path) -
 
 def test_the_off_note_names_the_scene_of_its_view() -> None:
     # The note while the 3D view is off names the scene the button would draw, in
-    # the words the page uses: the companies ring or the evidence wall of a client.
+    # the words the page uses: the client ring or the evidence wall of a client.
     assert "draws them as the evidence wall." in SCRIPT
-    assert "draws them as the companies ring." in SCRIPT
+    assert "draws them as the client ring." in SCRIPT
+    # The scene is the client ring in every visible or spoken text of the script.
+    assert '"The client ring: "' in SCRIPT
+    assert "companies ring" not in SCRIPT.lower()
     assert 'setState("note", companies ? WORDS.offCompanies : WORDS.off);' in SCRIPT
     assert "as a wall." not in SCRIPT

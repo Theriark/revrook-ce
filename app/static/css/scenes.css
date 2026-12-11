@@ -208,7 +208,7 @@
   background-color: var(--rv-primary);
 }
 
-/* The card of a chosen node (Home's street, the Explorer's companies ring,
+/* The card of a chosen node (Home's street, the Explorer's client ring,
    scene-card.js): a popover over the stage, on the dark surface of the keep band
    (the card carries .rv-keep, so its tokens are the keep's in both themes). The
    script sets its left and top beside the node; docked, it spans the foot of a

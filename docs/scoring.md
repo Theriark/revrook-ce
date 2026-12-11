@@ -16,12 +16,12 @@ manual-only controls) can therefore earn at most 0.9 of its weight, and a test s
 so.
 
 The engine supports manual evidence and not-applicable decisions, but in 27.0.0 the
-application does not pass them to it: `load_live` of `app/posture.py` builds the
-evidence from the imported sources, the open exceptions and the lifecycle table only.
-A manual artefact, an attestation or a not-applicable decision is recorded but not
-scored, so the 8 manual-only controls and the 7 controls CE cannot measure
-automatically stay Not checked, and reports do not read manual evidence
-([controls.md](controls.md#the-check-engine)).
+application passes neither to it: `load_live` of `app/posture.py` builds the evidence
+from the imported sources, the open exceptions and the lifecycle table only. A manual
+artefact or an attestation can be recorded through the API but is not scored, and
+27.0.0 has no way to mark a control not applicable, so the 8 manual-only controls and
+the 7 controls CE cannot measure automatically stay Not checked, and reports do not
+read manual evidence ([controls.md](controls.md#the-check-engine)).
 
 ## The sensitivity harness
 

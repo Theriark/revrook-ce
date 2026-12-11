@@ -37,7 +37,7 @@ pictures on 2026-12-07 ([capture manifest](docs/images/README.md)).
 **Home**: the title and the one primary action on the page, the four stat cards as one
 ledger, **Needs work** beside the score over time, and under **What moves the
 score** the gauge of the mean score beside the client street, one office per client,
-its building picked by the band of its score and as wide as the company. The 3D view
+its building picked by the band of its score and as wide as its number of people or devices. The 3D view
 opens hidden and is drawn once **Show the 3D view** is pressed, as here
 ([guide 2](docs/guides/02-clients-and-home.md),
 [guide 8](docs/guides/08-scenes-rail-and-explorer.md)).
@@ -68,8 +68,8 @@ chosen ([guide 9](docs/guides/09-top-bar-filters-and-bulk-actions.md)).
 
 ![The clients list with three clients chosen at 1440 px, light theme](docs/images/clients-1440-selected.png)
 
-**Evidence Explorer**: every client against every control, as a ring of offices and
-control tiles; for one client, which evidence exports feed which controls.
+**Evidence Explorer**: every client against every control on the client ring, offices
+and control tiles; for one client, which evidence exports feed which controls.
 
 ![The Evidence Explorer at 1440 px, light theme](docs/images/evidence-explorer-1440.png)
 
@@ -106,7 +106,7 @@ card and table row takes the whole width
 | [docs/licences.md](docs/licences.md) | Licences of the dependencies |
 | [docs/development.md](docs/development.md) | Development guide |
 | [docs/design-system.md](docs/design-system.md) | Tokens, shell and components of the web interface |
-| [docs/evidence-explorer-preview.md](docs/evidence-explorer-preview.md) | The Evidence Explorer: it opens on the companies ring of every client against every control, and shows the evidence wall of one client |
+| [docs/evidence-explorer-preview.md](docs/evidence-explorer-preview.md) | The Evidence Explorer: it opens on the client ring of every client against every control, and shows the evidence wall of one client |
 | [docs/testing.md](docs/testing.md) | Testing notes |
 | [docs/ci-cd.md](docs/ci-cd.md) | CI/CD flow and known gaps |
 | [docs/release-candidate.md](docs/release-candidate.md) | Status, how the first release is made and the history of the release candidates |
@@ -121,12 +121,12 @@ The release keeps these limits in the open ([docs/release-notes.md](docs/release
 
 1. The 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier.
 2. Seven controls (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03, PC-END-05 and PC-GOV-06) read fields no Community Edition importer provides.
-3. Manual evidence (manual artefacts and attestations) and not-applicable decisions are recorded but do not count in the scoring or the reports yet, so those seven controls and the eight manual-only controls stay Not checked.
+3. Manual evidence (manual artefacts and attestations) can be recorded through the API but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a control not applicable, so those seven controls and the eight manual-only controls stay Not checked.
 4. The Community Edition has one administrator account and no command to add an account or reset a lost password.
 5. The web interface cannot list or revoke an API token.
 6. A preview reads the open exceptions of today, so a later preview of an older report prints an exception recorded after its snapshot; the export history keeps each exported file as it was sent.
 7. The bulk actions of the clients list run one client after another in the browser, and a deletion takes ten clients at most.
-8. The score drivers and the scores on Home are worked out from today's evidence, not read from a stored report; the clients list and Score over time show the stored reports.
+8. The score drivers and the scores on Home and the client overview are worked out from today's evidence, not read from a stored report; the clients list and Score over time show the stored reports.
 9. The run of the Microsoft 365 export script is not pictured: it runs on the MSP's own machine against a tenant.
 10. Branch protection on the repository has not been set.
 

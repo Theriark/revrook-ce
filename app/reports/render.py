@@ -173,6 +173,15 @@ def _numbers(view: ReportView) -> dict[str, str]:
     }
 
 
+def running_footer() -> Markup:
+    """The disclaimer and the product line as a CSS string, for the foot of every
+    printed page (`@page` in base.html): a sheet in the middle of a long section
+    carries the disclaimer too, and the page margin keeps it clear of the content."""
+    text = f"{DISCLAIMER}\n{GENERATED_WITH}"
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\A ")
+    return Markup(f'"{escaped}"')
+
+
 def _render(name: str, view: ReportView, report_name: str, **more: object) -> bytes:
     template = _environment().get_template(name)
     html = template.render(
@@ -184,6 +193,7 @@ def _render(name: str, view: ReportView, report_name: str, **more: object) -> by
         font_css=_font_face(),
         css=_stylesheet("report.css"),
         print_css=_stylesheet("print.css"),
+        running_footer=running_footer(),
         not_entered=NOT_ENTERED,
         **more,
     )

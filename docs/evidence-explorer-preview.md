@@ -1,7 +1,7 @@
 # Evidence Explorer
 
 A page at `/experiments/evidence-explorer`, in the rail (Evidence, after Evidence
-integrity), in two views. Without a client it is the **companies ring**: every active
+integrity), in two views. Without a client it is the **client ring**: every active
 client against every control. With `?client_id=N` (the link "Open in Evidence
 Explorer" of a client's evidence page, and the **View** chooser at the top of the
 scene card) it is the **evidence wall** of that client: which evidence exports feed
@@ -16,7 +16,7 @@ keeps the `/experiments/` path so that no link or bookmark breaks.
 A step-by-step tour, with pictures at 1440, 768 and 390 px in both themes, is in
 [guide 8](guides/08-scenes-rail-and-explorer.md#the-evidence-explorer).
 
-## The companies ring
+## The client ring
 
 The page without a client reads every active client the way Home does
 (`read_clients` in `app/ui/home.py`, shared by both pages: one live evaluation per
@@ -26,7 +26,7 @@ client, `load_live` then `view_of`, and nothing more), and `build_portfolio` in
 - an office per client on the inner ring, as on Home's street: the Kenney City Kit
   model of its score's band (CC0; the models, the mapping and the code-built fallback
   are in [design-system.md](design-system.md#scenes)), the same building as on Home
-  (the client id is its seed), as wide as the company, its roof light the band, a red
+  (the client id is its seed), as wide as its number of people or devices, its roof light the band, a red
   panel on the side facing the middle per control that needs work, in scaffolding
   when the evidence is too thin, an empty lot with none. The models of the clients'
   bands are read once, only when the ring is shown (on four clients two offices and
@@ -93,9 +93,9 @@ What the ring shows beyond shapes and colours:
   Shadows are drawn once, since nothing in the scene moves, and again after a lost
   context is restored, as is the environment map.
 
-Under the scene, **Companies** (each client with its score and band and how many of its
+Under the scene, **Clients** (each client with its score and band and how many of its
 controls stand at each status, and **Show in scene**) and **Controls across the
-companies** (each control with its domain and how many clients stand at each status)
+clients** (each control with its domain and how many clients stand at each status)
 are the record. Clients that cannot be read today are listed above the card, as on
 Home.
 
@@ -174,7 +174,7 @@ themes; the colours on it are the dark-theme status values of
   that is gone) leaves a note that says what to do. A lost graphics context stops
   the drawing with a note and resumes when the browser restores it.
 - `prefers-reduced-motion` stops the wall turning by itself, stops the flow of the
-  companies ring and makes every move (a turn, the glide to a chosen node and back)
+  client ring and makes every move (a turn, the glide to a chosen node and back)
   immediate, also when the setting changes while the page is open; otherwise it
   turns slowly until the person touches it. Frames are drawn only when something
   changed, the wall is turning or dots flow (the flow alone draws about 30 frames a
@@ -191,7 +191,7 @@ themes; the colours on it are the dark-theme status values of
 ## Limits
 
 Tested in desktop browsers; not yet measured on a phone or a touch screen. The 51
-controls and up to 12 sources of a client are a small scene. The companies ring merges
+controls and up to 12 sources of a client are a small scene. The client ring merges
 its links per status, so a portfolio of hundreds of clients adds vertices, not draw
 calls. The page keeps its own script (`evidence-explorer.js`) while the
 client street of Home and the domain keep share `scenes.js`; they share the office models

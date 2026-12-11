@@ -28,7 +28,7 @@ browser session, so that each of those guides shows one data set: the twelve cli
 of the installation as they were that day. Before the session a test client was
 deleted, so the installation holds the twelve clients of every other picture (the four
 Seed clients and eight Mock clients). The session also brought the earlier pictures up
-to date: the companies ring is taken at an angle where no two names overlap, the
+to date: the client ring is taken at an angle where no two names overlap, the
 evidence wall shows **Turn by itself** (motion was not reduced), the DNS card is taken
 with only the mail domain typed, and the company card of Home is pictured as the stage
 draws it (its top, with the rest reached by scrolling the card). `system-1440.png` was captured in the same
@@ -56,7 +56,7 @@ At 22:33 UTC the same day three pictures were taken again on the Development
 deployment of `55c214d` (the merge of pull request #166), with the same twelve clients
 and Settings back to "Sample MSP" with no logo: `evidence-1440.png`, because **Items
 imported** now counts the same items as **Everything imported** (58, pull request
-#161); `evidence-explorer-768.png`, because no two names over the companies ring are
+#161); `evidence-explorer-768.png`, because no two names over the client ring are
 drawn within 2 px any more (pull requests #162 and #164; the frame was taken when the
 closest two stood 3.81 px apart, measured in the page); and `system-1440.png`, which
 shows `revrook 27.0.0, build 55c214d7161f, role all`. Nothing was changed for them.
@@ -113,7 +113,7 @@ What is pictured:
   stage closed behind **Show the 3D view**, then with the street of twelve offices
   drawn, an office chosen from the keyboard with its company card open and the rail
   folded; a client overview with the domain keep, a domain chosen, the rail folded; the
-  Evidence Explorer as it opens on the companies ring (1440 and 768 px) and the evidence
+  Evidence Explorer as it opens on the client ring (1440 and 768 px) and the evidence
   wall of one client (`?client_id=21`, 1440 px dark and 390 px).
 - **Every other flow**: the score drivers and the score over time on Home; the filters
   in use, the selection with the Make reports and Delete dialogs on the clients list,
@@ -207,9 +207,10 @@ was switched for the dark and the light pictures and put back to dark, as it was
   bound (the gauge reads 23.7). Each picture shows the state of its day.
 - The business name of the installation pictured is "Sample MSP", a made-up name, so
   the report pictures print it and the preview says the report is ready to export. Seed
-  Tidy has one open exception and one kept export. 26 test clients had been deleted on
-  this installation before the pictures of 2026-11-13 (27 by 2026-12-07), so the
-  integrity page folds their chains into one line.
+  Tidy has one open exception and one kept export. Test clients are deleted on this
+  installation as tests go on (26 before the pictures of 2026-11-13, 38 when the
+  integrity page was pictured on 2026-12-11: 50 chains, 387 records), so the integrity
+  page folds their chains into one line.
 - On the phone pictures the navigation wraps onto three rows, and the tabs of a client
   are a strip that scrolls sideways; the chevron at its right edge says more links lie
   beyond ([design system](../design-system.md)).
