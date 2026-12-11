@@ -1,4 +1,4 @@
-"""The route revamp (THE-1360, REV-323), drawn through the application.
+"""The route revamp, drawn through the application.
 
 tests/test_revamp.py and tests/test_revamp_rendered.py cover the shared layer and
 Home; these cover the pages of one client after the overview (exceptions, the
@@ -11,11 +11,15 @@ PostgreSQL (DATABASE_URL) and are skipped without it.
 
 import re
 from datetime import date, timedelta
+from typing import Any
 
 import httpx
+import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.evidence.service import EvidenceContext
+from app.reports.render import QBR, REPORT_NAMES
+from app.ui import reports as ui_reports
 from app.ui.brand import STATIC_DIR
 from app.ui.horizon import (
     HORIZON_AXIS,
@@ -123,7 +127,7 @@ def test_the_horizon_names_the_months_ahead_and_caps_a_stack() -> None:
 
 
 def test_the_horizon_edges_today_the_last_day_and_the_turn_of_the_year() -> None:
-    # THE-1375: the edge dates had no test
+    # The edge dates had no test
     rows = [
         due("PC-ACC-01", 0),
         due("PC-ACC-02", HORIZON_DAYS),
@@ -142,7 +146,7 @@ def test_the_horizon_edges_today_the_last_day_and_the_turn_of_the_year() -> None
 
 
 def test_merlons_a_few_days_apart_stack_across_a_slot_boundary() -> None:
-    # THE-1375: days 9 and 10 fell into neighbouring 12-unit slots and overlapped
+    # Days 9 and 10 fell into neighbouring 12-unit slots and overlapped
     near = review_horizon([due("PC-ACC-01", 9), due("PC-ACC-02", 10)], TODAY)
     first, second = near.marks
     assert abs(float(first.x) - float(second.x)) < MARK_WIDTH + MARK_GAP
@@ -155,7 +159,7 @@ def test_merlons_a_few_days_apart_stack_across_a_slot_boundary() -> None:
 
 
 def test_the_keep_panel_is_one_column_without_a_scene() -> None:
-    # THE-1355: without WebGL 2 the second column of the panel stayed empty
+    # Without WebGL 2 the second column of the panel stayed empty
     scene = '.rv-keep-panel:has(> .rv-scene[data-scene-state="unavailable"]) {'
     assert scene + "\n  grid-template-columns: minmax(0, 1fr);" in CSS
     no_script = CSS.split("@media (scripting: none) {", 1)[1].split("}", 1)[0]
@@ -177,7 +181,7 @@ def test_the_paper_of_the_preview_and_the_cover_reads_in_every_theme() -> None:
 
 
 def test_the_findings_of_the_deployed_check_have_their_rules() -> None:
-    # THE-1311 decision ebb42405, from the deployed check of 11e716e0: a faint
+    # From the deployed check of 11e716e0: a faint
     # battlement in the dark theme, a void beyond 1448px, no marker on the folded
     # rule of a control, a checklist of 15753px at 390px
     # The battlement went with the band (2026-11-12)
@@ -194,7 +198,7 @@ def test_the_findings_of_the_deployed_check_have_their_rules() -> None:
 
 
 def test_the_findings_of_the_check_of_6369873c_have_their_rules() -> None:
-    # The deployed check of 6369873c (THE-1360 report rev 3) and THE-1375
+    # The deployed check of 6369873c (third report) and the review after it
     # 1) Pico lays a nav out as one row: the glossary index is a column again
     assert ".rv-glossary-index {\n  display: block;\n}" in CSS
     assert ".rv-glossary-index li {\n  display: block;\n}" in CSS
@@ -218,7 +222,7 @@ def test_the_findings_of_the_check_of_6369873c_have_their_rules() -> None:
 
 
 def test_the_findings_of_the_review_of_79256ca8_have_their_rules() -> None:
-    # THE-1311 decision d8d997e9: a month at an end of the horizon was cut at the
+    # A month at an end of the horizon was cut at the
     # edge of the drawing (January when today is December 29 to 31), a fact of a
     # verdict could grow past its column, and the paper of the preview still read
     # some Pico colours of the dark theme
@@ -304,10 +308,38 @@ async def test_the_builder_puts_the_kept_reports_beside_its_steps(
     assert seal in html
 
 
+async def test_the_sheet_of_the_report_page_carries_the_name_of_its_file(
+    ui_browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ui_ctx: EvidenceContext,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # The sheet is the cover of the quarterly review: the page gives it the name
+    # that file prints on its cover, not a name of its own.
+    seen: dict[str, Any] = {}
+    real_page = ui_reports.page
+
+    def capture(
+        request: Any, template: str, user: Any, context: Any, *rest: Any
+    ) -> Any:
+        if template == "report.html":
+            seen.update(context)
+        return real_page(request, template, user, context, *rest)
+
+    monkeypatch.setattr(ui_reports, "page", capture)
+    csrf = await sign_in(ui_browser, db_engine)
+    client_id = await seed_client(db_engine, ui_ctx)
+    report = await make_report(ui_browser, csrf, client_id)
+    shown = await ui_browser.get(report)
+    assert shown.status_code == 200
+    assert seen["sheet_report_name"] == REPORT_NAMES[QBR]
+    assert seen["sheet_report_name"] == "Quarterly security review"
+
+
 async def test_the_overview_renders_under_the_band_and_its_tabs(
     ui_browser: httpx.AsyncClient, db_engine: AsyncEngine, ui_ctx: EvidenceContext
 ) -> None:
-    # THE-1356: row 7 of the THE-1313 table counted the overview as rendered by a
+    # Row 7 of the revamp table counted the overview as rendered by a
     # test; only the checklist and the control page were
     await sign_in(ui_browser, db_engine)
     client_id = await seed_client(db_engine, ui_ctx)
@@ -363,7 +395,7 @@ async def test_home_keeps_the_scene_a_child_of_the_keep_panel(
 async def test_a_shortened_chart_label_carries_the_whole_name(
     ui_browser: httpx.AsyncClient, db_engine: AsyncEngine, ui_ctx: EvidenceContext
 ) -> None:
-    # THE-1355/1376: a name longer than two label lines ends in "..."; pointing at
+    # A name longer than two label lines ends in "..."; pointing at
     # the label shows the whole name (its title), as the legend and the table do
     csrf = await sign_in(ui_browser, db_engine)
     client_id = await seed_client(db_engine, ui_ctx, LONG_NAME)

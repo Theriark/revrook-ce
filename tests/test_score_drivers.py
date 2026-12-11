@@ -1,4 +1,4 @@
-"""What moves the score on Home (THE-1189): the hundred points of a client split by
+"""What moves the score on Home: the hundred points of a client split by
 cause, the bar that draws it, the stylesheet and the page.
 
 The split tests use the three worked clients of the report tests and small inputs
@@ -18,11 +18,13 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from app.checks.library import load_library
 from app.checks.model import Status
 from app.evidence.service import EvidenceContext
+from app.reports import status
 from app.reports.view import build_view
 from app.scoring.engine import score_inputs
 from app.scoring.model import ControlInput, DomainWeight, ScoreResult
 from app.ui.auth import templates
 from app.ui.brand import ASSET_FILES, DRIVER_FILES, STATIC_DIR, asset_version
+from app.ui.dashboard import posture_of
 from app.ui.drivers import (
     DRIVERS,
     EVIDENCE_AGE,
@@ -161,6 +163,98 @@ def test_no_evidence_is_a_hundred_points_not_checked() -> None:
     assert split.label == "0.0 of 100 points earned, 100.0 lost to not checked."
 
 
+def labels_of(
+    result: ScoreResult, *inputs: ControlInput
+) -> dict[str, status.StatusLabel]:
+    """The labels the pages show for these inputs (app/reports/status.py)."""
+    found = {item.control_id: item for item in result.controls}
+    return {
+        item.control_id: status.label_for(item, found[item.control_id], AS_OF)
+        for item in inputs
+    }
+
+
+def test_expired_evidence_is_not_checked_whatever_its_result() -> None:
+    # A maximum age of 30 days: 45 days is expired but still counts half in the
+    # score, 61 days counts nothing; both are shown Not checked, pass or fail.
+    inputs = (
+        control("PASS-45", "pass", age_days=45),
+        control("FAIL-45", "fail", age_days=45),
+        control("PART-45", "partial", age_days=45),
+        control("PASS-61", "pass", age_days=61),
+        control("FAIL-61", "fail", age_days=61),
+        control("PASS", "pass"),
+        control("FAIL", "fail"),
+        control("PART", "partial"),
+    )
+    result = scored(*inputs)
+    labels = labels_of(result, *inputs)
+    for name in ("PASS-45", "FAIL-45", "PART-45", "PASS-61", "FAIL-61"):
+        assert labels[name] == status.NOT_CHECKED, name
+    assert labels["PASS"] == status.PROTECTED
+    assert labels["FAIL"] == status.NOT_PROTECTED
+    assert labels["PART"] == status.NEEDS_ATTENTION
+    # Only the label is one: the score still counts the expired pass for half.
+    by_id = {item.control_id: item for item in result.controls}
+    assert by_id["PASS-45"].score == Fraction(1, 2)
+    assert by_id["PASS-61"].score == 0
+
+
+def test_an_expired_fail_costs_not_checked_points_never_not_protected() -> None:
+    # FAIL-45 fails on evidence past its maximum age: the pages show it Not
+    # checked, so its points are lost to Not checked. FAIL fails on fresh evidence.
+    inputs = (
+        control("FAIL-45", "fail", age_days=45),
+        control("FAIL", "fail"),
+        control("PASS-45", "pass", age_days=45),
+        control("PASS", "pass"),
+    )
+    result = scored(*inputs)
+    labels = labels_of(result, *inputs)
+    split = drivers_of(result, labels=labels)
+    by_status = drivers_of(result)
+    assert split is not None and by_status is not None
+    share = HUNDRED / 4
+    assert split.points_of(NOT_PROTECTED.key) == share
+    assert split.points_of(NOT_CHECKED.key) == share
+    assert split.points_of(EVIDENCE_AGE.key) == share / 2
+    # The engine status alone would charge both fails to Not protected.
+    assert by_status.points_of(NOT_PROTECTED.key) == 2 * share
+    # The points are the engine's either way: the same score, loss and top list.
+    assert split.earned == by_status.earned == result.score
+    assert split.lost == by_status.lost
+    assert split.top == by_status.top
+    assert split.earned + split.lost == HUNDRED
+
+
+@pytest.mark.parametrize("name", report_clients.NAMES)
+def test_not_protected_points_come_only_from_controls_shown_not_protected(
+    name: str,
+) -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, name),
+        LIBRARY,
+        report_clients.context_for(name),
+        report_clients.previous_bytes(LIBRARY, name),
+    )
+    posture = posture_of(1, name, view, None, 0)
+    split = posture.drivers
+    assert split is not None
+    titles = {row.control_id: row.title for row in view.rows}
+    labels = {row.control_id: row.label for row in view.rows}
+    # Home builds the split from the labels of the rows the pages show.
+    assert split == drivers_of(view.result, titles, labels)
+    shown = {row.control_id for row in view.rows if row.label == status.NOT_PROTECTED}
+    assert (split.points_of(NOT_PROTECTED.key) > 0) == bool(shown)
+    # A driver of a status costs points only when some control shows that status.
+    for label, driver in (
+        (status.NEEDS_ATTENTION, PARTLY_MET),
+        (status.NOT_CHECKED, NOT_CHECKED),
+    ):
+        if not any(row.label == label for row in view.rows):
+            assert split.points_of(driver.key) == 0, driver.key
+
+
 def test_nothing_is_split_when_every_control_is_not_applicable() -> None:
     assert drivers_of(scored(control("C1", "na"), control("C2", "na"))) is None
 
@@ -218,7 +312,7 @@ def test_home_replaces_the_ring_cards_with_the_score_bars() -> None:
     assert "<caption>" in rookery and 'scope="row"' in rookery
     assert "Import its exports" in rookery and "lower bound" in rookery
     assert "data-drawer>{{ split.cap_control }}</a>" in rookery
-    # A mean that counts a lower bound says it is one (review of THE-1221).
+    # A mean that counts a lower bound says it is one.
     assert 'selectattr("insufficient")' in rookery
     assert "so the mean is a lower bound" in rookery
     link = '<link rel="stylesheet" href="/static/css/drivers.css?v='
@@ -236,7 +330,7 @@ def test_the_bar_is_an_image_told_in_words_never_by_colour_alone() -> None:
 def test_the_legend_keeps_each_name_and_its_words_together_at_the_top() -> None:
     # An item of the legend is a grid as tall as its row. Without align-content its
     # two rows shared the spare height, and a one-line description sat 9px lower
-    # than a two-line one beside it at 1440px (THE-1189 acceptance D6).
+    # than a two-line one beside it at 1440px (acceptance finding D6).
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     item = re.search(r"\n\.rv-drv-legend li \{([^}]*)\}", plain)
     assert item is not None

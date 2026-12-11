@@ -1,4 +1,4 @@
-# Multi-stage image (decision D4): python:3.12-slim, uid 10001, read-only root
+# Multi-stage image: python:3.12-slim, uid 10001, read-only root
 # filesystem friendly (writable paths: /tmp as tmpfs and the /data volume).
 
 FROM python:3.12-slim AS builder

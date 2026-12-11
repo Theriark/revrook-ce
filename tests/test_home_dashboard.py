@@ -54,7 +54,7 @@ from ui_helpers import STATUS, STATUS_SPAN, make_report, seed_client, sign_in
 LIBRARY = load_library()
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / "app/ui/templates/home.html").read_text(encoding="utf-8")
-# The body of the trend card and the chart macros it draws with (THE-850).
+# The body of the trend card and the chart macros it draws with.
 TREND = (ROOT / "app/ui/templates/_trend_chart.html").read_text(encoding="utf-8")
 CHART = (ROOT / "app/ui/templates/_chart.html").read_text(encoding="utf-8")
 SECTIONS = ("stats", "rookery", "needs-attention", "trend", "domains", "recent-changes")
@@ -290,7 +290,7 @@ def test_the_trend_chart_draws_a_line_per_client_and_keeps_the_labels_apart() ->
     # A client that is gone keeps its line under a neutral name; names are shortened.
     gone = trend_chart(same, {1: "A" * 40}, AS_OF + timedelta(hours=1))
     assert gone.lines[0].name == DELETED_CLIENT
-    # Shortened to the width of its room (THE-1401): 13 capitals A and "..."
+    # Shortened to the width of its room: 13 capitals A and "..."
     assert gone.lines[1].short_name == "A" * 13 + "..."
     assert trend_chart([], names, AS_OF).lines == ()
 
@@ -317,9 +317,9 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     )
     assert [line.words for line in lines] == [
         "Evidence imported",
-        "Report snapshot made",
+        "Report made",
         "Client added",
-        "Client deleted",
+        "Client deleted (client 8)",
         "Quarterly security review exported",
         "Exception closed",
         "Something new",
@@ -328,7 +328,7 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     assert lines[0].href == "/clients/7/evidence"
     assert lines[1].href == "/clients/7/reports"
     assert lines[2].href == "/clients/7"
-    assert lines[3].client_name == deleted_client_name(8) and lines[3].href == ""
+    assert lines[3].client_name == "" and lines[3].href == ""
     assert lines[3].actor == SYSTEM_ACTOR
     assert lines[4].client_name == "" and lines[4].actor == "A removed user"
     assert lines[5].client_name == deleted_client_name(8) and lines[5].href == ""
@@ -336,6 +336,45 @@ def test_the_audit_trail_is_put_into_words_with_the_client_and_the_person() -> N
     assert lines[5].ago == "1 hour ago" and lines[6].ago == "2 days ago"
     assert lines[0].when_iso.endswith("+00:00")
     assert lines[0].when_text == "2026-10-17 11:55:00"
+
+
+def test_the_audit_words_are_the_words_of_the_screens() -> None:
+    lines = change_lines(
+        [
+            event("settings.msp_name"),
+            event("snapshot.created", detail={"client_id": 7}),
+            event("client.deleted", target_type="client", target_id="49"),
+        ],
+        {7: "Alder and Finch Ltd"},
+        {1: "admin"},
+        NOW,
+    )
+    assert [line.words for line in lines] == [
+        "Business name changed",
+        "Report made",
+        "Client deleted (client 49)",
+    ]
+    # Not "Client deleted for a deleted client (client 49)".
+    assert lines[2].client_name == ""
+
+
+def test_an_export_names_its_client_and_an_old_export_still_reads() -> None:
+    names = {7: "Alder and Finch Ltd"}
+    new, old = change_lines(
+        [
+            event("report.export", detail={"client_id": 7, "kind": "insurance"}),
+            event("report.export", detail={"kind": "qbr"}),
+        ],
+        names,
+        {1: "admin"},
+        NOW,
+    )
+    assert new.words == "Cyber insurance evidence pack exported"
+    assert new.client_name == "Alder and Finch Ltd"
+    assert new.href == "/clients/7/exports"
+    # An export recorded before the client was kept with it reads as before.
+    assert old.words == "Quarterly security review exported"
+    assert old.client_name == "" and old.href == ""
 
 
 # --- the template -------------------------------------------------------------------
@@ -346,7 +385,7 @@ def test_the_template_draws_every_part_without_an_image_or_a_colour_alone() -> N
         assert f'id="{part}"' in TEMPLATE, part
     assert 'id="home-empty"' in TEMPLATE
     assert "<img" not in TEMPLATE and "url(" not in TEMPLATE
-    # The sparkline (the score bars are the _drivers.html macro, THE-1189); the
+    # The sparkline (the score bars are the _drivers.html macro); the
     # trend chart holds links, so it is a group (the _chart.html macro), drawn once
     # for every width it has (_trend_chart.html)
     assert TEMPLATE.count('role="img"') == 1
@@ -376,7 +415,7 @@ def test_the_numbers_behind_the_trend_scroll_inside_their_card() -> None:
     # A long client name in the first column must not widen the card on a phone:
     # the table scrolls inside the card, like the table of the breakdown. The
     # table is the score_table macro of _chart.html, which the trend card draws.
-    # Below 768px each of its reports is a card (THE-1313).
+    # Below 768px each of its reports is a card.
     assert "c.score_table(trend," in TREND
     assert TREND_TABLE in CHART
     assert CHART.count("<table") == 1
@@ -443,7 +482,7 @@ async def test_the_dashboard_shows_every_part_for_a_client_with_evidence(
     assert structure_problems(html) == []
     assert 'id="trend-empty"' not in html
     assert "<circle" in html and "Show the numbers" in html
-    assert "Report snapshot made" in html
+    assert "Report made" in html
     assert "Unchanged since 2026-10-17" in html
     assert "since the last reports of 1 client" in html
     assert POLYLINE.search(html) is not None  # the sparklines of the stat cards

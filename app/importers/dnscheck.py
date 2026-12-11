@@ -1,4 +1,4 @@
-"""The source adapter of our own public DNS check (phase 7).
+"""The source adapter of our own public DNS check.
 
 The check (`app/checks/dnscheck.py`) writes its result as a small JSON document and
 this adapter turns that document into facts, the same way the adapters of the other

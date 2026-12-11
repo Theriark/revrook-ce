@@ -62,7 +62,7 @@ for p in $projects; do
       NF >= 1 && $1 != "" { if ($4 != "") emit($4, "allow"); if ($5 != "") emit($5, "deny") }' >>"$net"
 
   # Persistent disks are always encrypted at rest by Google, so disk_encrypted is true.
-  # shortcut: patch and antivirus state are left unknown (VM Manager is not read), add OS Config patch reports when a client uses VM Manager.
+  # Patch and antivirus state are not read (VM Manager is not queried), so those columns stay unknown.
   gcloud compute instances list --project "$p" --filter='status=RUNNING' \
     --format="value(name,zone.basename(),disks[0].licenses.list())" |
     awk -F'\t' -v p="$p" -v now="$now" "$csv"'

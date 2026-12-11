@@ -13,22 +13,23 @@
 <p class="rv-status-needs-attention" role="status"><span class="rv-status-icon" aria-hidden="true">&#9650;</span> <span>The name of your business is not set, so a report cannot be exported yet. <a href="/settings">Set it in the settings</a>.</span></p>
 {% endif %}
 
-{#- The builder (THE-1360): the three steps joined by one rail, and from 1280px the
+{#- The builder: the three steps joined by one rail, and from 1280px the
     reports made before beside them; the score over time follows across the page. -#}
 <div class="rv-builder">
 <div class="rv-builder-steps">
 <section class="rv-step" id="step-period" aria-labelledby="step-period-title">
 <h3 id="step-period-title" class="rv-step-title"><span class="rv-step-number">1</span>Choose the period</h3>
 <p class="rv-step-lead">The quarter the report covers. The evidence is still read as it is today.</p>
+{% include "_errors.html" %}
 <form id="period-form" method="get" action="/clients/{{ client_id }}/reports">
 <div class="rv-field-row">
 <div class="rv-field">
 <label for="period_start">The period starts</label>
-<input id="period_start" name="period_start" type="date" value="{{ period_start }}">
+<input id="period_start" name="period_start" type="date" value="{{ period_start }}"{% if period_end_max %} max="{{ period_end_max }}"{% endif %}>
 </div>
 <div class="rv-field">
 <label for="period_end">The period ends</label>
-<input id="period_end" name="period_end" type="date" value="{{ period_end }}">
+<input id="period_end" name="period_end" type="date" value="{{ period_end }}"{% if period_end_max %} max="{{ period_end_max }}"{% endif %}>
 </div>
 </div>
 <div class="rv-actions">
@@ -92,7 +93,7 @@
 <div class="rv-builder-side">
 <section id="made-before" aria-labelledby="made-before-title">
 <div class="rv-section-head">
-<div><h3 id="made-before-title">Reports made before</h3>{% if snapshots %}<p class="rv-section-note" id="made-before-note">{% if snapshots|length == 1 %}The one report of this client. It opens as it was made.{% elif snapshots|length < snapshots_listed %}All {{ snapshots|length }} reports of this client, the newest first. Each one opens as it was made.{% else %}The {{ snapshots_listed }} newest reports of this client, the newest first. Each one opens as it was made.{% endif %}</p>{% endif %}</div>
+<div><h3 id="made-before-title">Reports made before</h3>{% if snapshots %}<p class="rv-section-note" id="made-before-note">{% if snapshots_more %}The {{ snapshots|length }} newest reports of this client, the newest first. Each one opens as it was made.{% elif snapshots|length == 1 %}The one report of this client. It opens as it was made.{% else %}All {{ snapshots|length }} reports of this client, the newest first. Each one opens as it was made.{% endif %}</p>{% endif %}</div>
 </div>
 {% if snapshots %}
 <table id="snapshots" class="rv-table-cards rv-snapshots">

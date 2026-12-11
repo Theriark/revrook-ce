@@ -116,7 +116,7 @@ REQUIRED_PARAMS: dict[str, tuple[str, ...]] = {
     "PC-GOV-04": ("grace_days",),
 }
 
-# r of the scoring model (rnd-report-3 section 3.5): a partial is a fixed half.
+# r of the scoring model (the scoring design): a partial is a fixed half.
 STATUS_VALUE: Mapping[Status, Fraction] = {
     "pass": Fraction(1),
     "partial": Fraction(1, 2),

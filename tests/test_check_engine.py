@@ -1,4 +1,4 @@
-"""The check engine around its rules (phase 5, part 2).
+"""The check engine around its rules.
 
 The rules themselves are tested by the vectors (tests/test_check_vectors.py). Here:
 manual-only controls and manual alternatives and their quality, NA with a second

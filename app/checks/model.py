@@ -1,4 +1,4 @@
-"""The inputs and results of the check engine (phase 5, part 2).
+"""The inputs and results of the check engine.
 
 The engine is a set of pure functions: it reads `Evidence` (facts that are already
 stored, the manual evidence and reviews a person recorded, and an injected clock

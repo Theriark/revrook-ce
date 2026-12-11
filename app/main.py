@@ -47,8 +47,16 @@ from app.ui import reports as ui_reports
 from app.ui import site as ui_site
 from app.ui import system as ui_system
 from app.ui.brand import STATIC_DIR
-from app.ui.common import NOT_VALID, TOO_LARGE, is_htmx, missing_page
-from app.web import clock_of, csrf_protect, session_factory
+from app.ui.common import (
+    MISSING_ID,
+    NO_CLIENT,
+    NO_SUCH_PAGE,
+    NOT_VALID,
+    TOO_LARGE,
+    is_htmx,
+    missing_page,
+)
+from app.web import CsrfError, clock_of, csrf_protect, session_factory
 from app.worker.heartbeat import read_status
 
 HX_FORBIDDEN = (
@@ -176,8 +184,9 @@ def create_app(
         htmx swaps the body of the response into the page (see base.html), so a
         403 (an expired session or a stale form) or a 404 must carry a readable
         HTML message and not JSON. An address no page answers (404) or a method a
-        page does not take (405), asked for as a page, is the problem page. Every
-        other request keeps FastAPI's JSON answer.
+        page does not take (405), asked for as a page, is the problem page; so is
+        a page form sent with a missing or old CSRF token (403). Every other
+        request keeps FastAPI's JSON answer.
         """
         message = HX_MESSAGES.get(error.status_code)
         if request.headers.get("hx-request") == "true" and message is not None:
@@ -187,25 +196,43 @@ def create_app(
                 headers={"Cache-Control": "no-store"},
             )
         page_wanted = is_page_address(request.url.path)
+        if isinstance(error, CsrfError) and page_wanted:
+            return await missing_page(request, error.status_code)
         if error.status_code in PAGE_REFUSALS and page_wanted:
             return await missing_page(request, error.status_code, error.headers)
         return await http_exception_handler(request, error)
 
     @app.exception_handler(RequestValidationError)
     async def not_valid(request: Request, error: RequestValidationError) -> Response:
-        """An address or a value a page cannot use (/clients/abc) is still a 422,
-        shown as the problem page or as a message for htmx, not as JSON. The API
-        keeps FastAPI's JSON answer, which names the field that was wrong.
+        """A value a page cannot use is still a 422, shown as the problem page or
+        as a message for htmx, not as JSON. A client address whose id no client
+        can have (/clients/abc, /clients/0) is a 404, as for a client that does
+        not exist. The API keeps FastAPI's JSON answer, which names the field
+        that was wrong.
         """
         if not is_page_address(request.url.path):
             return await request_validation_exception_handler(request, error)
+        status_code, message = 422, NOT_VALID
+        # An id in the address that nothing can have (/clients/abc,
+        # /clients/1/reports/abc, /clients/1/controls/abc) is a 404, as for an id
+        # that does not exist; a query or form value of the wrong form stays 422.
+        missing = [
+            str(loc[1])
+            for item in error.errors()
+            if len(loc := tuple(item.get("loc", ()))) == 2 and loc[0] == "path"
+        ]
+        if missing:
+            status_code = 404
+            message = MISSING_ID.get(missing[0], NO_SUCH_PAGE)
+            if "client_id" in missing:
+                message = NO_CLIENT
         if request.headers.get("hx-request") == "true":
             return HTMLResponse(
-                REFUSED_HTML.format(message=html.escape(NOT_VALID)),
-                status_code=422,
+                REFUSED_HTML.format(message=html.escape(message)),
+                status_code=status_code,
                 headers={"Cache-Control": "no-store"},
             )
-        return await missing_page(request, 422)
+        return await missing_page(request, status_code, message=message)
 
     @app.exception_handler(DataError)
     async def out_of_range(request: Request, error: DataError) -> Response:

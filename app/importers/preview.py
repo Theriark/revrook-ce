@@ -1,4 +1,4 @@
-"""The preview of the mapping profile editor (phase 4, part 2).
+"""The preview of the mapping profile editor.
 
 Before anything is stored, the editor shows what a CSV source adapter would read
 from a file: which column of the file feeds which column of the contract, which
@@ -142,7 +142,7 @@ class Preview:
 
 
 def editor_adapters(registry: ImporterRegistry) -> list[CsvAdapter]:
-    """The sources the editor maps: the CSV contracts of phase 4, by source code."""
+    """The sources the editor maps: the generic CSV contracts, by source code."""
     found: list[CsvAdapter] = []
     for code in registry.source_codes():
         importer = registry.get(code)

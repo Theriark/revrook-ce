@@ -28,6 +28,7 @@ from app.reports.render import INSURANCE, QBR, render_report
 from app.reports.view import ReportView, build_view
 from app.scoring.snapshot import parse_snapshot, render_snapshot
 from app.settings import Settings
+from app.ui.clients import client_events
 from helpers import create_test_client, make_context
 from tools import report_clients
 
@@ -92,6 +93,21 @@ async def test_an_export_keeps_an_immutable_copy_and_its_hash(
             )
         ).scalar_one()
         assert audited.detail["sha256"] == record.sha256
+
+
+async def test_an_export_is_among_the_newest_entries_of_its_client(
+    db_engine: AsyncEngine, settings: Settings, tmp_path: Path
+) -> None:
+    # The export event names its client, so the client's overview lists it.
+    ctx = make_context(settings, tmp_path)
+    client_id = await create_test_client(db_engine, ctx)
+    record, _ = await export(db_engine, ctx.files, client_id)
+    async with async_sessionmaker(db_engine)() as session:
+        events = await client_events(session, client_id)
+        exported = [event for event in events if event.action == "report.export"]
+        assert [event.target_id for event in exported] == [str(record.id)]
+        assert exported[0].detail["client_id"] == client_id
+        assert events[0].action == "report.export"
 
 
 async def test_the_same_report_exported_twice_is_two_lines_and_one_file(

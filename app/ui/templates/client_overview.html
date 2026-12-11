@@ -5,17 +5,18 @@
 {% block nav %}{% include "_nav.html" %}{% endblock %}
 {% block content %}
 {% include "_client_nav.html" %}
+{% include "_errors.html" %}
 <form id="period-picker" class="rv-toolbar rv-period" method="get" action="/clients/{{ client_id }}">
 <div class="rv-field">
 <label for="period_start">The period starts</label>
-<input id="period_start" name="period_start" type="date" value="{{ period_start }}">
+<input id="period_start" name="period_start" type="date" value="{{ period_start }}" max="{{ period_end_max }}">
 </div>
 <div class="rv-field">
 <label for="period_end">The period ends</label>
-<input id="period_end" name="period_end" type="date" value="{{ period_end }}">
+<input id="period_end" name="period_end" type="date" value="{{ period_end }}" max="{{ period_end_max }}">
 </div>
 <button type="submit" class="rv-button-quiet">Show this period</button>
-<p class="rv-toolbar-note">Period {{ period_start }} to {{ period_end }}. Evidence as of {{ s.day(view.snapshot.as_of) }}.</p>
+<p class="rv-toolbar-note">Period {{ period_shown_start }} to {{ period_shown_end }}. Evidence as of {{ s.day(view.snapshot.as_of) }}.</p>
 </form>
 
 <div class="rv-two rv-overview-top">
@@ -139,7 +140,7 @@
 </details>
 </section>
 
-{#- The side column (2026-11-13): the freshness line and the recent changes stand
+{#- The side column: the freshness line and the recent changes stand
     beside the domains, which are eight bars tall; the changes used to follow the
     row at full width and left the right half of the row empty. -#}
 <div class="rv-overview-side">

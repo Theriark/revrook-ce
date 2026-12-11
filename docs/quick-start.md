@@ -123,7 +123,7 @@ mapped once in the **Profile editor**. Plan the installation first: [install.md]
 
 ## Not for your installation
 
-`scripts/e2e/phase_11.sh` repeats steps 3 to 6 for the compose smoke test of the merge
+`scripts/e2e/quick_start.sh` repeats steps 3 to 6 for the compose smoke test of the merge
 gate, and CI is the only place that runs it. Do not run it against a stack you keep: it
 creates an administrator account whose password is written in the repository, never
 removes it, and replaces the business name in **Settings**.

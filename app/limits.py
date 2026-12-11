@@ -37,8 +37,21 @@ BODY_METHODS = UPLOAD_METHODS | {"DELETE"}
 FORM_OVERHEAD_BYTES = 64 * 1024
 # The most any request that is not an upload may send.
 MAX_BODY_BYTES = 1024 * 1024
+# The limits are binary (20 MB is 20 x 1,048,576 bytes); the screens, the settings
+# and the guides write them as "MB", so every message does too.
+MEGABYTE = 1024 * 1024
 # Answers a 413 itself and says True, or says False and leaves it as JSON.
 PageRefusal = Callable[[Scope, Receive, Send], Awaitable[bool]]
+
+
+def megabytes(size: int) -> str:
+    """A size limit in the words of the screens: "20 MB"."""
+    return f"{size / MEGABYTE:g} MB"
+
+
+def file_too_large(limit: int) -> str:
+    """The one message for a file over the size limit."""
+    return f"The file is larger than the limit of {megabytes(limit)}."
 
 
 class UploadSizeLimitMiddleware:

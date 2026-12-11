@@ -1,1 +1,1 @@
-"""Server-rendered user interface (phases 1 and 9)."""
+"""Server-rendered user interface."""

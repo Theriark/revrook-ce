@@ -1,4 +1,4 @@
-"""Mapping verification (phase 11): unverified rows, the register and the reports.
+"""Mapping verification: unverified rows, the register and the reports.
 
 `revrook verify-mappings` lists the mapping rows nobody has verified, checks every
 NIST identifier against the pinned names extract (a consistency check, not a

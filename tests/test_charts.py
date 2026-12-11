@@ -1,4 +1,4 @@
-"""The interactive charts (docs/design-system.md, Charts; THE-850).
+"""The interactive charts (docs/design-system.md, Charts).
 
 Every chart is the server's SVG with a table of its numbers, fed by data the
 application stores anyway; `app/static/js/charts.js` adds the tooltip, the roving
@@ -319,7 +319,7 @@ def test_the_chart_script_is_linked_plain_and_first_party() -> None:
     assert 'closest(node, "[data-tip]")' in SCRIPT
     assert 'if (event.key === "Escape")' in SCRIPT
     # Left and Right only walk the marks: Up and Down keep scrolling the page
-    # while a mark or a sparkline has the focus (THE-867, low 3).
+    # while a mark or a sparkline has the focus.
     assert 'var NEXT_KEYS = ["ArrowRight"];' in SCRIPT and '"Home"' in SCRIPT
     assert 'var PREVIOUS_KEYS = ["ArrowLeft"];' in SCRIPT
     assert "ArrowUp" not in SCRIPT and "ArrowDown" not in SCRIPT
@@ -330,7 +330,7 @@ def test_the_chart_script_is_linked_plain_and_first_party() -> None:
     assert 'document.addEventListener("htmx:afterSwap", swapped);' in SCRIPT
     # A scroll or a resize moves the tooltip with its mark instead of hiding it:
     # a wheel that brings a mark under a still pointer showed the tip and the
-    # scroll event hid it at once on Development (THE-850).
+    # scroll event hid it at once on Development.
     assert 'window.addEventListener("scroll", moveTip, { passive: true });' in SCRIPT
     assert 'window.addEventListener("resize", moveTip);' in SCRIPT
     assert "placeTip(tipFor);" in SCRIPT and "window.scrollX" not in SCRIPT
@@ -340,7 +340,7 @@ def test_the_chart_script_is_linked_plain_and_first_party() -> None:
     # The answer of a range is read from the request itself, not from the
     # promise: the page's response handling (base.html, htmx-config) swaps a
     # 422 or a 500 body in as an answer, which put the refusal where the chart
-    # was on Development (THE-867, low 4). Only a success is swapped in; any
+    # was on Development. Only a success is swapped in; any
     # other status, or no answer, leaves for the page with that range and the
     # address is written only after a success.
     assert "pending.then" not in SCRIPT and ".then(" not in SCRIPT
@@ -355,7 +355,7 @@ def test_the_chart_script_is_linked_plain_and_first_party() -> None:
     assert "info.requestPath === rangePending.path" in SCRIPT
     remembered = SCRIPT.index("rememberRange(pending.name, pending.value);")
     assert remembered > SCRIPT.index("window.location.assign(pending.page);")
-    # A series switched off stays off through a range swap (THE-867, low 5).
+    # A series switched off stays off through a range swap.
     assert "off: seriesOff(target)" in SCRIPT
     assert "restoreSeriesOff(target, pending.off);" in SCRIPT
     assert 'button.rv-series[aria-pressed="false"]' in SCRIPT
@@ -423,7 +423,7 @@ def test_the_sparklines_and_the_bars_carry_their_words_and_their_links() -> None
     assert '<input type="hidden" name="band" value="{{ query.band }}">' in LIST
     # The checklist names a narrowing and takes it away.
     assert 'id="show-narrowed" class="rv-chip rv-chip-narrowed"' in CHECKLIST
-    # Every chip keeps the other choices of the list (ChecklistQuery, THE-1188).
+    # Every chip keeps the other choices of the list (ChecklistQuery).
     assert "checklist{{ query.params(show='flagged') }}" in CHECKLIST
     assert "checklist{{ query.params(show='all') }}" in CHECKLIST
     assert "checklist{{ query.params(domain='', status='') }}" in CHECKLIST

@@ -1,7 +1,7 @@
 """The home view of a scene keeps every node whole (docs/design-system.md, Scenes).
 
 On Development at 768px the front blocks of a client's domain keep ran off the
-foot of the stage (THE-1188): the estimate of the home distance fitted the width
+foot of the stage: the estimate of the home distance fitted the width
 of the front row and the tallest block, not the depth of the second row seen from
 above. `framingDistance` in app/static/js/scenes.js now finds the distance at
 which every corner of every node is inside the view. The geometry test runs the

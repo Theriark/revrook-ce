@@ -31,7 +31,7 @@
  *   the room right of the plot by the widths of the widest face system-ui gives
  *   (app/ui/textfit.py); a line the browser still draws wider than that room (a
  *   font the table does not foresee) is shortened here with "...", and its title
- *   keeps the whole name (THE-1401).
+ *   keeps the whole name.
  */
 (function () {
   "use strict";
@@ -45,7 +45,7 @@
   var EDGE = 4;
   var ELLIPSIS = "...";
   // Left and Right only: Up and Down keep scrolling the page while a mark or a
-  // sparkline has the focus (a review found them swallowed, THE-867).
+  // sparkline has the focus (a review found them swallowed).
   var NEXT_KEYS = ["ArrowRight"];
   var PREVIOUS_KEYS = ["ArrowLeft"];
   var tip = null;

@@ -1,10 +1,9 @@
-"""Carry-overs from the review of the profile editor (phase 5, part 1).
+"""Profile editor follow-ups.
 
-The editor tests of phase 4 are in test_profile_editor.py; this file adds the tests
-the Code Reviewer (THE-297) and the Test Engineer (THE-298) listed as missing, and
-the three small fixes they asked for: the preview runs off the event loop and is
-not built for an import, a file in which no row can be read cannot be saved, and an
-htmx request that is refused shows a message.
+The first editor tests are in test_profile_editor.py; this file adds the tests the
+reviews listed as missing, and three small fixes: the preview runs off the event
+loop and is not built for an import, a file in which no row can be read cannot be
+saved, and an htmx request that is refused shows a message.
 """
 
 import re
@@ -25,6 +24,7 @@ from app.main import create_app
 from app.models import ImportProfile
 from app.settings import Settings
 from app.ui import profiles
+from app.ui.common import STALE_PAGE
 from helpers import (
     VENDOR_COLUMNS,
     VENDOR_REQUIRED,
@@ -242,8 +242,10 @@ async def test_an_htmx_request_that_is_refused_gets_a_message_not_json(
     assert refused.headers["content-type"].startswith("text/html")
     assert 'class="rv-errors"' in refused.text
     assert "Reload the page" in refused.text
+    # Without htmx the page gets the problem page, never raw JSON.
     plain = await post(browser, "preview", fields, data)
     assert plain.status_code == 403
-    assert plain.headers["content-type"].startswith("application/json")
+    assert plain.headers["content-type"].startswith("text/html")
+    assert STALE_PAGE in plain.text
     page = await browser.get(EDITOR)
     assert "(403|404|409|413|422|500)" in page.text

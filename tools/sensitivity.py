@@ -1,9 +1,10 @@
-"""The sensitivity harness of the control weights (phase 5, part 2).
+"""The sensitivity harness of the control weights.
 
     python3 tools/sensitivity.py [REPORT_FILE]
 
-Weights are our own uncalibrated design choices (rnd-report-3 sections 3.4 and 3.5),
-so the harness asks two questions of them and records the answers, whatever they are:
+Weights are our own uncalibrated design choices (the control library and the
+scoring design), so the harness asks two questions of them and records the answers,
+whatever they are:
 
 1. Do the published weights (3, 2 or 1 per control, the domain weights) rank a set of
    clients differently from equal weights (every control 1, every domain equal)? The
@@ -20,9 +21,9 @@ takes the evidence of one stored vector (tests/vectors) whose result is pass, pa
 fail or unknown, so every result comes from the real check engine; a manual-only
 control takes a manual artefact (quality 0.9) or an attestation (0.6). Each client has
 its own overall level and its own level per domain, so that the weights have
-something to disagree about. The score here is the raw one of rnd-report-3 section
-3.5 (weight x r x q, no freshness, no gate cap): freshness and gates belong to the
-scoring engine of phase 6. Twelve synthetic clients are a check that the harness and
+something to disagree about. The score here is the raw one of the scoring design
+(weight x r x q, no freshness, no gate cap): freshness and gates belong to the
+scoring engine. Twelve synthetic clients are a check that the harness and
 the arithmetic work, not evidence that the weights are right.
 """
 
@@ -164,7 +165,7 @@ def overall_score(
     control_weights: Mapping[str, int],
     domain_weights: Mapping[str, int],
 ) -> Fraction:
-    """O of rnd-report-3 section 3.5 for r x q results and the given weights."""
+    """O of the scoring design for r x q results and the given weights."""
     total = Fraction(0)
     domain_total = 0
     for domain in library.domains:

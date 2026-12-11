@@ -1,5 +1,5 @@
 /*
- * Report stylesheet (phase 8; redesigned for the look of a document, 2026-11). It is
+ * Report stylesheet, laid out like a printed document. It is
  * inlined into every report, so a report is one file that loads nothing from
  * outside. Its typeface is Inter, which render.py puts in front of this sheet as a
  * data: font (the system fonts stay behind it for a letter the Latin file does not
@@ -342,7 +342,7 @@ th.num {
 }
 
 /* A date is read whole: a narrow column broke 2026-10-30 after its second hyphen
-   (THE-1189, at 768px). The column grows instead; on a phone its table scrolls in
+   (at 768px). The column grows instead; on a phone its table scrolls in
    its frame (below) */
 td.date {
   white-space: nowrap;
@@ -518,7 +518,7 @@ td.date {
   outline-offset: 2px;
 }
 
-/* A narrow screen (THE-1189): the file a client receives is also read on a phone,
+/* A narrow screen: the file a client receives is also read on a phone,
    and its preview opens it as it is. At 390px the A4 padding and a table of six or
    seven columns made the page 249px wider than the screen. On a screen narrower
    than 40em the page fits: less padding, the facts in one column, a smaller cover

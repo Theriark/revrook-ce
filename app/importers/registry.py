@@ -30,8 +30,8 @@ class ImporterRegistry:
 def build_default_registry() -> ImporterRegistry:
     """The importers that ship with this version.
 
-    The reference importer proves the pipeline; phase 3 adds the five Microsoft
-    sources and phase 4 the six generic and administrative ones.
+    The reference importer proves the pipeline; next come the five Microsoft
+    sources and the six generic and administrative ones.
     """
     registry = ImporterRegistry()
     registry.register(ReferenceCsvImporter())

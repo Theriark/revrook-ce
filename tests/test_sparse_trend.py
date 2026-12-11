@@ -1,12 +1,12 @@
 """The score chart when the range holds few reports, and the long labels of the
-clients list and the rookery (THE-1133, REV-280).
+clients list and the rookery.
 
-Ruben's live evidence of 24 October: at 90 days the seeded clients had three
+Live evidence of 24 October: at 90 days the seeded clients had three
 reports each (24 August, 23 September, 23 October) and a line each; at 30 and 7
 days each had only its report of 23 October, one small dot and no line, and the
 card did not say why. A line needs two reports of the same client: the card now
 says when a client has one report in the range, rings that mark, keys it alone in
-the legend and counts the reports of every client. Since THE-1134 the line of a
+the legend and counts the reports of every client. The line of a
 client with a report before the range enters the plot from it; that line is drawn,
 its mark is not ringed, and the note names the report it comes from and its date.
 Nothing is invented: the marks are the stored reports of the range and nothing
@@ -153,7 +153,7 @@ def test_a_client_with_one_report_beside_lines_is_named() -> None:
 def test_the_ranges_of_the_founder_evidence_draw_what_is_stored() -> None:
     # Reports 61, 31 and 1 days old, as the seed of 23 October seen on the 24th:
     # 90 days hold all three and a line; 30 and 7 days hold the newest only, and
-    # the line of each client enters from its report 31 days old (THE-1134).
+    # the line of each client enters from its report 31 days old.
     points = [point(n, days, 30 + n) for n in (1, 2) for days in (61, 31, 1)]
     quarter = render_trend(points, 90)
     assert len(MARK.findall(quarter)) == 12 and "data-sparse" not in quarter
@@ -229,7 +229,7 @@ def test_every_line_has_its_own_mark_shape() -> None:
 def test_the_history_of_one_client_says_when_older_reports_are_outside() -> None:
     points = [point(1, 200), point(1, 120), point(1, 1)]
     quarter = render_history(points, "90", 90)
-    # The line enters from the report 120 days old (THE-1134): drawn, not ringed.
+    # The line enters from the report 120 days old: drawn, not ringed.
     assert quarter.count("<polyline") == 2 and HALO not in quarter
     entered = iso_date(AS_OF - timedelta(days=120))
     note = "The line of Alder Ltd starts at the left edge: it comes from the report"
@@ -315,7 +315,7 @@ async def test_the_seeded_reports_a_day_later_are_drawn_as_stored(
         assert page.status_code == 200 and structure_problems(page.text) == []
         card = trend_part(page.text)
         assert 'value="' + days + '" aria-pressed="true"' in card
-        # Tidy and Gaps enter from their reports 31 days old (THE-1134), drawn and
+        # Tidy and Gaps enter from their reports 31 days old, drawn and
         # named; Stale has its one report and nothing before it, ringed.
         assert len(MARK.findall(card)) == 6 and card.count("<polyline") == 4
         assert card.count(HALO) == 2

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 2 end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_02.sh
+# Evidence store end-to-end check against a running compose stack (check 9 runs it through
+# tests/e2e/run.sh). Run with: bash scripts/e2e/evidence_store.sh
 #
 # Proves, with a synthetic file only:
 #   - an upload through the API is stored and the client's hash chain verifies;
@@ -16,7 +16,7 @@ BASE_URL="${BASE_URL:-http://localhost:8080}"
 UPN_MARKER="phase02.e2e"
 ADMIN_PASSWORD="phase02-e2e-throwaway-password-0001"
 
-fail() { echo "::error::phase_02: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::evidence_store: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -37,8 +37,8 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# The first administrator and an API token. There is no page that issues a token
-# in this phase, so the application's own functions do it inside the web container.
+# The first administrator and an API token. No page is used to issue the token
+# here, so the application's own functions do it inside the web container.
 token="$(docker exec -i -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio
 import os
@@ -71,13 +71,13 @@ api() { curl -sS --max-time 30 -H "Authorization: Bearer ${token}" "$@"; }
 
 who="$(api "${BASE_URL}/api/v1/whoami" | jq -r .username)"
 [[ "${who}" == "phase02-admin" ]] || fail "whoami returned '${who}'"
-echo "phase_02: token works"
+echo "evidence_store: token works"
 
 client_name="Phase 02 E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
-echo "phase_02: client ${client_id} created"
+echo "evidence_store: client ${client_id} created"
 
 csv="${work}/users.csv"
 {
@@ -98,20 +98,20 @@ code="$(upload)"
 [[ "${code}" == "201" ]] || fail "upload returned ${code}: $(cat "${work}/upload.json")"
 retained="$(jq -r .raw_retained "${work}/upload.json")"
 facts="$(jq -r '.facts' "${work}/upload.json")"
-echo "phase_02: upload 201, raw_retained=${retained}, facts=${facts}"
+echo "evidence_store: upload 201, raw_retained=${retained}, facts=${facts}"
 
 # Retention 0 (the default): the raw file is gone once it is parsed.
 [[ "${retained}" == "false" ]] || fail "raw_retained is ${retained}, expected false with retention 0"
 on_disk="$(docker exec "${web}" sh -c "find /data/evidence/${client_id} -type f 2>/dev/null | wc -l")"
 [[ "${on_disk}" == "0" ]] || fail "${on_disk} raw file(s) remain on disk with retention 0"
-echo "phase_02: no raw file on disk"
+echo "evidence_store: no raw file on disk"
 
 # Duplicate upload for the same client: refused with a readable message.
 code="$(upload)"
 [[ "${code}" == "409" ]] || fail "duplicate upload returned ${code}, expected 409"
 message="$(jq -r .detail "${work}/upload.json")"
 [[ -n "${message}" && "${message}" != "null" ]] || fail "duplicate upload gave no readable message"
-echo "phase_02: duplicate refused (409): ${message}"
+echo "evidence_store: duplicate refused (409): ${message}"
 
 # The chain verifies, through the API and through the command.
 chain="$(api "${BASE_URL}/api/v1/clients/${client_id}/evidence/chain")"
@@ -119,7 +119,7 @@ chain="$(api "${BASE_URL}/api/v1/clients/${client_id}/evidence/chain")"
 records="$(echo "${chain}" | jq -r .records)"
 [[ "${records}" -ge 1 ]] || fail "chain has ${records} records, expected at least 1"
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain reported a broken chain"
-echo "phase_02: chain intact, ${records} records"
+echo "evidence_store: chain intact, ${records} records"
 
 # No synthetic user name survives in any stored fact: the whole dump is searched.
 # Fixed-string match on the whole UPN domain: the marker's dot must not act as a
@@ -129,7 +129,7 @@ docker exec "${db}" pg_dump -U revrook revrook > "${dump}"
 [[ -s "${dump}" ]] || fail "the database dump is empty"
 hits="$(grep -cF "@${UPN_MARKER}.example.invalid" "${dump}" || true)"
 [[ "${hits}" == "0" ]] || fail "${hits} line(s) of the database dump contain the synthetic user name"
-echo "phase_02: no synthetic user name in the database dump"
+echo "evidence_store: no synthetic user name in the database dump"
 
 # A wrong confirmation deletes nothing; the right one deletes everything.
 code="$(api -o "${work}/delete.json" -w '%{http_code}' -X DELETE \
@@ -142,7 +142,7 @@ encoded_name="${client_name// /%20}"
 code="$(api -o "${work}/delete.json" -w '%{http_code}' -X DELETE \
   "${BASE_URL}/api/v1/clients/${client_id}?confirm=${encoded_name}")"
 [[ "${code}" == "200" ]] || fail "delete returned ${code}: $(cat "${work}/delete.json")"
-echo "phase_02: client deleted: $(jq -c . "${work}/delete.json")"
+echo "evidence_store: client deleted: $(jq -c . "${work}/delete.json")"
 
 for table in evidence_item snapshot report_export; do
   count="$(sql "SELECT count(*) FROM ${table} WHERE client_id = ${client_id}")"
@@ -157,4 +157,4 @@ remaining="$(docker exec "${web}" sh -c "find /data/evidence/${client_id} 2>/dev
   || fail "the audit trail has no entry about the client"
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed after the delete"
 
-echo "phase_02: OK"
+echo "evidence_store: OK"

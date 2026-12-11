@@ -1,10 +1,9 @@
-"""Scoring inputs for the phase 6 tests, read from tests/scoring_vectors/clients.json.
+"""Scoring inputs for the scoring tests, read from tests/scoring_vectors/clients.json.
 
 The file describes each client as a list of controls, each [status, quality, age in
 days]. This module turns that into the `ControlInput` the scoring engine reads, with
 the weight, domain, gate and maximum age M of each control taken from the control
-file. The expected results in the file are written by hand (phase-plan-3), not by the
-engine.
+file. The expected results in the file are written by hand, not by the engine.
 """
 
 import json

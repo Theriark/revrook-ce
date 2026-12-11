@@ -1,4 +1,4 @@
-"""What the controls PC-EML-01 to PC-EML-03 make of a DNS check (phase 7).
+"""What the controls PC-EML-01 to PC-EML-03 make of a DNS check.
 
 The check engine reads the facts in the shape `app/checks/email.py` documents. These
 tests run the real check (against a fake resolver) and give its columns to the real

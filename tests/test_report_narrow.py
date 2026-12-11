@@ -1,4 +1,4 @@
-"""A report read on a phone (THE-1189): the preview of the quarterly review was 249px
+"""A report read on a phone: the preview of the quarterly review was 249px
 wider than a 390px screen. The file itself now fits a narrow screen, a table wider
 than the page scrolls inside a named frame the keyboard reaches while its caption
 stays whole, and print keeps the A4 layout. No database.
@@ -84,7 +84,7 @@ DATE_CELL = re.compile(r'<td( class="[^"]*")?>(\d{4}-\d{2}-\d{2}|No date)(?=</td
 @pytest.mark.parametrize("name", ["A", "B", "C"])
 def test_a_date_in_a_table_is_never_broken(kind: str, name: str) -> None:
     # At 768px, above the narrow rules, a squeezed column broke 2026-10-30 after
-    # its second hyphen (THE-1189 live recheck, D8). Every cell that holds a date
+    # its second hyphen (live recheck, D8). Every cell that holds a date
     # is td.date, which keeps it on one line, on screen and in print.
     assert re.search(r"\ntd\.date \{\s*white-space: nowrap;\s*\}", CSS)
     html = make_report_golden.golden_html(LIBRARY, kind, name).decode("utf-8")
@@ -106,4 +106,4 @@ def test_every_report_carries_the_narrow_rules_on_screen_only(kind: str) -> None
     assert NARROW in screen and "overflow-x: auto;" in screen
     assert NARROW not in printed
     # The comment that explains the rule stays in the source, not in the file.
-    assert "THE-1189" not in text
+    assert "A narrow screen: the file a client receives" not in text

@@ -1,4 +1,4 @@
-"""Helpers for the page tests of phase 9: a signed-in user and seeded clients.
+"""Helpers for the page tests: a signed-in user and seeded clients.
 
 The fixtures that use them (`ui_settings`, `ui_ctx`, `ui_browser`) are in conftest.py.
 """
@@ -30,7 +30,8 @@ from helpers import NOW, create_admin, create_test_client, get_csrf, login, uplo
 from tools import make_generic_fixtures
 
 UNREACHABLE = "postgresql+asyncpg://revrook:unused@127.0.0.1:1/revrook"
-# The routers of the pages of phases 9 and 10 and of the Home dashboard; each route is
+# The routers of the client pages, the System and Settings pages and the Home dashboard;
+# each route is
 # checked against the app.
 PAGE_ROUTERS = (
     ui_home.router,
@@ -146,7 +147,7 @@ def app_answers(app: FastAPI, path: str, method: str) -> bool:
 
 
 def page_routes(method: str) -> tuple[str, ...]:
-    """The paths of the phase 9 pages that answer `method`, as the app routes them.
+    """The paths of the web pages that answer `method`, as the app routes them.
 
     Every route of the page modules is kept only when the application answers it,
     so a route that is declared but not included fails the length checks.

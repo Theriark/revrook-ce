@@ -1,14 +1,14 @@
-"""Carry-overs from the independent checks of phase 6 (THE-309 and THE-310).
+"""Scoring engine follow-ups: range checks before arithmetic.
 
-* D1: the scoring engine range-checks a maximum age before it does any date
+* the scoring engine range-checks a maximum age before it does any date
   arithmetic: a negative one and one beyond 36,500 days are a ValueError, and a
   value that would overflow a timedelta never gets that far.
-* D2: the snapshot reader matches a fraction against ^-?[0-9]+/[0-9]+$ before it
+* the snapshot reader matches a fraction against ^-?[0-9]+/[0-9]+$ before it
   builds a Fraction, so exponent text such as 1e999999999 is refused at once, and
   every threshold, status and whole number it reads is range-checked. Whatever goes
   wrong inside is a SnapshotError, never a KeyError, OverflowError or
   RecursionError, and never a long wait.
-* D3: a coverage just below the 0.60 minimum is Insufficient evidence.
+* a coverage just below the 0.60 minimum is Insufficient evidence.
 
 The independent recomputation of clients A, B and C is tests/independent/.
 """
@@ -44,7 +44,7 @@ def control(
     return ControlInput(control_id, "X", 1, False, status, quality, at, limit)
 
 
-# --- D1: the maximum age ------------------------------------------------------------
+# --- the maximum age ------------------------------------------------------------
 
 
 @pytest.mark.parametrize("limit", [-1, MAX_AGE_DAYS + 1, 10**9, 10**12, 10**30])
@@ -64,7 +64,7 @@ def test_a_control_without_a_maximum_age_is_still_fresh() -> None:
     assert result.score == 100
 
 
-# --- D2: the snapshot reader --------------------------------------------------------
+# --- the snapshot reader --------------------------------------------------------
 
 
 def document() -> dict[str, Any]:
@@ -251,7 +251,7 @@ def test_the_golden_snapshot_is_still_read() -> None:
     assert len(inputs.controls) == 51
 
 
-# --- D3: coverage around the minimum ------------------------------------------------
+# --- coverage around the minimum ------------------------------------------------
 
 
 def fleet(covered: int, unknown: int) -> list[ControlInput]:

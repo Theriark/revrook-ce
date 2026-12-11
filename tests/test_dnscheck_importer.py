@@ -1,4 +1,4 @@
-"""The adapter that turns one DNS check run into facts (phase 7)."""
+"""The adapter that turns one DNS check run into facts."""
 
 import copy
 import json

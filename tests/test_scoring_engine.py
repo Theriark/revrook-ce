@@ -1,4 +1,4 @@
-"""The scoring engine around its arithmetic (phase 6).
+"""The scoring engine around its arithmetic.
 
 Gate caps, bands, display rounding, the refusal of a naive time and of inputs that
 would leave a control out silently, the entry point over real evidence, and the

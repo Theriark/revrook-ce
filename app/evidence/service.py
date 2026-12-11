@@ -57,6 +57,7 @@ from app.importers.base import (
     SourceImporter,
 )
 from app.importers.registry import ImporterRegistry
+from app.limits import file_too_large
 from app.models import Client, EvidenceItem, EvidenceRevision, Fact, ImportProfile
 from app.pseudonym import Pseudonymiser
 from app.settings import Settings
@@ -146,10 +147,6 @@ def _clean_text(value: str | None) -> str | None:
     return cleaned or None
 
 
-def _megabytes(size: int) -> str:
-    return f"{size / 1_048_576:g} MB"
-
-
 def _check_time_zone(moment: datetime, label: str) -> None:
     if moment.tzinfo is None:
         raise EvidenceRejectedError(
@@ -207,9 +204,7 @@ def _validate(ctx: EvidenceContext, evidence: NewEvidence, now: datetime) -> Non
         raise EvidenceRejectedError("The file is missing or empty.")
     limit = ctx.settings.import_max_bytes
     if len(evidence.data) > limit:
-        raise EvidenceTooLargeError(
-            f"The file is larger than the limit of {_megabytes(limit)}."
-        )
+        raise EvidenceTooLargeError(file_too_large(limit))
     if evidence.assurance is Assurance.MANUAL_ARTEFACT and not (
         evidence.reviewer and evidence.reviewed_on
     ):

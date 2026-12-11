@@ -1,4 +1,4 @@
-"""Fixes after the review of phase 10: cron dates, heartbeat URL, busy worker, renewal.
+"""Worker follow-ups: cron dates, heartbeat URL, busy worker, renewal.
 
 These tests need PostgreSQL (DATABASE_URL), like the other worker tests. Time is a
 fake clock; the jobs and the mail relay are fakes. Nothing here reaches the network.
@@ -51,7 +51,7 @@ def factory_of(engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
     return async_sessionmaker(engine, expire_on_commit=False)
 
 
-# --- B1: a cron that never meets a real date is refused, not a 500 ---
+# --- a cron that never meets a real date is refused, not a 500 ---
 
 
 @pytest.mark.parametrize("cron", NEVER_MATCHING)
@@ -77,7 +77,7 @@ async def test_a_schedule_with_a_cron_that_never_matches_is_422_not_500(
         assert list((await session.execute(select(Schedule))).scalars()) == []
 
 
-# --- B2: a malformed HEARTBEAT_URL never stops the worker ---
+# --- a malformed HEARTBEAT_URL never stops the worker ---
 
 
 @pytest.mark.parametrize("url", BAD_HEARTBEAT_URLS)
@@ -100,7 +100,7 @@ def test_a_normal_heartbeat_address_is_still_accepted() -> None:
     assert not valid_heartbeat_url("ftp://monitor.example/x")
 
 
-# --- D1: the heartbeat does not go stale while a long job runs ---
+# --- the heartbeat does not go stale while a long job runs ---
 
 
 async def test_the_heartbeat_stays_fresh_while_a_job_outlasts_the_stale_limit(
@@ -161,7 +161,7 @@ async def test_the_heartbeat_stays_fresh_while_a_job_outlasts_the_stale_limit(
         await asyncio.wait_for(worker, timeout=10)
 
 
-# --- D2: a renewed item is reminded again in the next cycle ---
+# --- a renewed item is reminded again in the next cycle ---
 
 
 class Mailbox:
@@ -269,7 +269,7 @@ async def test_a_renewed_attestation_is_reminded_again_the_next_year(
     assert await reminder_rows(db_engine) == {(item, 30), (item, 7), (item, 0)}
 
 
-# --- phase 11: a correction is not a renewal, and a claim has the time it was made ---
+# --- a correction is not a renewal, and a claim has the time it was made ---
 
 
 async def attested(

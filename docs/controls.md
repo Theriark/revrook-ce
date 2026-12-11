@@ -47,7 +47,7 @@ design (51 controls, 8 domains whose weights add up to 100, 3 gates and 8
 manual-only controls), the check engine has a rule for exactly the controls that
 are measured from facts and the file gives each rule exactly the parameters it
 reads, and every NIST name has a mapping row and the other way round. The
-end-to-end script `scripts/e2e/phase_05.sh` runs it inside the image.
+end-to-end script `scripts/e2e/control_library.sh` runs it inside the image.
 
 ## The check engine
 

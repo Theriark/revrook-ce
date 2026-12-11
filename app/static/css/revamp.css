@@ -1,13 +1,12 @@
 /*
- * The revamp of the interface (THE-1313, REV-316; docs/design-system.md, The keep).
+ * The revamp of the interface (docs/design-system.md, The keep).
  * Loaded after every other stylesheet of the shell, so it restyles the same markup
  * without touching revrook.css. Tokens only: no colour literal outside the token
  * blocks, no image, nothing external.
  *
  * The rail is the quiet ground (stone in the light theme, the darkest surface in
  * the dark one), and the page title, its purpose and its one primary action stand
- * on the page itself (the charcoal band of the first revamp left with the shell of
- * 2026-11-12). The keep colour (--rv-keep) is dark in both themes, so inside a
+ * on the page itself. The keep colour (--rv-keep) is dark in both themes, so inside a
  * .rv-keep surface the roles take their dark values (the same values the dark
  * theme of revrook.css uses, which reach 4.5 to 1 on it); every rule there keeps
  * reading var(--rv-text) on var(--rv-surface).
@@ -167,7 +166,7 @@
   color: var(--rv-text);
 }
 
-/* The page header (2026-11-12): the title on the page itself, no band and no
+/* The page header: the title on the page itself, no band and no
    battlement; the content column clips nothing past the window */
 .rv-main {
   overflow-x: clip;
@@ -179,7 +178,7 @@
   border-bottom: 0;
 }
 
-/* 28px at every width since 2026-11-13: the 40px step is for a figure (a score, a
+/* 28px at every width: the 40px step is for a figure (a score, a
    count), so a page name no longer outweighs what the page shows */
 .rv-content > .rv-page-header h1 {
   font-size: var(--rv-fs-xl);
@@ -610,7 +609,7 @@ span.rv-status-not-applicable {
 }
 
 /* ---------- The numbers under a chart ----------
-   The founder saw the band "Insufficient evidence" cut in the table under the
+   A review found the band "Insufficient evidence" cut in the table under the
    score chart. At 390px the cell was 61px wide: overflow-wrap: anywhere on every
    scrolling cell (revrook.css) lets a word count as one letter wide, so the
    table squeezed into the card instead of scrolling, and "Insufficient", "Critical"
@@ -643,7 +642,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- The keep panel without a scene (THE-1360) ----------
+/* ---------- The keep panel without a scene ----------
    The stage stands beside the gauge only when the browser draws it. Without
    WebGL 2, with nothing to draw (scenes.js marks the stage unavailable) or
    without script (the stage stays hidden), the second column of the panel was
@@ -673,7 +672,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- The verdict of a page as a ledger (THE-1360) ----------
+/* ---------- The verdict of a page as a ledger ----------
    Exceptions, preview and export, System and evidence integrity open with a
    verdict: the status and its facts. It stands as the ledger of Home does: one
    strip on the surface, the status in the first column, each fact a column with
@@ -753,7 +752,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Exceptions: the review horizon (THE-1360) ----------
+/* ---------- Exceptions: the review horizon ----------
    The signature of the register: the coming year as one line, today at its left
    end, every open exception a merlon standing at its review date, and those past
    their date stacked before today. The drawing is for the eye; its words above
@@ -856,7 +855,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Reports: the builder as a stair (THE-1360) ----------
+/* ---------- Reports: the builder as a stair ----------
    Three steps joined by one rail at the left of their numbers: the steps are a
    sequence. From 1280px the steps take the wide column and the reports made
    before stand beside them, the score over time across the foot. */
@@ -924,7 +923,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Preview and export: paper in the keep (THE-1360) ----------
+/* ---------- Preview and export: paper in the keep ----------
    The sheet is what the client receives, a white page, so it stays paper in
    both themes; it stands on a charcoal card (.rv-sheet-band). Inside it the roles, and the Pico colours that read them, take
    their light values. */
@@ -989,7 +988,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Export history: each file sealed (THE-1360) ----------
+/* ---------- Export history: each file sealed ----------
    Under the whole hash its first eight characters stand as the seal of the row,
    large enough to compare by eye with the copy a client holds */
 .rv-exports-ledger {
@@ -1020,7 +1019,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Settings: the cover beside the form (THE-1360) ---------- */
+/* ---------- Settings: the cover beside the form ---------- */
 @media (min-width: 1024px) {
   .rv-settings-business {
     display: grid;
@@ -1121,7 +1120,7 @@ span.rv-status-not-applicable {
   vertical-align: middle;
 }
 
-/* ---------- System: the services as tiles (THE-1360) ---------- */
+/* ---------- System: the services as tiles ---------- */
 @media (min-width: 768px) {
   .rv-services {
     display: grid;
@@ -1160,7 +1159,7 @@ span.rv-status-not-applicable {
   width: 100%;
 }
 
-/* ---------- Glossary: chapters and an index (THE-1360) ----------
+/* ---------- Glossary: chapters and an index ----------
    The terms in four chapters, a heavier rule before each; from 1024px the index
    of every term stands at the left and stays in view, and the term it opens is
    marked at its edge */
@@ -1248,10 +1247,10 @@ span.rv-status-not-applicable {
   border-top: 2px solid var(--rv-line-strong);
 }
 
-/* ---------- The shell of 2026-11-12: one top bar, the account menu ----------
+/* ---------- The shell: one top bar, the account menu ----------
    One bar over the page: the breadcrumb on the left; the search, the theme switch
    and the account menu on the right. The account (picture, name, Account,
-   Settings, Sign out) left the rail for the menu, as in the other Theriark apps. */
+   Settings, Sign out) left the rail for the menu at the right of the bar. */
 .rv-topbar-inner {
   min-height: 56px;
   padding-block: 8px;
@@ -1290,7 +1289,7 @@ span.rv-status-not-applicable {
 /* An icon button: a square target of 40px, quiet until pointed at. The rule
    names both states, so it weighs the same in each: with :not(:hover) alone the
    square was lost under the pointer, where button[type="submit"] { width: auto }
-   won and the button shrank to its icon (REV-382) */
+   won and the button shrank to its icon */
 .rv-icon-button,
 .rv-icon-button:not(:hover),
 .rv-icon-button:hover {
@@ -1708,7 +1707,7 @@ span.rv-status-not-applicable {
   background-color: var(--rv-surface);
 }
 
-/* ---------- Findings of the deployed check of 11e716e0 (THE-1313 for THE-1360) ---------- */
+/* ---------- Wide windows, folded rules and the checklist on a phone ---------- */
 
 /* The page column on a wide window: the content stops at 1200px, so beyond 1448px
    of window it stood at the left with a void at its right. From there the content
@@ -1799,7 +1798,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the deployed check of 6369873c (THE-1360) ---------- */
+/* ---------- The glossary index, phone cards, the horizon and long values ---------- */
 
 /* The glossary index is a nav, and Pico lays every nav out as one row (flex,
    space between) with inline list items, padded links and a negative margin on
@@ -1938,7 +1937,7 @@ span.rv-status-not-applicable {
   vertical-align: middle;
 }
 
-/* ---------- Findings of the review and the deployed check of 79256ca8 (THE-1360) ---------- */
+/* ---------- The months at the ends of the horizon, and verdict facts ---------- */
 
 /* A month named at an end of the horizon was cut at the edge of the drawing:
    January when today is one of the last days of December, or the January a year
@@ -1961,7 +1960,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the deployed acceptance of 66448bd4 (THE-1401) ---------- */
+/* ---------- The horizon on a phone ---------- */
 
 /* On a phone the January of the horizon is named without its year: "Jan 2027",
    26 units wide each side of its tick, ran 11px past the left of the drawing
@@ -1973,9 +1972,9 @@ span.rv-status-not-applicable {
   }
 }
 
-/* ---------- Findings of the documentation captures of d0a2e9fe (THE-1487) ---------- */
+/* ---------- The folded rail, the control drawer and table cells ---------- */
 
-/* F2: with the rail folded at 1440px the page column is 1368px and the content
+/* With the rail folded at 1440px the page column is 1368px and the content
    stops at 1200px, so 168px stood empty at its right. The content is centred
    only beyond 1448px (above), the width at which that void appears beside the
    open rail of 248px; beside the folded rail of 72px it appears beyond 1272px.
@@ -1989,7 +1988,7 @@ span.rv-status-not-applicable {
 
 }
 
-/* F3: the control drawer is a sheet of 38rem, and from 1024px the verdict in it
+/* The control drawer is a sheet of 38rem, and from 1024px the verdict in it
    kept the two columns of a page: the status took 14rem and the four facts the
    333px left, two to a row of 167px, where "11 of 11 (100%)" and "Automatic
    export" broke into two lines (measured at 1440px). In the drawer the verdict
@@ -2023,8 +2022,8 @@ span.rv-status-not-applicable {
   }
 }
 
-/* F4: from 768px to 1079px the checklist lets the coverage wrap (the retest
-   sheet), and the date of the evidence shares its class, so at 768px its column
+/* From 768px to 1079px the checklist lets the coverage wrap (revrook-retest.css),
+   and the date of the evidence shares its class, so at 768px its column
    was 82px and "2026-10-23" broke at its hyphens. A date is never broken: the
    column takes the 96px it needs and the prose columns give it (measured at
    768px: the table still fits the 704px of the page) */
@@ -2034,7 +2033,7 @@ span.rv-status-not-applicable {
   }
 }
 
-/* F5: in a scrolling table every cell may break anywhere (revrook.css), so the
+/* In a scrolling table every cell may break anywhere (revrook.css), so the
    Owner of an exception, a column with no minimum of its own, was 83px wide at
    1440px and "Office manager" read "Office manage/r". A name breaks between its
    words only, so the column is at least as wide as the longest word of an owner */
@@ -2042,13 +2041,13 @@ main .rv-exceptions td[data-label="Owner"] {
   overflow-wrap: break-word;
 }
 
-/* ---------- Findings of the deployed acceptance of 0b6372b1 (THE-1414) ---------- */
+/* ---------- The main navigation below 1024px ---------- */
 
-/* F2: below 1024px the main navigation wraps onto more rows instead of
+/* Below 1024px the main navigation wraps onto more rows instead of
    scrolling sideways. At 768px its eight links needed 1178px in 767px, and
    Settings, System and Glossary sat out of view with the cut falling between two
    links, so the fade at the edge had nothing to dim and gave no cue; at 390px
-   the strip cut "Import evid..." (2026-11-12, so phones wrap too). The lists
+   the strip cut "Import evid..." (so phones wrap too). The lists
    flow inline, so a group can share a row with the next one; the links, their
    order and the tab order are unchanged. The template's spaces between the items
    take no room (font-size 0 here; every link sets its own size) */
@@ -2129,7 +2128,7 @@ main .rv-exceptions td[data-label="Owner"] {
   }
 }
 
-/* ---------- Revamp of 2026-11-13: type and motion foundation ---------- */
+/* ---------- Type and motion foundation ---------- */
 
 /* Motion (docs/design-system.md, Motion). Feedback keeps --rv-motion. An arrival
    takes the longer curve that starts fast and settles, and the one drawn moment of
@@ -2279,7 +2278,7 @@ textarea {
   background-color: var(--rv-accent-tint);
 }
 
-/* ---------- Revamp of 2026-11-13: the client overview and the checklist ---------- */
+/* ---------- The client overview and the checklist ---------- */
 
 /* The side column of the overview: the freshness line and the recent changes, one
    under the other beside the domains */
@@ -2369,7 +2368,7 @@ textarea {
   view-transition-name: attr(data-control type(<custom-ident>), none);
 }
 
-/* ---------- Revamp of 2026-11-13: every other page ---------- */
+/* ---------- Every other page ---------- */
 
 /* Nothing shifts between two pages. A page too short to scroll had no scrollbar,
    so its content stood 7px to the right of the content of a long page; the room
@@ -2408,7 +2407,7 @@ dialog.rv-drawer[open] {
   }
 }
 
-/* ---------- Revamp of 2026-11-14: the logo of the business ---------- */
+/* ---------- The logo of the business ---------- */
 
 /* Settings: the logo has a form of its own under the name and the address, set off
    by a rule; its picture stands on the cover preview above the name */
@@ -2438,7 +2437,7 @@ dialog.rv-drawer[open] {
   margin: 0 0 10px;
 }
 
-/* ---------- Revamp of 2026-11-14: the sheet of Preview and export ---------- */
+/* ---------- The sheet of Preview and export ---------- */
 
 /* The sheet is drawn as the report is. Its head is the dark head of the cover: the
    roles take the colours of the cover inside it (named on the paper, with its
@@ -2583,7 +2582,7 @@ dialog.rv-drawer[open] {
   }
 }
 
-/* ---------- The sources table of a client's evidence page (REV-384) ---------- */
+/* ---------- The sources table of a client's evidence page ---------- */
 
 /* It stands in a scroll region like the other wide tables, so a column can never
    be cut off, and keeps the look it had outside one */

@@ -1,10 +1,11 @@
-"""The two reports of phase 8: golden HTML, the disclaimer, escaping and the claims.
+"""The two reports: golden HTML, the disclaimer, escaping and the claims.
 
 The quarterly review and the insurance evidence pack are rendered from a stored
-snapshot of the three worked clients (A, B and C of phase-plan-3). Each must equal its
-golden file byte for byte (tests/golden/reports, made by tools/make_report_golden.py).
-hypothesis is not in the development lock, so the property test draws its cases with
-random.Random and a fixed seed, as tests/test_scoring_properties.py does.
+snapshot of the three worked clients (A, B and C of the scoring vectors). Each must
+equal its golden file byte for byte (tests/golden/reports, made by
+tools/make_report_golden.py). hypothesis is not in the development lock, so the
+property test draws its cases with random.Random and a fixed seed, as
+tests/test_scoring_properties.py does.
 """
 
 import base64
@@ -34,6 +35,7 @@ from app.reports.disclaimer import DISCLAIMER, GENERATED_WITH
 from app.reports.render import INSURANCE, KINDS, QBR, render_report
 from app.reports.status import NOT_APPLICABLE, NOT_CHECKED, PROTECTED
 from app.reports.view import (
+    NO_EXPORT,
     Finding,
     ReportContext,
     ReportError,
@@ -42,6 +44,11 @@ from app.reports.view import (
 )
 from app.scoring.model import ControlInput
 from app.scoring.snapshot import parse_snapshot, regenerate, render_snapshot
+from app.sources import (
+    SOURCE_NAMES,
+    control_sources,
+    source_name,
+)
 from app.ui.reports import PREVIEW_POLICY
 from tools import make_report_golden, report_clients
 
@@ -206,7 +213,7 @@ def test_every_chart_is_followed_by_a_table_of_its_numbers(name: str) -> None:
     chart = text.index('<svg class="chart"')
     after = text[chart:]
     assert "<title" in after and "<desc" in after
-    # The caption names the frame the table scrolls in (THE-1189 acceptance D3).
+    # The caption names the frame the table scrolls in (acceptance finding D3).
     numbers = '<caption id="coverage-caption">Data for the chart'
     assert numbers in after[after.index("</svg>") :]
 
@@ -305,6 +312,23 @@ def test_notes_on_a_control_outside_the_top_findings_are_printed() -> None:
     assert not any(control_id in section for control_id in top)
 
 
+def test_one_more_expiring_item_is_singular() -> None:
+    # Client B has one item of evidence more than the table shows.
+    text = html_of(QBR, "B")
+    assert "1 more is listed in the appendix." in text
+    assert "1 more are listed" not in text
+
+
+@pytest.mark.parametrize("name", NAMES)
+@pytest.mark.parametrize("kind", KINDS)
+def test_a_status_label_is_lower_case_inside_a_sentence(kind: str, name: str) -> None:
+    text = html_of(kind, name)
+    for mid in ("is Protected", "are Protected", "yet Protected", "is Not protected"):
+        assert mid not in text, (kind, name, mid)
+    if kind == QBR:
+        assert re.search(r"Of \d+ controls, \d+ (is|are) protected, ", text)
+
+
 @pytest.mark.parametrize("name", NAMES)
 def test_a_domain_is_marked_where_it_is_named(name: str) -> None:
     text = html_of(QBR, name)
@@ -358,9 +382,34 @@ def test_a_finding_without_a_recommendation_prints_the_usual_next_step() -> None
 
 def test_the_evidence_is_named_as_a_client_reads_it() -> None:
     body = html_of(QBR, "B").split("</head>")[1]
-    assert "Microsoft 365 export (Entra, Intune, Secure Score)" in body
+    # The sources a control reads carry the names of the evidence page.
+    assert f"Read from: {source_name('entra-registration')}" in body
+    assert "Microsoft 365 export" not in body
+    assert "Secure Score" not in body
     for shorthand in LIBRARY.source_codes.values():
         assert shorthand not in body, shorthand
+
+
+def test_a_control_reads_its_sources_by_the_names_of_the_evidence_page() -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, "B"),
+        LIBRARY,
+        report_clients.context_for("B"),
+    )
+    rows = {row.control_id: row for row in view.rows}
+    reads = control_sources(LIBRARY)
+    for control_id, row in rows.items():
+        named = {source_name(code) for code in reads[control_id]}
+        assert named <= set(row.sources), control_id
+        assert set(row.sources) <= set(SOURCE_NAMES.values())
+    assert rows["PC-BCK-01"].sources == (
+        "Backup jobs export",
+        "Device inventory, patch and antivirus export",
+    )
+    # Manual evidence never counts in this edition, so it is never named as read:
+    # a manual-only control and one no export fills both read nothing.
+    assert rows["PC-GOV-01"].sources == ()
+    assert rows["PC-ACC-06"].sources == ()
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -664,3 +713,34 @@ def test_the_report_depends_on_the_view_alone() -> None:
 def test_an_unknown_kind_is_refused() -> None:
     with pytest.raises(ValueError, match="not a kind of report"):
         render_report("deck", view_of("A"))
+
+
+def test_a_manual_only_control_is_not_read_from_manual_evidence() -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, "B"),
+        LIBRARY,
+        report_clients.context_for("B"),
+    )
+    html = render_report(QBR, view).decode("utf-8")
+    assert "Manual evidence (a dated document or an attestation)" not in html
+    row = next(row for row in view.rows if row.control_id == "PC-GOV-01")
+    assert row.sources == ()
+
+
+def test_a_control_no_export_reads_is_named_one_way_everywhere() -> None:
+    view = build_view(
+        report_clients.snapshot_bytes(LIBRARY, "B"),
+        LIBRARY,
+        report_clients.context_for("B"),
+    )
+    row = next(row for row in view.rows if row.control_id == "PC-ACC-06")
+    assert row.sources == ()
+    assert row.read_from == (NO_EXPORT,)
+    insurance = render_report(INSURANCE, view).decode("utf-8")
+    # The How cell of the insurance pack is never empty.
+    assert '<td></td><td class="date">' not in insurance
+    assert f"<td>{NO_EXPORT}</td>" in insurance
+    qbr = render_report(QBR, view).decode("utf-8")
+    # The review never dates evidence it says no export provides.
+    assert f"Read from: {NO_EXPORT}, evidence dated" not in qbr
+    assert f"Read from: {NO_EXPORT}." in qbr or "PC-ACC-06" not in qbr

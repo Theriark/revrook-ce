@@ -1,4 +1,4 @@
-"""Reports (phase 8): the quarterly business review and the insurance evidence pack.
+"""Reports: the quarterly business review and the insurance evidence pack.
 
 A report is built from a stored snapshot (`app/scoring/snapshot.py`) and never from
 live evidence: the scores, statuses, evidence times and weights come from the

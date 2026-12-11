@@ -1,4 +1,4 @@
-"""The review horizon of the exceptions register (THE-1360), drawn by exceptions.html.
+"""The review horizon of the exceptions register, drawn by exceptions.html.
 
 The coming year as one line: today at its left end, every open exception a merlon
 standing at its review date, and the exceptions past their date stacked before
@@ -26,7 +26,7 @@ HORIZON_LEVELS = 3
 SOON_DAYS = 30
 # A month this close to the right end of the drawing is named up to the edge
 # instead of around its tick: "Jan 2028" centred on the last day ran 20 to 23px
-# past the drawing and to within 2px of the border of its card (THE-1401). Half
+# past the drawing and to within 2px of the border of its card. Half
 # of "Jan 2027" at 11px is 24 units; a three-letter name at 26 units on a phone,
 # 20 units.
 EDGE_ROOM = 28
@@ -156,7 +156,7 @@ def level_of(middle: float, placed: list[tuple[float, int]]) -> int:
     """The lowest free level for a merlon at `middle`, given those already placed.
 
     A level is taken when a merlon on it stands closer than a merlon and its gap,
-    so two merlons a few days apart stack instead of overlapping (THE-1375).
+    so two merlons a few days apart stack instead of overlapping.
     """
     level = 0
     while level < HORIZON_LEVELS - 1 and any(

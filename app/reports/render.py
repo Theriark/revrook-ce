@@ -233,7 +233,9 @@ def _waiting(view: ReportView) -> list[Waiting]:
     for row in view.rows:
         if row.label != NOT_CHECKED:
             continue
-        for source in row.sources:
+        # A control that no export of this edition fills still waits, under its
+        # own line rather than under no kind at all.
+        for source in row.read_from:
             by_source.setdefault(source, []).append(row.control_id)
     ordered = sorted(by_source.items(), key=lambda item: (-len(item[1]), item[0]))
     return [Waiting(source, tuple(ids)) for source, ids in ordered]

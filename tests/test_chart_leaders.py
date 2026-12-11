@@ -1,6 +1,6 @@
-"""The labels at the ends of the score lines and their leaders (THE-1414, F1).
+"""The labels at the ends of the score lines and their leaders.
 
-On Development at 768px (THE-1413) the labels of the Home chart were pushed apart
+On Development at 768px the labels of the Home chart were pushed apart
 with nothing tying them to their lines: the label of Seed Gaps sat level with the
 end of the Seed Tidy line, and the Seed Tidy label sat about 60px above its own
 line although nothing crowded it. The whole stack had been lifted by the excess of

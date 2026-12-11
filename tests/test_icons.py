@@ -1,5 +1,5 @@
 """The icon set and its four sizes (docs/design-system.md, Icons), the marks of
-the evidence sources and the brand lockup (THE-824).
+the evidence sources and the brand lockup.
 
 Every icon is drawn by the macro of `_icons.html` at one of four named sizes, so
 the icons of a kind are the same size on every page: sm inside a control, md

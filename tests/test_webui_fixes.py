@@ -1,4 +1,4 @@
-"""The corrective fixes of the web UI retest (THE-505, REV-131).
+"""The corrective fixes of the web UI retest.
 
 Seen on Development at 1440, 768 and 390px: the clients list broke its last report
 one letter a line at 768px and pushed the page sideways; an address no page answers
@@ -46,7 +46,7 @@ TEMPLATES = ROOT / "app/ui/templates"
 NAV = (TEMPLATES / "_nav.html").read_text(encoding="utf-8")
 CLIENT_NAV = (TEMPLATES / "_client_nav.html").read_text(encoding="utf-8")
 HOME = (TEMPLATES / "home.html").read_text(encoding="utf-8")
-# The body of the trend card of Home and the chart macros it draws with (THE-850).
+# The body of the trend card of Home and the chart macros it draws with.
 TREND = (TEMPLATES / "_trend_chart.html").read_text(encoding="utf-8")
 CHART = (TEMPLATES / "_chart.html").read_text(encoding="utf-8")
 LIBRARY = load_library()

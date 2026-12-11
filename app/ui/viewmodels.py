@@ -42,6 +42,7 @@ from app.scoring.snapshot import (
 from app.sources import control_sources as control_sources
 from app.sources import (
     first_import_instruction,
+    is_listed,
     is_shown,
     refresh_instruction,
     source_name,
@@ -49,13 +50,15 @@ from app.sources import (
 from app.sources import source_max_ages as source_max_ages
 
 NOT_ASSIGNED = "Not assigned"
+# A file of a source of several tools that names no tool, in the source name.
+ANOTHER_TOOL = "another tool"
 NOT_MEASURED = "Not measured"
 FLAGGED_LABELS = (NOT_PROTECTED, NEEDS_ATTENTION, NOT_CHECKED)
 EXPIRED_FLAG = "Evidence expired"
 EXPIRING_FLAG = "Evidence expires within 30 days"
 EXCEPTION_FLAG = "Open exception"
 LATEST = datetime.max.replace(tzinfo=UTC)
-# The orders of the checklist (THE-1188): the key of `?sort=` and its words in the
+# The orders of the checklist: the key of `?sort=` and its words in the
 # menu. The library order is the default and the order of the report.
 CHECKLIST_SORTS = (
     ("library", "Library order"),
@@ -226,7 +229,7 @@ def only_flagged(rows: Sequence[ChecklistRow]) -> list[ChecklistRow]:
 
 @dataclass(frozen=True)
 class ChecklistQuery:
-    """What the person asked the checklist for (THE-1188); every value is known.
+    """What the person asked the checklist for; every value is known.
 
     `show`, `domain` and `status` narrow the rows, `q` searches them and `sort`
     orders them. `params` is the query part of the checklist's address with some
@@ -352,8 +355,8 @@ def source_rows(
     `views` come newest first (as `list_evidence` gives them), so the first export of
     a source is its newest. With `max_ages` (source_max_ages) and `as_of`, a source is
     measured by the strictest control that reads it, as the checklist measures it;
-    without them, by the age the store gave the export. Internal test sources are
-    left out.
+    without them, by the age the store gave the export. Internal test sources and
+    sources no control reads (app/sources.py, is_listed) are left out.
     """
     newest: dict[str, EvidenceView] = {}
     counts: dict[str, int] = {}
@@ -361,7 +364,7 @@ def source_rows(
     for view in views:
         if view.assurance is not Assurance.AUTOMATIC_EXPORT:
             continue
-        if not is_shown(view.source_code):
+        if not is_listed(view.source_code):
             continue
         counts[view.source_code] = counts.get(view.source_code, 0) + 1
         newest.setdefault(view.source_code, view)
@@ -373,7 +376,10 @@ def source_rows(
         # source is as fresh as the oldest of them (the first to go stale).
         counted = per_tool(candidates)
         newest[code] = min(counted, key=lambda view: view.captured_at)
-        tools = sorted({view.tool or "unnamed" for view in counted})
+        # The named tools by name, then a file that names no tool, in words.
+        tools = sorted({view.tool for view in counted if view.tool})
+        if any(not view.tool for view in counted):
+            tools.append(ANOTHER_TOOL)
         if len(counted) > 1 or counted[0].tool:
             names[code] = f"{source_name(code)} ({', '.join(tools)})"
     rows: list[SourceRow] = []
@@ -392,7 +398,7 @@ def source_rows(
             )
         )
     for code in wanted:
-        if code not in newest and is_shown(code):
+        if code not in newest and is_listed(code):
             rows.append(
                 SourceRow(
                     code=code,

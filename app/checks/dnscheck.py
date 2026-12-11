@@ -1,4 +1,4 @@
-"""Public DNS checks for SPF, DKIM and DMARC (phase 7; PC-EML-01 to PC-EML-03).
+"""Public DNS checks for SPF, DKIM and DMARC (PC-EML-01 to PC-EML-03).
 
 For every mail domain the MSP enters, the check reads the public DNS records and
 reduces them to the columns that `app/checks/email.py` documents for the source
@@ -170,14 +170,20 @@ def valid_name(name: str, *, underscores: bool = False) -> bool:
     return all(pattern.match(label) for label in labels)
 
 
+def _not_a_name(text: str) -> str:
+    return (
+        f"\u201c{_shown(text)}\u201d is not a valid domain name, such as example.com."
+    )
+
+
 def _normalise(text: str, *, underscores: bool) -> str:
     candidate = text.strip().rstrip(".").lower()
     try:
         name = candidate.encode("idna").decode("ascii")
     except UnicodeError:
-        raise ValueError(f"{_shown(text)!r} is not a valid domain name") from None
+        raise ValueError(_not_a_name(text)) from None
     if not valid_name(name, underscores=underscores):
-        raise ValueError(f"{_shown(text)!r} is not a valid domain name")
+        raise ValueError(_not_a_name(text))
     return name
 
 
@@ -195,7 +201,10 @@ def _clean_selector(text: str) -> str:
     selector = text.strip().lower()
     labels = selector.split(".")
     if not _SELECTOR.match(selector) or not all(labels):
-        raise ValueError(f"{_shown(text)!r} is not a valid DKIM selector")
+        shown = _shown(text)
+        raise ValueError(
+            f"\u201c{shown}\u201d is not a valid DKIM selector, such as selector1."
+        )
     return selector
 
 
@@ -206,9 +215,9 @@ def _unique(items: Sequence[str]) -> tuple[str, ...]:
 def clean_domains(domains: Sequence[str]) -> tuple[str, ...]:
     names = _unique([normalise_domain(item) for item in domains])
     if not names:
-        raise ValueError("at least one mail domain is needed")
+        raise ValueError("Enter at least one mail domain, such as example.com.")
     if len(names) > MAX_DOMAINS:
-        raise ValueError(f"at most {MAX_DOMAINS} mail domains can be checked at once")
+        raise ValueError(f"At most {MAX_DOMAINS} mail domains can be checked at once.")
     return names
 
 
@@ -217,7 +226,9 @@ def clean_selectors(selectors: Sequence[str]) -> tuple[str, ...]:
     supplied = [_clean_selector(item) for item in selectors]
     chosen = _unique([*DEFAULT_SELECTORS, *supplied])
     if len(chosen) > MAX_SELECTORS + len(DEFAULT_SELECTORS):
-        raise ValueError(f"at most {MAX_SELECTORS} DKIM selectors can be supplied")
+        raise ValueError(
+            f"At most {MAX_SELECTORS} extra DKIM selectors can be checked."
+        )
     return chosen
 
 
@@ -236,7 +247,9 @@ def clean_providers(providers: Sequence[str]) -> tuple[str, ...]:
     supplied = [normalise_host(item) for item in providers]
     chosen = _unique([*DEFAULT_PROVIDERS, *supplied])
     if len(chosen) > MAX_PROVIDERS + len(DEFAULT_PROVIDERS):
-        raise ValueError(f"at most {MAX_PROVIDERS} mail providers can be supplied")
+        raise ValueError(
+            f"At most {MAX_PROVIDERS} extra mail providers can be checked."
+        )
     return chosen
 
 
@@ -648,7 +661,10 @@ def run_checks(
     for name in names:
         for selector in chosen:
             if len(f"{selector}._domainkey.{name}") > MAX_NAME_LENGTH:
-                raise ValueError(f"the selector {_shown(selector)!r} is too long")
+                raise ValueError(
+                    f"The DKIM selector \u201c{_shown(selector)}\u201d is too long "
+                    f"for the domain {_shown(name)}."
+                )
     queries = Queries(resolver, max_queries, max_seconds, clock)
     results = tuple(check_domain(queries, name, chosen, named) for name in names)
     return DnsCheck(captured_at=stamp.astimezone(UTC), domains=results)

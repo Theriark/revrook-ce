@@ -1,4 +1,4 @@
-"""Database tables of revrook CE (phase 1).
+"""Database tables of revrook CE.
 
 audit_event and evidence_log are append-only: the database rejects UPDATE,
 DELETE and TRUNCATE on them with triggers (see alembic revision 0002). Neither
@@ -154,7 +154,7 @@ class Client(Base):
     """An MSP client.
 
     pseudonym_key_encrypted is the Fernet-encrypted random 32-byte HMAC key of
-    this client (decision I6). Deleting the client deletes the key, which makes
+    this client. Deleting the client deletes the key, which makes
     its pseudonyms irreversible.
     """
 
@@ -228,7 +228,7 @@ class EvidenceLog(Base):
     """Append-only evidence log with one hash chain per client.
 
     Each record stores the hash of the previous record of the same client; the
-    chain is written and verified by app.evidence.chain (phase 2). A record
+    chain is written and verified by app.evidence.chain. A record
     without a client is not part of any chain.
     """
 

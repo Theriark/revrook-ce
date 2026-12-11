@@ -1,10 +1,10 @@
-"""Documentation checks (phase 11): the set is complete, linked and true to the code.
+"""Documentation checks: the set is complete, linked and true to the code.
 
 The documents are part of the product, so they are tested like code. Every page a
 self-hoster needs exists and is linked from the README, every link between pages points
 at a file and a heading that exist, the configuration page names exactly the settings
 of `app/settings.py` with their defaults, the files that a page names exist, the
-CHANGELOG keeps its format, the README makes the statements the plan asks for, and the
+CHANGELOG keeps its format, the README makes the statements it must make, and the
 quick start is run by the compose smoke test. Files only: no database, no network.
 """
 
@@ -43,7 +43,7 @@ REQUIRED = (
     "docs/importers.md",
     "docs/release-candidate.md",
 )
-# The pages written in phase 11, whose references to repository files are checked.
+# The documentation pages whose references to repository files are checked.
 CHECKED = (
     "README.md",
     "CHANGELOG.md",
@@ -265,8 +265,8 @@ def test_the_code_does_not_claim_a_check_against_a_primary_source(name: str) -> 
 
 def test_the_compose_smoke_test_runs_the_quick_start() -> None:
     runner = read(ROOT / "tests" / "e2e" / "run.sh")
-    flow = read(ROOT / "scripts" / "e2e" / "phase_11.sh")
-    assert "scripts/e2e/phase_11.sh" in runner
+    flow = read(ROOT / "scripts" / "e2e" / "quick_start.sh")
+    assert "scripts/e2e/quick_start.sh" in runner
     assert "scripts/demo.sh" in flow
     assert "LIMIT_SECONDS=600" in flow
     assert "bash scripts/demo.sh" in read(DOCS / "quick-start.md")
@@ -275,7 +275,7 @@ def test_the_compose_smoke_test_runs_the_quick_start() -> None:
 @pytest.mark.parametrize("name", CHECKED)
 def test_no_page_tells_a_user_to_run_the_ci_flow(name: str) -> None:
     # The flow leaves an administrator with a password written in the repository.
-    assert "bash scripts/e2e/phase_11.sh" not in read(ROOT / name)
+    assert "bash scripts/e2e/quick_start.sh" not in read(ROOT / name)
 
 
 def test_the_quick_start_says_the_ci_flow_is_not_for_an_installation() -> None:

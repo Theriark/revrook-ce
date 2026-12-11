@@ -1,9 +1,9 @@
-"""Phase 9 part 2 (THE-320): page structure, summary wording and the review notes.
+"""The web pages: page structure, summary wording and notes.
 
-D-1 the structure of every page and report (tests/html_structure.py), D-2 singular
-and plural words in the summary, N-1 invisible characters in names, N-2 line breaks
-counted as the browser counts them, N-3 a snapshot of one client under another, N-4
-an autosave refusal shown in the status line, O-8 a double submit of a snapshot.
+The structure of every page and report (tests/html_structure.py), singular and
+plural words in the summary, invisible characters in names, line breaks counted as
+the browser counts them, a report of one client under another, an autosave refusal
+shown in the status line, and a double submit of a report.
 
 The tests that need PostgreSQL (DATABASE_URL) are skipped without it.
 """
@@ -52,7 +52,7 @@ LIBRARY = load_library()
 CONTROL = "PC-ACC-01"
 HOSTILE = '<b id="main">"Alder" & Finch</b><h1>x</h1><img src="/x.png">'
 RAW_MARKUP = '<b id="main">'
-# Pages of earlier phases that a signed-in person opens; the phase 9 pages are read
+# Other pages that a signed-in person opens; the pages of the page modules are read
 # from the application (tests/ui_helpers.py page_routes).
 EARLIER_PAGES = ("/", "/evidence/integrity", "/imports/profile-editor")
 REPORT_PATHS = ("/preview/", "/download")
@@ -85,7 +85,7 @@ def htmx_headers(csrf: str) -> dict[str, str]:
     return {"HX-Request": "true", "X-CSRF-Token": csrf}
 
 
-# --- D-1: the structure check itself ------------------------------------------------
+# --- the structure check itself ------------------------------------------------
 
 
 def test_the_structure_check_finds_what_it_looks_for() -> None:
@@ -124,7 +124,7 @@ def test_a_well_formed_page_has_no_problem() -> None:
     assert structure_problems(good) == []
 
 
-# --- D-1: the reports, with the worked clients and with hostile text ---------------
+# --- the reports, with the worked clients and with hostile text ---------------
 
 
 @pytest.mark.parametrize("kind", KINDS)
@@ -150,7 +150,7 @@ def test_a_report_with_hostile_text_is_well_formed(kind: str) -> None:
     assert RAW_MARKUP not in text and "&lt;b id=" in text
 
 
-# --- D-1: the page templates and the brand shell ------------------------------------
+# --- the page templates and the brand shell ------------------------------------
 
 
 @pytest.mark.parametrize("name", ["login.html", "setup.html"])
@@ -240,7 +240,7 @@ async def test_every_page_is_well_formed_with_normal_and_hostile_data(
     assert len(checked) >= 2 * (len(page_routes("GET")) + len(EARLIER_PAGES))
 
 
-# --- D-2: singular and plural in the summary ----------------------------------------
+# --- singular and plural in the summary ----------------------------------------
 
 
 def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
@@ -250,7 +250,7 @@ def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
         "evidence coverage fell by 1 point."
     )
     assert a[2] == (
-        "Of 50 controls, 42 are Protected, 7 need attention, 0 are not protected "
+        "Of 50 controls, 42 are protected, 7 need attention, 0 are not protected "
         "and 1 was not checked."
     )
     c = view_of("C").summary_lines
@@ -259,13 +259,13 @@ def test_the_summary_says_one_point_and_one_control_in_the_singular() -> None:
         "evidence coverage rose by 1 point."
     )
     assert c[2] == (
-        "Of 51 controls, 43 are Protected, 7 need attention, 1 is not protected "
+        "Of 51 controls, 43 are protected, 7 need attention, 1 is not protected "
         "and 0 were not checked."
     )
     b = view_of("B").summary_lines
     assert b[2] == (
-        "Of 51 controls, 17 are Protected, 11 need attention, 11 are not protected "
-        "and 12 were not checked."
+        "Of 51 controls, 17 are protected, 8 need attention, 11 are not protected "
+        "and 15 were not checked."
     )
     for lines in (a, b, c):
         assert not re.search(r"\b1 (are|were|need|points)\b", " ".join(lines))
@@ -296,7 +296,7 @@ def test_a_count_takes_the_word_that_fits_it() -> None:
     assert _plural(2, "is", "are") == "2 are"
 
 
-# --- N-1: invisible and reordering characters in names ------------------------------
+# --- invisible and reordering characters in names ------------------------------
 
 
 # Bidi override, zero-width space, byte order mark, line and paragraph separator,
@@ -312,7 +312,7 @@ def test_a_name_may_not_hold_an_invisible_or_reordering_character(
 
 
 @pytest.mark.parametrize("character", INVISIBLE[:3])
-def test_a_note_may_not_hold_one_either_phase_10_carry_over_o_5(
+def test_a_note_may_not_hold_one_either(
     character: str,
 ) -> None:
     # The bidi override, the zero-width space and the byte order mark are refused in
@@ -341,7 +341,7 @@ async def test_a_client_named_with_a_bidi_override_is_refused(
     assert await count(db_engine, Client) == 0
 
 
-# --- N-2: line breaks counted as the browser counts them ----------------------------
+# --- line breaks counted as the browser counts them ----------------------------
 
 
 def test_line_breaks_are_counted_as_the_browser_counts_them() -> None:
@@ -388,7 +388,7 @@ async def test_a_note_sent_with_crlf_breaks_is_saved_at_the_limit(
     assert len(reason) == MAX_TEXT and "\r" not in reason
 
 
-# --- N-3: a snapshot of one client under another client -----------------------------
+# --- a snapshot of one client under another client -----------------------------
 
 
 async def test_a_snapshot_of_one_client_is_a_404_under_another(
@@ -411,7 +411,7 @@ async def test_a_snapshot_of_one_client_is_a_404_under_another(
     assert await count(db_engine, ReportExport) == 0
 
 
-# --- N-4: an autosave that is refused says so in its status line --------------------
+# --- an autosave that is refused says so in its status line --------------------
 
 
 def htmx_rule(config: dict[str, Any], status: int) -> dict[str, Any]:
@@ -464,14 +464,14 @@ async def test_an_autosave_for_a_deleted_client_says_nothing_was_saved(
     assert missing.status_code == 404
     assert missing.headers["content-type"].startswith("text/html")
     assert "no longer exists" in missing.text
-    # Asked for as a page, the same address is the problem page (THE-505).
+    # Asked for as a page, the same address is the problem page.
     plain = await ui_browser.get("/no-such-page")
     assert plain.status_code == 404
     assert plain.headers["content-type"].startswith("text/html")
     assert 'class="rv-problem"' in plain.text
 
 
-# --- O-8: a double submit of the snapshot form makes one snapshot --------------------
+# --- a double submit of the snapshot form makes one snapshot --------------------
 
 
 async def test_a_double_submit_of_the_snapshot_form_makes_one_snapshot(

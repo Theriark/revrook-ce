@@ -39,6 +39,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.evidence.errors import EvidenceTooLargeError
+from app.limits import megabytes
 from app.models import (
     AuditEvent,
     Client,
@@ -72,8 +73,8 @@ client, free text typed by a person (reviewer, notes, exception owner, reason an
 compensating control, saved report notes) and the kept files. The facts hold the
 pseudonymised values stored at import. The client name is included.
 
-A text cell that began with =, +, - or @ has a leading apostrophe so that a
-spreadsheet does not run it as a formula.
+A text cell that began with =, +, -, @, a tab or a carriage return has a leading
+apostrophe added, so that a spreadsheet does not run it as a formula.
 """
 
 
@@ -253,8 +254,9 @@ class _Budget:
         self.spent += size
         if self.spent > self.limit:
             raise ExportTooLargeError(
-                f"The export would hold more than {self.limit / MEBIBYTE:g} MiB of "
-                "data. Take a database backup instead (see docs/operations.md)."
+                f"The export would hold more than {megabytes(self.limit)} of data. "
+                "Take a database backup instead: the operations guide, "
+                "docs/operations.md, section Backup."
             )
 
 

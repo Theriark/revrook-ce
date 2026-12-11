@@ -28,8 +28,10 @@ from helpers import (
     create_admin,
     create_test_client,
     csrf_from,
+    export_evidence,
     login,
     make_context,
+    upload,
 )
 
 CANDIDATES = [Candidate(adapter) for adapter in (*MICROSOFT, *GENERIC)]
@@ -256,7 +258,7 @@ async def test_empty_extra_selectors_stay_empty_after_a_dns_check(
     assert schedule.config["selectors"] == []
     shown = await browser.get(answer.headers["location"])
     assert 'name="selectors" type="text" maxlength="4000" value=""' in shown.text
-    # The DNS result is one item in both counts of the page (REV-394).
+    # The DNS result is one item in both counts of the page.
     assert "<dt>Items imported</dt><dd>1</dd>" in shown.text
     assert "Everything imported (1 items)" in shown.text
     # An added selector is kept on its own, and a default typed in is left out.
@@ -302,6 +304,56 @@ async def test_a_schedule_saved_with_the_defaults_shows_only_the_extra_selectors
     assert 'maxlength="4000" value="k1"' in shown.text
 
 
+async def test_the_clients_list_counts_the_items_the_evidence_page_counts(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    web.state.dns_resolver = resolver_for(GOOD_DNS)
+    ran = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN},
+    )
+    assert ran.status_code == 303
+    # An internal test source: neither listed nor counted on the evidence page.
+    await upload(db_engine, ctx, client_id, export_evidence())
+    assert await items_of(db_engine, client_id) == ["dns-check", "reference-csv"]
+    evidence = await browser.get(f"/clients/{client_id}/evidence")
+    assert "<dt>Items imported</dt><dd>1</dd>" in evidence.text
+    assert "Everything imported (1 items)" in evidence.text
+    clients = await browser.get("/clients")
+    row = clients.text.split(f'data-bulk-row="{client_id}"', 1)[1].split("</tr>", 1)[0]
+    # The DNS result counts on both pages; the internal item on neither.
+    assert ", 1 export</span>" in row
+
+
+async def test_only_the_checks_of_what_was_typed_come_back_to_the_form(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    web.state.dns_resolver = resolver_for(GOOD_DNS)
+
+    async def broken(*args: object, **kwargs: object) -> None:
+        raise ValueError("an error of the lookup itself")
+
+    monkeypatch.setattr("app.ui.imports.look_up_dns", broken)
+    # A valid name passes the form; an error of the lookup is not a form message:
+    # it is the problem page, not the evidence page with the card's error list.
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check",
+        data={"csrf_token": csrf, "domains": DOMAIN},
+    )
+    assert 'class="rv-problem"' in answer.text
+    assert f'action="/clients/{client_id}/dns-check"' not in answer.text
+    assert await items_of(db_engine, client_id) == []
+
+
 async def test_a_bad_mail_domain_is_refused_before_any_lookup(
     web: FastAPI,
     browser: httpx.AsyncClient,
@@ -317,3 +369,40 @@ async def test_a_bad_mail_domain_is_refused_before_any_lookup(
     )
     assert answer.status_code == 422
     assert resolver.queries == []
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"domains": "not", "selectors": "google", "weekly": "on"},
+        {"domains": "", "selectors": "k1"},
+        {"domains": DOMAIN, "selectors": "a/b"},
+    ],
+)
+async def test_a_refused_dns_check_stays_on_the_evidence_page_with_the_input(
+    web: FastAPI,
+    browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ctx: EvidenceContext,
+    fields: dict[str, str],
+) -> None:
+    client_id, csrf = await signed_in(browser, db_engine, ctx)
+    resolver = resolver_for(GOOD_DNS)
+    web.state.dns_resolver = resolver
+    answer = await browser.post(
+        f"/clients/{client_id}/dns-check", data={"csrf_token": csrf, **fields}
+    )
+    assert answer.status_code == 422
+    assert resolver.queries == []
+    # The evidence page with the card of the check, not the problem page.
+    assert f'action="/clients/{client_id}/dns-check"' in answer.text
+    assert 'class="rv-problem"' not in answer.text
+    # The reason is shown on the evidence page, above the form.
+    assert 'class="rv-errors"' in answer.text
+    # What was typed is kept in the form.
+    typed = fields["domains"]
+    assert f'required maxlength="4000" value="{typed}"' in answer.text
+    assert f'maxlength="4000" value="{fields["selectors"]}"' in answer.text
+    weekly = '<input type="checkbox" name="weekly" checked>'
+    assert (weekly in answer.text) == ("weekly" in fields)
+    assert await items_of(db_engine, client_id) == []

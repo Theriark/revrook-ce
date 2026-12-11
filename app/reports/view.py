@@ -39,27 +39,15 @@ from app.scoring.snapshot import (
     score_snapshot,
     trend,
 )
+from app.sources import read_from
 
 EXPIRING_DAYS = 30
 TOP_FINDINGS = 5
 LATEST = datetime.max.replace(tzinfo=UTC)
 NOT_ENTERED = "Not yet entered"
 
-# The kinds of evidence as a client reads them, by the letter of the library (its
-# own wording is a shorthand for the people who write the rules). A letter that is
-# not here keeps the library's words.
-PLAIN_SOURCES = {
-    "G": "Microsoft 365 export (Entra, Intune, Secure Score)",
-    "X": "Exchange Online settings export",
-    "R": "Device inventory, patch and antivirus export",
-    "B": "Backup jobs export",
-    "N": "Network export",
-    "D": "Public DNS check",
-    "T": "Training completions export",
-    "H": "Leavers list",
-    "M": "Manual evidence (a dated document or an attestation)",
-}
-
+# What "Read from" says for a control that no export of this edition fills.
+NO_EXPORT = "No export of this edition"
 EVIDENCE_NONE = "No dated evidence"
 EVIDENCE_CURRENT = "Current"
 EVIDENCE_EXPIRING = "Expires within 30 days"
@@ -126,6 +114,12 @@ class ControlRow:
     @property
     def counted(self) -> bool:
         return self.label != NOT_APPLICABLE
+
+    @property
+    def read_from(self) -> tuple[str, ...]:
+        """What the control is read from, as every report and page names it: its
+        exports, or NO_EXPORT for a control no export of this edition fills."""
+        return self.sources or (NO_EXPORT,)
 
 
 @dataclass(frozen=True)
@@ -246,13 +240,8 @@ def _rows(
     names = {domain.code: domain.name for domain in library.domains}
     scored = {item.control_id: item for item in result.controls}
     titles = {control.id: control.title for control in library.controls}
-    sources = {
-        control.id: tuple(
-            PLAIN_SOURCES.get(code) or library.source_codes.get(code, code)
-            for code in control.sources
-        )
-        for control in library.controls
-    }
+    # What each control reads, named as the evidence page names the sources.
+    sources = read_from(library)
     rows: list[ControlRow] = []
     for item in snapshot.controls:
         if item.control_id not in titles:
@@ -415,7 +404,7 @@ def _summary_lines(
             second = f"Since the report of {since} {score} and {coverage}."
     third = (
         f"Of {_plural(total, 'control', 'controls')}, "
-        f"{_plural(by_label[PROTECTED], 'is', 'are')} Protected, "
+        f"{_plural(by_label[PROTECTED], 'is', 'are')} protected, "
         f"{_plural(by_label[NEEDS_ATTENTION], 'needs', 'need')} attention, "
         f"{_plural(by_label[NOT_PROTECTED], 'is', 'are')} not protected and "
         f"{_plural(by_label[NOT_CHECKED], 'was', 'were')} not checked."
@@ -447,14 +436,14 @@ def build_view(
     made_with = (snapshot.ruleset_id, snapshot.ruleset_version)
     if made_with != (library.ruleset_id, library.version):
         raise ReportError(
-            f"the snapshot was made with {made_with[0]} {made_with[1]}; "
+            f"the report was made with {made_with[0]} {made_with[1]}; "
             f"this install has {library.ruleset_id} {library.version}"
         )
     missing = {control.id for control in library.controls} - {
         item.control_id for item in snapshot.controls
     }
     if missing:
-        raise ReportError(f"the snapshot has no result for {sorted(missing)[0]}")
+        raise ReportError(f"the report has no result for {sorted(missing)[0]}")
     result = score_snapshot(snapshot)
     rows = _rows(snapshot, result, library, context)
     counts = _counts(rows)

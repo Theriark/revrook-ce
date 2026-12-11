@@ -1,9 +1,9 @@
-"""The scoring vectors of phase-plan-3: clients A, B and C and the seven edge vectors.
+"""The scoring vectors: clients A, B and C and the seven edge vectors.
 
 The clients are in tests/scoring_vectors/clients.json. Their expected results were
 worked out by hand (not by the engine) and are compared within 0.05 points. If a
 hand vector were wrong the engine would not be bent to fit it: the discrepancy is
-recorded, the vector corrected with its evidence and reported to R&D Lead.
+recorded, the vector corrected with its evidence and reported.
 """
 
 from dataclasses import replace

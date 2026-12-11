@@ -6,6 +6,7 @@ limit is reached. With no report the empty state speaks and there is no note.
 """
 
 import re
+from datetime import date, timedelta
 
 import httpx
 import pytest
@@ -69,12 +70,50 @@ async def test_the_note_gives_the_number_of_reports_it_lists(
     )
     assert f"{MAX_LISTED} newest" not in few.text
 
-    # At the limit the list holds the newest MAX_LISTED and says so.
+    # With exactly the limit every report is listed, so the note says "All".
+    monkeypatch.setattr("app.snapshots.MAX_LISTED", len(PERIODS))
+    exact = await ui_browser.get(address)
+    assert note_of(exact.text) == (
+        f"All {len(PERIODS)} reports of this client, the newest first. {OPENS}"
+    )
+    # One report past the limit: the list holds the newest and says so.
     monkeypatch.setattr("app.snapshots.MAX_LISTED", 2)
-    monkeypatch.setattr("app.ui.reports.MAX_LISTED", 2)
     capped = await ui_browser.get(address)
     assert note_of(capped.text) == (
         f"The 2 newest reports of this client, the newest first. {OPENS}"
     )
     table = capped.text.split('<table id="snapshots"', 1)[1].split("</table>", 1)[0]
     assert table.split("<tbody>", 1)[1].count("<tr>") == 2
+
+
+def month(index: int) -> tuple[str, str]:
+    """The period of the month `index` months after January 2024."""
+    year, month0 = divmod(index, 12)
+    start = date(2024 + year, month0 + 1, 1)
+    end = date(start.year + start.month // 12, start.month % 12 + 1, 1)
+    return start.isoformat(), (end - timedelta(days=1)).isoformat()
+
+
+async def test_exactly_max_listed_reports_are_all_listed_and_one_more_is_not(
+    ui_browser: httpx.AsyncClient,
+    db_engine: AsyncEngine,
+    ui_ctx: EvidenceContext,
+) -> None:
+    csrf = await sign_in(ui_browser, db_engine)
+    client_id = await seed_client(db_engine, ui_ctx)
+    address = f"/clients/{client_id}/reports"
+    for index in range(MAX_LISTED):
+        await make(ui_browser, csrf, client_id, month(index))
+    exact = await ui_browser.get(address)
+    assert note_of(exact.text) == (
+        f"All {MAX_LISTED} reports of this client, the newest first. {OPENS}"
+    )
+    assert "newest reports" not in (note_of(exact.text) or "")
+
+    await make(ui_browser, csrf, client_id, month(MAX_LISTED))
+    more = await ui_browser.get(address)
+    assert note_of(more.text) == (
+        f"The {MAX_LISTED} newest reports of this client, the newest first. {OPENS}"
+    )
+    table = more.text.split('<table id="snapshots"', 1)[1].split("</table>", 1)[0]
+    assert table.split("<tbody>", 1)[1].count("<tr>") == MAX_LISTED

@@ -1,5 +1,5 @@
 /*
- * The filter chips of the clients list (templates/clients.html, THE-1061). Same
+ * The filter chips of the clients list (templates/clients.html). Same
  * origin, no eval, no network. Every chip of the "Filtered by" row is a plain
  * link to the list without that filter, and "Clear all filters" a link to the
  * list without any, so removing a filter works without this script. It adds:

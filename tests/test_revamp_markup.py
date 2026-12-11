@@ -1,8 +1,8 @@
 """The markup the rules of the deployed findings rely on, drawn through the application.
 
-The deployed checks of THE-1360 found a faint battlement, a void beyond 1448px, no
-marker on a folded rule, a phone checklist of 15753px and an empty column beside the
-gauge without a scene. Their rules are in app/static/css/revamp.css and
+The deployed checks of the route revamp found a faint battlement, a void beyond
+1448px, no marker on a folded rule, a phone checklist of 15753px and an empty column
+beside the gauge without a scene. Their rules are in app/static/css/revamp.css and
 tests/test_revamp_routes.py reads them; CI has no browser, so these tests check that
 the pages still render the elements those rules select, in the place the selectors
 expect: a child combinator reads the parent of an element, so each one is checked
@@ -115,7 +115,7 @@ async def test_the_pages_render_what_the_finding_rules_select(
 async def test_the_pages_render_what_the_review_rules_select(
     ui_browser: httpx.AsyncClient, db_engine: AsyncEngine, ui_ctx: EvidenceContext
 ) -> None:
-    # THE-1311 decision d53d2a49, the residuals of the review of 79256ca8
+    # The residuals of the review of 79256ca8
     csrf = await sign_in(ui_browser, db_engine)
     client_id = await seed_client(db_engine, ui_ctx)
     report = await make_report(ui_browser, csrf, client_id)

@@ -1,6 +1,6 @@
 name: Promote - Stage
 
-# One button (release standard): Gate 2 approval dispatches this workflow on
+# One button (release standard): the Stage approval dispatches this workflow on
 # development with no inputs. It takes the exact commit and image digest that
 # Development runs, runs the test suite on that commit, tags the next annotated
 # release candidate v27.<minor>.<patch>-rc.<n> (or reuses the one that already seals

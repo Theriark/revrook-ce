@@ -1,8 +1,8 @@
 """The reference importer: a small user list that proves the whole pipeline.
 
-Phase 2 ships it so that the evidence store, the pseudonymisation and the
-end-to-end script can run an upload through the API before the real source
-adapters exist (phase 3). It reads a CSV with two columns:
+It lets the evidence store, the pseudonymisation and the end-to-end script run
+an upload through the API without any of the real source adapters. It reads a
+CSV with two columns:
 
     user_principal_name,mfa_registered
 

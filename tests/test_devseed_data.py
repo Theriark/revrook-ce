@@ -1,4 +1,4 @@
-"""The synthetic clients of the Development seed (app/devseed.py; THE-953).
+"""The synthetic clients of the Development seed (app/devseed.py).
 
 Every source of the product has evidence on a seeded client, a client is made once
 by its name, a failure in one client leaves the others as they were, and the pages

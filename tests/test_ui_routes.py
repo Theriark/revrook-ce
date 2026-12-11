@@ -1,4 +1,4 @@
-"""The pages of phase 9 over HTTP: the flow, the filter, the status words, the refusals.
+"""The web pages over HTTP: the flow, the filter, the status words, the refusals.
 
 These tests need PostgreSQL (DATABASE_URL) and are skipped without it. They use
 synthetic data only and no network.
@@ -547,27 +547,49 @@ async def test_a_malformed_address_is_a_4xx_never_a_500(
     await sign_in(ui_browser, db_engine)
     client_id = await seed_client(db_engine, ui_ctx)
     for path, status in (
-        ("/clients/0", 422),
-        ("/clients/abc", 422),
-        ("/clients/99999999999999999999", 422),
+        ("/clients/0", 404),
+        ("/clients/abc", 404),
+        ("/clients/99999999999999999999", 404),
         (f"/clients/{client_id + 1000}", 404),
         (f"/clients/{client_id}/controls/PC-ZZZ-99", 404),
-        (f"/clients/{client_id}/controls/not-a-control", 422),
+        (f"/clients/{client_id}/controls/not-a-control", 404),
+        (f"/clients/{client_id}/controls/abc", 404),
+        (f"/clients/{client_id}/reports/abc", 404),
+        (f"/clients/{client_id}/reports/abc/preview/qbr", 404),
+        (f"/clients/{client_id}/exports/abc/download", 404),
+        ("/clients/abc/reports/1", 404),
         (f"/clients/{client_id}/reports/999999", 404),
         (f"/clients/{client_id}/reports/999999/preview/qbr", 404),
         (f"/clients/{client_id}/exports/999999/download", 404),
         (f"/clients/{client_id}", 200),
     ):
         assert (await ui_browser.get(path)).status_code == status, path
-    # A malformed id is the designed problem page, not the JSON of the framework.
-    malformed = await ui_browser.get("/clients/abc")
-    assert malformed.headers["content-type"].startswith("text/html")
-    assert 'class="rv-problem"' in malformed.text
-    assert "not one revrook can use" in malformed.text
-    # Nothing is listed on it, so it does not ask to fix what is listed.
-    assert 'class="rv-problem-details"' not in malformed.text
-    assert "Nothing was saved." in malformed.text
-    assert "Fix what is listed" not in malformed.text
+    # A client id no client can have reads like a client that does not exist.
+    no_client = await ui_browser.get("/clients/abc")
+    assert no_client.headers["content-type"].startswith("text/html")
+    assert 'class="rv-problem"' in no_client.text
+    assert "There is no client with this id." in no_client.text
+    # The 404 of a report names a report, not the stored copy behind it.
+    no_report = await ui_browser.get(f"/clients/{client_id}/reports/999999")
+    assert "There is no such report for this client." in no_report.text
+    problem_part = no_report.text.split('class="rv-problem"', 1)[1]
+    assert "snapshot" not in problem_part.split("</section>", 1)[0]
+    # An id nothing can have is the designed 404 page naming what is missing, not
+    # the JSON of the framework.
+    for path, words in (
+        (f"/clients/{client_id}/controls/not-a-control", "There is no such control."),
+        (f"/clients/{client_id}/reports/abc", "There is no such report"),
+        (
+            f"/clients/{client_id}/exports/abc/download",
+            "There is no export with this id",
+        ),
+    ):
+        malformed = await ui_browser.get(path)
+        assert malformed.status_code == 404, path
+        assert malformed.headers["content-type"].startswith("text/html"), path
+        assert 'class="rv-problem"' in malformed.text, path
+        assert words in malformed.text, path
+        assert "Fix what is listed" not in malformed.text, path
     for query in (
         {"period_start": "2026-13-45"},
         {"period_start": "2026-09-30", "period_end": "2026-07-01"},
@@ -576,3 +598,65 @@ async def test_a_malformed_address_is_a_4xx_never_a_500(
     ):
         answer = await ui_browser.get(f"/clients/{client_id}", params=query)
         assert answer.status_code == 422, query
+        # The reason stays on the overview, above its picker, with the input kept.
+        assert 'id="period-picker"' in answer.text, query
+        assert 'class="rv-problem"' not in answer.text, query
+        assert 'class="rv-errors"' in answer.text, query
+        for value in query.values():
+            assert f'value="{value}"' in answer.text, query
+        assert 'max="' in answer.text.split('id="period_end"', 1)[1].split(">", 1)[0]
+
+
+async def test_a_period_that_cannot_be_used_is_shown_on_the_builder(
+    ui_browser: httpx.AsyncClient, db_engine: AsyncEngine, ui_ctx: EvidenceContext
+) -> None:
+    csrf = await sign_in(ui_browser, db_engine)
+    client_id = await seed_client(db_engine, ui_ctx)
+    builder = f"/clients/{client_id}/reports"
+    future = (NOW.date() + timedelta(days=30)).isoformat()
+    for query in (
+        {"period_start": "2026-09-30", "period_end": "2026-07-01"},
+        {"period_start": "2026-07-01", "period_end": future},
+        {"period_start": "2026-13-45"},
+    ):
+        answer = await ui_browser.get(builder, params=query)
+        assert answer.status_code == 422, query
+        # The builder itself, not the problem page, with the period as typed.
+        assert 'id="period-form"' in answer.text, query
+        assert 'class="rv-problem"' not in answer.text, query
+        assert 'class="rv-errors"' in answer.text, query
+        for value in query.values():
+            assert f'value="{value}"' in answer.text, query
+    # Make the report with a period that cannot be used: the builder again.
+    made = await ui_browser.post(
+        f"{builder}/snapshot",
+        data={"csrf_token": csrf, "period_start": "2026-07-01", "period_end": future},
+    )
+    assert made.status_code == 422
+    assert 'id="period-form"' in made.text and 'class="rv-problem"' not in made.text
+    assert "cannot end in the future" in made.text
+    # The date fields cannot be set past today.
+    assert 'id="period_end" name="period_end" type="date"' in made.text
+    assert 'max="' in made.text.split('id="period_end"', 1)[1].split(">", 1)[0]
+    assert await count(db_engine, Snapshot) == 0
+    # A period that can be used is a 200, as before.
+    fine = await ui_browser.get(builder, params={"period_end": NOW.date().isoformat()})
+    assert fine.status_code == 200
+
+
+async def test_an_empty_exception_form_flags_every_required_field(
+    ui_browser: httpx.AsyncClient, db_engine: AsyncEngine, ui_ctx: EvidenceContext
+) -> None:
+    csrf = await sign_in(ui_browser, db_engine)
+    client_id = await seed_client(db_engine, ui_ctx)
+    answer = await ui_browser.post(
+        f"/clients/{client_id}/exceptions",
+        data={"csrf_token": csrf, "control_id": CONTROL},
+    )
+    assert answer.status_code == 422
+    assert "An exception needs an owner." in answer.text
+    assert "An exception needs a reason." in answer.text
+    assert "The review date must be a date such as 2026-09-30." in answer.text
+    # The compensating control is optional, so it is not flagged.
+    assert "compensating control is empty" not in answer.text
+    assert await count(db_engine, ExceptionRecord) == 0

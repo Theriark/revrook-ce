@@ -60,7 +60,7 @@ What it checks, on every page:
 - every `input`, `select` and `textarea` a person fills in has a label (`label for`,
   a label around it, or `aria-label` / `aria-labelledby`).
 
-Where it runs (`tests/test_phase9_part2.py`):
+Where it runs (`tests/test_web_pages_structure.py`):
 
 - every page of the page modules (Home, the clients, the Explorer, the reports, the
   site pages and System), read from the routes of the application, plus the home page,
@@ -83,13 +83,13 @@ page. Those need a browser and are left to human QA before a release.
   application, answers someone who is not signed in with a redirect to the sign-in
   page, and a post without the CSRF token with 403;
 - a client goes from the period picker to an exported review through the pages
-  (`scripts/e2e/phase_09.sh` does the same against the compose stack in check 9);
+  (`scripts/e2e/web_interface.sh` does the same against the compose stack in check 9);
 - every status on a page is an icon and its words;
 - the checklist filter keeps exactly the rows that changed or need a look;
 - the evidence page names the export to refresh, the oldest first;
 - an address that cannot be used is a 4xx, never a 500; an export of another client
-  is a 404 (`tests/test_phase9_carryovers.py`), and a report of one client opened,
-  previewed or exported under another client is a 404 (`tests/test_phase9_part2.py`);
+  is a 404 (`tests/test_reports_followup.py`), and a report of one client opened,
+  previewed or exported under another client is a 404 (`tests/test_web_pages_structure.py`);
 - an autosave that is refused (the client was deleted, the session ended, the text
   is too long) shows its reason in the status line of the form instead of the last
   "saved" message;

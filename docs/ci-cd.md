@@ -62,7 +62,7 @@ No workflow runs on a push to a feature branch (`feat/**`, `feature/**`, `fix/**
 | 6 | licence audit and psycopg grep | `tools/licence_audit.py` exists | always runs |
 | 7 | content licence rows (exact path match) | `data/` exists | always runs, `LICENSES-CONTENT.md` required |
 | 8 | docker build, non-root check (in parallel with checks 1 to 7: the image is only built and inspected, never pushed; nothing is deployed before the gate, which needs every check) | `Dockerfile` exists | always runs |
-| 9 | compose smoke (`.env.ci` copied from `.env.example`, `/readyz` on port 8080, `scripts/e2e/phase_00.sh`, then `tests/e2e/run.sh` if present; with `CI=true` a missing docker or web container fails the script instead of skipping) | `docker-compose.yml` exists, check 8 succeeded | always runs |
+| 9 | compose smoke (`.env.ci` copied from `.env.example`, `/readyz` on port 8080, `scripts/e2e/base.sh`, then `tests/e2e/run.sh` if present; with `CI=true` a missing docker or web container fails the script instead of skipping) | `docker-compose.yml` exists, check 8 succeeded | always runs |
 
 ### STRICT
 
@@ -122,7 +122,7 @@ containers of a workflow.
 - The branch moves happen outside the workflows: if `stage` is not fast-forwarded after a promotion, `Release` refuses (the Stage digest is not `sha-<stage head>`) until it does; if `stage` is not merged into `main`, a real `Release` run refuses before any write (a dry run only reports it).
 - Every `uses:` line in `.github/workflows` names a full 40-character commit SHA with the major version tag in a comment. Each SHA was resolved from the tag in the action's own repository; the comment records the major tag, not a patch release. Dependabot proposes updates.
 - `pip-audit` is pinned to `==2.10.1` (upstream tag `v2.10.1`). The tag was verified in the pypa/pip-audit repository; publication of that version on PyPI was not checked directly and is first exercised by check 5 once the application exists.
-- The rule "no development package in the final image" is checked by `scripts/check_image_packages.sh`, which check 9 runs through `scripts/e2e/phase_00.sh`.
+- The rule "no development package in the final image" is checked by `scripts/check_image_packages.sh`, which check 9 runs through `scripts/e2e/base.sh`.
 - Branch protection and `.github/CODEOWNERS` are optional hardening and need a human (see above).
 - No `actionlint` or `shellcheck` run was available. The gate, lock and `deploy-development` jobs of `CI` and `.github/actions/dokploy-deploy` have run on GitHub (Development is deployed after every merge into `development`). The Dokploy API shapes (`application.one`, `application.update`, `application.deploy`, `deployment.allByType`, `domain.byApplicationId`) follow the reference repository helper; `sourceType` is sent as `docker` on update, and a rejected payload fails the run.
 - `/healthz` returns only `{"status": "ok"}`; the application shows its source revision on the System page (`REVROOK_REVISION`), not there. `Promote - Stage` and `Release` read the revision label of the exact digest instead. The deployment check proves identity through the new Dokploy deployment reaching `done` and Dokploy reporting the exact digest, plus two healthy responses. If `/healthz` (or a version endpoint at the same URL) later returns `revision` or `source_sha`, the action compares it with the source SHA and fails on a mismatch.

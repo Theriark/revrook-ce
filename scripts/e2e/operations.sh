@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 10 end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_10.sh
+# Operations end-to-end check against a running compose stack (check 9 runs it through
+# tests/e2e/run.sh). Run with: bash scripts/e2e/operations.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only:
 #   - the worker of the stack reports a heartbeat (API and System page) and /metrics is
@@ -19,7 +19,7 @@ ADMIN_USER="phase10-admin"
 ADMIN_PASSWORD="phase10-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-fail() { echo "::error::phase_10: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::operations: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -40,7 +40,7 @@ worker="$(service_container worker)"
 
 work="$(mktemp -d)"
 cleanup() {
-  # The worker must run again whatever happened, or the next phase finds it stopped.
+  # The worker must run again whatever happened, or the next script finds it stopped.
   if [[ -z "$(docker ps -q --filter id="${worker}")" ]]; then docker start "${worker}" >/dev/null 2>&1 || true; fi
   rm -rf "${work}"
 }
@@ -120,7 +120,7 @@ code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/metri
 [[ "${code}" == "404" ]] || fail "/metrics returned ${code} without METRICS_TOKEN, expected 404"
 code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/readyz")"
 [[ "${code}" == "200" ]] || fail "/readyz returned ${code}"
-echo "phase_10: the worker reports, the System page lists its schedules, /metrics is off"
+echo "operations: the worker reports, the System page lists its schedules, /metrics is off"
 
 # A client with the generic fixtures.
 client_name="Phase 10 E2E Client"
@@ -139,7 +139,7 @@ for name in $(jq -r '.files | keys[]' "${manifest}"); do
     "${BASE_URL}/api/v1/clients/${client_id}/evidence")"
   [[ "${code}" == "201" ]] || fail "${name}: upload returned ${code}: $(cat "${work}/upload.json")"
 done
-echo "phase_10: client ${client_id} with six fixtures"
+echo "operations: client ${client_id} with six fixtures"
 
 # Schedules through the API: add, list, remove; bad ones refused.
 code="$(api -o "${work}/schedule.json" -w '%{http_code}' -H 'Content-Type: application/json' \
@@ -157,7 +157,7 @@ for bad in '{"kind": "dns-check", "cron": "61 * * * *", "client_id": '"${client_
 done
 code="$(api -o /dev/null -w '%{http_code}' -X DELETE "${BASE_URL}/api/v1/schedules/${schedule_id}")"
 [[ "${code}" == "200" ]] || fail "removing the schedule returned ${code}"
-echo "phase_10: a schedule added, listed and removed; bad ones refused (422)"
+echo "operations: a schedule added, listed and removed; bad ones refused (422)"
 
 # A snapshot request: the worker builds it, once.
 code="$(api -o "${work}/request.json" -w '%{http_code}' -X POST "${BASE_URL}/api/v1/clients/${client_id}/snapshot-requests")"
@@ -174,7 +174,7 @@ snapshots="$(sql "SELECT count(*) FROM snapshot WHERE client_id = ${client_id}")
 [[ "${snapshots}" == "1" ]] || fail "the request ran again: ${snapshots} snapshots"
 ran="$(sql "SELECT count(*) FROM audit_event WHERE action = 'snapshot.created' AND detail->>'client_id' = '${client_id}' AND detail->>'by' = 'worker'")"
 [[ "${ran}" == "1" ]] || fail "expected one audit event of the worker snapshot, found ${ran}"
-echo "phase_10: the worker built the requested snapshot once"
+echo "operations: the worker built the requested snapshot once"
 
 # The export: a zip with a CSV per table, no user name in it.
 api -o "${work}/export.zip" "${BASE_URL}/api/v1/export" || fail "the export could not be read"
@@ -204,7 +204,7 @@ assert admin not in "\n".join(files.values()), "the user name is in the export"
 assert manifest["evidence_items.csv"] >= 6
 print("the export holds", len(tables), "tables")
 PY
-echo "phase_10: the data export is a zip with a CSV file per table and no user name"
+echo "operations: the data export is a zip with a CSV file per table and no user name"
 
 # Stopping the worker raises the banner within 3 minutes; starting it removes it.
 docker stop --time 10 "${worker}" >/dev/null
@@ -221,7 +221,7 @@ elapsed=$(( $(date +%s) - stopped_at ))
 [[ "$(worker_state)" == "stale" ]] || fail "the API does not say the worker is stale"
 system_page="$(browser "${BASE_URL}/system")"
 [[ "${system_page}" == *"Worker not reporting"* ]] || fail "the System page does not say the worker stopped"
-echo "phase_10: the banner showed ${elapsed} seconds after the worker stopped"
+echo "operations: the banner showed ${elapsed} seconds after the worker stopped"
 docker start "${worker}" >/dev/null
 for _ in $(seq 1 24); do
   page="$(browser "${BASE_URL}/clients")"
@@ -230,7 +230,7 @@ for _ in $(seq 1 24); do
 done
 [[ "${page}" != *'id="worker-banner"'* ]] || fail "the banner is still there after the worker started again"
 [[ "$(worker_state)" == "running" ]] || fail "the worker does not report after it started again"
-echo "phase_10: the worker is back and the banner is gone"
+echo "operations: the worker is back and the banner is gone"
 
 # Delete the client from the System page.
 system_page="$(browser "${BASE_URL}/system")"
@@ -256,6 +256,6 @@ done
 audited="$(sql "SELECT count(*) FROM audit_event WHERE action = 'client.deleted' AND target_id = '${client_id}'")"
 [[ "${audited}" == "1" ]] || fail "expected one client.deleted audit event, found ${audited}"
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed after the delete"
-echo "phase_10: the client was deleted from the System page and the deletion is audited"
+echo "operations: the client was deleted from the System page and the deletion is audited"
 
-echo "phase_10: OK"
+echo "operations: OK"

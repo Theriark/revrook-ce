@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% import "_status.html" as s %}
 {% import "_icons.html" as i %}
-{#- The filters in use (THE-1061): their stylesheet and script are linked here, not
+{#- The filters in use: their stylesheet and script are linked here, not
     in the shell, with their own digest as the `v` query. Without the script every
     chip is still a plain link to the list without that filter. -#}
-{#- The bulk actions (THE-1189) link their own two files the same way. Without the
+{#- The bulk actions link their own two files the same way. Without the
     script the selection stays hidden and every row keeps its own links. -#}
 {% block head %}<link rel="stylesheet" href="/static/css/filter-chips.css?v={{ filter_chips_version }}">
 <script src="/static/js/filter-chips.js?v={{ filter_chips_version }}" defer></script>
@@ -64,7 +64,7 @@
 </form>
 <p class="rv-sr-only" id="filter-status" role="status" aria-live="polite" data-shown="{% if rows %}{{ page.total }} client{% if page.total != 1 %}s{% endif %} shown.{% else %}No client matches.{% endif %}"></p>
 {% if rows %}
-{#- Bulk actions (THE-1189): the script reveals the select boxes and the bar, and
+{#- Bulk actions: the script reveals the select boxes and the bar, and
     runs only actions the application already has, one client after another: make
     a report (the report builder's own POST, the last full quarter) and delete (the
     System page's POST, which still checks the name typed for each client). The

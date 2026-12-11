@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 3 end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_03.sh
+# Microsoft importers end-to-end check against a running compose stack (check 9 runs it through
+# tests/e2e/run.sh). Run with: bash scripts/e2e/microsoft_importers.sh
 #
 # Proves, with synthetic files only (tools/make_fixtures.py, seeded):
 #   - the five Microsoft fixtures import through the API and every summary fact
@@ -16,7 +16,7 @@ BASE_URL="${BASE_URL:-http://localhost:8080}"
 ADMIN_PASSWORD="phase03-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-fail() { echo "::error::phase_03: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::microsoft_importers: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -38,7 +38,7 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# An API token. The first run creates the administrator; a later run (or phase 2,
+# An API token. The first run creates the administrator; a later run (or evidence_store.sh,
 # which runs first) has already done that, so the first existing user is used.
 token="$(docker exec -i -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio
@@ -80,7 +80,7 @@ api() { curl -sS --max-time 60 -H "Authorization: Bearer ${token}" "$@"; }
 
 who="$(api "${BASE_URL}/api/v1/whoami" | jq -r .username)"
 [[ -n "${who}" && "${who}" != "null" ]] || fail "the token does not work (whoami '${who}')"
-echo "phase_03: token works"
+echo "microsoft_importers: token works"
 
 fixtures="${work}/fixtures"
 python3 "${ROOT}/tools/make_fixtures.py" "${fixtures}" >/dev/null
@@ -92,7 +92,7 @@ client_name="Phase 03 E2E Client"
 client_id="$(api -X POST -H 'Content-Type: application/json' \
   -d "{\"name\": \"${client_name}\"}" "${BASE_URL}/api/v1/clients" | jq -r .id)"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "client was not created (id '${client_id}')"
-echo "phase_03: client ${client_id} created"
+echo "microsoft_importers: client ${client_id} created"
 
 captured="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
@@ -126,7 +126,7 @@ for name in $(jq -r '.files | keys[]' "${manifest}"); do
   else
     [[ "${stored_time}" == "${captured%Z}"* ]] || fail "${name}: expected the upload time, got ${stored_time}"
   fi
-  echo "phase_03: ${name} -> ${source_code}: ${facts} facts, summary as expected (${from} time)"
+  echo "microsoft_importers: ${name} -> ${source_code}: ${facts} facts, summary as expected (${from} time)"
 done
 
 # A file of another source is refused, and the message names the missing column.
@@ -138,7 +138,7 @@ code="$(upload "${work}/wrong-source.csv" entra-registration)"
 message="$(jq -r .detail "${work}/upload.json")"
 [[ "${message}" == *"missing the column User principal name"* ]] \
   || fail "the message does not name the missing column: ${message}"
-echo "phase_03: wrong file refused: ${message}"
+echo "microsoft_importers: wrong file refused: ${message}"
 
 # Hostile files: a formula cell is neutralised, deeply nested JSON is refused.
 formula="${work}/roles-formula.csv"
@@ -154,7 +154,7 @@ printf '%s' "${deep}" > "${work}/deep.json"
 code="$(upload "${work}/deep.json" entra-registration)"
 [[ "${code}" == "422" ]] || fail "deeply nested JSON returned ${code}, expected 422"
 [[ "$(jq -r .detail "${work}/upload.json")" == *"nested deeper"* ]] || fail "no readable message for deep JSON"
-echo "phase_03: formula neutralised, deep JSON refused"
+echo "microsoft_importers: formula neutralised, deep JSON refused"
 
 # Nothing sensitive, personal or free-text reached the database.
 dump="${work}/dump.sql"
@@ -170,7 +170,7 @@ fields="$(sql "SELECT coalesce(string_agg(fact_key || ' ' || value::text, ' '), 
 [[ -n "${fields}" ]] || fail "the client has no facts"
 [[ "$(grep -ciE 'imei|phonenumber|activationlockbypass' <<<"${fields}" || true)" == "0" ]] \
   || fail "a sensitive field name reached the fact table"
-echo "phase_03: no sensitive value, mail domain, device name or policy name in the database"
+echo "microsoft_importers: no sensitive value, mail domain, device name or policy name in the database"
 
 # The chain verifies, through the API and through the command.
 chain="$(api "${BASE_URL}/api/v1/clients/${client_id}/evidence/chain")"
@@ -188,4 +188,4 @@ for table in evidence_item fact; do
 done
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed after the delete"
 
-echo "phase_03: OK"
+echo "microsoft_importers: OK"

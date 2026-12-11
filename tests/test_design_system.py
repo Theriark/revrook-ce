@@ -86,11 +86,11 @@ NAV_LINKS = (
     ("/system", "System"),
 )
 # The sun, the moon and the monitor of the theme switch (_theme.html), drawn in
-# the rail and in the signed-out header (THE-808).
+# the rail and in the signed-out header.
 THEME_ICONS = 3
-# The chevron of the rail fold (_rail.html), drawn in the rail alone (THE-1053).
+# The chevron of the rail fold (_rail.html), drawn in the rail alone.
 RAIL_ICONS = 1
-# The rook mark of the brand lockup (_brand.html), drawn on nothing (THE-824).
+# The rook mark of the brand lockup (_brand.html), drawn on nothing.
 MARK_TAG = '<img class="rv-mark-img" src="/static/brand/logo-mark-512x512.png"'
 COMPONENTS = (
     ".rv-page-header",
@@ -182,12 +182,12 @@ COMPONENTS = (
     ".rv-glossary",
     ".rv-problem",
     ".rv-problem-code",
-    # The corrective fixes of the retest (THE-505)
+    # The corrective fixes of the retest
     ".rv-nav-strip",
     ".rv-tabs-strip",
     ".rv-chart-legend",
     ".rv-import-reach",
-    # The theme switch and the tools of the signed-out header (THE-808)
+    # The theme switch and the tools of the signed-out header
     ".rv-theme",
     ".rv-header-tools",
 )
@@ -419,7 +419,7 @@ def test_the_chips_and_the_status_pills_keep_their_shape() -> None:
 def test_the_clients_table_becomes_cards_below_the_sidebar_not_a_scroll_box() -> None:
     # A sticky heading needs the page itself to scroll, so the table has no scroll
     # box; below 1024px (where the sidebar ends; at 768px the five columns broke
-    # the last report one letter a line, THE-505) every row is a card and each
+    # the last report one letter a line) every row is a card and each
     # cell names its column.
     cards = re.search(r"@media \(max-width: 1023px\) \{(.*?)\n\}\n", CSS, re.DOTALL)
     assert cards is not None
@@ -586,7 +586,7 @@ def test_the_report_sheet_is_white_paper_on_the_canvas_band() -> None:
     for part in ("rv-sheet-cover", "rv-sheet-top", "rv-sheet-score"):
         assert f'class="{part}"' in report, part
     assert "{{ score_dial }}" in report and "{{ status_chart }}" in report
-    # The ids the tests of phase 9 read stay where they were
+    # The ids the report tests read stay where they were
     for marker in ('id="summary"', 'id="problems"', 'id="kinds"', 'id="export-status"'):
         assert marker in report, marker
     assert "Ready to export" in report and "to fix first" in report
@@ -741,7 +741,7 @@ def test_the_sign_in_and_first_run_pages_show_the_rook_panel() -> None:
         assert structure_problems(html) == [], name
         assert '<body class="rv-signed-out">' in html
         assert '<aside class="rv-auth-panel" aria-label="About revrook">' in html
-        # The lockup twice: stacked on the panel, in a row in the header (THE-824).
+        # The lockup twice: stacked on the panel, in a row in the header.
         assert html.count(MARK_TAG) == 2
         assert '<span class="rv-lockup rv-lockup-stack">' in html
         assert '<span class="rv-lockup rv-lockup-row">' in html

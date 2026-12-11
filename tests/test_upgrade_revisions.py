@@ -1,4 +1,4 @@
-"""The upgrade test seeds every schema revision that holds tables (phase 11).
+"""The upgrade test seeds every schema revision that holds tables.
 
 `tests/test_upgrade.py` lists the revisions it seeds by hand. This test keeps that list
 equal to the revisions of the repository, so a new migration cannot be skipped by the

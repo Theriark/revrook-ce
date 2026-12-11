@@ -1,13 +1,14 @@
-"""Carry-overs from the review of phase 5, part 2 (THE-306 and THE-307).
+"""Control rule follow-ups.
 
-* N-1: PC-ACC-01 counts a member whose `mfa_registered` or `mfa_capable` is False
+* PC-ACC-01 counts a member whose `mfa_registered` or `mfa_capable` is False
   as a certain failure, even when the other flag is blank.
-* N-2: the PC-BCK-01 vector that asserts a job of a non-server is not counted is
+* the PC-BCK-01 vector that asserts a job of a non-server is not counted is
   named for what it asserts.
 
-N-5 (the wall-clock assertion of tests/test_phase5_fixes.py) is relaxed in that file.
+The wall-clock assertion of tests/test_control_library_followup.py is relaxed
+in that file.
 Not fixed here, recorded: the reason of a not-applicable decision (`NaReview`) is not
-escaped; the reports of phase 8 escape every text they print.
+escaped; the reports escape every text they print.
 """
 
 import json
@@ -83,7 +84,7 @@ def test_the_stored_acc_01_vectors_still_equal_the_generator() -> None:
     assert stored == make_vectors.render(content)
 
 
-# --- N-2 ----------------------------------------------------------------------------
+# --- The PC-BCK-01 vector named for what it asserts ---------------------------------
 
 
 def bck_01_vectors() -> list[dict[str, Any]]:

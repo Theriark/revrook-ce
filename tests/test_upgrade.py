@@ -1,4 +1,4 @@
-"""Upgrade test (phase 11): a database with data at an earlier revision upgrades.
+"""Upgrade test: a database with data at an earlier revision upgrades.
 
 An installation that was set up with an earlier release keeps its data when the
 newer image starts and brings the schema up to date (the web role and the migrate

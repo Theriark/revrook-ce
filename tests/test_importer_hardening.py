@@ -1,4 +1,4 @@
-"""Review fixes of phase 3: tiny decimals, huge counts and a file time that
+"""Importer review fixes: tiny decimals, huge counts and a file time that
 contradicts the expiry (synthetic data only)."""
 
 import json
@@ -101,7 +101,7 @@ async def chain_length(engine: AsyncEngine, client_id: int) -> int:
         return len((await session.execute(query)).all())
 
 
-# --- B1: a tiny decimal ------------------------------------------------------
+# --- a tiny decimal ------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -191,7 +191,7 @@ async def test_a_tiny_control_score_in_json_rejects_that_control_only(
     assert "score of a controlScores entry must be a number" in reject.value["reason"]
 
 
-# --- N1: a count with too many digits ---------------------------------------
+# --- a count with too many digits ---------------------------------------
 
 
 @pytest.mark.parametrize("count", ["9" * 19, "1" * 5000, "0" * 19, 10**18])
@@ -218,7 +218,7 @@ async def test_a_huge_user_count_in_json_is_a_row_reject_not_a_500(
     assert await item_count(db_engine, client_id) == 0
 
 
-# --- B2: the expiry against the capture time found in the file --------------
+# --- the expiry against the capture time found in the file --------------
 
 
 async def test_an_expiry_before_the_capture_time_in_the_file_is_refused(

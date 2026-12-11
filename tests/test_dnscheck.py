@@ -1,4 +1,4 @@
-"""The public DNS check of phase 7: the parsing and the lookups, with a fake resolver.
+"""The public DNS check: the parsing and the lookups, with a fake resolver.
 
 Nothing here reaches the network (the conftest guard fails any test that tries): the
 check is given a StaticResolver. What the control rules make of these results is in
@@ -524,16 +524,40 @@ def test_a_refusal_does_not_repeat_a_long_input_in_full() -> None:
     assert len(str(caught.value)) < 120
 
 
+def test_the_refusals_are_sentences_a_person_can_read() -> None:
+    with pytest.raises(ValueError) as domain:
+        dnscheck.normalise_domain("not")
+    assert str(domain.value) == (
+        "“not” is not a valid domain name, such as example.com."
+    )
+    with pytest.raises(ValueError) as selector:
+        dnscheck.clean_selectors(["bad selector"])
+    assert str(selector.value) == (
+        "“bad selector” is not a valid DKIM selector, such as selector1."
+    )
+    refusals = [
+        lambda: dnscheck.clean_domains([]),
+        lambda: dnscheck.clean_domains([f"d{n}.example" for n in range(21)]),
+        lambda: dnscheck.clean_selectors([f"s{n}" for n in range(11)]),
+        lambda: dnscheck.clean_providers([f"p{n}.example" for n in range(11)]),
+    ]
+    for refuse in refusals:
+        with pytest.raises(ValueError) as caught:
+            refuse()
+        text = str(caught.value)
+        assert text[0].isupper() and text.endswith("."), text
+
+
 def test_domains_are_deduplicated_after_normalising() -> None:
     names = dnscheck.clean_domains(["A.example", "a.example.", "b.example"])
     assert names == ("a.example", "b.example")
 
 
 def test_at_least_one_and_at_most_twenty_domains() -> None:
-    with pytest.raises(ValueError, match="at least one"):
+    with pytest.raises(ValueError, match="Enter at least one mail domain"):
         dnscheck.clean_domains([])
     many = [f"d{n}.example" for n in range(21)]
-    with pytest.raises(ValueError, match="at most 20"):
+    with pytest.raises(ValueError, match="At most 20 mail domains"):
         dnscheck.clean_domains(many)
     assert len(dnscheck.clean_domains(many[:20])) == 20
 
@@ -564,7 +588,7 @@ def test_a_selector_that_is_not_a_name_is_refused(text: str) -> None:
 def test_at_most_ten_selectors_can_be_supplied() -> None:
     ten = [f"s{n}" for n in range(10)]
     assert len(dnscheck.clean_selectors(ten)) == 12
-    with pytest.raises(ValueError, match="at most 10 DKIM selectors"):
+    with pytest.raises(ValueError, match="At most 10 extra DKIM selectors"):
         dnscheck.clean_selectors([*ten, "s10"])
 
 
@@ -574,7 +598,7 @@ def test_providers_start_with_microsoft_365_and_are_checked_like_domains() -> No
     assert chosen == (PROVIDER, "_spf.google.com")
     with pytest.raises(ValueError, match="not a valid domain name"):
         dnscheck.clean_providers(["not a domain"])
-    with pytest.raises(ValueError, match="at most 10 mail providers"):
+    with pytest.raises(ValueError, match="At most 10 extra mail providers"):
         dnscheck.clean_providers([f"p{n}.example" for n in range(11)])
 
 

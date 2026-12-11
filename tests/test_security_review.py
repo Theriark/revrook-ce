@@ -1,4 +1,4 @@
-"""The security checklist of phase 11 (docs/security-review.md): one test per item.
+"""The security checklist (docs/security-review.md): one test per item.
 
 Each section below belongs to one item of the document, in its order: authentication,
 CSRF, uploads, formula injection, XSS, secrets, pseudonymisation, retention, rate
@@ -40,7 +40,7 @@ from app.ui import profiles as ui_profiles
 from app.ui import reports as ui_reports
 from app.ui import site as ui_site
 from app.ui import system as ui_system
-from app.ui.common import MAX_PERIOD_DAYS
+from app.ui.common import MAX_PERIOD_DAYS, STALE_PAGE
 from helpers import (
     NOW,
     PASSWORD,
@@ -98,7 +98,7 @@ SECRET_PATTERNS = [
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"ghp_[A-Za-z0-9]{30,}"),
 ]
-# A mailbox of the company that runs the Development site (REV-396). The repository is
+# A mailbox of the company that runs the Development site. The repository is
 # public and a test account never uses a real mailbox: example.test names only.
 COMPANY_ADDRESS = re.compile(r"@(?:[a-z0-9-]+\.)*theriark\.com\b", re.IGNORECASE)
 TEST_REFERENCE = re.compile(r"`(tests/[A-Za-z0-9_./-]+\.py)(?:::([A-Za-z0-9_]+))?`")
@@ -255,6 +255,59 @@ async def test_a_bearer_header_does_not_exempt_a_page_from_the_csrf_check() -> N
     async with httpx.AsyncClient(transport=transport, base_url="http://t") as browser:
         answer = await browser.post("/logout", headers=headers, data={"a": "b"})
     assert answer.status_code == 403
+
+
+async def test_a_page_form_without_a_valid_token_gets_the_problem_page() -> None:
+    transport = httpx.ASGITransport(app=route_app())
+    async with httpx.AsyncClient(transport=transport, base_url="http://t") as browser:
+        missing = await browser.post("/logout", data={"a": "b"})
+        stale = await browser.post("/logout", data={"csrf_token": "old"})
+        htmx = await browser.post(
+            "/logout", data={"a": "b"}, headers={"HX-Request": "true"}
+        )
+        api = await browser.post("/api/v1/clients", json={"name": "Csrf Test Ltd"})
+    for page in (missing, stale):
+        assert page.status_code == 403
+        assert page.headers["content-type"].startswith("text/html")
+        assert 'class="rv-problem"' in page.text
+        assert STALE_PAGE in page.text and "Nothing was saved." in page.text
+        # A way back: the problem page links home and to the clients.
+        assert 'href="/clients"' in page.text
+        assert "CSRF" not in page.text
+    # htmx swaps a short message into the page, not the whole problem page.
+    assert htmx.status_code == 403 and 'class="rv-errors"' in htmx.text
+    assert 'class="rv-problem"' not in htmx.text
+    # The API keeps its JSON answer.
+    assert api.status_code == 403
+    assert api.json() == {"detail": "CSRF token missing or invalid"}
+
+
+async def test_a_client_address_with_an_id_no_client_can_have_is_a_404() -> None:
+    transport = httpx.ASGITransport(app=route_app())
+    async with httpx.AsyncClient(transport=transport, base_url="http://t") as browser:
+        for path in ("/clients/abc", "/clients/0", "/clients/abc/evidence"):
+            answer = await browser.get(path)
+            assert answer.status_code == 404, path
+            assert answer.headers["content-type"].startswith("text/html")
+            assert "There is no client with this id." in answer.text
+        htmx = await browser.get("/clients/abc", headers={"HX-Request": "true"})
+        assert htmx.status_code == 404 and "There is no client with this id." in (
+            htmx.text
+        )
+        # Any id in a client address that nothing can have is a 404 too.
+        for path, words in (
+            ("/clients/1/controls/not-a-control", "There is no such control."),
+            ("/clients/1/reports/abc", "There is no such report for this client."),
+            ("/clients/1/reports/abc/preview/qbr", "There is no such report"),
+            ("/clients/1/exports/abc/download", "There is no export with this id"),
+        ):
+            answer = await browser.get(path)
+            assert answer.status_code == 404, path
+            assert words in answer.text, path
+        # The API is not a page: its refusals stay JSON.
+        api = await browser.get("/api/v1/clients/abc/evidence")
+        assert api.status_code != 404
+        assert api.headers["content-type"].startswith("application/json")
 
 
 async def test_the_api_needs_a_token_and_not_a_csrf_token(

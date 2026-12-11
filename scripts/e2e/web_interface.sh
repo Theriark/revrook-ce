@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 9 end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_09.sh
+# Web interface end-to-end check against a running compose stack (check 9 runs it through
+# tests/e2e/run.sh). Run with: bash scripts/e2e/web_interface.sh
 #
 # Proves, through the HTTP interface of the stack with synthetic files only, the whole
 # flow of one client from signing in to an exported report:
@@ -22,7 +22,7 @@ ADMIN_USER="phase09-admin"
 ADMIN_PASSWORD="phase09-e2e-throwaway-password-0001"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-fail() { echo "::error::phase_09: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::web_interface: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -45,7 +45,7 @@ trap 'rm -rf "${work}"' EXIT
 
 sql() { docker exec "${db}" psql -U revrook -d revrook -tA -c "$1"; }
 
-# A dedicated user whose password is known (an earlier phase made the first one) and an
+# A dedicated user whose password is known (an earlier script made the first one) and an
 # API token for it. The application's own functions do it inside the web container.
 token="$(docker exec -i -e ADMIN_USER="${ADMIN_USER}" -e ADMIN_PASSWORD="${ADMIN_PASSWORD}" "${web}" python - <<'PY' | tail -n 1
 import asyncio
@@ -97,14 +97,14 @@ location_of() { grep -i '^location:' "$1" | tr -d '\r' | awk '{print $2}'; }
 
 code="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' "${BASE_URL}/clients")"
 [[ "${code}" == "303" ]] || fail "/clients without a session returned ${code}, expected 303"
-echo "phase_09: a page without a session goes to the sign-in page (303)"
+echo "web_interface: a page without a session goes to the sign-in page (303)"
 
 csrf="$(browser "${BASE_URL}/login" | csrf_of)"
 [[ -n "${csrf}" ]] || fail "the sign-in page has no CSRF token"
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" \
   -d "username=${ADMIN_USER}" --data-urlencode "password=${ADMIN_PASSWORD}" "${BASE_URL}/login")"
 [[ "${code}" == "303" ]] || fail "sign-in returned ${code}, expected 303"
-echo "phase_09: signed in with the form"
+echo "web_interface: signed in with the form"
 
 page="$(browser "${BASE_URL}/clients")"
 [[ "${page}" == *"<title>Clients - revrook</title>"* ]] || fail "the clients page did not open"
@@ -113,7 +113,7 @@ csrf="$(csrf_of <<<"${page}")"
 # POST without the CSRF token: refused.
 code="$(browser -o /dev/null -w '%{http_code}' --data-urlencode "name=No Token Client" "${BASE_URL}/clients")"
 [[ "${code}" == "403" ]] || fail "a client POST without a CSRF token returned ${code}, expected 403"
-echo "phase_09: a POST without the CSRF token is 403"
+echo "web_interface: a POST without the CSRF token is 403"
 
 # The flow starts: add the client on the clients page.
 client_name="Phase 09 E2E Client"
@@ -122,7 +122,7 @@ code="$(browser -o /dev/null -D "${work}/created.txt" -w '%{http_code}' -d "csrf
 [[ "${code}" == "303" ]] || fail "adding the client returned ${code}, expected 303"
 client_id="$(location_of "${work}/created.txt" | sed 's#.*/##')"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "no client id in the redirect"
-echo "phase_09: client ${client_id} added on the clients page"
+echo "web_interface: client ${client_id} added on the clients page"
 
 other_name="Phase 09 Other Client"
 code="$(browser -o /dev/null -D "${work}/other.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \
@@ -148,7 +148,7 @@ for name in $(jq -r '.files | keys[]' "${manifest}"); do
     "${BASE_URL}/api/v1/clients/${client_id}/evidence")"
   [[ "${code}" == "201" ]] || fail "${name}: upload returned ${code}: $(cat "${work}/upload.json")"
 done
-echo "phase_09: six fixtures imported, the backup export captured 100 days ago"
+echo "web_interface: six fixtures imported, the backup export captured 100 days ago"
 
 # Period selection on the overview.
 read -r period_start period_end < <(python3 - <<'PY'
@@ -165,7 +165,7 @@ overview="$(browser "${BASE_URL}/clients/${client_id}?period_start=${period_star
 [[ "${overview}" == *'id="period-picker"'* ]] || fail "the overview has no period picker"
 [[ "${overview}" == *"Period ${period_start} to ${period_end}"* ]] || fail "the overview does not show the period"
 [[ "${overview}" == *'id="summary"'* && "${overview}" == *'id="freshness-card"'* ]] || fail "the overview has no summary or freshness card"
-echo "phase_09: overview for ${period_start} to ${period_end}"
+echo "web_interface: overview for ${period_start} to ${period_end}"
 
 # The checklist: all 51 controls, and the filter keeps only rows that changed or need a look.
 browser -o "${work}/checklist-all.html" "${BASE_URL}/clients/${client_id}/checklist"
@@ -179,7 +179,7 @@ shown="$(grep -c '<tr data-control=' "${work}/checklist-flagged.html" || true)"
 [[ "${shown}" -le "${all_rows}" ]] || fail "the filter shows more rows than there are"
 code="$(browser -o /dev/null -w '%{http_code}' "${BASE_URL}/clients/${client_id}/checklist?show=nonsense")"
 [[ "${code}" == "422" ]] || fail "an unknown filter returned ${code}, expected 422"
-echo "phase_09: checklist ${all_rows} controls, ${shown} after the filter"
+echo "web_interface: checklist ${all_rows} controls, ${shown} after the filter"
 
 # Every status is an icon plus words (never colour alone).
 grep -q 'class="rv-status-icon" aria-hidden="true">[^<]*</span> Not checked' "${work}/checklist-all.html" \
@@ -191,7 +191,7 @@ evidence="$(browser "${BASE_URL}/clients/${client_id}/evidence")"
 [[ "${evidence}" == *'id="refresh-list"'* ]] || fail "the evidence page has no refresh list"
 [[ "${evidence}" == *"<strong>Backup jobs export</strong>"* ]] || fail "the old backup export is not named in the refresh list"
 [[ "${evidence}" == *"Expired"* ]] || fail "the old export is not shown as expired"
-echo "phase_09: the evidence page names the backup export to refresh"
+echo "web_interface: the evidence page names the backup export to refresh"
 
 # A control page, and an autosaved note (htmx: the CSRF token travels in a header).
 control="PC-ACC-01"
@@ -202,7 +202,7 @@ code="$(browser -o "${work}/note.html" -w '%{http_code}' -H 'HX-Request: true' -
 grep -q 'Saved at' "${work}/note.html" || fail "the autosave did not say it saved"
 control_page="$(browser "${BASE_URL}/clients/${client_id}/controls/${control}")"
 [[ "${control_page}" == *"Phase 09 e2e note"* ]] || fail "the saved note is not on the control page"
-echo "phase_09: a note autosaved and read back"
+echo "web_interface: a note autosaved and read back"
 
 # The control drawer: asked for with the drawer target, the control comes without its shell.
 code="$(browser -o "${work}/drawer.html" -w '%{http_code}' -H 'HX-Request: true' -H 'HX-Target: control-drawer-body' \
@@ -213,7 +213,7 @@ grep -q 'Open as a page' "${work}/drawer.html" || fail "the drawer answer does n
 ! grep -q '<html' "${work}/drawer.html" || fail "the drawer answer is a whole page"
 [[ "${control_page}" == *'id="control-drawer-title"'* ]] && fail "the control page carries the drawer title"
 grep -q 'id="control-drawer"' "${work}/checklist-all.html" || fail "the checklist has no drawer"
-echo "phase_09: the control drawer answers with the control without its shell"
+echo "web_interface: the control drawer answers with the control without its shell"
 
 # An exception, then the settings: the MSP name that goes on the cover.
 review_date="$(date -u -d '+1 year' +%Y-%m-%d)"
@@ -227,7 +227,7 @@ code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" -d "contr
 code="$(browser -o /dev/null -w '%{http_code}' -d "csrf_token=${csrf}" \
   --data-urlencode "msp_name=Phase 09 MSP" "${BASE_URL}/settings")"
 [[ "${code}" == "303" ]] || fail "saving the settings returned ${code}, expected 303"
-echo "phase_09: exception added, a bad one refused (422), MSP name saved"
+echo "web_interface: exception added, a bad one refused (422), MSP name saved"
 
 # Make the report for the period, preview it and export both reports.
 code="$(browser -o /dev/null -D "${work}/snapshot.txt" -w '%{http_code}' -d "csrf_token=${csrf}" \
@@ -268,7 +268,7 @@ for kind in qbr insurance; do
   [[ "${code}" == "303" ]] || fail "exporting ${kind} returned ${code}, expected 303"
   export_ids+=("$(location_of "${work}/export-${kind}.txt" | sed 's#.*exported=##')")
 done
-echo "phase_09: both reports exported (ids ${export_ids[*]})"
+echo "web_interface: both reports exported (ids ${export_ids[*]})"
 
 # The history lists them with their hash, and the download is the kept copy.
 history="$(browser "${BASE_URL}/clients/${client_id}/exports")"
@@ -285,12 +285,12 @@ digest="$(sha256sum "${work}/download.html" | awk '{print $1}')"
 [[ "${history}" == *"${digest}"* ]] || fail "the SHA-256 of the download is not the one in the history"
 stored="$(sql "SELECT file_sha256 FROM report_export WHERE id = ${qbr_id}")"
 [[ "${stored}" == "${digest}" ]] || fail "the stored hash ${stored} differs from the download ${digest}"
-echo "phase_09: the download equals the kept copy (${digest})"
+echo "web_interface: the download equals the kept copy (${digest})"
 
 # Another client's address never gives this client's export.
 code="$(browser -o /dev/null -w '%{http_code}' "${BASE_URL}/clients/${other_id}/exports/${qbr_id}/download")"
 [[ "${code}" == "404" ]] || fail "another client's download address returned ${code}, expected 404"
-echo "phase_09: an export of another client is 404"
+echo "web_interface: an export of another client is 404"
 
 # Glossary and settings open.
 for path in /glossary /settings; do
@@ -320,4 +320,4 @@ docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed
 code="$(browser -o /dev/null -w '%{http_code}' "${BASE_URL}/clients/${client_id}/exports/${qbr_id}/download")"
 [[ "${code}" == "404" ]] || fail "the download after the delete returned ${code}, expected 404"
 
-echo "phase_09: OK"
+echo "web_interface: OK"

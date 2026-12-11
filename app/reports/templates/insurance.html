@@ -13,7 +13,7 @@
 {% endfor %}
 </tbody>
 {% endcall %}
-<p class="note">Met means every control of the topic that applies is Protected, with dated evidence. Partly means some are not. Not met means none is Protected or in need of attention. Not checked means nothing could be verified. Coverage is the share of the topic's controls that were checked. The evidence date is the oldest date among them.</p>
+<p class="note">Met means every control of the topic that applies is protected, with dated evidence. Partly means some are not. Not met means none is protected or in need of attention. Not checked means nothing could be verified. Coverage is the share of the topic's controls that were checked. The evidence date is the oldest date among them.</p>
 <h3>Evidence references</h3>
 <p class="note">Snapshot {{ view.snapshot_sha256[:16] }}, pack date {{ view.snapshot.as_of|day }}.
 {% if view.snapshot.evidence %}Evidence items: {% for ref in view.snapshot.evidence[:12] %}{{ ref.evidence_id }} ({{ ref.sha256[:12] }}){% if not loop.last %}, {% endif %}{% endfor %}{% if view.snapshot.evidence|length > 12 %} and {{ view.snapshot.evidence|length - 12 }} more{% endif %}.{% else %}No evidence items are listed.{% endif %}</p>
@@ -31,7 +31,7 @@
 <thead><tr><th scope="col">Control</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">Evidence dated</th><th scope="col">Evidence type</th></tr></thead>
 <tbody>
 {% for row in item.rows %}
-<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}</td><td>{{ m.status(row.label) }}</td><td>{{ row.sources|join(", ") }}</td><td class="date">{{ row.evidence_at|day }}</td><td>{{ row.assurance }}</td></tr>
+<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}</td><td>{{ m.status(row.label) }}</td><td>{{ row.read_from|join(", ") }}</td><td class="date">{{ row.evidence_at|day }}</td><td>{{ row.assurance }}</td></tr>
 {% endfor %}
 </tbody>
 {% endcall %}
@@ -69,7 +69,7 @@
 
 {% call m.page("actions", "Open actions") %}
 {% if view.actions %}
-{% call m.table("What is not yet Protected, in order of urgency", "actions-caption") %}
+{% call m.table("What is not yet protected, in order of urgency", "actions-caption") %}
 <thead><tr><th scope="col">Control</th><th scope="col">Status</th><th scope="col">What we recommend</th><th scope="col">What we need</th><th scope="col">By when</th></tr></thead>
 <tbody>
 {% for item in view.actions %}
@@ -78,7 +78,7 @@
 </tbody>
 {% endcall %}
 {% else %}
-<p>Every control that applies is Protected at the pack date.</p>
+<p>Every control that applies is protected at the pack date.</p>
 {% endif %}
 {% endcall %}
 

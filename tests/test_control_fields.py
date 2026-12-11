@@ -1,10 +1,10 @@
-"""Every field a control reads has a column in exactly one adapter (phase 4).
+"""Every field a control reads has a column in exactly one adapter.
 
-tests/control_fields.yaml lists, for each of the 51 controls of rnd-report-3
-section 3.4, the fields its rule names, and which adapter column carries each. The
+tests/control_fields.yaml lists, for each of the 51 controls of the control
+design, the fields its rule names, and which adapter column carries each. The
 test cross-checks that list against the importers that are registered and fails on
 an orphan: a field that a control names and that neither an adapter nor the list of
-unavailable fields accounts for. Phase 5 must keep the list equal to
+unavailable fields accounts for. The list must stay equal to
 data/controls.yaml.
 """
 
@@ -205,7 +205,7 @@ def test_every_unavailable_field_is_explained_in_the_importer_docs() -> None:
         assert f"`{field_id}`" in docs, field_id
 
 
-# --- phase 5: the list must stay equal to data/controls.yaml -----------------------
+# --- the list must stay equal to data/controls.yaml --------------------------------
 
 
 def raw_controls() -> dict[str, Any]:

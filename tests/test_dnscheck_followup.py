@@ -1,16 +1,16 @@
-"""Fixes from the independent checks of phase 7 (THE-312 and THE-313).
+"""Public DNS check follow-ups: oversized answers and records.
 
-* F1 / NB-1: an apex with more than 50 TXT answers cannot be read in full, so the
+* an apex with more than 50 TXT answers cannot be read in full, so the
   domain is a failed lookup (unknown), not a domain without SPF (a false fail).
-* F2: an SPF (or DMARC, or DKIM) record longer than 8192 characters is a failed
+* an SPF (or DMARC, or DKIM) record longer than 8192 characters is a failed
   lookup, not a record that reads as neutral. A long text that nothing reads is cut.
-* F3: docs/dns-check.md says which neutral result is a domain state and which is the
+* docs/dns-check.md says which neutral result is a domain state and which is the
   control result.
-* F5 / NB-2: an include that appears twice counts twice, as a receiver counts it.
-* F7 / NB-3: the lookups run before a database transaction opens, and a run has a
+* an include that appears twice counts twice, as a receiver counts it.
+* the lookups run before a database transaction opens, and a run has a
   deadline.
-* NB-4: a DMARC record the check cannot read is unresolved, not a failed lookup.
-* NB-6: the network guard also stops a UDP packet and records what it stopped.
+* a DMARC record the check cannot read is unresolved, not a failed lookup.
+* the network guard also stops a UDP packet and records what it stopped.
 """
 
 import socket
@@ -87,7 +87,7 @@ def filler(count: int) -> list[str]:
     return [f"site-verification={number}" for number in range(count)]
 
 
-# --- F1: more than 50 answers ------------------------------------------------------
+# --- more than 50 answers ------------------------------------------------------
 
 
 def test_an_spf_record_among_too_many_answers_is_unknown_and_not_a_fail() -> None:
@@ -114,7 +114,7 @@ def test_the_new_failure_reasons_are_known_to_the_importer() -> None:
     assert {TOO_MANY_ANSWERS, ANSWER_TOO_LARGE} <= FAILURE_REASONS
 
 
-# --- F2: a record longer than 8192 characters --------------------------------------
+# --- a record longer than 8192 characters --------------------------------------
 
 
 def long_spf() -> str:
@@ -152,7 +152,7 @@ def test_a_dmarc_record_over_the_maximum_length_is_unknown() -> None:
     assert only(with_dmarc([record])).failure == ANSWER_TOO_LARGE
 
 
-# --- F3: the neutral wording of the documentation ----------------------------------
+# --- the neutral wording of the documentation ----------------------------------
 
 
 def test_the_documentation_tells_a_domain_state_from_the_control_result() -> None:
@@ -163,7 +163,7 @@ def test_the_documentation_tells_a_domain_state_from_the_control_result() -> Non
     assert neutral.rstrip().endswith("| partial |")
 
 
-# --- F5 / NB-2: a repeated include -------------------------------------------------
+# --- a repeated include -------------------------------------------------
 
 
 def spf_zone(record: str, nested: dict[str, str] | None = None) -> Zone:
@@ -233,7 +233,7 @@ def test_an_include_of_the_apex_itself_is_a_loop() -> None:
     assert resolver.queries.count((DOMAIN, "TXT")) == 1
 
 
-# --- F7 / NB-3: the deadline and the transaction -----------------------------------
+# --- the deadline and the transaction -----------------------------------
 
 
 class SlowResolver(StaticResolver):
@@ -325,7 +325,7 @@ async def test_look_up_dns_needs_no_database_and_refuses_a_naive_time() -> None:
         )
 
 
-# --- NB-4: a DMARC record that cannot be read --------------------------------------
+# --- a DMARC record that cannot be read --------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -350,7 +350,7 @@ def test_a_failed_lookup_stays_a_failed_lookup_next_to_a_malformed_record() -> N
     assert (found.status, found.reason) == ("unknown", "lookup_failed")
 
 
-# --- NB-6: the network guard -------------------------------------------------------
+# --- the network guard -------------------------------------------------------
 
 
 def test_a_udp_packet_to_a_public_address_is_blocked_and_recorded(

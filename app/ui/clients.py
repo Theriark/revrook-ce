@@ -1,4 +1,4 @@
-"""The client pages (phase 9): list, overview, checklist, control, exceptions, evidence.
+"""The client pages: list, overview, checklist, control, exceptions, evidence.
 
 The overview, the checklist and the control page show the client as it is today: the
 newest export of every source, run through the check engine, with the report's own
@@ -7,6 +7,7 @@ report is made (app/ui/reports.py). The list reads the newest stored snapshot of
 client for its posture (app/ui/clientlist.py) and runs no check.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any
@@ -39,7 +40,7 @@ from app.reports.completeness import MAX_SHORT, MAX_TEXT
 from app.reports.status import LABELS, StatusLabel
 from app.reports.view import ControlRow, Finding, ReportContext, ReportView, iso_date
 from app.snapshots import earlier_bytes
-from app.sources import DNS_SOURCE, is_shown, source_name
+from app.sources import DNS_SOURCE, INTERNAL_SOURCES, is_shown, source_name
 from app.textcheck import control_character, normalise_breaks
 from app.ui.auth import redirect
 from app.ui.charts import age_bars, band_counts
@@ -165,7 +166,15 @@ async def client_cards(request: Request, now: datetime) -> list[ClientCard]:
                 func.max(EvidenceItem.captured_at),
             )
             .select_from(Client)
-            .outerjoin(EvidenceItem, EvidenceItem.client_id == Client.id)
+            # The items a person sees, as the evidence page counts them: an
+            # internal test source is neither listed there nor counted here.
+            .outerjoin(
+                EvidenceItem,
+                and_(
+                    EvidenceItem.client_id == Client.id,
+                    EvidenceItem.source_code.not_in(INTERNAL_SOURCES),
+                ),
+            )
             .where(Client.archived_at.is_(None))
             .group_by(Client.id, Client.name)
             .order_by(Client.name, Client.id)
@@ -329,7 +338,16 @@ async def overview(
 ) -> Response:
     async def handle(user: AppUser) -> Response:
         now = clock_of(request)()
-        start, end = read_period(period_start.strip(), period_end.strip(), now.date())
+        errors: list[str] = []
+        try:
+            start, end = read_period(
+                period_start.strip(), period_end.strip(), now.date()
+            )
+        except FormError as error:
+            # The reason is shown on the overview, above the picker, with what was
+            # typed kept; the page shows the default period meanwhile.
+            errors.append(str(error))
+            start, end = read_period("", "", now.date())
         loaded = await load_client(request, user, client_id, start, end)
         rows = client_sources(request, loaded.evidence, now)
         name = loaded.live.name
@@ -341,8 +359,12 @@ async def overview(
         context = client_context(loaded, "overview", "Overview")
         context.update(
             view=loaded.view,
-            period_start=start.isoformat(),
-            period_end=end.isoformat(),
+            period_start=period_start.strip() if errors else start.isoformat(),
+            period_end=period_end.strip() if errors else end.isoformat(),
+            period_shown_start=start.isoformat(),
+            period_shown_end=end.isoformat(),
+            period_end_max=now.date().isoformat(),
+            errors=errors,
             refresh=refresh_list(rows),
             posture=posture_of(
                 client_id,
@@ -375,7 +397,13 @@ async def overview(
                 },
             ],
         )
-        return page(request, "client_overview.html", user, context)
+        return page(
+            request,
+            "client_overview.html",
+            user,
+            context,
+            422 if errors else 200,
+        )
 
     return await guarded(request, handle)
 
@@ -409,7 +437,7 @@ async def checklist(
 ) -> Response:
     """The checklist, narrowed by `show` (all or flagged), by `domain` (a code of
     the library, from a segment of a chart) and `status` (a label, from a segment
-    or the status menu), searched by `q` and ordered by `sort` (THE-1188)."""
+    or the status menu), searched by `q` and ordered by `sort`."""
 
     async def handle(user: AppUser) -> Response:
         if show not in SHOW_CHOICES:
@@ -509,12 +537,11 @@ async def control_page(
             if entry.control_id == control_id
         ]
         context = client_context(loaded, "checklist", control.id)
-        library = library_of(request)
         context.update(
             control=control,
-            read_from=[
-                library.source_codes.get(code, code) for code in control.sources
-            ],
+            # The sources by the names of the evidence page, as the report
+            # names them (the library's letters are its own shorthand).
+            read_from=list(row.read_from),
             crumb_leaf=control.id,
             row=row,
             result=result,
@@ -638,8 +665,8 @@ async def exceptions_response(
         "client_name": client.name,
         "section": "exceptions",
         "rows": lines,
-        # The review horizon over the register and the days left on each row
-        # (THE-1360): both count from the same today as the overdue flag.
+        # The review horizon over the register and the days left on each row:
+        # both count from the same today as the overdue flag.
         "today": now.date(),
         "horizon": review_horizon(lines, now.date()),
         "controls": controls,
@@ -706,17 +733,19 @@ async def exceptions_add(
             limit = now.date() + timedelta(days=366 * MAX_REVIEW_YEARS)
             if review > limit:
                 problems.append("The review date is more than five years away.")
-            else:
-                if review < now.date():
-                    problems.append(PAST_REVIEW)
-                entry = ExceptionEntry(
-                    form["control_id"],
-                    form["owner"],
-                    form["reason"],
-                    compensating or None,
-                    review,
-                )
-                problems += [sentence(item) for item in exception_problems(entry)]
+            elif review < now.date():
+                problems.append(PAST_REVIEW)
+        # The owner and the reason are flagged together with the review date, so a
+        # form sent empty names every required field at once. The checks do not
+        # read the date, so today stands in for one that is missing or refused.
+        entry = ExceptionEntry(
+            form["control_id"],
+            form["owner"],
+            form["reason"],
+            compensating or None,
+            review or now.date(),
+        )
+        problems += [sentence(item) for item in exception_problems(entry)]
         if problems:
             return await exceptions_response(
                 request, user, client_id, problems, form, 422
@@ -771,58 +800,80 @@ async def exceptions_close(
     return await guarded(request, handle)
 
 
+async def evidence_response(
+    request: Request,
+    user: AppUser,
+    client_id: int,
+    *,
+    done: str = "",
+    dns_form: dict[str, Any] | None = None,
+    errors: Sequence[str] = (),
+    status_code: int = 200,
+) -> Response:
+    """The evidence page of a client.
+
+    A DNS check that was refused comes back here: `errors` say why, shown on the
+    card of the check, and `dns_form` keeps what was typed in place of the
+    domains of the weekly check.
+    """
+    now = clock_of(request)()
+    async with session_factory(request)() as session:
+        client = await session.get(Client, client_id)
+        if client is None:
+            raise ClientNotFoundError("There is no client with this id.")
+        views = await list_evidence(session, client_id, now)
+    schedule = await dns_schedule(request, client_id)
+    config = schedule.config if schedule is not None else {}
+    rows = client_sources(request, views, now)
+    ages = source_max_ages(library_of(request))
+    items = [
+        (view, item_state(view, ages, now), source_name(view.source_code))
+        for view in views
+        if is_shown(view.source_code)
+    ]
+    context: dict[str, Any] = {
+        "title": f"Evidence and imports - {client.name}",
+        "nav": "clients",
+        "client_id": client_id,
+        "client_name": client.name,
+        "section": "evidence",
+        "sources": rows,
+        "refresh": refresh_list(rows),
+        # The age bar of each source row, matched by its code in the table.
+        "ages": {bar.code: bar for bar in age_bars(rows, now)},
+        "items": items,
+        "facts": evidence_facts(rows, views),
+        # The import page opens on this client.
+        "client_actions": [
+            {
+                "path": f"imports?client_id={client_id}",
+                "text": "Import evidence",
+                "primary": True,
+            },
+        ],
+        "done_message": DNS_DONE.get(done, ""),
+        # The domains of the weekly check, so the next run starts from them.
+        "dns": {
+            "domains": ", ".join(config.get("domains", [])),
+            # Only what was added: the two defaults are checked on every run, and
+            # a schedule saved before they were left out still holds them.
+            "selectors": ", ".join(
+                name
+                for name in config.get("selectors", [])
+                if name not in DEFAULT_SELECTORS
+            ),
+            "weekly": schedule is not None and schedule.enabled,
+        },
+        "errors": list(errors),
+    }
+    if dns_form is not None:
+        context["dns"] = dns_form
+    return page(request, "evidence_imports.html", user, context, status_code)
+
+
 @router.get("/clients/{client_id}/evidence")
 async def evidence_page(request: Request, client_id: RowId, done: str = "") -> Response:
     async def handle(user: AppUser) -> Response:
-        now = clock_of(request)()
-        async with session_factory(request)() as session:
-            client = await session.get(Client, client_id)
-            if client is None:
-                raise ClientNotFoundError("There is no client with this id.")
-            views = await list_evidence(session, client_id, now)
-        schedule = await dns_schedule(request, client_id)
-        config = schedule.config if schedule is not None else {}
-        rows = client_sources(request, views, now)
-        ages = source_max_ages(library_of(request))
-        items = [
-            (view, item_state(view, ages, now), source_name(view.source_code))
-            for view in views
-            if is_shown(view.source_code)
-        ]
-        context: dict[str, Any] = {
-            "title": f"Evidence and imports - {client.name}",
-            "nav": "clients",
-            "client_id": client_id,
-            "client_name": client.name,
-            "section": "evidence",
-            "sources": rows,
-            "refresh": refresh_list(rows),
-            # The age bar of each source row, matched by its code in the table.
-            "ages": {bar.code: bar for bar in age_bars(rows, now)},
-            "items": items,
-            "facts": evidence_facts(rows, views),
-            # The import page opens on this client (THE-505, defect 8).
-            "client_actions": [
-                {
-                    "path": f"imports?client_id={client_id}",
-                    "text": "Import evidence",
-                    "primary": True,
-                },
-            ],
-            "done_message": DNS_DONE.get(done, ""),
-            # The domains of the weekly check, so the next run starts from them.
-            "dns": {
-                "domains": ", ".join(config.get("domains", [])),
-                # Only what was added: the two defaults are checked on every run, and
-                # a schedule saved before they were left out still holds them.
-                "selectors": ", ".join(
-                    name
-                    for name in config.get("selectors", [])
-                    if name not in DEFAULT_SELECTORS
-                ),
-                "weekly": schedule is not None and schedule.enabled,
-            },
-        }
-        return page(request, "evidence_imports.html", user, context)
+        return await evidence_response(request, user, client_id, done=done)
 
     return await guarded(request, handle)

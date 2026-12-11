@@ -1,5 +1,5 @@
 /*
- * revrook bulk actions of the clients list (THE-1189, docs/design-system.md,
+ * revrook bulk actions of the clients list (docs/design-system.md,
  * Bulk actions). The list works without this script: every row keeps its own
  * links. With it, a select box opens on every row, one box selects the page, and
  * a bar under the table acts on the clients chosen, one after another, with the

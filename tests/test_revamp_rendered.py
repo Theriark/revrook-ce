@@ -1,4 +1,4 @@
-"""The revamp as the application renders it (THE-1313, REV-316; review THE-1347).
+"""The revamp as the application renders it.
 
 tests/test_revamp.py reads the stylesheet and the templates as files; these tests
 draw the pages through the application: Home with a report of a client whose name
@@ -51,7 +51,7 @@ def test_a_long_name_is_broken_between_its_words_not_cut() -> None:
     assert label_lines("Alder Ltd") == ("Alder Ltd",)
     assert label_lines(LONG_NAME) == ("Northwind Harbour", "Logistics Ltd")
     # Longer than two lines: the second ends in "...", every line within the room
-    # it is drawn in (THE-1401: fitted by its width, not its number of characters)
+    # it is drawn in (fitted by its width, not its number of characters)
     longest = label_lines("Very Long Client Name Holdings and Partners International")
     assert len(longest) == 2 and longest[-1].endswith("...")
     assert all(text_width(line, LABEL_SIZE) <= LABEL_ROOM for line in longest)

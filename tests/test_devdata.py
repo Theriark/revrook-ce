@@ -1,4 +1,4 @@
-"""The synthetic files of the Development seed (app/devdata.py; THE-953).
+"""The synthetic files of the Development seed (app/devdata.py).
 
 No database is used: every file is read by the real importer of its source, so a
 change to an importer that the seed no longer fits fails here, and a new source that

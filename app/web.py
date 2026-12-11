@@ -21,6 +21,17 @@ SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
 CSRF_HEADER = "x-csrf-token"
 CSRF_FIELD = "csrf_token"
 API_PREFIX = "/api/"
+CSRF_REFUSED = "CSRF token missing or invalid"
+
+
+class CsrfError(HTTPException):
+    """A state-changing request without the session's CSRF token (403).
+
+    The API answers it as JSON; a page shows it as the problem page (app/main.py).
+    """
+
+    def __init__(self) -> None:
+        super().__init__(status_code=403, detail=CSRF_REFUSED)
 
 
 def session_factory(request: Request) -> async_sessionmaker[AsyncSession]:
@@ -111,7 +122,7 @@ async def csrf_protect(request: Request) -> None:
         value = form.get(CSRF_FIELD)
         supplied = value if isinstance(value, str) else None
     if session is None or not supplied or not csrf_matches(session.csrf, supplied):
-        raise HTTPException(status_code=403, detail="CSRF token missing or invalid")
+        raise CsrfError
 
 
 def set_rail_cookie(response: Response, request: Request, rail: str) -> None:

@@ -31,7 +31,7 @@ TEMPLATE_EXPRESSION = re.compile(r"\{\{.*?\}\}")
 TITLE = re.compile(r"<title>(.*?)</title>")
 DENSITIES = frozenset({"1x", "2x"})
 # The rook mark of the brand lockup (_brand.html), drawn on nothing; the wordmark
-# beside it is text, so the lockup needs no composed logo file (THE-824).
+# beside it is text, so the lockup needs no composed logo file.
 MARK_TAG = '<img class="rv-mark-img" src="/static/brand/logo-mark-512x512.png"'
 WORDMARK = (
     '<span class="rv-wordmark"><span class="rv-wordmark-rev">rev</span>'
@@ -39,7 +39,7 @@ WORDMARK = (
 )
 # The brand link names the product itself: the stylesheet hides the wordmark on
 # narrow screens and the mark has an empty alt, so without this label the link
-# would have no accessible name there (THE-838 finding on THE-824).
+# would have no accessible name there.
 BRAND_LINK = '<a class="rv-brand" href="/" aria-label="revrook">'
 # The digest of the stylesheets and scripts of this checkout (the `v` query).
 VERSION = asset_version()

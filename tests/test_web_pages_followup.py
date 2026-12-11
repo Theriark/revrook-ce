@@ -1,4 +1,4 @@
-"""Carry-overs of the phase 9 checks (THE-321, THE-322) and ROLE=all (phase 10).
+"""Follow-up checks of the web pages, and ROLE=all.
 
 These tests need PostgreSQL (DATABASE_URL) and are skipped without it. They use
 synthetic data only; the only process they start is this application, on 127.0.0.1.
@@ -48,7 +48,7 @@ LEGITIMATE_NAMES = [
     "Mo" + chr(0x00AD) + "ore Ltd",
     "Zoë O’Brien-Łukasiewicz",
 ]
-# Bidi controls, zero-width space, word joiner and the byte order mark (O-5).
+# Bidi controls, zero-width space, word joiner and the byte order mark.
 REFUSED_IN_TEXT = [
     chr(0x202E),
     chr(0x200B),
@@ -65,7 +65,7 @@ async def count(engine: AsyncEngine, model: type) -> int:
         return int((await session.execute(query)).scalar_one())
 
 
-# --- N-1 / O-4: legitimate names stay allowed ---
+# --- legitimate names stay allowed ---
 
 
 @pytest.mark.parametrize("name", LEGITIMATE_NAMES)
@@ -87,7 +87,7 @@ async def test_a_client_with_a_legitimate_non_ascii_name_is_created(
         assert list(stored.scalars()) == [name]
 
 
-# --- O-5: no invisible or reordering character in any text of a report ---
+# --- no invisible or reordering character in any text of a report ---
 
 
 @pytest.mark.parametrize("character", REFUSED_IN_TEXT)
@@ -148,7 +148,7 @@ async def test_an_exception_owner_reason_and_control_refuse_invisible_characters
     assert await count(db_engine, ExceptionRecord) == 1
 
 
-# --- N-2: the signed-out pages go through the structure check ---
+# --- the signed-out pages go through the structure check ---
 
 
 async def test_the_first_run_page_has_a_sound_structure_when_no_user_exists(
@@ -176,7 +176,7 @@ async def test_the_sign_in_page_has_a_sound_structure_once_a_user_exists(
     assert setup.status_code == 303 and setup.headers["location"] == "/login"
 
 
-# --- N-4: the 30 second twin of a snapshot belongs to one client and one state ---
+# --- the 30 second twin of a snapshot belongs to one client and one state ---
 
 
 async def test_another_client_with_the_same_state_gets_its_own_snapshot(
@@ -226,7 +226,7 @@ async def test_new_evidence_within_30_seconds_makes_a_new_snapshot(
     assert await count(db_engine, Snapshot) == 2
 
 
-# --- check 7: ROLE=all starts web and worker, and /readyz reflects the heartbeat ---
+# --- ROLE=all starts web and worker, and /readyz reflects the heartbeat ---
 
 
 def test_the_all_role_runs_the_web_role_and_the_worker_as_two_commands() -> None:

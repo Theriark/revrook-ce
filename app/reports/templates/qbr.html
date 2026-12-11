@@ -53,7 +53,7 @@
 <article class="finding" aria-labelledby="finding-{{ item.rank }}">
 <h3 id="finding-{{ item.rank }}">{{ item.rank }}. {{ item.row.title }}</h3>
 <p>{{ m.status(item.row.label) }} <span class="secondary">{{ item.row.control_id }}{% if item.row.gate %} &middot; gate control{% endif %} &middot; {{ item.row.domain_name }}</span></p>
-<p class="note">Read from: {{ item.row.sources|join(", ") }}{% if item.row.evidence_at %}, evidence dated {{ item.row.evidence_at|day }}{% endif %}.</p>
+<p class="note">Read from: {{ item.row.read_from|join(", ") }}{% if item.row.sources and item.row.evidence_at %}, evidence dated {{ item.row.evidence_at|day }}{% endif %}.</p>
 {#- What the check found when the snapshot was made, then only the notes that were
     written: a client never reads an empty placeholder. Where the technician
     recommends nothing, the usual next step of the control stands in. -#}
@@ -71,7 +71,7 @@
 </article>
 {% endfor %}
 {% else %}
-<p>No control is Not protected or in need of attention at the pack date.</p>
+<p>No control was found not protected or in need of attention at the pack date.</p>
 {% endif %}
 {% endcall %}{#- The notes written for any other control (render.py, _other_notes), so
     "What we did" and "What we need from you" print wherever they were written.
@@ -148,7 +148,7 @@
 {% endfor %}
 </tbody>
 {% endcall %}
-{% if expiring_more %}<p class="note">{{ expiring_more }} more are listed in the appendix.</p>{% endif %}
+{% if expiring_more %}<p class="note">{{ expiring_more }} more {{ "is" if expiring_more == 1 else "are" }} listed in the appendix.</p>{% endif %}
 {% else %}
 <p>No evidence has expired or expires within 30 days.</p>
 {% endif %}

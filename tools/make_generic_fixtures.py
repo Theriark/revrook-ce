@@ -1,4 +1,4 @@
-"""Deterministic synthetic fixtures for the generic importers (phase 4).
+"""Deterministic synthetic fixtures for the generic importers.
 
 Everything here is invented: the mail domain is fixture.example.invalid, the
 serial numbers come from a seeded generator, and the names of hosts, jobs,

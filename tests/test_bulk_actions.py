@@ -1,4 +1,4 @@
-"""The bulk actions of the clients list (THE-1189): the select boxes, the bar, the
+"""The bulk actions of the clients list: the select boxes, the bar, the
 dialog, the files the page links for them, and the two existing answers the script
 relies on (a report made, a client deleted).
 
@@ -103,7 +103,7 @@ def test_the_script_builds_no_markup_and_posts_only_to_existing_actions() -> Non
     assert 'landed.searchParams.get("deleted") === "1"' in SCRIPT
     assert SCRIPT.count('=== "/login"') == 2
     # After any deletion the counts drawn by the server are stale, and it says so
-    # with a link to a new list, not only once the page is empty (THE-1221).
+    # with a link to a new list, not only once the page is empty.
     assert "if (gone) {" in SCRIPT and "if (!rows().length)" not in SCRIPT
     assert "The counts above still include the deleted clients. " in SCRIPT
     # Words go in as text, and the dialog never runs a stale choice on Escape.
@@ -183,7 +183,7 @@ def test_the_bar_offers_the_actions_and_the_dialog_asks_first() -> None:
 
 
 def test_enter_in_a_name_field_confirms_only_when_the_names_match() -> None:
-    # Enter submits a form with its first submit button (THE-1189 acceptance D4).
+    # Enter submits a form with its first submit button.
     # Cancel was that button, so Enter in a name field cancelled the dialog even
     # once every name was typed. Now the confirm button is the only submit button:
     # Enter submits it, and a browser does not submit while it is disabled, which it
@@ -204,7 +204,7 @@ def test_enter_in_a_name_field_confirms_only_when_the_names_match() -> None:
 
 def test_the_result_shows_in_the_dock_above_the_bar() -> None:
     # The result was drawn under the table, out of view below the fold at 1440px
-    # and at 390px (THE-1189 acceptance D2). It now sits in the dock with the bar,
+    # and at 390px. It now sits in the dock with the bar,
     # which stays at the foot of the window, and it stays a polite live region.
     dock = LIST.split('<div class="rv-bulk-dock">', 1)[1]
     dock = dock.split("</div>\n</div>\n</div>", 1)[0]
@@ -229,13 +229,13 @@ def test_the_result_shows_in_the_dock_above_the_bar() -> None:
 
 def test_the_bar_hides_itself_without_the_base_sheet() -> None:
     # The bar sets display: flex, which beats the user agent's [hidden] rule; it hid
-    # only because Pico forces [hidden] (THE-1189 acceptance D5).
+    # only because Pico forces [hidden].
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     assert re.search(r"\n\.rv-bulk-bar\[hidden\] \{\s*display: none;\s*\}", plain)
 
 
 def test_a_chosen_card_keeps_its_tint_under_the_pointer_and_in_its_labels() -> None:
-    # Pictured at 390px on Development d0a2e9fe (THE-1487, F1): the chosen card
+    # Pictured at 390px on Development d0a2e9fe (finding F1): the chosen card
     # kept a white strip above each value, the name of its column drawn on the
     # surface by revrook.css, and its cells went white again under the pointer,
     # since the hover rule of the cards (main .rv-clients tbody tr:hover > td) is
@@ -268,7 +268,7 @@ def test_a_chosen_card_keeps_its_tint_under_the_pointer_and_in_its_labels() -> N
 
 
 def test_the_links_of_a_chosen_row_stand_on_its_tint() -> None:
-    # Live check of f6fc7085 at 390px (THE-1487, F1): the links of a chosen card
+    # Live check of f6fc7085 at 390px (finding F1): the links of a chosen card
     # kept the surface behind them, from main a:not([role="button"]) and its
     # :hover in revrook.css, so the name and the Checklist, Evidence and Reports
     # links stood on strips inside the tint. The rule of a chosen row is more
@@ -293,7 +293,7 @@ def test_the_links_of_a_chosen_row_stand_on_its_tint() -> None:
 
 def test_the_dialog_is_a_card_not_the_whole_window() -> None:
     # Pico draws a dialog at least as wide and tall as the window, so the card
-    # filled 1440 by 900 (THE-1189 acceptance D1). The minimums go, the card takes
+    # filled 1440 by 900. The minimums go, the card takes
     # its content's height and is centred, and it is a block only while open.
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     card = re.search(r"\ndialog\.rv-bulk-dialog \{([^}]*)\}", plain)
@@ -314,7 +314,7 @@ def test_the_dialog_is_a_card_not_the_whole_window() -> None:
 def test_the_list_of_names_leaves_room_for_the_focus_ring() -> None:
     # The list scrolls, so it clips what is drawn outside its box, and a name field
     # is as wide as the list: its focus ring (3px, offset 2px) showed only above and
-    # below (THE-1189 live recheck, D7). The list keeps 5px round its fields and
+    # below (found on a live recheck). The list keeps 5px round its fields and
     # gives them back with a negative margin, so the fields stay in line.
     plain = re.sub(r"/\*.*?\*/", "", CSS, flags=re.DOTALL)
     names = re.search(r"\n\.rv-bulk-dialog-list \{([^}]*)\}", plain)

@@ -1,4 +1,4 @@
-"""Clients and their per-client pseudonym key (decision I6)."""
+"""Clients and their per-client pseudonym key."""
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -55,5 +55,5 @@ async def create_client(
 
 
 def pseudonym_key(cipher: FieldCipher, client: Client) -> bytes:
-    """The decrypted HMAC key of the client, for the pseudonym helper of phase 2."""
+    """The decrypted HMAC key of the client, for the pseudonym helper."""
     return cipher.decrypt(client.pseudonym_key_encrypted)

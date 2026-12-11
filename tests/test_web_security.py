@@ -61,7 +61,9 @@ async def test_a_post_without_a_csrf_token_returns_403(
     async with make_client(offline_app(settings)) as client:
         response = await client.post(path, data={"username": "a", "password": "b"})
     assert response.status_code == 403
-    assert "CSRF" in response.json()["detail"]
+    # A page gets the problem page with a plain sentence, not JSON.
+    assert response.headers["content-type"].startswith("text/html")
+    assert "This page was out of date." in response.text
 
 
 async def test_a_post_with_a_session_but_no_token_returns_403(
@@ -113,7 +115,7 @@ async def test_a_bearer_header_does_not_skip_the_csrf_check_of_a_page(
     settings: Settings,
 ) -> None:
     # POST /logout is a page that uses the cookie. A Bearer header does not make it
-    # exempt (phase 10 review N5): both requests are refused for the missing token.
+    # exempt (review note N5): both requests are refused for the missing token.
     async with make_client(offline_app(settings)) as client:
         bearer = await client.post(
             "/logout", headers={"Authorization": "Bearer rvk_synthetic"}

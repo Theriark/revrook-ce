@@ -1,4 +1,4 @@
-"""Reports (phase 9): the builder, the preview, the export and the export history.
+"""Reports: the builder, the preview, the export and the export history.
 
 A report is made from a stored snapshot (`app/snapshots.py`) and the notes of the
 draft (`app/drafts.py`). The preview is the HTML of the report itself, served with a
@@ -49,7 +49,6 @@ from app.reports.view import ReportContext, ReportError, ReportView, iso_date
 from app.scoring.snapshot import SnapshotError, parse_snapshot
 from app.security import with_no_transform
 from app.snapshots import (
-    MAX_LISTED,
     earlier_bytes,
     list_snapshots,
     load_observed,
@@ -58,7 +57,7 @@ from app.snapshots import (
     store_results,
     store_snapshot,
 )
-from app.sources import is_shown, source_name
+from app.sources import is_listed, source_name
 from app.ui.account import display_name_of
 from app.ui.auth import redirect
 from app.ui.charts import HISTORY_RANGES, history_days, read_range
@@ -157,7 +156,8 @@ def check_kind(kind: str) -> str:
 async def used_sources(
     session: AsyncSession, client_id: int, evidence_ids: list[int]
 ) -> tuple[str, ...]:
-    """The names of the sources whose evidence a snapshot rests on, sorted."""
+    """The names of the sources whose evidence a snapshot rests on, sorted (an
+    internal test source and a source no control reads are left out)."""
     if not evidence_ids:
         return ()
     found = await session.execute(
@@ -169,7 +169,7 @@ async def used_sources(
         .distinct()
     )
     return tuple(
-        sorted(source_name(code) for code in found.scalars() if is_shown(code))
+        sorted(source_name(code) for code in found.scalars() if is_listed(code))
     )
 
 
@@ -226,43 +226,75 @@ async def builder_page(
     span: str = "",
 ) -> Response:
     async def handle(user: AppUser) -> Response:
-        now = clock_of(request)()
-        today = now.date()
-        start, end = read_period(period_start.strip(), period_end.strip(), today)
-        chosen = read_range(span)
-        async with session_factory(request)() as session:
-            client = await session.get(Client, client_id)
-            if client is None:
-                raise ClientNotFoundError("There is no client with this id.")
-            draft = await load_draft(session, client_id)
-            lines = await list_snapshots(session, client_id)
-            msp_name = await get_msp_name(session)
-            history = await history_of(session, client_id, client.name, now, chosen)
-        topics: list[tuple[Topic, str, bool]] = []
-        for topic in TOPICS:
-            asked = draft.asked is None or topic.key in draft.asked
-            topics.append((topic, draft.owners.get(topic.key, ""), asked))
-        context: dict[str, Any] = {
-            "title": f"Report builder - {client.name}",
-            "nav": "clients",
-            "client_id": client_id,
-            "client_name": client.name,
-            "section": "reports",
-            "period_start": start.isoformat(),
-            "period_end": end.isoformat(),
-            "msp_name": msp_name,
-            "prepared_by": draft.prepared_by or display_name_of(user),
-            "plan_text": "\n".join(draft.plan),
-            "topics": topics,
-            "snapshots": lines,
-            "snapshots_listed": MAX_LISTED,
-            "saved_at": draft.saved_at,
-            "message": DETAILS_SAVED if saved == "1" else None,
-            **history,
-        }
-        return page(request, "reports.html", user, context)
+        return await builder_response(
+            request, user, client_id, period_start, period_end, saved=saved, span=span
+        )
 
     return await guarded(request, handle)
+
+
+async def builder_response(
+    request: Request,
+    user: AppUser,
+    client_id: int,
+    period_start: str,
+    period_end: str,
+    *,
+    saved: str = "",
+    span: str = "",
+) -> Response:
+    """The report builder for a period.
+
+    A period that cannot be used (a date that is not one, an end before the start
+    or in the future, a period too long) is shown on the builder with what was
+    typed and the status 422, never as a page of its own.
+    """
+    now = clock_of(request)()
+    today = now.date()
+    errors: list[str] = []
+    try:
+        start, end = read_period(period_start.strip(), period_end.strip(), today)
+        shown_start, shown_end = start.isoformat(), end.isoformat()
+    except FormError as error:
+        errors.append(str(error))
+        shown_start, shown_end = period_start.strip(), period_end.strip()
+    chosen = read_range(span)
+    async with session_factory(request)() as session:
+        client = await session.get(Client, client_id)
+        if client is None:
+            raise ClientNotFoundError("There is no client with this id.")
+        draft = await load_draft(session, client_id)
+        listed = await list_snapshots(session, client_id)
+        msp_name = await get_msp_name(session)
+        history = await history_of(session, client_id, client.name, now, chosen)
+    topics: list[tuple[Topic, str, bool]] = []
+    for topic in TOPICS:
+        asked = draft.asked is None or topic.key in draft.asked
+        topics.append((topic, draft.owners.get(topic.key, ""), asked))
+    context: dict[str, Any] = {
+        "title": f"Report builder - {client.name}",
+        "nav": "clients",
+        "client_id": client_id,
+        "client_name": client.name,
+        "section": "reports",
+        "period_start": shown_start,
+        "period_end": shown_end,
+        # The last day a period may end on (the max of its date field).
+        "period_end_max": today.isoformat(),
+        "errors": errors,
+        "msp_name": msp_name,
+        "prepared_by": draft.prepared_by or display_name_of(user),
+        "plan_text": "\n".join(draft.plan),
+        "topics": topics,
+        "snapshots": listed.lines,
+        # Whether older reports exist that the list leaves out: exactly
+        # MAX_LISTED reports are all listed, and the note says "All".
+        "snapshots_more": listed.more,
+        "saved_at": draft.saved_at,
+        "message": DETAILS_SAVED if saved == "1" else None,
+        **history,
+    }
+    return page(request, "reports.html", user, context, 422 if errors else 200)
 
 
 @router.post("/clients/{client_id}/reports/details")
@@ -314,7 +346,15 @@ async def make_snapshot(
 
     async def handle(user: AppUser) -> Response:
         now = clock_of(request)()
-        start, end = read_period(period_start.strip(), period_end.strip(), now.date())
+        try:
+            start, end = read_period(
+                period_start.strip(), period_end.strip(), now.date()
+            )
+        except FormError:
+            # The builder shows why, with the period as it was sent.
+            return await builder_response(
+                request, user, client_id, period_start, period_end
+            )
         async with session_factory(request)() as session, session.begin():
             await lock_client(session, client_id)
             live = await load_live(session, library_of(request), client_id, now)
@@ -360,6 +400,9 @@ async def report_page(
             # The sheet of the page is drawn with the dial and the bar of the file.
             "score_dial": dial_of(view),
             "status_chart": status_chart_of(view),
+            # The sheet is the cover and summary of the quarterly review, so it
+            # carries that file's own name rather than a name of its own.
+            "sheet_report_name": REPORT_NAMES[QBR],
             "problems": completeness_problems(view),
             "kinds": KIND_LIST,
             # Without a browser on the machine the page says how to print one.

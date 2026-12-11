@@ -14,10 +14,13 @@ freshness), and what it does not earn splits without a remainder:
 
     1 - r q f = (1 - r) + r (1 - q) + r q (1 - f)
 
-The first part is its status (not protected, partly met or not checked), the
-second the type of its evidence (a manual artefact or an attestation counts for
-less than an automatic export), the third the age of that evidence. The sums are
-Fractions, so earned and lost always add up to a hundred.
+The first part is its status (not protected, partly met or not checked), charged
+to the status the pages show for the control (app/reports/status.py, label_for):
+a fail whose evidence expired is shown Not checked, so its points are lost to Not
+checked, never to Not protected. The second part is the type of its evidence (a
+manual artefact or an attestation counts for less than an automatic export), the
+third the age of that evidence. The sums are Fractions, so earned and lost always
+add up to a hundred.
 """
 
 from collections import defaultdict
@@ -26,6 +29,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from app.checks.engine import STATUS_VALUE
+from app.reports import status as shown
 from app.scoring.display import format_fixed
 from app.scoring.model import ScoreResult
 
@@ -49,7 +53,9 @@ NOT_PROTECTED = Driver(
 )
 PARTLY_MET = Driver("partly-met", "Partly met", "a partial pass earns half its weight")
 NOT_CHECKED = Driver(
-    "not-checked", "Not checked", "a control without evidence earns nothing"
+    "not-checked",
+    "Not checked",
+    "a control without evidence earns nothing, nor does a result on expired evidence",
 )
 EVIDENCE_TYPE = Driver(
     "evidence-type",
@@ -73,6 +79,13 @@ DRIVERS = (
     GATE_CAP,
 )
 STATUS_DRIVER = {"fail": NOT_PROTECTED, "partial": PARTLY_MET, "unknown": NOT_CHECKED}
+# The driver of the status part, by the label the pages show (a Protected control
+# is a fresh pass and loses nothing to its status).
+LABEL_DRIVER = {
+    shown.NOT_PROTECTED.key: NOT_PROTECTED,
+    shown.NEEDS_ATTENTION.key: PARTLY_MET,
+    shown.NOT_CHECKED.key: NOT_CHECKED,
+}
 
 
 @dataclass(frozen=True)
@@ -171,11 +184,26 @@ def _bar(earned: Fraction, lost: Mapping[str, Fraction]) -> tuple[Loss, ...]:
     return tuple(found)
 
 
+def _status_driver(status: str, label: shown.StatusLabel | None) -> Driver | None:
+    """The driver the status part of a control is charged to: the label the pages
+    show when it is known, else the engine status (a bare score in the tests)."""
+    if label is not None:
+        return LABEL_DRIVER.get(label.key)
+    return STATUS_DRIVER.get(status)
+
+
 def drivers_of(
-    result: ScoreResult, titles: Mapping[str, str] | None = None
+    result: ScoreResult,
+    titles: Mapping[str, str] | None = None,
+    labels: Mapping[str, shown.StatusLabel] | None = None,
 ) -> ScoreDrivers | None:
     """Split the score of `result` by cause; None when no domain is counted (every
-    control not applicable), where there are no points to split."""
+    control not applicable), where there are no points to split.
+
+    `labels` are the status labels the pages show, by control id (the rows of the
+    report view); the status part of each control is charged to its label, so the
+    split and the pages agree. Only which driver a point is charged to follows the
+    label: the points themselves are the engine's."""
     weights = {
         domain.code: (domain.weight, domain.possible)
         for domain in result.domains
@@ -187,6 +215,7 @@ def drivers_of(
     lost: defaultdict[str, Fraction] = defaultdict(Fraction)
     per_control: list[ControlLoss] = []
     names = titles or {}
+    shown_labels = labels or {}
     for item in result.controls:
         if not item.counted or item.domain not in weights:
             continue
@@ -194,7 +223,10 @@ def drivers_of(
         share = HUNDRED * weight * item.weight / (total * possible)
         status = Fraction(STATUS_VALUE[item.status])
         parts = (
-            (STATUS_DRIVER.get(item.status), ONE - status),
+            (
+                _status_driver(item.status, shown_labels.get(item.control_id)),
+                ONE - status,
+            ),
             (EVIDENCE_TYPE, status * (ONE - item.quality)),
             (EVIDENCE_AGE, status * item.quality * (ONE - item.freshness)),
         )

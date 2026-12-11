@@ -83,5 +83,5 @@ def pdf_of(html: bytes, browser: str) -> bytes:
         return target.read_bytes()
 
 
-if __name__ == "__main__":  # HTML on stdin, PDF on stdout (scripts/e2e/phase_00.sh)
+if __name__ == "__main__":  # HTML on stdin, PDF on stdout (scripts/e2e/base.sh)
     sys.stdout.buffer.write(pdf_of(sys.stdin.buffer.read(), find_browser() or ""))

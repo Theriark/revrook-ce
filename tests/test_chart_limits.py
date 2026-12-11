@@ -1,4 +1,4 @@
-"""Two limits of the charts that must never break or hide a page (THE-901, THE-953).
+"""Two limits of the charts that must never break or hide a page.
 
 A stored band the scoring model does not know is left out of the bands of the
 clients list instead of raising, and the list says how many clients that leaves out

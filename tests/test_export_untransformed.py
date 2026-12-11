@@ -1,4 +1,4 @@
-"""A report leaves revrook as the bytes that were hashed (THE-975).
+"""A report leaves revrook as the bytes that were hashed.
 
 An edge that rewrites HTML (Cloudflare Email Address Obfuscation) changed the served
 export of the Dev site: other size, another hash on every download, and addresses

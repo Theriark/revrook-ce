@@ -32,6 +32,8 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
 
 The three steps are joined by a line down their left side. **Reports made before**
 lists up to the 20 newest reports of this client, the newest first, with its period and pack date;
+its note says **All N reports** while every report is listed, and **The 20 newest** once older
+ones are left out;
 **Preview and export** opens each from the snapshot it was made from. From 1280 px it
 stands beside the steps. **Score over time**, under them, draws the score of this client
 at every report made before (90 days, a year or all reports); a point opens that

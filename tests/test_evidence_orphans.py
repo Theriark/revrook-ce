@@ -1,4 +1,4 @@
-"""Phase 2 carry-over: implausible times are refused, no raw file is left behind."""
+"""Implausible times are refused, no raw file is left behind."""
 
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta

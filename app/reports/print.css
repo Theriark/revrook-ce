@@ -1,5 +1,5 @@
 /*
- * Print stylesheet (phase 8): "Save as PDF" from a browser prints a report from the
+ * Print stylesheet: "Save as PDF" from a browser prints a report from the
  * HTML. The cover is a sheet of its own, the appendix and the last page (the notice
  * in full) start on a new sheet, and the sections between them follow one another,
  * so a short section does not leave a sheet empty. A section has its

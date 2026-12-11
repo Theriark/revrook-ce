@@ -127,7 +127,7 @@ exist (NXDOMAIN) or has no such record is not a failure: it is a fact (no record
 `tests/dns_helpers.py` has a fake resolver that answers from a table and records every
 question. Every test of the check uses it; the test run blocks the real network
 (`tests/conftest.py`), so a test that reaches a real resolver fails.
-`scripts/e2e/phase_07.sh` runs the check inside the image against a stub, with no DNS
+`scripts/e2e/dns_check.sh` runs the check inside the image against a stub, with no DNS
 question leaving the machine. The scheduled re-check (`app/worker/jobs.py`), the DNS card of
 **Import evidence** (`app/ui/imports.py`) and the API call `look_up_dns` and
 `store_dns_check` from `app/dns_service.py`; the API also reads the DNS controls with

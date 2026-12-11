@@ -1,4 +1,4 @@
-"""Reminders, mail, purge, export, deletion, metrics, outside heartbeat (phase 10).
+"""Reminders, mail, purge, export, deletion, metrics, outside heartbeat.
 
 These tests need PostgreSQL (DATABASE_URL). The mail relay is a fake one on 127.0.0.1
 with a throwaway certificate, the heartbeat target is a local web server, the

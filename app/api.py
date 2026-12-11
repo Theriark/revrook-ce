@@ -43,7 +43,7 @@ from app.evidence.service import (
     list_evidence,
 )
 from app.importers.profiles import save_profile
-from app.limits import RowId
+from app.limits import RowId, file_too_large
 from app.models import ApiToken, AppUser, Client
 from app.ratelimit import SlidingWindowLimiter
 from app.web import cipher_of, clock_of, evidence_context, files_of, session_factory
@@ -242,7 +242,7 @@ async def _file_bytes(form: FormData, limit: int) -> bytes | None:
     if len(data) > limit:
         raise HTTPException(
             status_code=413,
-            detail=f"The file is larger than the limit of {limit / 1_048_576:g} MB.",
+            detail=file_too_large(limit),
         )
     return data
 

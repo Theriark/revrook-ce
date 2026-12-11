@@ -1,20 +1,20 @@
 # The fields that the 51 controls of ruleset PC-RULES v0.1 read, written from
-# rnd-report-3 section 3.4 (phase 4). tests/test_control_fields.py checks it
-# against the importers; phase 5 must keep it equal to data/controls.yaml.
+# the control design. tests/test_control_fields.py checks it against the
+# importers; it must stay equal to data/controls.yaml.
 #
 # controls   control id -> the ids of the fields its rule names. A control with
 #            an empty list reads no import field: it is manual-only, or it
 #            reads our own versioned table (PC-LOG-02) plus a manual artefact.
 # fields     field id -> the one adapter and the one column (or, for a JSON-only
 #            source, fact value) that carries it. The id is the source code of
-#            section 3.4 (G Graph, R RMM device file, B backup file, N network
-#            export, T training file, H leavers file, X Exchange export) and the
-#            name the control text uses.
+#            the control design (G Graph, R RMM device file, B backup file,
+#            N network export, T training file, H leavers file, X Exchange
+#            export) and the name the control text uses.
 # unavailable  fields no CE importer reads. Each has a reason: the check engine
 #            gives such a control `unknown` with reason licence_or_scope (a
 #            Graph field that needs a licence tier or a permission outside the
-#            verified list), or the field comes from the public DNS check of
-#            phase 7 (dnscheck) or from a shipped table of ours (shipped_list).
+#            verified list), or the field comes from the public DNS check
+#            (dnscheck) or from a shipped table of ours (shipped_list).
 #            A field in neither section is an orphan and fails the test.
 
 controls:

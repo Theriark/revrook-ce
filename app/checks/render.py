@@ -7,7 +7,7 @@ never reaches any rendered output: not its identifier, not its framework, not th
 NIST name or the NIST credit that would give it away. Everything that renders a
 control must take its references from `reference_lines`.
 
-The report renderers of phase 8 use these functions; the words for a status are the
+The report renderers use these functions; the words for a status are the
 four labels of the reports plus the label of a control that does not apply.
 """
 

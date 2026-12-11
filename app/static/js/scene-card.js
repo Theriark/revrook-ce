@@ -35,7 +35,7 @@ function clamp(value, low, high) {
 }
 
 // Where the card stands so it keeps `air` pixels from a name it must not cover
-// (REV-398: the companies ring of the Evidence Explorer draws the chosen client's
+// (the companies ring of the Evidence Explorer draws the chosen client's
 // name over its office, where the card used to open). `card` is where the card
 // would stand ({ left, top, width, height }), `name` the box of the name as drawn,
 // `width` and `height` the stage. The card stays where it is when it already

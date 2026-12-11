@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 11 end-to-end check against a running compose stack (check 9 runs it through
-# tests/e2e/run.sh). Run with: bash scripts/e2e/phase_11.sh
+# Quick start end-to-end check against a running compose stack (check 9 runs it through
+# tests/e2e/run.sh). Run with: bash scripts/e2e/quick_start.sh
 #
 # Runs the quick start of docs/quick-start.md with synthetic files only, and times it:
 #   - scripts/demo.sh makes a demo client and uploads the six example files, and
@@ -8,7 +8,7 @@
 #   - the client has six evidence items, and the checklist shows all 51 controls;
 #   - the report of the last full quarter is made, previewed (strict policy) and the
 #     quarterly review is exported, and its download equals the kept copy;
-#   - the whole flow takes under 10 minutes (the acceptance check of the quick start);
+#   - the whole flow takes under 10 minutes (the time limit of the quick start);
 #   - the demo client is deleted again.
 set -euo pipefail
 
@@ -19,7 +19,7 @@ CLIENT_NAME="Phase 11 Demo Client"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 LIMIT_SECONDS=600
 
-fail() { echo "::error::phase_11: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::quick_start: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -89,7 +89,7 @@ if bash "${ROOT}/scripts/demo.sh" "no-such-account-phase-11" >"${work}/refused.t
 fi
 grep -q "no account named\|could not make an API token" "${work}/refused.txt" \
   || fail "scripts/demo.sh gave no reason for refusing the unknown account: $(cat "${work}/refused.txt")"
-echo "phase_11: the demo script refuses an unknown account"
+echo "quick_start: the demo script refuses an unknown account"
 
 DEMO_CLIENT_NAME="${CLIENT_NAME}" bash "${ROOT}/scripts/demo.sh" "${ADMIN_USER}" >"${work}/demo.txt" \
   || fail "scripts/demo.sh failed: $(cat "${work}/demo.txt")"
@@ -97,7 +97,7 @@ client_id="$(sed -n 's/^DEMO_CLIENT_ID=//p' "${work}/demo.txt")"
 [[ "${client_id}" =~ ^[0-9]+$ ]] || fail "the demo script printed no client id"
 items="$(api "${BASE_URL}/api/v1/clients/${client_id}/evidence" | jq '.items | length')"
 [[ "${items}" == "6" ]] || fail "the demo client has ${items} evidence items, expected 6"
-echo "phase_11: the demo script made client ${client_id} with six evidence items"
+echo "quick_start: the demo script made client ${client_id} with six evidence items"
 
 # 2. The browser part of the quick start: sign in, open the client, read the checklist.
 jar="${work}/cookies.txt"
@@ -124,7 +124,7 @@ overview="$(browser "${BASE_URL}/clients/${client_id}")"
 browser -o "${work}/checklist.html" "${BASE_URL}/clients/${client_id}/checklist"
 rows="$(grep -c '<tr data-control=' "${work}/checklist.html" || true)"
 [[ "${rows}" == "51" ]] || fail "the checklist shows ${rows} controls, expected 51"
-echo "phase_11: the overview opens and the checklist shows ${rows} controls"
+echo "quick_start: the overview opens and the checklist shows ${rows} controls"
 
 # 3. The report of the last full quarter: make it, preview it, export the review.
 read -r period_start period_end < <(python3 - <<'PY'
@@ -171,7 +171,7 @@ code="$(browser -o "${work}/download.html" -w '%{http_code}' \
 digest="$(sha256sum "${work}/download.html" | awk '{print $1}')"
 history="$(browser "${BASE_URL}/clients/${client_id}/exports")"
 [[ "${history}" == *"${digest}"* ]] || fail "the SHA-256 of the download is not the one in the history"
-echo "phase_11: the review of ${period_start} to ${period_end} is exported (${digest})"
+echo "quick_start: the review of ${period_start} to ${period_end} is exported (${digest})"
 
 # 4. The whole flow is quick, and the demo client goes again.
 [[ "${SECONDS}" -lt "${LIMIT_SECONDS}" ]] || fail "the quick start took ${SECONDS} seconds, over ${LIMIT_SECONDS}"
@@ -182,4 +182,4 @@ code="$(browser -o /dev/null -w '%{http_code}' "${BASE_URL}/clients/${client_id}
 [[ "${code}" == "404" ]] || fail "the download after the delete returned ${code}, expected 404"
 docker exec "${web}" python -m app.cli verify-chain || fail "verify-chain failed after the delete"
 
-echo "phase_11: OK (${SECONDS} seconds)"
+echo "quick_start: OK (${SECONDS} seconds)"

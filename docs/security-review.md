@@ -113,8 +113,8 @@ refuse bidirectional controls and zero-width characters.
 
 **Test:** `tests/test_security_review.py::test_a_hostile_client_name_is_escaped_on_every_page`,
 `tests/test_security_review.py::test_no_template_turns_escaping_off`,
-`tests/test_phase11_carryovers.py::test_no_source_file_holds_a_hidden_or_reordering_character`;
-and `tests/test_reports.py`, `tests/test_phase10_carryovers.py`.
+`tests/test_operations_followup.py::test_no_source_file_holds_a_hidden_or_reordering_character`;
+and `tests/test_reports.py`, `tests/test_web_pages_followup.py`.
 
 ## 6. Secrets
 
@@ -182,7 +182,7 @@ of one process, so with several web processes each applies its own; revrook CE r
 
 **Test:** `tests/test_security_review.py::test_the_api_refuses_a_request_over_the_limit_with_retry_after`,
 `tests/test_security_review.py::test_the_gate_lets_in_up_to_its_limit_and_frees_a_place_on_leave`,
-`tests/test_phase11_carryovers.py::test_two_snapshot_requests_at_once_queue_one`; and
+`tests/test_operations_followup.py::test_two_snapshot_requests_at_once_queue_one`; and
 `tests/test_ratelimit.py`.
 
 ## 10. Resource limits
@@ -216,12 +216,12 @@ both headers on; any Transfer-Encoding is now refused with 411, and the test sen
 request through a real uvicorn socket.
 
 **Test:** `tests/test_security_review.py::test_the_resource_limits_are_the_documented_numbers`,
-`tests/test_phase11_carryovers.py::test_an_id_past_the_database_range_is_refused_never_a_500`,
-`tests/test_phase11_carryovers.py::test_a_data_error_that_gets_through_is_422_not_500`,
-`tests/test_phase11_carryovers.py::test_a_request_body_over_one_mebibyte_is_413_before_anything_reads_it`,
-`tests/test_phase11_carryovers.py::test_the_export_is_the_same_when_it_spills_to_disk_in_tiny_chunks`,
-`tests/test_phase11_carryovers.py::test_an_export_over_the_cap_is_413_and_is_not_audited`,
-`tests/test_phase11_carryovers.py::test_a_report_period_over_400_days_is_422_and_400_days_is_not`,
+`tests/test_operations_followup.py::test_an_id_past_the_database_range_is_refused_never_a_500`,
+`tests/test_operations_followup.py::test_a_data_error_that_gets_through_is_422_not_500`,
+`tests/test_operations_followup.py::test_a_request_body_over_one_mebibyte_is_413_before_anything_reads_it`,
+`tests/test_operations_followup.py::test_the_export_is_the_same_when_it_spills_to_disk_in_tiny_chunks`,
+`tests/test_operations_followup.py::test_an_export_over_the_cap_is_413_and_is_not_audited`,
+`tests/test_operations_followup.py::test_a_report_period_over_400_days_is_422_and_400_days_is_not`,
 `tests/test_limits.py::test_a_body_over_the_general_limit_is_refused_with_413`,
 `tests/test_limits.py::test_a_chunked_body_with_a_content_length_is_refused_over_a_socket`,
 `tests/test_limits.py::test_a_transfer_encoding_is_refused_with_411_whatever_the_length_says`.
@@ -277,7 +277,7 @@ request through a real uvicorn socket.
   until the garbage collector closes it and the time a write can block the loop. A
   streaming writer on a worker thread would remove both and is not needed at this size.
 - **P11-10.** A byte order mark is a real part of how the importers read files, and the
-  tests that write one need it. `tests/test_phase11_carryovers.py` allows it in those
+  tests that write one need it. `tests/test_operations_followup.py` allows it in those
   three files only and refuses it, and every hidden or reordering character, anywhere
   else.
 

@@ -1,4 +1,4 @@
-"""The sensitivity harness of the control weights (phase 5, part 2).
+"""The sensitivity harness of the control weights.
 
 The harness runs here, inside the normal test run, writes its report to
 build/sensitivity-report.json and prints the Spearman correlation with equal weights

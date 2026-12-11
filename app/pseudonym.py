@@ -1,6 +1,6 @@
 """Per-client pseudonyms: HMAC-SHA-256 of an identifier, cut to 16 hex characters.
 
-The key is the random 32-byte key of one client (decision I6). The same person
+The key is the random 32-byte key of one client. The same person
 gets the same pseudonym within a client, so joins between sources work; another
 client's key gives a different value; and once the client is deleted its key is
 gone, so its pseudonyms cannot be recomputed from an identifier any more.

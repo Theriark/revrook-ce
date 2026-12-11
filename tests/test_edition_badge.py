@@ -1,4 +1,4 @@
-"""The edition badge beside the wordmark in the bar (THE-1133, REV-280).
+"""The edition badge beside the wordmark in the bar.
 
 Seen in the live acceptance on Development at 768px: the brand column beside the
 user block was 228px, the lockup shrank and the "Community Edition" badge lay

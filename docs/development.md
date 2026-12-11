@@ -56,7 +56,7 @@ connection to anything but loopback or the database host.
 cp .env.example .env     # throwaway values, never reuse them in a deployment
 docker compose up --build --wait
 curl -fsS http://localhost:8080/readyz
-bash scripts/e2e/phase_00.sh
+bash scripts/e2e/base.sh
 docker compose down -v
 ```
 

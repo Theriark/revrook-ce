@@ -1,7 +1,7 @@
-"""The control drawer of phase 9 (THE-735, REV-196).
+"""The control drawer.
 
-The approved plan lists a control drawer among the pages of phase 9; the build on
-Development opened every control as a full page. The checklist, the home page and
+The design lists a control drawer among the pages; the build on Development
+opened every control as a full page. The checklist, the home page and
 the client overview now carry a closed native dialog (`_drawer.html`); a control
 link marked `data-drawer` opens it with script and htmx, and is the page itself
 without them. The server answers the drawer's htmx target with the control without

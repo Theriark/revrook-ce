@@ -1,9 +1,9 @@
-"""Deterministic synthetic fixtures for the Microsoft importers (phase 3).
+"""Deterministic synthetic fixtures for the Microsoft importers.
 
 Everything here is invented: the mail domain is fixture.example.invalid, the
 device ids come from a seeded generator and the "sensitive" values are obvious
 placeholders. The files follow the contracts in docs/importers.md (field names
-marked INFERRED there are used only where phase-plan-3 lists them). Run
+marked INFERRED there are used only where the import design needs them). Run
 
     python3 tools/make_fixtures.py OUTPUT_DIR [--seed N]
 

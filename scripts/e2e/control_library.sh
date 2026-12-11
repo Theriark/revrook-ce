@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 5 (parts 1 and 2) end-to-end check against a running compose stack (check 9
-# runs it through tests/e2e/run.sh). Run with: bash scripts/e2e/phase_05.sh
+# Control library and check engine end-to-end check against a running compose stack (check 9
+# runs it through tests/e2e/run.sh). Run with: bash scripts/e2e/control_library.sh
 #
 # Proves, in the image that the stack runs:
 #   - the application loads the control library through its own code
@@ -18,7 +18,7 @@ BASE_URL="${BASE_URL:-http://localhost:8080}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 APP_ROOT="/srv/revrook"
 
-fail() { echo "::error::phase_05: FAIL: $*" >&2; exit 1; }
+fail() { echo "::error::control_library: FAIL: $*" >&2; exit 1; }
 
 command -v docker >/dev/null 2>&1 || fail "docker is not available"
 command -v curl >/dev/null 2>&1 || fail "curl is not available"
@@ -46,7 +46,7 @@ for file in data/controls.yaml data/nist/nist-csf-2.0-names.json \
   outside="$(sha256sum "${ROOT}/${file}" | cut -d' ' -f1)"
   [[ -n "${inside}" && "${inside}" == "${outside}" ]] \
     || fail "${file} in the image (${inside}) is not the file of the repository (${outside})"
-  echo "phase_05: ${file} is identical in the image"
+  echo "control_library: ${file} is identical in the image"
 done
 
 # The same file, validated by the schema inside the image, and a broken copy refused.
@@ -85,4 +85,4 @@ assert reasons == {"licence_or_scope", "no_artefact"}, reasons
 print("check engine in the image: 51 controls unknown, none passes without evidence")
 PY
 
-echo "phase_05: OK"
+echo "control_library: OK"

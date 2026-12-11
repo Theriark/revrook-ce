@@ -1,4 +1,4 @@
-"""Hostile values in the query of the clients list (THE-1224, on THE-1061's chips).
+"""Hostile values in the query of the clients list (on its filter chips).
 
 A search with quotes, angle brackets and ampersands is shown as text: in the chips,
 their data-filter-text, the search box and the empty state. It adds no element, no

@@ -7,7 +7,7 @@
 <div class="rv-section-head rv-checklist-head">
 <div><h2 id="checklist-title">Checklist</h2><p class="rv-section-note">Every control as a report made today would show it.</p></div>
 </div>
-{#- The tools of the list (THE-1188): a search over the name, the id, the domain and
+{#- The tools of the list: a search over the name, the id, the domain and
     the owner of a control, the status menu and the order, sent together as one GET
     form, so the list works without script and the address names what is shown.
     `query` (ChecklistQuery) keeps the other choices in every link: a chip of the
@@ -63,7 +63,7 @@
 </tr>
 </thead>
 {#- In library order the controls of a domain stand together, so each domain is
-    its own row group under a header row with its name and count (THE-1313: the
+    its own row group under a header row with its name and count (the
     flat list of 51 rows read as one undivided table). Another order is one group. -#}
 {% set grouped = query.sort == "library" %}
 <tbody>

@@ -1,4 +1,4 @@
-"""Phase 2 evidence store: reviewer, review date and raw-file expiry per revision.
+"""Evidence store: reviewer, review date and raw-file expiry per revision.
 
 Adds the columns manual evidence and raw retention need, and a trigger that
 keeps evidence revisions immutable: after insert only the stored file

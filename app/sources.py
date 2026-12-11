@@ -27,6 +27,11 @@ DNS_CONTROLS = ("PC-EML-01", "PC-EML-02", "PC-EML-03")
 # Sources that only prove the import pipeline in tests: no control reads them, and
 # no page, list or report shows them to a person.
 INTERNAL_SOURCES = frozenset({"reference-csv"})
+# Sources that can be imported but that no control of the library reads: Import
+# evidence still takes them, but the source lists and counts of the evidence page,
+# Home and the report leave them out (tests/test_source_names.py keeps this set
+# equal to the importers no control reads).
+UNREAD_SOURCES = frozenset({"secure-score"})
 # The mark drawn beside a source (app/ui/templates/_icons.html, source_mark): one
 # drawing per family of export, never a vendor logo. A code that is not listed
 # gets the generic list mark.
@@ -56,6 +61,12 @@ def source_name(code: str) -> str:
 def is_shown(code: str) -> bool:
     """Whether a source is one a person sees (not an internal test source)."""
     return code not in INTERNAL_SOURCES
+
+
+def is_listed(code: str) -> bool:
+    """Whether a source belongs in the source lists and counts: shown to a person
+    and read by a control."""
+    return is_shown(code) and code not in UNREAD_SOURCES
 
 
 def refresh_instruction(code: str) -> str:
@@ -95,6 +106,23 @@ def control_sources(library: "Library") -> dict[str, tuple[str, ...]]:
         if control.id in DNS_CONTROLS:
             codes.add(DNS_SOURCE)
         found[control.id] = tuple(sorted(codes))
+    return found
+
+
+def read_from(library: "Library") -> dict[str, tuple[str, ...]]:
+    """What each control reads, by control id, in the names of the evidence page.
+
+    Only the exports it reads (`control_sources`), by name. Manual evidence is
+    stored but never counts in this edition, so it is not named as read; a control
+    no export fills reads nothing here.
+    """
+    reads = control_sources(library)
+    found: dict[str, tuple[str, ...]] = {}
+    for control in library.controls:
+        codes = reads[control.id]
+        found[control.id] = tuple(
+            sorted(source_name(code) for code in codes if is_shown(code))
+        )
     return found
 
 
