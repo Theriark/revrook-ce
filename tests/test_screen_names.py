@@ -210,14 +210,20 @@ def test_the_disclaimer_is_the_final_text_of_the_release() -> None:
     text = (ROOT / "app" / "reports" / "disclaimer.py").read_text(encoding="utf-8")
     assert "counsel" not in text and "draft" not in text
     assert "final for 27.0.0" in text
-    assert DISCLAIMER.startswith(
-        "This report summarises the security settings shown by the evidence imported "
-        "for this client, as of the pack date."
+    # Legal's version 2: the provider on the cover speaks to its client.
+    assert DISCLAIMER == (
+        "Prepared by the provider named on the cover for its client, this report "
+        "summarises the security settings shown by the evidence imported for that "
+        "client, as of the pack date. Statuses come from automated checks of that "
+        "evidence only: anything not in it was not reviewed, and items marked Not "
+        "checked were not verified. Results are only as complete and accurate as that "
+        "evidence. This report is not a certification, audit or attestation, does not "
+        "confirm compliance with any standard or law, and is no guarantee that systems "
+        "are secure or that incidents will not happen. It is not legal, insurance or "
+        "financial advice. The client is responsible for its answers to an insurer, "
+        "including any based on this report."
     )
-    assert "no guarantee that systems are secure" in DISCLAIMER
-    assert DISCLAIMER.endswith(
-        "You are responsible for the accuracy of answers given to an insurer."
-    )
+    assert "Theriark" not in DISCLAIMER and "revrook" not in DISCLAIMER.lower()
 
 
 # --- the served stylesheets and scripts ----------------------------------------------
