@@ -40,7 +40,7 @@ evidence** on the evidence page of a client, which opens the page on that client
 
 ![Four synthetic files chosen on Import evidence at 1440 px: a leavers list, a Conditional Access export, an Intune export and a help-desk file that matches no source](../images/imports-1440-files-chosen.png)
 
-![The result at 1440 px: 3 of 4 files imported for Seed Tidy Ltd (synthetic); the help-desk file was refused as not recognised and did not stop the others](../images/imports-1440-result.png)
+![The result at 1440 px: 3 of 4 files imported for Ashby Dental Ltd (synthetic); the help-desk file was refused as not recognised and did not stop the others](../images/imports-1440-result.png)
 
 The links above the table open the evidence page or the checklist of the client.
 Every control that reads a source takes its status from the newest export of that

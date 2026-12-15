@@ -13,7 +13,8 @@ keeps the `/experiments/` path so that no link or bookmark breaks.
 
 ![The Evidence Explorer at 1440 px, dark theme](images/evidence-explorer-1440-dark.png)
 
-A step-by-step tour, with pictures at 1440, 768 and 390 px in both themes, is in
+A step-by-step tour, with pictures at 1440 px in both themes and at 768 and 390 px in
+the light theme, is in
 [guide 8](guides/08-scenes-rail-and-explorer.md#the-evidence-explorer).
 
 ## The client ring

@@ -43,7 +43,7 @@ within its point (at most 40 characters, starting with a letter).
 
 | Point | Registry method | Members | Purpose |
 | --- | --- | --- | --- |
-| `CollectorProvider` | `add_collector` | `name`, `source_code`, `async collect(client_id, now)` | Gathers evidence the importers do not read. Returns `CollectedEvidence` (`source_code`, `captured_at`, `data`). |
+| `CollectorProvider` | `add_collector` | `name`, `source_code`, `async collect(client_id, now)` | Gathers evidence the importers do not read. Returns a sequence of `CollectedEvidence` (`source_code`, `captured_at`, `data`). |
 | `FrameworkPack` | `add_framework` | `name`, `framework`, `version`, `mappings()` | Maps controls to the clauses of one framework version (`ControlMapping`: `control_id`, `reference`, `verified`). |
 | `QuestionnairePack` | `add_questionnaire` | `name`, `title`, `questions()` | A questionnaire answered from controls (`Question`: `id`, `text`, `control_ids`, `verified`). |
 | `ReportTemplate` | `add_report_template` | `name`, `kind`, `render(snapshot)` | Renders a stored snapshot document as a file (`RenderedReport`: `filename`, `content_type`, `body`). |

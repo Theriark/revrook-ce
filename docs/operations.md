@@ -163,7 +163,7 @@ MB here is 1,048,576 bytes, as on the screens.
 | Rows of one imported file | `IMPORT_MAX_ROWS`, 200,000 | the file is refused |
 | Any other request body (POST, PUT, PATCH, DELETE) | 1 MB by `Content-Length`; a request with neither `Content-Length` nor `Transfer-Encoding` sends no body | 413 over the limit; 411 with any `Transfer-Encoding`, whatever its `Content-Length` says |
 | An id in an address or a request body | 1 to 9223372036854775807 | 422 (a value the database still refuses is also 422) |
-| A report period | the end at most 400 days after the start (401 days counting both), and it may not end in the future | 422 |
+| A report period | at most 401 days, counting the first and the last day, and it may not end in the future | 422 |
 | The data export | 256 MB of CSV text before compression | 413 |
 | API requests | 120 requests a minute per token | 429 with `Retry-After` |
 | Sign-ins checked at once | 4 in one process (each holds a database connection while Argon2 runs) | 429 with `Retry-After: 5`, nothing is checked or written |

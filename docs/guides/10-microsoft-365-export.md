@@ -57,8 +57,8 @@ browser window PowerShell opens; no password, token or secret is written anywher
    and `-SkipExchange` the second and the third. Exchange Online signs in through your
    browser (module 3.7 or later). The script prints each file with the number of
    records it holds, then `Done`.
-4. Open **Import evidence**, choose the client and drop the whole folder on the import
-   area (or choose the six files). Each file is recognised by its content; the five
+4. Open **Import evidence**, choose the client and choose or drop the files of the
+   folder on the import area. Each file is recognised by its content; the five
    JSON files keep the time they were made (`capturedAt`), so their evidence is dated
    correctly, and the Exchange CSV carries its own `exported_at` on every line.
 

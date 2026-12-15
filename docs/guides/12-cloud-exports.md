@@ -120,6 +120,9 @@ API Key**):
 UNIFI_URL=https://192.168.1.1 UNIFI_API_KEY=... ./export-unifi.sh ./contoso-2026-11
 ```
 
+`UNIFI_SITE` names the site to export, by its name or its internal reference; without
+it the console's first site is exported and any other site is left out.
+
 The script checks the console's TLS certificate, like any other HTTPS site. A console
 with its own self-signed certificate fails that check: set `UNIFI_CA` to a CA file
 (PEM) that signed the console's certificate, whose name must match the address in
@@ -179,8 +182,8 @@ network path could read the token and change the answers.
 
 ## Import the files
 
-Open **Import evidence**, choose the client and drop the folder (or its files) on the
-import area. Each file is recognised by its columns. Every line says when it was
+Open **Import evidence**, choose the client and choose or drop the files of the
+folder on the import area. Each file is recognised by its columns. Every line says when it was
 exported (`exported_at`): revrook dates the evidence from it, so the time on the form is
 not used, and running a script again next month is imported again even when nothing in
 the account changed.

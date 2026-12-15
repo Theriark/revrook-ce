@@ -30,7 +30,8 @@ From top to bottom:
    before Needs attention, then by weight). **Open** shows the control in a drawer over the page
    ([4. The checklist](04-checklist-and-control-notes.md#the-drawer-and-the-page-of-a-control)).
    A client with an open exception for that control says so on the row. The five most
-   urgent are listed; the link under them leads to the clients that need work.
+   urgent are listed; the line under them names the clients of the remaining controls
+   with their counts, and each name opens that client's checklist.
 3. **Score over time** from the stored reports of the last 7, 30 or 90 days, beside
    Needs work from 1280 px. **Show the numbers** opens the table behind the chart.
    Point at a mark, or reach it with Tab and the arrow keys, for its exact values; a
@@ -48,8 +49,8 @@ From top to bottom:
    the newest entries of the audit trail that changed a client, its evidence, its
    exceptions or its reports, or the settings of the business, with who made each
    change. A deleted client is named by its number. This
-   row is not pictured: on the test installation Recent changes names a test sign-in
-   account (see the [capture manifest](../images/README.md)).
+   row is not pictured: on the installation pictured, Recent changes names one of its
+   additional sign-in accounts (see the [capture manifest](../images/README.md)).
 
 The picture above is the page at 1440 px wide down to the score drivers, ending above
 Controls by domain and Recent changes. On a tablet the navigation wraps on two rows at

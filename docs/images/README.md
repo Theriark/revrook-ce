@@ -13,12 +13,45 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
-| 2026-12-11, 19:45 to 19:46 UTC | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` (merge of pull request #174) | `client-overview-1440.png`, `client-overview-1440-rail-folded-dark.png`, `checklist-1440.png`, `checklist-1440-tools.png`, `checklist-768-tools.png`, `checklist-390.png`, `control-drawer-1440.png` and `report-builder-1440.png` |
-| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 46: every picture but the 16 above and below |
+| 2026-12-15, 19:22 to 19:44 UTC | `7ff2a8ecedcf44a6e756a355a3d0a36df92c1916` (merge of pull request #178) | 47: every picture that names a client of the development seed or the business |
+| 2026-12-11, 19:45 to 19:46 UTC | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` (merge of pull request #174) | `checklist-390.png` |
+| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 9: the keep pictures, the Explorer and Home pictures and `evidence-1440-dns-check.png` |
+| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
+| 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `sign-in-1440.png` and `sign-in-390.png` |
 | 2026-12-11, 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `clients-1440-filtered.png` |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
 | 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
 | 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `imports-1440-files-chosen.png`, `imports-1440-result.png`, `sign-in-1440.png` and `sign-in-390.png` |
+
+### The pictures of 2026-12-15
+
+On 2026-12-15, between 19:22 and 19:44 UTC, 47 pictures were captured again in one
+browser session on the Development deployment of `7ff2a8e` (the merge of pull request
+#178), whose System page showed `revrook 27.0.0, build 7ff2a8ecedcf, role all`. That
+merge renamed the four clients of the development seed (Ashby Dental Ltd, Kestrel Print
+Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by "(synthetic)", each
+keeping its history under the new name), set the business name of the installation to
+"Brightwater IT Services" and called the accounts of the seed additional sign-in
+accounts. Every picture whose frame named one of them was taken again, so the set
+names every client as the site does.
+
+`checklist-390.png` was not: its frame shows the checklist search placeholder, which is
+cut at the phone width and which this change shortens; it is taken again on the next
+deploy, when the new words reach the site. The other 14 pictures that were not taken
+again name no client and no business in their frame (the two sign-in pictures, the
+problem page, the glossary, the top of Home on a phone, the selection row of the
+clients list, the five keep pictures and the two DNS card pictures).
+
+For the import pictures the three recognised files (a leavers list, a Conditional
+Access export and an Intune export, each a new revision of a source already imported)
+and a help-desk CSV that matches no source were imported once more for Ashby Dental:
+the first two attempts of the session were refused as duplicates or future-dated, and
+the last one is the result pictured (3 of 4 files imported). The evidence chains were
+checked, the profile editor mapped a synthetic leavers file without saving it, three
+clients were chosen with the two dialogs closed on Cancel, the control drawer of
+PC-ACC-01 was opened, and the rail was folded and unfolded with its button. Over the
+client ring the closest two names stood 2.81 px apart at 1440 px and 3.81 px at
+768 px, measured in the page.
 
 ### The pictures of 2026-12-11
 
@@ -48,15 +81,8 @@ and the overview action now share one name (**What changed or needs a look** and
 names **Remediation roadmap and next quarter**. Only the control drawer was opened and
 the rail folded and unfolded for them.
 
-Four of the pictures taken again (`checklist-390.png`, `client-overview-390-keep.png`,
-`client-overview-390-keep-dark.png` and `clients-1440-filtered.png`) came out byte for
-byte the same as the current files and kept their earlier record; `checklist-390.png`
-was taken again later that day, at 19:45 (above). Five were not taken
-again: the two sign-in pictures, which differ from the page on `9bfbb24` only in the
-pressed theme button that the capture browser's cookie sets; the two import pictures,
-whose page and wording are unchanged since `0f705ca` and which would import files once
-more; and `evidence-1440-dns-check-done.png`, whose card is unchanged since `15d10a9`
-and which would run the DNS check once more.
+The two sign-in pictures were not taken again: they differ from the page on
+`9bfbb24` only in the pressed theme button that the capture browser's cookie sets.
 
 Over the client ring the closest two names stood at least 2.81 px apart at 1440 px and
 at 768 px, measured in the page just before and just after each capture. Changes made for the session: the
@@ -72,20 +98,20 @@ stored with the account was not changed.
 
 On 2026-12-07 every picture of guides 2, 4, 8, 9 and 11 was captured again in one
 browser session, so that each of those guides shows one data set: the twelve clients
-of the installation as they were that day. Before the session a test client was
+of the installation as they were that day. Before the session an example client was
 deleted, so the installation holds the twelve clients of every other picture (the four
-Seed clients and eight example clients). The session also brought the earlier pictures up
+clients of the development seed and eight example clients). The session also brought the earlier pictures up
 to date: the client ring is taken at an angle where no two names overlap, the
 evidence wall shows **Turn by itself** (motion was not reduced), the DNS card is taken
 with only the mail domain typed, and the company card of Home is pictured as the stage
 draws it (its top, with the rest reached by scrolling the card). `system-1440.png` was captured in the same
-session, because its list of clients to delete named the test client deleted before it,
+session, because its list of clients to delete named the example client deleted before it,
 and taken again at 22:33 (see below).
 
 The evidence of the twelve clients was imported on 2026-11-13, so on 2026-12-07 most
 exports are expired and every client has too little evidence for a score: the scenes
 show offices in scaffolding and the gauge a lower bound (23.7). The pictures show that
-state as it was. Changes made for the session: the test client above was deleted; three
+state as it was. Changes made for the session: the example client above was deleted; three
 clients were chosen and the Make reports and Delete dialogs closed with Cancel; the
 control drawer was opened; the 3D view was hidden once and shown again and the rail
 folded and unfolded with their own buttons; and, last, the public DNS check of Seed
@@ -94,14 +120,14 @@ Gaps Ltd (synthetic) was run once for `example.com` with the weekly box unticked
 At 19:13 UTC the same day `evidence-1440-dns-check-done.png` was taken again on the
 Development deployment of `15d10a9` (the merge of pull request #161): since then the
 card shows the client's saved weekly check without the two Microsoft 365 selectors,
-so the card of Seed Gaps Ltd (synthetic), whose weekly check is saved for
+so the card of Kestrel Print Ltd (synthetic), whose weekly check is saved for
 `example.com` with no extra selector, shows that domain and an empty **Extra DKIM
-selectors**. For it the public DNS check of Seed Gaps was run twice more for
+selectors**. For it the public DNS check of Kestrel Print was run twice more for
 `example.com`, with the weekly box unticked; the weekly check stays switched off.
 
 At 22:33 UTC the same day three pictures were taken again on the Development
 deployment of `55c214d` (the merge of pull request #166), with the same twelve clients
-and Settings back to "Sample MSP" with no logo: `evidence-1440.png`, because **Items
+and Settings back to its business name with no logo: `evidence-1440.png`, because **Items
 imported** now counts the same items as **Everything imported** (58, pull request
 #161); `evidence-explorer-768.png`, because no two names over the client ring are
 drawn within 2 px any more (pull requests #162 and #164; the frame was taken when the
@@ -188,17 +214,17 @@ deployment of `56e697d499efc101c1013079f32b0594c5fc97e4` (the merge of pull requ
 #137 to #139 gave the reports the look of a document (a cover with a dark head and
 the score dial, a status bar, findings that say what was checked and the usual next
 step, a section for what could not be checked, a mark for each domain) and Settings
-a block for the logo of the business. The review pictured is now the one of Seed Gaps
+a block for the logo of the business. The review pictured is now the one of Kestrel Print
 Ltd (synthetic), report 20, a client with open findings, so that the findings are
 seen; the pictures of the report builder, of Preview and export and of the export
-history still show Seed Tidy Ltd (synthetic). The other 57 pictures were then those of
-2026-11-13, byte for byte. For these five, two reports of Seed Gaps were made on
-Development that day (19 and 20), a made-up test logo was uploaded on Settings and
-removed again the same day (no logo is saved there, as the picture shows), and the theme of the test account was switched to Light and back.
+history still show Ashby Dental Ltd (synthetic). The other 57 pictures were then those of
+2026-11-13, byte for byte. For these five, two reports of Kestrel Print were made on
+Development that day (19 and 20), a made-up logo was uploaded on Settings and
+removed again the same day (no logo is saved there, as the picture shows), and the theme of the administrator's account was switched to Light and back.
 
 At 16:17 UTC the same day a sixth picture followed, `report-preview-1440.png`, on the
 Development deployment of `af35cfa59234ffafd435deaeecc0058fb2ab18de` (the merge of pull request
-#141, image `sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783`): the page **Preview and export** of report 18 of Seed Tidy Ltd
+#141, image `sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783`): the page **Preview and export** of report 18 of Ashby Dental Ltd
 (synthetic), whose paper sheet is now drawn as the file is. Only the theme of the test
 account was switched for it, and put back.
 
@@ -210,27 +236,27 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 
 **Recent changes** on Home and **Users and mappings** in Settings stay out of the
 pictures: Home and Settings are pictured in a window that ends above them, because on
-the Development installation they can name its test accounts besides
-`revrook-admin` (such as `seed-admin@example.test`). **Recent changes** of the client overview is pictured: on Seed Gaps
-Ltd (synthetic) its ten entries were all made by `revrook-admin`.
+the seeded installation they can name its additional sign-in accounts besides
+`revrook-admin`. **Recent changes** of the client overview is pictured: on Kestrel
+Print Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and an
 issue-tracker key; none was found. The one address in a picture is
 `reminders@example.test` in the reminder field of Settings, a reserved test domain.
-The **Export history** of Seed Gaps Ltd (synthetic) stays out too: one of its rows names a
-seeded sign-in account.
+The **Export history** of Kestrel Print Ltd (synthetic) stays out too: one of its rows
+names a seeded sign-in account.
 
-Changes made for the captures of 2026-11-13. **Prepared by** of Seed Tidy Ltd (synthetic) was written
+Changes made for the captures of 2026-11-13. **Prepared by** of Ashby Dental Ltd (synthetic) was written
 as `revrook-admin` and two reports were made for it; the newer one is the report
 pictured. The eleven synthetic exports of the Development seed's gaps and tidy profiles
-were written again by the seed's own builders and imported for Seed Gaps Ltd (synthetic)
-and Seed Tidy Ltd (synthetic), so that their evidence is current. A first run of the
+were written again by the seed's own builders and imported for Kestrel Print Ltd (synthetic)
+and Ashby Dental Ltd (synthetic), so that their evidence is current. A first run of the
 capture script was discarded (it cut the client overview above the keep); it made the
 same changes as the run kept. On the import page, three recognised files written again
-with a new capture time were imported for Seed Tidy Ltd (synthetic): a leavers list of
+with a new capture time were imported for Ashby Dental Ltd (synthetic): a leavers list of
 two invented people at `seed.example.invalid`, a Conditional Access export and an Intune
 export, each a new revision of a source already imported; the fourth file, a help-desk
 CSV that matches no source, was refused and nothing of it was stored. The public DNS
-check of Seed Gaps Ltd (synthetic) was run for `example.com`, a reserved documentation
+check of Kestrel Print Ltd (synthetic) was run for `example.com`, a reserved documentation
 domain, with the weekly box unticked, so its weekly schedule stays off. The evidence
 chains were checked; the profile editor read `leavers-synthetic.csv` and mapped its
 columns without saving a profile or importing it; three clients were chosen and the two
@@ -243,22 +269,17 @@ was switched for the dark and the light pictures and put back to dark, as it was
 - The scenes start hidden. `home-1440-scenes-hidden-dark.png` is Home as it opens; every
   other picture of a scene shows it after **Show the 3D view** was pressed, a choice the
   browser keeps for Home, the client overview and the Evidence Explorer together.
-- The Development installation holds twelve clients in every picture: the four Seed
-  clients and eight example clients whose evidence comes from synthetic export packs
-  (such as Harbourside Dental and Example with gaps, the names they were given on
-  2026-12-11). In
-  the pictures of 2026-11-13 ten have a score (Seed Gaps 18.8 and 16.0
-  at its last report, Seed Tidy 72.3, the eight example clients from 15.2 to 65.8) and two have
-  evidence too thin for one (Seed Empty and Seed Stale, drawn in scaffolding with a
-  lower bound). In the pictures of 2026-12-07 and 2026-12-11 the same evidence has
-  aged, so every client has too little evidence for a score and is drawn in scaffolding
-  with a lower bound (the gauge reads 23.7). Each picture shows the state of its day.
-- The business name of the installation pictured is "Sample MSP", a made-up name, so
-  the report pictures print it and the preview says the report is ready to export. Seed
-  Tidy has one open exception and one kept export. Test clients are deleted on this
-  installation as tests go on (26 before the pictures of 2026-11-13, 38 when the
-  integrity page was pictured on 2026-12-11: 50 chains, 387 records), so the integrity
-  page folds their chains into one line.
+- The installation pictured holds twelve clients: the four clients of the development
+  seed (Ashby Dental, Kestrel Print, Holm Builders and Mill Bakery) and eight example
+  clients whose evidence comes from synthetic export packs. Their evidence has aged, so
+  every client has too little evidence for a score and is drawn in scaffolding with a
+  lower bound (the gauge reads 23.7). Each picture shows the state of its day.
+- The business name of the installation pictured is "Brightwater IT Services", a
+  made-up name, so the report pictures print it and the preview says the report is
+  ready to export. Ashby Dental has one open exception and one kept export. Example
+  clients are deleted from this installation as checks go on (26 before the pictures of
+  2026-11-13, 42 when the integrity page was pictured on 2026-12-15: 54 chains, 420
+  records), so the integrity page folds their chains into one line.
 - On the phone pictures the navigation wraps onto three rows, and the tabs of a client
   are a strip that scrolls sideways; the chevron at its right edge says more links lie
   beyond ([design system](../design-system.md)).
@@ -270,8 +291,8 @@ was switched for the dark and the light pictures and put back to dark, as it was
 
 ## Known limits of this set
 
-- The Development installation is shared test data: its clients, scores and dates are
-  those of the day of each picture (2026-12-11 for most) and change as tests go on.
+- The installation pictured is shared example data: its clients, scores and dates are
+  those of the day of each picture (2026-12-15 for most) and change as checks go on.
 - The scenes were drawn by a hardware GPU in headless Chrome; no phone or touch screen.
 - A still picture does not show motion: each one is the page at rest, after its
   entrance.

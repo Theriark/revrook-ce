@@ -30,9 +30,10 @@ The [quick start](docs/quick-start.md) takes you from nothing to an exported qua
 
 ## What it looks like
 
-Live captures of the Development site, with the 3D view shown and the synthetic test
-data of that installation only: the import result was taken on 2026-11-13, the other
-pictures on 2026-12-11 ([capture manifest](docs/images/README.md)).
+Live captures of the running application, with the 3D view shown and the synthetic
+example data of the seeded installation only: the import result was taken on
+2026-11-13, the other pictures on 2026-12-11
+([capture manifest](docs/images/README.md)).
 
 **Home**: the title and the one primary action on the page, the four stat cards as one
 ledger, **Needs work** beside the score over time, and under **What moves the

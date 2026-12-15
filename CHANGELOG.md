@@ -6,6 +6,8 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
+- The search field of the checklist names every field it reads in a placeholder that fits a phone screen ("Name, id, domain or owner").
+
 ## [27.0.0] - 2026-12-11
 
 ### Added
