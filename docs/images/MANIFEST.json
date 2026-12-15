@@ -3,7 +3,7 @@
   "schemaNote": "Schema 4 (introduced with pull request #63 and kept by every recapture since): one capture set, taken on one candidate; fields common to every picture are given once at the top. Schema 3 and earlier, with several capture identities, are history (see history).",
   "product": "revrook-ce",
   "repository": "Theriark/revrook-ce",
-  "documentationRevision": "the 62 pictures as docs/images/README.md lists them: 47 of 2026-12-15 on 7ff2a8e, one on 9744992, 2 on 0f705ca,, 1 on 15d10a9,, 9 on 9bfbb24,, 2 on ec65799,. History: the set of 2026-11-13 and 2026-11-14 was first recorded on a documentation branch from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
+  "documentationRevision": "the 62 pictures as docs/images/README.md lists them: 2 of 2026-12-15 on 00ae7f3, 46 of 2026-12-15 on 7ff2a8e, 9 on 9bfbb24, 2 on ec65799, 1 on 15d10a9 and 2 on 0f705ca. History: the set of 2026-11-13 and 2026-11-14 was first recorded on a documentation branch from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
   "candidate": {
     "source": "development 0f705ca, the Development deployment",
     "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
@@ -55,79 +55,79 @@
         ]
       },
       {
-        "source": "development 9744992, the Development deployment",
-        "commit": "97449926f3f3acc8b23e4b1e690035ce51ba0fac",
+        "source": "development 7ff2a8e, the Development deployment",
+        "commit": "7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb",
         "target": "the Development site",
-        "evidence": "the System page of the site showed revrook 27.0.0, build 97449926f3f3, role all, before the pictures were taken; see recapture20261211c",
+        "evidence": "the System page of the site showed revrook 27.0.0, build 7ff2a8ecedcf, role all, during the session (pictured in system-1440.png); see recapture20261215; checklist-1440.png was taken again later, see recapture20261215b",
         "pictures": [
-          "checklist-390.png"
+          "checklist-1440-tools.png",
+          "checklist-768-tools.png",
+          "client-overview-1440-rail-folded-dark.png",
+          "client-overview-1440.png",
+          "clients-1440-delete-dialog.png",
+          "clients-1440-filtered.png",
+          "clients-1440-report-dialog.png",
+          "clients-1440-selected.png",
+          "clients-1440.png",
+          "clients-390.png",
+          "clients-768.png",
+          "control-1440.png",
+          "control-drawer-1440.png",
+          "evidence-1440.png",
+          "evidence-explorer-1440-dark.png",
+          "evidence-explorer-1440.png",
+          "evidence-explorer-390.png",
+          "evidence-explorer-768.png",
+          "evidence-integrity-1440.png",
+          "exceptions-1440.png",
+          "export-history-1440.png",
+          "home-1440-dark.png",
+          "home-1440-drivers-dark.png",
+          "home-1440-drivers.png",
+          "home-1440-rail-folded-dark.png",
+          "home-1440-rook-chosen-dark.png",
+          "home-1440-scenes-hidden-dark.png",
+          "home-1440-score-over-time.png",
+          "home-1440.png",
+          "home-390-rookery-dark.png",
+          "home-390-rookery.png",
+          "home-768-dark.png",
+          "home-768.png",
+          "imports-1440-files-chosen.png",
+          "imports-1440-result.png",
+          "imports-1440.png",
+          "profile-editor-1440.png",
+          "profile-editor-preview-1440.png",
+          "report-builder-1440.png",
+          "report-preview-1440.png",
+          "report-preview-file-1440.png",
+          "report-preview-file-390-table.png",
+          "report-preview-file-390.png",
+          "report-preview-file-full-1440.png",
+          "settings-1440.png",
+          "system-1440.png"
         ]
       }
     ],
     "latest": {
-      "source": "development 7ff2a8e, the Development deployment",
-      "commit": "7ff2a8ecedcf44a6e756a355a3d0a36df92c1916",
+      "source": "development 00ae7f3, the Development deployment",
+      "commit": "00ae7f3dd78894707c594591dff7fd45d8fff36d",
       "target": "the Development site",
-      "evidence": "the System page of the site showed revrook 27.0.0, build 7ff2a8ecedcf, role all, during the session (pictured in system-1440.png); see recapture20261215",
+      "evidence": "the System page of the site showed revrook 27.0.0, build 00ae7f3dd788, role all, before the pictures were taken; see recapture20261215b",
       "pictures": [
-        "checklist-1440-tools.png",
         "checklist-1440.png",
-        "checklist-768-tools.png",
-        "client-overview-1440-rail-folded-dark.png",
-        "client-overview-1440.png",
-        "clients-1440-delete-dialog.png",
-        "clients-1440-filtered.png",
-        "clients-1440-report-dialog.png",
-        "clients-1440-selected.png",
-        "clients-1440.png",
-        "clients-390.png",
-        "clients-768.png",
-        "control-1440.png",
-        "control-drawer-1440.png",
-        "evidence-1440.png",
-        "evidence-explorer-1440-dark.png",
-        "evidence-explorer-1440.png",
-        "evidence-explorer-390.png",
-        "evidence-explorer-768.png",
-        "evidence-integrity-1440.png",
-        "exceptions-1440.png",
-        "export-history-1440.png",
-        "home-1440-dark.png",
-        "home-1440-drivers-dark.png",
-        "home-1440-drivers.png",
-        "home-1440-rail-folded-dark.png",
-        "home-1440-rook-chosen-dark.png",
-        "home-1440-scenes-hidden-dark.png",
-        "home-1440-score-over-time.png",
-        "home-1440.png",
-        "home-390-rookery-dark.png",
-        "home-390-rookery.png",
-        "home-768-dark.png",
-        "home-768.png",
-        "imports-1440-files-chosen.png",
-        "imports-1440-result.png",
-        "imports-1440.png",
-        "profile-editor-1440.png",
-        "profile-editor-preview-1440.png",
-        "report-builder-1440.png",
-        "report-preview-1440.png",
-        "report-preview-file-1440.png",
-        "report-preview-file-390-table.png",
-        "report-preview-file-390.png",
-        "report-preview-file-full-1440.png",
-        "settings-1440.png",
-        "system-1440.png"
+        "checklist-390.png"
       ]
     },
     "note": "candidate is the set of 2026-11-13 (2 pictures still current); later lists the Development deployments of every later picture, oldest first, and latest the newest of them"
   },
   "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the candidate tag (v27.<minor>.<patch>-rc.<n>) and Release the release tag v27.0.0. History: v27.0.0-rc.1 to v27.0.0-rc.21 name the candidates so far; rc.10 was application commit 0f705cac, with the pictures of 2026-11-13",
-  "applicationVersionShown": "27.0.0, build 7ff2a8ecedcf on the System page as pictured on 2026-12-15 at 19:38 (system-1440.png), the build of the 47 pictures of 2026-12-15 19:22 to 19:44 (recapture20261215); build 97449926f3f3 for checklist-390.png (recapture20261211c); build 9bfbb246a63f for the nine pictures of 2026-12-11 17:16 to 17:55 still current (recapture20261211b); build ec65799cc7a5 (27.0.0) for the two pictures of 2026-12-07 16:41 still current; build 15d10a933a4b for evidence-1440-dns-check-done.png; 27.0.0.dev0, build 0f705cace6f1 for the two pictures of 2026-11-13 still current",
+  "applicationVersionShown": "27.0.0, build 7ff2a8ecedcf on the System page as pictured on 2026-12-15 at 19:38 (system-1440.png), the build of the 46 pictures of 2026-12-15 19:22 to 19:44 still current (recapture20261215); build 00ae7f3dd788 for checklist-1440.png and checklist-390.png (recapture20261215b); build 9bfbb246a63f for the nine pictures of 2026-12-11 17:16 to 17:55 still current (recapture20261211b); build ec65799cc7a5 (27.0.0) for the two pictures of 2026-12-07 16:41 still current; build 15d10a933a4b for evidence-1440-dns-check-done.png; 27.0.0.dev0, build 0f705cace6f1 for the two pictures of 2026-11-13 still current",
   "environment": "Development: the Development deployment of revrook CE (web and worker in one process, role all) with the installation's own PostgreSQL and its synthetic example data; reached over its public address",
   "role": "administrator: revrook-admin (user id 1), the first-run administrator of the Development installation. For the set of 2026-11-13 and the pictures of 2026-11-14 it was signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py, so no password was typed; for the pictures of 2026-12-07 it signed in on the sign-in page (recapture20261207, recapture20261207b and recapture20261207c). No frame shows a password",
   "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
   "timezone": "Europe/Lisbon, UTC+00:00 in November and December, so the capture times equal UTC",
-  "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures; five pictures on 2026-11-14 04:16:19 to 04:16:29 (see candidate.later); report-preview-1440.png on 2026-11-14 16:17:21 (replaced at 19:20); report-preview-1440.png once more on 2026-11-14 19:20:30 (see candidate.later); profile-editor-preview-1440.png on 2026-11-28 at 05:58:42 (see candidate.later); 41 pictures on 2026-12-07 16:30:57 to 16:45:50 (system-1440.png last, at 16:45:50), two of them still current (see recapture20261207); evidence-1440-dns-check-done.png once more on 2026-12-07 at 19:13:17 (see recapture20261207b); evidence-1440.png, evidence-explorer-768.png and system-1440.png on 2026-12-07 at 22:33 to 22:34 (see recapture20261207c); report-builder-1440.png, evidence-integrity-1440.png, clients-1440-filtered.png and report-preview-file-full-1440.png on 2026-12-11 at 16:06:55 to 16:07:08, evidence-integrity-1440.png once more at 16:33:53 after two clients were renamed (see recapture20261211); 53 pictures on 2026-12-11 at 17:16:06 to 17:27:08, 23 of them once more at 17:49:28 to 17:55:14 (see recapture20261211b); eight pictures on 2026-12-11 at 19:45:42 to 19:46:44 (see recapture20261211c); 47 pictures on 2026-12-15 at 19:22:35 to 19:44:28 (see recapture20261215)",
+  "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures; five pictures on 2026-11-14 04:16:19 to 04:16:29 (see candidate.later); report-preview-1440.png on 2026-11-14 16:17:21 (replaced at 19:20); report-preview-1440.png once more on 2026-11-14 19:20:30 (see candidate.later); profile-editor-preview-1440.png on 2026-11-28 at 05:58:42 (see candidate.later); 41 pictures on 2026-12-07 16:30:57 to 16:45:50 (system-1440.png last, at 16:45:50), two of them still current (see recapture20261207); evidence-1440-dns-check-done.png once more on 2026-12-07 at 19:13:17 (see recapture20261207b); evidence-1440.png, evidence-explorer-768.png and system-1440.png on 2026-12-07 at 22:33 to 22:34 (see recapture20261207c); report-builder-1440.png, evidence-integrity-1440.png, clients-1440-filtered.png and report-preview-file-full-1440.png on 2026-12-11 at 16:06:55 to 16:07:08, evidence-integrity-1440.png once more at 16:33:53 after two clients were renamed (see recapture20261211); 53 pictures on 2026-12-11 at 17:16:06 to 17:27:08, 23 of them once more at 17:49:28 to 17:55:14 (see recapture20261211b); eight pictures on 2026-12-11 at 19:45:42 to 19:46:44 (see recapture20261211c); 47 pictures on 2026-12-15 at 19:22:35 to 19:44:28 (see recapture20261215); checklist-1440.png and checklist-390.png on 2026-12-15 at 22:31:45 to 22:31:53 (see recapture20261215b)",
   "data": "synthetic example data of the Development installation only: the four clients of the development seed (Ashby Dental, Kestrel Print, Holm Builders and Mill Bakery Ltd (synthetic), ids 20 to 23) and eight example clients (ids 30 to 37: Harbourside Dental, Fernhill Joinery, Kestrel Accounting, Meadowbank Lettings, Riverside Architects, Larchwood Veterinary, Well protected example and Example with gaps, each followed by (synthetic)), whose evidence comes from synthetic export packs; the eight were given these neutral names on 2026-12-11, and only their names changed. The business name is Brightwater IT Services and the reminder address reminders@example.test (a reserved test domain); Ashby Dental has one open exception and one kept export. Deleted example clients: 26 before 2026-11-13 and one more before the session of 2026-12-07 (27 in all then), and 38 when evidence-integrity-1440.png was taken on 2026-12-11 (50 chains, 387 records); the hash chains of deleted clients remain by design. The files imported on the import page are invented (two leavers at seed.example.invalid and a Conditional Access and an Intune export written by the Development seed builders of app/devdata.py for the tidy profile at 22:40:16, so that they are new revisions, and a help-desk CSV that matches no source); the profile editor read the same two leavers under a vendor's own column names; the DNS check was run for example.com, a reserved documentation domain",
   "privacy": {
     "checked": "before every capture the visible text of the frame was read for an e-mail address and for ticket-style identifiers (a project key, a hyphen and a number; control ids such as PC-ACC-01 aside): none was found in any frame (SHA-256 is the only other match); after the run the pictures were opened and judged. The one address in a picture is reminders@example.test in the reminder field of Settings, a reserved test domain. The account named in the top bar, in Recent changes of the client overview and as Prepared by is revrook-admin",
@@ -546,7 +546,7 @@
     "F": "full-page capture of the browser"
   },
   "perPictureDetail": "capture is the file name the capture script wrote (each picture was written straight into docs/images, with no separate browser capture); shows says what the frame holds; usedBy lists every Markdown file of the repository that links the picture",
-  "replacesNote": "replaces is the sha256 of the picture of the same name in git at the commit the new picture was taken on: for the 47 pictures of 2026-12-15 19:22 to 19:44 (recapture20261215), at 7ff2a8ecedcf44a6e756a355a3d0a36df92c1916; for the eight pictures of 2026-12-11 19:45 to 19:46 (recapture20261211c), at 97449926f3f3acc8b23e4b1e690035ce51ba0fac; for the 46 pictures of 2026-12-11 17:16 to 17:55 still current (recapture20261211b), at 9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326; for clients-1440-filtered.png (recapture20261211), at 7019f9c6fb1c12c086315eff37b5075f912687ae; for the two pictures of 2026-12-07 still current (recapture20261207), at ec65799cc7a5927e8352eef0d864f15d76c7a51e; for evidence-1440-dns-check-done.png (recapture20261207b), at 15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec; for the four pictures of 2026-11-13 still current, at 0f705cace6f1d91c950693a2f1d67552904a2744 (the set captured on 544b166).",
+  "replacesNote": "replaces is the sha256 of the picture of the same name in git at the commit the new picture was taken on: for the two pictures of 2026-12-15 on 00ae7f3 (recapture20261215b), at 00ae7f3dd78894707c594591dff7fd45d8fff36d; for the 46 pictures of 2026-12-15 19:22 to 19:44 still current (recapture20261215), at 7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb; for the nine pictures of 2026-12-11 17:16 to 17:55 still current (recapture20261211b), at 9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326; for the two pictures of 2026-12-07 still current (recapture20261207), at ec65799cc7a5927e8352eef0d864f15d76c7a51e; for evidence-1440-dns-check-done.png (recapture20261207b), at 15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec; for the two pictures of 2026-11-13 still current, at 0f705cace6f1d91c950693a2f1d67552904a2744 (the set captured on 544b166).",
   "recapture": {
     "date": "2026-11-13",
     "reason": "pull requests #127 to #135 revamped the interface in place after the set of 544b166: Inter, shipped with the installation, as the typeface of every page and of the exported reports; the 28 px page title; motion (a page change that keeps the rail and the top bar still, lists and arcs that arrive); the attention list read as text; the clients table fitted to the wider typeface; on the client overview, How fresh is the evidence and Recent changes in a column beside Coverage by domain; one page frame, so nothing shifts between two pages. All 62 pictures were therefore captured again, this time on the Development site with the 3D view shown, so that they show the product as it is deployed, with its scenes",
@@ -737,7 +737,7 @@
     {"file": "home-390.png", "sha256": "7b0f57aff84cfe534cafd309f5d23a779c11b8c7fa6477823f67ef6e311b6f16", "bytes": 53411, "px": "390x844", "page": "/", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-11T17:22:55+00:00", "capture": "home-390.png", "usedBy": ["README.md", "docs/guides/02-clients-and-home.md"], "replaces": "8c51730a9a81a6557587f4ebf0107eea2b9297b3d30196ccc08c40d76d4d9a87", "shows": "phone view from the top: the navigation in three rows, the top bar (breadcrumb, search, theme, account) and the first stat cards", "candidate": "development 9bfbb24, the Development deployment"},
     {"file": "clients-390.png", "sha256": "886a5b34d00c31ac7bbbce07e7d5be748d7177969bd9b006a71b76778a619722", "bytes": 341151, "px": "390x5073", "page": "/clients", "window": "390x844", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-15T19:39:54+00:00", "capture": "clients-390.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "b240efb1420dc36d7533b178cbafd89f0816e1a5228355fbb1941834714c1294", "shows": "phone view, full page: the twelve clients of the Development installation, from Ashby Dental Ltd (synthetic) to Well protected example (synthetic)", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "clients-390-selected.png", "sha256": "fb352ca43b2443eecffaeee1a40705f2ea05adda3c0a934ae45374dd8b172d25", "bytes": 63286, "px": "390x844", "page": "/clients", "window": "390x844", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-11T17:52:55+00:00", "capture": "clients-390-selected.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "2f7cbc4bbc3039e682023a346c99f023393dbb8df983a0b1f2bd06d53358e92f", "shows": "phone view, scrolled to Select every client: three clients chosen (Mill Bakery, Kestrel Print, Holm Builders, further down the list), the bulk bar at the foot with its four buttons", "candidate": "development 9bfbb24, the Development deployment"},
-    {"file": "checklist-390.png", "sha256": "e43fbeb2b74a008fb20b02c8f6c7e99ade1129aa36f182c914d3fa7ac410b368", "bytes": 59010, "px": "390x844", "page": "/clients/21/checklist", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-11T19:45:50+00:00", "capture": "checklist-390.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "b3a13829730e5d3586516428c5354b84aae6a4f6b20d59bcb3de4ddfa8653771", "shows": "phone view from the top; the search placeholder is cut at its field edge (the placeholder is shortened in this change and the picture is taken again on the next deploy), and the chips All controls and What changed or needs a look", "candidate": "development 9744992, the Development deployment"},
+    {"file": "checklist-390.png", "sha256": "e6f557ae75473af90b4ef4cf7610718137e0b0e975c94bcb807ca487f1970b58", "bytes": 57259, "px": "390x844", "page": "/clients/21/checklist", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T22:31:53+00:00", "capture": "checklist-390.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "e43fbeb2b74a008fb20b02c8f6c7e99ade1129aa36f182c914d3fa7ac410b368", "shows": "phone view from the top: the checklist of Kestrel Print Ltd (synthetic), the search placeholder Name, id, domain or owner whole in its field, and the chips All controls and What changed or needs a look", "candidate": "development 00ae7f3, the Development deployment"},
     {"file": "client-overview-390-keep.png", "sha256": "bae21afcbc61827e653c495abfe7c95a0c5f38133639dfd324457225b70c17ba", "bytes": 125845, "px": "390x1620", "page": "/clients/21", "window": "390x1620", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-07T16:37:47+00:00", "capture": "client-overview-390-keep.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "ebe04c91e6be9e76717313a195003e32d627618a1345b081a4f39044e8104c51", "shows": "phone view, scrolled to Coverage by domain, keep shown", "candidate": "development ec65799, the Development deployment"},
     {"file": "evidence-explorer-390.png", "sha256": "8fa1f26421688d3c75fbda843bd4ae817ea25e7c1a24ff52b47ad9bda4d6a747", "bytes": 107331, "px": "390x1000", "page": "/experiments/evidence-explorer?client_id=21", "window": "390x1000", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:40:33+00:00", "capture": "evidence-explorer-390.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "3885759a7db5eb411ab3efffb3483df4138f6fdbe6d6bdb5f6fad868fa459e8a", "shows": "phone view, scrolled to the card of the evidence wall of Kestrel Print Ltd (synthetic) (?client_id=21), the 3D view shown, Turn by itself on", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "report-preview-file-390.png", "sha256": "4865220cb7e1fe108dc6d648f3f0c50ca5677d8bcbca68f0b8428cb1872dede2", "bytes": 63718, "px": "390x844", "page": "/clients/21/reports/20/preview/qbr", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:40:49+00:00", "capture": "report-preview-file-390.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "126865019071e8d26d15becfe468986b4ea69aa59915299f2fba3629b3a4fd61", "shows": "the rendered quarterly review of Kestrel Print Ltd (synthetic) on a phone, from the top: the head of the cover and the score dial", "candidate": "development 7ff2a8e, the Development deployment"},
@@ -758,7 +758,7 @@
     {"file": "clients-1440-delete-dialog.png", "sha256": "a8d6813ffceadb5df5406c9a1019b37d05803029684d8fe5c497187c6ea16191", "bytes": 221022, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:36+00:00", "capture": "clients-1440-delete-dialog.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "33b234273cfcc34dd790739943376a887478d8b906b570a701de755a7f953e56", "shows": "the Delete dialog of the bulk actions, three clients chosen (closed with Cancel, nothing typed or deleted)", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "clients-1440-filtered.png", "sha256": "e73e3848d19a2f91119ff3b9aa82f0c2ae2ac47d728188861d9103160e1ae0df", "bytes": 127206, "px": "1440x1000", "page": "/clients?q=Kestrel&show=needs-work", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:57+00:00", "capture": "clients-1440-filtered.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "e3050f72af1f77409c84cacf9c85c9862c498830b02a776f134ad48dab75e72e", "shows": "the filters in use as chips (search Kestrel, Needs work)", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "client-overview-1440.png", "sha256": "2ca07f99d7af7e4f166397e06b06116f48b94a4abb5fba68b281435f1aee4e21", "bytes": 494932, "px": "1440x2945", "page": "/clients/21", "window": "1440x2945", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:32:11+00:00", "capture": "client-overview-1440.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "8c8ca56581de80ca929b44835cbdcc8480ea6b2228712338742e734407562362", "shows": "Kestrel Print Ltd (synthetic), whole page: Review what changed or needs a look, Insufficient evidence (lower bound 12.6), Needs work, the keep shown, How fresh is the evidence and Recent changes (revrook-admin only) beside Coverage by domain", "candidate": "development 7ff2a8e, the Development deployment"},
-    {"file": "checklist-1440.png", "sha256": "1305d5cd629e0024fe47235a63bc6f89b9b4a596a11ccf91bae18813ea83b15c", "bytes": 181706, "px": "1440x1000", "page": "/clients/21/checklist", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:32:26+00:00", "capture": "checklist-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "98c14398e1c3d89654d381cc4193e4502b3e6f536ed54a8bdfed842b4c983856", "shows": "the checklist of Kestrel Print Ltd (synthetic) from the top: the chips All controls and What changed or needs a look, and the column of that name", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "checklist-1440.png", "sha256": "b6afaf060649800438d0e395503514461234a7e75ccd2aaeec95c2a8e7d9c940", "bytes": 180512, "px": "1440x1000", "page": "/clients/21/checklist", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T22:31:45+00:00", "capture": "checklist-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "1305d5cd629e0024fe47235a63bc6f89b9b4a596a11ccf91bae18813ea83b15c", "shows": "the checklist of Kestrel Print Ltd (synthetic) from the top: the search field with its placeholder Name, id, domain or owner, the chips All controls and What changed or needs a look, and the column of that name", "candidate": "development 00ae7f3, the Development deployment"},
     {"file": "checklist-1440-tools.png", "sha256": "01a942dda5d0efa065fa9f8bf09f9213345e06124c6c79a486e2484848d51340", "bytes": 120581, "px": "1440x1000", "page": "/clients/21/checklist?q=backup&status=not-protected&sort=evidence", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:32:34+00:00", "capture": "checklist-1440-tools.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "3416b3f1f66ce78315f7b4fc55804f65809b78d89250d263d87f3e991b29b8de", "shows": "the search, Status and Order tools in use", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "control-drawer-1440.png", "sha256": "f915655edfd7ac717f4fbd05f4de6f80d0fa36f39008c11ab8624e830377f1d2", "bytes": 207352, "px": "1440x900", "page": "/clients/21/checklist", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:33:00+00:00", "capture": "control-drawer-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "a257449e1dc1b1e50cff642128799d28f0b23f527ad71d1a4dee55704f5b7589", "shows": "the control drawer of PC-ACC-01 opened from the checklist of Kestrel Print Ltd (synthetic)", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "control-1440.png", "sha256": "4c6dbd7273ccf38f1fe0b767a0228d3efa983aa8c426a29f38db1c16111d4d9c", "bytes": 195899, "px": "1440x1334", "page": "/clients/21/controls/PC-ACC-01", "window": "1440x1334", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:33:20+00:00", "capture": "control-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "518dfcc27ee61b88d1792d8fb221efd0924413b7da3759fd6b41a6b64a3122d4", "shows": "the page of a control (PC-ACC-01, 8 of 11 pass), whole page", "candidate": "development 7ff2a8e, the Development deployment"},
@@ -769,7 +769,7 @@
     {"file": "report-preview-file-full-1440.png", "sha256": "04b0dcfa802b892b16483f7bf33ac0406dbaa402ae290dd7f3f20410a5facad7", "bytes": 2119389, "px": "1440x15333", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-15T19:33:42+00:00", "capture": "report-preview-file-full-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "822cf7de3682d7ce11e7261cbfc3479b46aea0b51ffd51fc32eafa3adb17b33b", "shows": "the whole rendered quarterly security review of Kestrel Print Ltd (synthetic), report 20 (full-page capture), with no notes written for other controls: the final disclaimer and Generated with revrook at the foot of every sheet, and the Important notice at the end", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "export-history-1440.png", "sha256": "1f1f547c35bdf3552fa483bcb41a5d6065f82acdede346acfaa7857bfc64cec0", "bytes": 117606, "px": "1440x900", "page": "/clients/20/exports", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:30:26+00:00", "capture": "export-history-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "d20f0d37129f72f937a55cd18db77b2f9638cd707aca3ad63a4b649415a5555b", "shows": "the export history of Ashby Dental Ltd (synthetic): one kept file, the quarterly review exported on 2026-10-24 by revrook-admin", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "settings-1440.png", "sha256": "dfb1f31ff1829954486991f4233ee35c7b5e79108b0f2e5c2b22eb4ce9bb0b59", "bytes": 234821, "px": "1440x1342", "page": "/settings", "window": "1440x1342", "theme": "light", "rail": "open", "frame": "C", "capturedAt": "2026-12-15T19:38:12+00:00", "capture": "settings-1440.png", "usedBy": ["docs/guides/01-first-start.md", "docs/guides/07-settings-system-and-glossary.md"], "replaces": "f20e8d2a7623a62172e923d397532b89582cdc383bdc15861021a9f09bd172bc", "shows": "window ends 13 px above the weights card and Users and mappings: the business name (Brightwater IT Services) and the reminder address (reminders@example.test, a reserved test domain) beside the Cover of the quarterly security review as a report prints it, the block Your logo (no logo is saved on this installation), the final disclaimer in every report, retention and limits", "candidate": "development 7ff2a8e, the Development deployment"},
-    {"file": "system-1440.png", "sha256": "c5a0fd26fcce69c3b4d4fb226edfa3b98f2d5adff790c928f361a435a2c316f6", "bytes": 243857, "px": "1440x1486", "page": "/system", "window": "1440x1486", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:38:36+00:00", "capture": "system-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "03e4e369f974a9a63b379d2649768f07259a7360714c2d16fcd57e8a0fb03443", "shows": "the System page from the top, whole page: revrook 27.0.0, build 9bfbb246a63f, role all; the worker running, three schedules named in words (Public DNS check of Kestrel Print Ltd (synthetic), Mondays at 05:00 UTC, switched off with no next run; Expiry reminders and Retention clean-up every day), the connections, Your data and Delete a client with the twelve clients", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "system-1440.png", "sha256": "c5a0fd26fcce69c3b4d4fb226edfa3b98f2d5adff790c928f361a435a2c316f6", "bytes": 243857, "px": "1440x1486", "page": "/system", "window": "1440x1486", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:38:36+00:00", "capture": "system-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "03e4e369f974a9a63b379d2649768f07259a7360714c2d16fcd57e8a0fb03443", "shows": "the System page from the top, whole page: revrook 27.0.0, build 7ff2a8ecedcf, role all; the worker running, three schedules named in words (Public DNS check of Kestrel Print Ltd (synthetic), Mondays at 05:00 UTC, switched off with no next run; Expiry reminders and Retention clean-up every day), the connections, Your data and Delete a client with the twelve clients", "candidate": "development 7ff2a8e, the Development deployment"},
     {"file": "glossary-1440.png", "sha256": "603a0af270ffb048518d70523e90874bc6e10a57974cc1ce7bbec6f6faeb9945", "bytes": 276025, "px": "1440x1434", "page": "/glossary", "window": "1440x1434", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-11T17:16:18+00:00", "capture": "glossary-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "81333ee3212939347e3ad806f65478b0dd715edbde5cb42b7904d2d952c0a6c0", "shows": "whole page (the glossary is reached from the account menu, not the rail): Needs work among the terms, QBR given as quarterly security review", "candidate": "development 9bfbb24, the Development deployment"},
     {"file": "not-found-1440.png", "sha256": "df48e7315e098ff9adc7a2033b9c5a239cbd6558aaa60f9047dd301e4782490c", "bytes": 57724, "px": "1440x900", "page": "/clients/999999", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-11T17:16:33+00:00", "capture": "not-found-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "9cdf5449fd6e1a58d139931dc18a9d049f237bfbd9a39599fcdce958e6c82b99", "shows": "the problem page for a missing client (404)", "candidate": "development 9bfbb24, the Development deployment"},
     {"file": "profile-editor-1440.png", "sha256": "fa2cd2e87d5616c0ac43da2fad31248dd3fe96c264d926eb63ebbc782a675eb1", "bytes": 107820, "px": "1440x900", "page": "/imports/profile-editor?client_id=20", "window": "1440x900", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:46+00:00", "capture": "profile-editor-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "4ef80a98d000217c895ee5dacc226a2dc1ec02e835a8298840c04c650d42bd7c", "shows": "the profile editor opened on Ashby Dental Ltd (synthetic), whole page (it fits the window), the sources listed by their plain names", "candidate": "development 7ff2a8e, the Development deployment"},
@@ -1067,7 +1067,7 @@
   "recapture20261215": {
     "date": "2026-12-15",
     "reason": "the four example clients of the development seed were renamed (Ashby Dental Ltd, Kestrel Print Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by (synthetic); app/devseed.py keeps each client's history under its new name), the business name of the installation became Brightwater IT Services and the accounts of the seed became additional sign-in accounts: every picture that named one of them was taken again on the build that carries the change",
-    "commit": "7ff2a8ecedcf44a6e756a355a3d0a36df92c1916",
+    "commit": "7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb",
     "build": "7ff2a8ecedcf",
     "window": "2026-12-15 19:22:35 to 19:44:28 UTC, in one browser session",
     "pictures": [
@@ -1122,7 +1122,11 @@
     "kept": [
       {
         "file": "checklist-390.png",
-        "reason": "the checklist search placeholder is cut at 390 px; the placeholder is shortened in this change, and the picture is taken again on the next deploy, when the new words reach the site"
+        "reason": "the checklist search placeholder is cut at 390 px; the placeholder is shortened by the same pull request, and the picture was taken again on the deployment of that change (see recapture20261215b)"
+      },
+      {
+        "file": "imports-390.png",
+        "reason": "its frame names only Example with gaps (synthetic), a neutral synthetic name, as the first client of the Client list"
       },
       {
         "file": "evidence-1440-dns-check.png",
@@ -1187,6 +1191,24 @@
       "the control drawer of PC-ACC-01 was opened (reads only)",
       "preferences of the capture browser only: the 3D view hidden once and shown again (rv-scenes), the rail folded and opened again with its button (a cookie)"
     ],
-    "unchanged": "the other 14 pictures are as they were, byte for byte (see kept)"
+    "unchanged": "the other 15 pictures were kept as they were, byte for byte (see kept); checklist-1440.png and checklist-390.png were taken again on 00ae7f3 (see recapture20261215b)"
+  },
+  "recapture20261215b": {
+    "date": "2026-12-15",
+    "reason": "the search placeholder of the checklist became Name, id, domain or owner, which fits its field at 390 px: the two pictures that show it were taken again on the build that carries the change",
+    "commit": "00ae7f3dd78894707c594591dff7fd45d8fff36d",
+    "build": "00ae7f3dd788",
+    "window": "2026-12-15 22:31:45 to 22:31:53 UTC, in one browser session",
+    "pictures": [
+      "checklist-1440.png",
+      "checklist-390.png"
+    ],
+    "evidence": "the System page of the site showed revrook 27.0.0, build 00ae7f3dd788, role all, before the pictures were taken",
+    "placeholder": "measured in the page: 201.8 px of placeholder text in 203 px of room at 390 px, and in 382 px at 1440 px",
+    "session": "signed in on the sign-in page as revrook-admin, one tab, closed when done; the browser's colour scheme light; the 3D view on (rv-scenes on)",
+    "stateChanges": [
+      "none: the two pages were only read"
+    ],
+    "unchanged": "the other 60 pictures are as they were, byte for byte"
   }
 }
