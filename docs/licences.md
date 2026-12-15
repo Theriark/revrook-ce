@@ -98,7 +98,7 @@ with a notice; otherwise another HTTP client is needed. 27.0.0 changes neither.
 ## Packages not yet read
 
 - Development group (`requirements-dev.in`): pytest, pytest-asyncio, pytest-cov,
-  mypy, ruff, pip-tools. Their LICENSE files have not been read. They never enter
+  mypy, ruff, pip-tools, certifi, setuptools. Their LICENSE files have not been read. They never enter
   the image, and the audit runs with `--allow-mpl-dev` for them.
 - Transitive runtime packages: `requirements.txt` is now produced by
   the lock mode of `ci.yml` and the licence audit (check 6) runs in CI on every

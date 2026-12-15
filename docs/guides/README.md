@@ -27,14 +27,15 @@ certification.
 | [11. The public DNS check](11-public-dns-check.md) | Run the SPF, DKIM and DMARC check of a client's mail domains from its evidence page, once or every Monday, and read its result |
 | [12. Export the cloud accounts and the office tools with scripts](12-cloud-exports.md) | Run the read-only script of a cloud (AWS, Google Cloud, Cloudflare) or an office tool (UniFi, Checkmk, Xen Orchestra) that writes its firewall rules or published tunnel hostnames, servers and backups as revrook CSV files, and drop them on Import evidence beside the client's other tools |
 
-Every guide uses the same test installation and its administrator account
-(`revrook-admin`). The clients ("Seed Gaps Ltd (synthetic)", "Seed Tidy Ltd (synthetic)",
-the example clients and the others) and the leavers file in the pictures are synthetic test
-data; the business name of the installation pictured is "Sample MSP", a made-up name.
+Every guide uses the same seeded installation and its administrator account
+(`revrook-admin`). The clients ("Kestrel Print Ltd (synthetic)", "Ashby Dental Ltd
+(synthetic)", the example clients and the others) and the leavers file in the pictures
+are synthetic example data; the business name of the installation pictured is
+"Brightwater IT Services", a made-up name.
 Nothing in them is a real customer, a real address or a credential. The files imported
 for guide 3 are invented too (two leavers at `seed.example.invalid`, a synthetic
 Conditional Access and Intune export, and a help-desk file that matches no source). Two
-parts of the pages stay out of the pictures because on the test installation they can
-name a test sign-in account: **Recent changes** on Home and **Users and mappings** in
+parts of the pages stay out of the pictures because on the seeded installation they can
+name an additional sign-in account: **Recent changes** on Home and **Users and mappings** in
 Settings (see the capture manifest). **Recent changes** of a client overview is
 pictured: there it names only `revrook-admin`.

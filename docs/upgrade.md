@@ -78,8 +78,8 @@ record of which reminder was sent are examples.
 To go back, stop the services, restore the backup you took before the upgrade
 ([operations.md](operations.md#restore)), and start the previous image. An image that is
 one release older than the schema can still run on it, but restoring is the path that
-leaves nothing to reason about. `docs/ci-cd.md` states the same rule for the images of
-Development and Stage: a rollback never downgrades the database.
+leaves nothing to reason about. `docs/ci-cd.md` states the same rule for its own pipeline: a rollback never
+downgrades the database.
 
 ## How upgrades are tested
 
@@ -89,8 +89,8 @@ Development and Stage: a rollback never downgrades the database.
   application reads the old rows, that the append-only and immutable guards of the
   database still refuse a change, and that going down to the old revision and up again
   keeps every row.
-- The merge gate runs `alembic upgrade head`, `alembic check`, a downgrade and an
-  upgrade again on an empty database (check 4).
+- CI runs `alembic upgrade head`, `alembic check`, a downgrade and an
+  upgrade again on an empty database.
 - `scripts/restore_check.sh` proves that a dump restores into a second database with
   equal row counts and an intact hash chain, and it runs on every change.
 
@@ -103,6 +103,6 @@ The version of the package in `pyproject.toml` and the constant `__version__` in
 `app/__init__.py` are both `27.0.0`, the first release.
 `revrook_build_info{version}` on the [metrics](operations.md#watching-it) page shows the
 second one, not `pyproject.toml`, and `tests/test_packages.py` pins both and fails when
-they differ. A later release sets both, and that test, in a reviewed change before it
-is promoted to Stage, because `Release` releases the image Stage runs without
-rebuilding it ([ci-cd.md](ci-cd.md), [release-candidate.md](release-candidate.md)).
+they differ. A later release sets both, and that test, in a reviewed change before the
+release is cut, because the release workflow publishes the image the release runs
+without rebuilding it ([ci-cd.md](ci-cd.md), [release-candidate.md](release-candidate.md)).

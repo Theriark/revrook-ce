@@ -23,7 +23,8 @@ about a minute at most: it stops starting lookups after a minute, and the last o
 take up to five seconds more), then the page comes back with **The DNS check
 ran and its result is stored as evidence**. In the **Sources** table, **Public DNS
 check** is now current with today's date; in **Everything imported** the run is one
-more item of the source `dns-check`, in the hash chain of the client.
+more item of the source the page shows as **Public DNS check**, in the hash chain of
+the client.
 
 ![The card after the run at 1440 px: the message that the result is stored, over the domain of the client's saved weekly check](../images/evidence-1440-dns-check-done.png)
 
@@ -33,7 +34,7 @@ with **Run it again every Monday** ticked, also once that weekly check is switch
 A client with no saved weekly check has both fields empty after every run, and a run
 with the box unticked never changes what the card shows. `selector1` and `selector2`
 are asked on every run and are never shown under **Extra DKIM selectors**. In the
-picture, Seed Gaps Ltd (synthetic) has a weekly check saved for `example.com` with no
+picture, Kestrel Print Ltd (synthetic) has a weekly check saved for `example.com` with no
 extra selector (switched off), so the card shows `example.com` and an empty field.
 
 Only DNS questions about the entered names leave revrook: the domain, `_dmarc.` and

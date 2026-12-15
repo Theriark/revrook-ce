@@ -5,8 +5,8 @@
 #   device-inventory-gcp.csv   running Compute Engine VMs
 #   backup-export-gcp.csv      disk snapshots, by disk and snapshot schedule
 #
-# A file is written only when it has a line. Drop the folder on Import evidence in
-# revrook: each file is recognised by its columns. Every line carries its own
+# A file is written only when it has a line. Drop the files of the folder on Import
+# evidence in revrook: each file is recognised by its columns. Every line carries its own
 # exported_at, so the time on the import page is not used.
 #
 # Needs bash, awk and the Google Cloud CLI, signed in with an account that can read the

@@ -27,9 +27,10 @@ is saved on the installation pictured.
   ([mapping verification](../mapping-verification.md)).
 
 The picture stops above the weights of the domains and **Users and mappings**. On an
-installation started with the development seed, that card also lists the extra sign-in
-accounts the seed made, each marked as such, so nobody takes one for a second
-administrator; an installation of your own has only its administrator.
+installation started with the development seed, that card also lists the additional
+sign-in accounts the seed made, each marked **Additional sign-in account**, so nobody
+takes one for a second administrator; an installation of your own has only its
+administrator.
 
 ## System
 

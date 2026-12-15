@@ -91,5 +91,5 @@ page. Those need a browser and are checked by hand before a release.
   "saved" message;
 - a note is counted with LF line breaks, as the browser counts it for `maxlength`,
   although the form sends CRLF;
-- a second click of "Make the report" within 30 seconds opens the report the first
-  click made instead of storing a second snapshot.
+- a second click of **Make the report for this period** within 30 seconds opens the
+  report the first click made instead of storing a second snapshot.

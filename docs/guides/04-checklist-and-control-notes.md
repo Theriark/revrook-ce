@@ -20,7 +20,8 @@ report made today would show them, with the evidence behind each status.
 - Each row: the control in plain language with its identifier and whether it is a gate
   control, the **Status** as an icon and words (Protected, Needs attention, Not
   protected, Not checked), the **Coverage** (how many pass of all that were checked,
-  for example "9 of 10 pass", the same form for every rule), the date of the evidence, the **Owner** (a
+  for example "9 of 10 pass", or **Not measured** when the rule has nothing to read;
+  the same words for every rule), the date of the evidence, the **Owner** (a
   column only once a topic owner is set) and **What changed or needs a look**: a change since the
   last report, old evidence or an open exception, never the status again.
 - A violet mark on a row means its status changed since the last report. The head of
@@ -35,7 +36,8 @@ there is no dated evidence for the control ([controls](../controls.md)).
 ## Search, filter and order the checklist
 
 1. Type part of a name, an identifier (for example `PC-ACC`), a domain or an owner into
-   **Search by name, id, domain or owner**.
+   the search, which reads the name, the id, the domain and the owner of every control
+   (**Name, id, domain or owner**).
 2. Choose a **Status** (**Any status**, or one of Protected, Needs attention, Not
    protected, Not checked and Not applicable).
 3. Choose an **Order**: **Library order** (the order of the report, the default),

@@ -44,7 +44,7 @@ lockout (SR-7, the installation holds one administrator account, made on its fir
 (every API route is read from the application and called with a wrong token),
 `tests/test_security_review.py::test_five_wrong_passwords_lock_the_account_even_for_the_right_one`,
 `tests/test_security_review.py::test_a_password_over_the_length_limit_is_refused_without_a_hash`,
-`tests/test_security_review.py::test_a_sign_in_over_the_gate_is_told_to_wait_and_nothing_is_checked`,
+`tests/test_security_review.py::test_a_sign_in_over_the_limit_is_told_to_wait_and_nothing_is_checked`,
 `tests/test_security_review.py::test_the_gate_is_released_after_every_sign_in`; and
 `tests/test_auth_flow.py`, `tests/test_api_access.py`, `tests/test_security.py`.
 
@@ -173,11 +173,11 @@ and `tests/test_evidence_store.py`, `tests/test_evidence_deletion.py`,
 ## 9. Rate limits
 
 **Checked:** the API allows 120 requests a minute per token and answers 429 with
-`Retry-After`; the sign-in lockout (five failures, five minutes) and the sign-in gate
-(four checks at once, then 429 with `Retry-After: 5`) hold; a snapshot request is
+`Retry-After`; the sign-in lockout (five failures, five minutes) and the parallel
+sign-in limit (four checks at once, then 429 with `Retry-After: 5`) hold; a snapshot request is
 queued once however often it is sent.
 
-**Result:** sound. Recorded as Low: the API limit and the sign-in gate live in the memory
+**Result:** sound. Recorded as Low: the API limit and the parallel sign-in limit live in the memory
 of one process, so with several web processes each applies its own; revrook CE runs one.
 
 **Test:** `tests/test_security_review.py::test_the_api_refuses_a_request_over_the_limit_with_retry_after`,
@@ -197,7 +197,7 @@ screens):
 | Rows of one imported file | 200,000 |
 | Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
 | An id in an address or a body | 1 to 9223372036854775807, else 422; a value the database still refuses is 422 |
-| A report period | the end at most 400 days after the start (401 days counting both), not in the future (422) |
+| A report period | at most 401 days, counting the first and the last day, not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
 | API requests | 120 requests a minute per token |
 | Sign-ins checked at once | 4 per process |
@@ -209,8 +209,8 @@ PATCH and DELETE); the data export was built whole in memory (now streamed throu
 64 KiB buffer into a temporary file and capped at 256 MB). Low, fixed: an API id
 past 2^63 - 1 reached the database and gave a 500 (now bounded in the route, with a
 handler that turns a database data error into 422 as a net, and logs only the class of
-the error). A report period whose end is more than 400 days after its start (more than 401 days counting both ends) is refused with 422 and is now tested over
-HTTP. Medium, fixed (SR-5): a request that carried
+the error). A report period longer than 401 days, counting the first and the last
+day, is refused with 422 and is now tested over HTTP. Medium, fixed (SR-5): a request that carried
 `Transfer-Encoding: chunked` next to a small `Content-Length` passed the size check,
 because the HTTP parser (h11) frames the body by Transfer-Encoding and uvicorn hands
 both headers on; any Transfer-Encoding is now refused with 411, and the test sends the
@@ -240,12 +240,12 @@ request through a real uvicorn socket.
 | SR-7 | Authentication | Low | An account name can be told from the lockout | Accepted |
 | SR-8 | Authentication | Low | A signed cookie cannot be revoked before it expires (12 hours) | Accepted |
 | SR-9 | Authentication | Low | Five wrong passwords lock an account for five minutes, which an attacker can repeat | Accepted |
-| SR-10 | Rate limits | Low | The API limit and the sign-in gate are per process | Accepted |
+| SR-10 | Rate limits | Low | The API limit and the parallel sign-in limit are per process | Accepted |
 | SR-11 | Resource limits | Low | A 500 is produced outside the middleware and has no security headers | Accepted |
 | SR-12 | Secrets | Low | `scripts/restore_check.sh` shows the database URL in the host process list while it runs | Documented |
 | SR-13 | Secrets | Low | `GET /metrics` has no rate limit; its token length is its protection | Documented |
 | SR-14 | XSS | Info | A byte order mark is written as a literal in three files that read or test one | Accepted |
-| SR-15 | Authentication | Low | Four sign-ins at once fill the sign-in gate, so a sender can keep real sign-ins at 429 | Accepted |
+| SR-15 | Authentication | Low | Four sign-ins at once fill the parallel sign-in limit, so a sender can keep real sign-ins at 429 | Accepted |
 | SR-16 | Extension API | Low | A plugin runs in the process with full rights, and an error it raises as `ExtensionError` is shown as written | Accepted |
 | SR-17 | Resource limits | Low | The temporary file of a data export is closed when it is garbage collected, not at once, if the client disconnects before the answer starts | Accepted |
 | SR-18 | Resource limits | Low | Writes to the temporary file of a data export are synchronous on the event loop | Accepted |
@@ -262,7 +262,7 @@ request through a real uvicorn socket.
 - **SR-11.** Starlette answers an unhandled error from outside the middleware; the body
   is a fixed text with no data in it. No handler was added because the error is already
   the failure path.
-- **SR-15.** The gate (4 sign-ins checked at once per process) protects the database
+- **SR-15.** The parallel sign-in limit (4 sign-ins checked at once per process) protects the database
   connections from Argon2 work. A sender who keeps four sign-ins running can make real
   sign-ins wait and get 429, but cannot get in, read data or lock an account. Closing it
   needs a limit per address or a queue, which belong with a reverse proxy or the later

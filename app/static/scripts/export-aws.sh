@@ -5,7 +5,7 @@
 #   device-inventory-aws.csv   running EC2 instances (written only when there are any)
 #   backup-export-aws.csv      AWS Backup jobs by resource (written only when there are any)
 #
-# Drop the folder on Import evidence in revrook: each file is recognised by its columns.
+# Drop the files of the folder on Import evidence in revrook: each file is recognised by its columns.
 # Every line carries its own exported_at, so the time on the import page is not used.
 #
 # Needs bash, awk and AWS CLI v2, signed in to the client's account. The calls are

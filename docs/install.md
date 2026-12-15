@@ -101,7 +101,7 @@ goes on the cover of the reports is set in the web interface, under **Settings**
 ## Running the image without compose
 
 You can run the image against a PostgreSQL 16 database of your own. The compose stack is
-what the merge gate tests; this command is the same image with the settings given by
+the tested path; this command is the same image with the settings given by
 hand, and nothing tests it, so try it on a spare database first.
 
 ```bash

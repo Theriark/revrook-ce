@@ -209,7 +209,7 @@ def test_the_gate_lets_in_up_to_its_limit_and_frees_a_place_on_leave() -> None:
     assert [gate.try_enter() for _ in range(3)] == [True, True, False]
 
 
-async def test_a_sign_in_over_the_gate_is_told_to_wait_and_nothing_is_checked(
+async def test_a_sign_in_over_the_limit_is_told_to_wait_and_nothing_is_checked(
     web_app: FastAPI, client: httpx.AsyncClient, db_engine: AsyncEngine
 ) -> None:
     await create_admin(db_engine)
@@ -630,7 +630,7 @@ def test_the_review_document_covers_every_item_and_leaves_nothing_open() -> None
     for line in text.splitlines():
         if line.startswith("|") and ("| High |" in line or "| Medium |" in line):
             assert "| Open |" not in line, line
-    for number in ("1 MB", "256 MB", "400 days", "120 requests", "20 MB"):
+    for number in ("1 MB", "256 MB", "401 days", "120 requests", "20 MB"):
         assert number in text, number
 
 

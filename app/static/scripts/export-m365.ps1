@@ -13,7 +13,7 @@ Signs in to Microsoft Graph and Exchange Online with your own administrator acco
   directory-roles.json      Graph directoryRoles with their members
   exchange-export.csv       Exchange Online settings: DKIM, policies, mailboxes, audit, alerts
 
-Drop the whole folder on Import evidence in revrook: each file is recognised by its
+Drop the files of the folder on Import evidence in revrook: each file is recognised by its
 content and stored as evidence of the client you choose there. The JSON files carry
 the time they were made (capturedAt), so their evidence is dated correctly.
 
@@ -268,4 +268,4 @@ $csv = ($rows | ConvertTo-Csv -NoTypeInformation -WarningAction SilentlyContinue
 Write-Utf8File (Join-Path $OutputFolder 'exchange-export.csv') ($csv + "`n")
 Write-Host ("{0,-26} {1} rows" -f 'exchange-export.csv', $rows.Count)
 if ($Skipped.Count) { Write-Warning ("Not written: " + ($Skipped -join ', ')) }
-Write-Host "Done: drop the folder $OutputFolder on Import evidence in revrook."
+Write-Host "Done: drop the files of the folder $OutputFolder on Import evidence in revrook."
