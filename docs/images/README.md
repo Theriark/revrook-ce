@@ -13,15 +13,12 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
-| 2026-12-15, 19:22 to 19:44 UTC | `7ff2a8ecedcf44a6e756a355a3d0a36df92c1916` (merge of pull request #178) | 47: every picture that names a client of the development seed or the business |
-| 2026-12-11, 19:45 to 19:46 UTC | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` (merge of pull request #174) | `checklist-390.png` |
-| 2026-12-11, 17:16 to 17:55 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 9: the keep pictures, the Explorer and Home pictures and `evidence-1440-dns-check.png` |
-| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
-| 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `sign-in-1440.png` and `sign-in-390.png` |
-| 2026-12-11, 16:07 UTC | `7019f9c6fb1c12c086315eff37b5075f912687ae` | `clients-1440-filtered.png` |
-| 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` | `evidence-1440-dns-check-done.png` |
-| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
-| 2026-11-13, 22:43 to 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | `imports-1440-files-chosen.png`, `imports-1440-result.png`, `sign-in-1440.png` and `sign-in-390.png` |
+| 2026-12-15, 22:31 UTC | `00ae7f3dd78894707c594591dff7fd45d8fff36d` (merge of pull request #179) | 2: `checklist-1440.png` and `checklist-390.png` |
+| 2026-12-15, 19:22 to 19:44 UTC | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` (merge of pull request #178) | 46: every other picture that names a client of the development seed or the business |
+| 2026-12-11, 17:16 to 17:52 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 9: the glossary, the problem page, `evidence-1440-dns-check.png`, the top of Home and of Import evidence on a phone, the selection row of the clients list on a phone and three of the keep pictures |
+| 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` (merge of pull request #161) | 1: `evidence-1440-dns-check-done.png` |
+| 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 2: `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
+| 2026-11-13, 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | 2: `sign-in-1440.png` and `sign-in-390.png` |
 
 ### The pictures of 2026-12-15
 
@@ -35,12 +32,19 @@ keeping its history under the new name), set the business name of the installati
 accounts. Every picture whose frame named one of them was taken again, so the set
 names every client as the site does.
 
-`checklist-390.png` was not: its frame shows the checklist search placeholder, which is
-cut at the phone width and which this change shortens; it is taken again on the next
-deploy, when the new words reach the site. The other 14 pictures that were not taken
-again name no client and no business in their frame (the two sign-in pictures, the
-problem page, the glossary, the top of Home on a phone, the selection row of the
-clients list, the five keep pictures and the two DNS card pictures).
+`checklist-390.png` was not: its frame showed the checklist search placeholder, which
+was cut at the phone width and which the same pull request shortened. At 22:31 UTC the
+same day, once the merge of pull request #179 (`00ae7f3`, whose System page showed
+`revrook 27.0.0, build 00ae7f3dd788, role all`) had reached the site, it and
+`checklist-1440.png` were taken again: the placeholder reads **Name, id, domain or
+owner** and fits its field at 390 px. The two pages were only read.
+
+The other 14 pictures that were not taken again name no client of the development seed
+and no business in their frame: the two sign-in pictures, the problem page, the
+glossary, the top of Home on a phone, the top of Import evidence on a phone
+(`imports-390.png`, whose Client list opens on **Example with gaps (synthetic)**, a
+neutral synthetic name), the selection row of the clients list, the five keep pictures
+and the two DNS card pictures.
 
 For the import pictures the three recognised files (a leavers list, a Conditional
 Access export and an Intune export, each a new revision of a source already imported)
@@ -144,7 +148,8 @@ and the top bar still, lists and arcs that arrive); the attention list read as t
 the clients table fitted to the wider typeface; on the client overview, **How fresh is
 the evidence?** and **Recent changes** in a column beside **Coverage by domain**; and one
 page frame, so nothing shifts between two pages. Every picture keeps its file name, its
-window, its theme and its rail state. Four of them are still the pictures of that day.
+window, its theme and its rail state. Two of them, the sign-in pictures, are still the
+pictures of that day.
 
 This set was taken on a deployment, with the 3D view shown on every page that has a
 scene. One picture, `home-1440-scenes-hidden-dark.png`, shows the stage closed on
@@ -155,7 +160,7 @@ a hardware GPU and reached the site over its public address.
 | --- | --- |
 | Commit | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) |
 | Image | `ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94` |
-| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-11, see above) |
+| Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-15, see above) |
 | Version shown | `27.0.0.dev0` on the System page, with the build commit beside it |
 | Browser | Playwright for Python driving the installed Chrome 157, headless, CSS-pixel scale |
 | Account | `revrook-admin`, signed in with a session cookie made on the Development server; no password typed |
@@ -320,9 +325,9 @@ commit the new picture was taken on, which was committed before the new picture
 
 | Pictures | The picture they replaced is in git at |
 | --- | --- |
-| the eight of 2026-12-11, 19:45 to 19:46 | `97449926f3f3acc8b23e4b1e690035ce51ba0fac` |
-| the 46 of 2026-12-11, 17:16 to 17:55 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
-| `clients-1440-filtered.png` (2026-12-11, 16:07) | `7019f9c6fb1c12c086315eff37b5075f912687ae` |
+| the two of 2026-12-15, 22:31 | `00ae7f3dd78894707c594591dff7fd45d8fff36d` |
+| the 46 of 2026-12-15, 19:22 to 19:44 | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` |
+| the nine of 2026-12-11, 17:16 to 17:52 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
 | `evidence-1440-dns-check-done.png` (2026-12-07, 19:13) | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` |
 | the two of 2026-12-07, 16:37 to 16:41 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
-| the four of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |
+| the two of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |
