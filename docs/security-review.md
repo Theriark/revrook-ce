@@ -197,7 +197,7 @@ screens):
 | Rows of one imported file | 200,000 |
 | Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
 | An id in an address or a body | 1 to 9223372036854775807, else 422; a value the database still refuses is 422 |
-| A report period | 400 days, not in the future (422) |
+| A report period | the end at most 400 days after the start (401 days counting both), not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
 | API requests | 120 requests a minute per token |
 | Sign-ins checked at once | 4 per process |
@@ -209,7 +209,7 @@ PATCH and DELETE); the data export was built whole in memory (now streamed throu
 64 KiB buffer into a temporary file and capped at 256 MB). Low, fixed: an API id
 past 2^63 - 1 reached the database and gave a 500 (now bounded in the route, with a
 handler that turns a database data error into 422 as a net, and logs only the class of
-the error). A report period over 400 days is refused with 422 and is now tested over
+the error). A report period whose end is more than 400 days after its start (more than 401 days counting both ends) is refused with 422 and is now tested over
 HTTP. Medium, fixed (SR-5): a request that carried
 `Transfer-Encoding: chunked` next to a small `Content-Length` passed the size check,
 because the HTTP parser (h11) frames the body by Transfer-Encoding and uvicorn hands

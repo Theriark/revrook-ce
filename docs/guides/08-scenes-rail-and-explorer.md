@@ -89,8 +89,8 @@ stands out at once.
 2. Press a block, or focus the stage and press **Left** or **Right**, to choose a
    domain: the detail line names its protected controls, its weight and its score, and
    its bar gets a line in the margin of the card.
-3. **Enter** opens the checklist narrowed to that domain, the same link the bar
-   carries. The other keys work as on Home.
+3. **Enter** opens the checklist narrowed to that domain (a segment of the bar
+   narrows it to that domain and one status). The other keys work as on Home.
 
 ![The domain keep with a domain chosen at 1440 px, dark theme](../images/client-overview-1440-keep-chosen-dark.png)
 
@@ -171,7 +171,8 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
    card, **[** and **]** turn the ring, **+** and **-** move closer and away, **Home**
    resets the view. As on the wall, the ring turns slowly by itself from the start (not
    under reduced motion), and **Turn left**, **Turn right**, **Reset view** and **Turn
-   by itself** work the same way. The card never covers the chosen client's name: it stands
+   by itself** work the same way; unlike on the wall, choosing an office or a tile, with
+   the pointer or the keyboard, frames it and stops the turning. The card never covers the chosen client's name: it stands
    beside the name, or under or over it when the stage is too narrow beside it. On a
    phone, and on a stage lower than 480 px (a tablet), the card stands under the
    stage.
@@ -198,10 +199,11 @@ client's wall directly ([evidence-explorer-preview.md](../evidence-explorer-prev
    every control that reads it. The public DNS check is a block of its own, joined to
    the three mail controls. The legend under the buttons names every shape.
 4. Hover over a block or a tile to name it; select it to light its beams. The wall
-   turns slowly by itself from the start (not under reduced motion); a drag, **Turn
-   left**, **Turn right** or choosing a block or a tile stops it and turns the wall
-   yourself, **Turn by itself** starts or stops it again, and **Reset view** brings
-   back the first view, turning.
+   turns slowly by itself from the start (not under reduced motion). A drag, **Turn
+   left**, **Turn right**, the **Left** and **Right** keys or **Show in scene** on a row
+   below stops it and turns the wall yourself; choosing a block or a tile with the
+   pointer selects it and leaves the wall turning. **Turn by itself** starts or stops it
+   again, and **Reset view** brings back the first view, turning.
 5. Under the scene, **Evidence sources** and the table of the controls carry the same
    facts as text; **Show in scene** on a row turns the wall to that source or control.
 

@@ -26,10 +26,10 @@ is saved on the installation pictured.
   only after a person has checked it against its source. None is shown until then
   ([mapping verification](../mapping-verification.md)).
 
-The picture stops above the weights of the domains and **Users and mappings**. On a
-test installation seeded with extra sign-in accounts, that card also lists each of them
-marked **Development test account**, so nobody takes it for a second administrator; an
-installation of your own has only its administrator.
+The picture stops above the weights of the domains and **Users and mappings**. On an
+installation started with the development seed, that card also lists the extra sign-in
+accounts the seed made, each marked as such, so nobody takes one for a second
+administrator; an installation of your own has only its administrator.
 
 ## System
 

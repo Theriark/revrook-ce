@@ -50,7 +50,8 @@ the rail folded and unfolded for them.
 
 Four of the pictures taken again (`checklist-390.png`, `client-overview-390-keep.png`,
 `client-overview-390-keep-dark.png` and `clients-1440-filtered.png`) came out byte for
-byte the same as the current files and keep their earlier record. Five were not taken
+byte the same as the current files and kept their earlier record; `checklist-390.png`
+was taken again later that day, at 19:45 (above). Five were not taken
 again: the two sign-in pictures, which differ from the page on `9bfbb24` only in the
 pressed theme button that the capture browser's cookie sets; the two import pictures,
 whose page and wording are unchanged since `0f705ca` and which would import files once
@@ -261,8 +262,8 @@ was switched for the dark and the light pictures and put back to dark, as it was
 - On the phone pictures the navigation wraps onto three rows, and the tabs of a client
   are a strip that scrolls sideways; the chevron at its right edge says more links lie
   beyond ([design system](../design-system.md)).
-- The Evidence Explorer turns by itself until a person touches it, so each of its
-  pictures shows the scene at the angle of that moment.
+- The Evidence Explorer turns by itself until a person drags or turns it or frames a
+  choice, so each of its pictures shows the scene at the angle of that moment.
 - `report-preview-file-full-1440.png` is the whole rendered review, 15,051 px tall,
   with the final disclaimer at the foot of every sheet; it was judged by its structure
   and the text of the page.
