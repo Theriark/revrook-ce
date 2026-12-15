@@ -44,6 +44,7 @@ from app.ui.dashboard import (
     trend_chart,
     weekly_series,
 )
+from app.ui.home import HOME_ATTENTION, more_work
 from app.ui.viewmodels import read_earlier
 from helpers import NOW, create_admin, login
 from html_structure import structure_problems
@@ -203,6 +204,29 @@ def test_attention_is_ranked_gates_first_then_not_protected_by_weight() -> None:
     for item in items:
         assert item.why == item.why.lower()
         assert item.label.text.lower() not in item.why
+
+
+def test_the_more_line_links_the_clients_of_the_controls_home_counts() -> None:
+    # The link under Needs work leads to the clients whose controls Home counts,
+    # not to the client list's filter, which reads each client's last report.
+    items: list[AttentionItem] = []
+    for number, name in enumerate(("A", "B", "C"), start=1):
+        items += attention_items(
+            number, report_clients.NAMES[name], view_of(name), set()
+        )
+    ranked = prioritised(items)
+    rest = ranked[HOME_ATTENTION:]
+    assert len({item.client_id for item in rest}) > 1
+    more = more_work(rest)
+    assert sum(item.count for item in more) == len(rest)
+    assert {item.client_id for item in more} == {item.client_id for item in rest}
+    assert [item.count for item in more] == sorted(
+        (item.count for item in more), reverse=True
+    )
+    assert more[0].path == f"clients/{more[0].client_id}/checklist?sort=status"
+    line = TEMPLATE.split('id="attention-more"', 1)[1].split("</p>", 1)[0]
+    assert "show=needs-work" not in line
+    assert "more.path" in line and "more.count" in line
 
 
 # --- the breakdown by domain --------------------------------------------------------

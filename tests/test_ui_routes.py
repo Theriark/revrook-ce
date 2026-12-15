@@ -419,11 +419,12 @@ async def test_who_can_sign_in_leaves_out_deactivated_accounts(
     assert users is not None
     listed = users.group(1)
     assert "admin" in listed
-    # A Development test account that can sign in keeps its marking.
+    # An additional sign-in account keeps its marking, in neutral words.
     assert (
         "tester.synthetic@example.test "
-        '<span class="rv-cell-note">Development test account</span>'
+        '<span class="rv-cell-note">Additional sign-in account</span>'
     ) in listed
+    assert "test account" not in page.text
     # A deactivated account cannot sign in, so it is not listed at all.
     assert "retired-3@example.test" not in page.text
 

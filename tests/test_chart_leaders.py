@@ -1,8 +1,8 @@
 """The labels at the ends of the score lines and their leaders.
 
 Without leaders, at 768px the labels of the Home chart were pushed apart
-with nothing tying them to their lines: the label of Seed Gaps sat level with the
-end of the Seed Tidy line, and the Seed Tidy label sat about 60px above its own
+with nothing tying them to their lines: the label of Kestrel Print sat level with the
+end of the Ashby Dental line, and the Ashby Dental label sat about 60px above its own
 line although nothing crowded it. The whole stack had been lifted by the excess of
 its crowded foot. Now a label moves only as far as the labels around it need, and
 a label that had to move is tied to the end of its line by a short leader. These
@@ -36,9 +36,9 @@ MACRO = '{% import "_chart.html" as c %}{{ c.score_chart(chart, "t", "p", "w") }
 # The four seeded clients of the development data and where their lines end.
 SEEDED = {
     1: "Design Review Sample Client",
-    2: "Seed Gaps Ltd (synthetic)",
-    3: "Seed Stale Ltd (synthetic)",
-    4: "Seed Tidy Ltd (synthetic)",
+    2: "Kestrel Print Ltd (synthetic)",
+    3: "Holm Builders Ltd (synthetic)",
+    4: "Ashby Dental Ltd (synthetic)",
 }
 
 
@@ -138,7 +138,7 @@ def test_every_label_that_moved_is_tied_to_the_end_of_its_line() -> None:
         if item["leaders"]
     )
     assert [y2 for _, y2 in ends] == sorted(y2 for _, y2 in ends)
-    # Seed Tidy, the highest line, keeps its label nearer its line than before
+    # Ashby Dental, the highest line, keeps its label nearer its line than before
     # (it sat 58 units above it when the whole stack was lifted).
     tidy = lines[SEEDED[4]]["line"]
     assert float(tidy.last_y) - middle(tidy) < 32

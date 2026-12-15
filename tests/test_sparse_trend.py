@@ -150,8 +150,8 @@ def test_a_client_with_one_report_beside_lines_is_named() -> None:
     assert "so they are drawn" in two
 
 
-def test_the_ranges_of_the_founder_evidence_draw_what_is_stored() -> None:
-    # Reports 61, 31 and 1 days old, as the seed of 23 October seen on the 24th:
+def test_the_ranges_of_the_seeded_evidence_draw_what_is_stored() -> None:
+    # Reports 61, 31 and 1 days old, as the development seed made them a day before:
     # 90 days hold all three and a line; 30 and 7 days hold the newest only, and
     # the line of each client enters from its report 31 days old.
     points = [point(n, days, 30 + n) for n in (1, 2) for days in (61, 31, 1)]
@@ -299,7 +299,7 @@ async def test_the_seeded_reports_a_day_later_are_drawn_as_stored(
     await sign_in(ui_browser, db_engine)
     factory = async_sessionmaker(db_engine, expire_on_commit=False)
     await devseed.seed_demo_data(factory, ui_ctx, LIBRARY, NOW - timedelta(days=1))
-    stale = "Seed Stale Ltd (synthetic)"
+    stale = "Holm Builders Ltd (synthetic)"
 
     quarter = await ui_browser.get("/", params={"days": "90"})
     assert quarter.status_code == 200 and structure_problems(quarter.text) == []

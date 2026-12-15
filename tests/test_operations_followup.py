@@ -285,7 +285,7 @@ async def test_a_report_period_over_400_days_is_422_and_400_days_is_not(
         f"/clients/{client_id}/reports/snapshot", data={"csrf_token": csrf, **too_long}
     )
     assert refused.status_code == 422
-    assert "longer than 400 days" in refused.text
+    assert "at most 401 days, counting the first and the last day" in refused.text
     for path in (f"/clients/{client_id}", f"/clients/{client_id}/reports"):
         page = await ui_browser.get(path, params=too_long)
         assert page.status_code == 422, path

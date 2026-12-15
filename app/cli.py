@@ -173,7 +173,7 @@ def verify_mappings_command(
     document does not name. The NIST check is a consistency check with the extract,
     which holds only the identifiers that the control file maps; it is not a comparison
     with the full NIST catalog. With `strict` it also exits 1 while any row is
-    unverified, which is the answer a release gate wants. Exit 2 when the register
+    unverified, for a release check. Exit 2 when the register
     cannot be read (it is missing, is not UTF-8 text, or the image carries no docs
     folder; run it from a checkout).
     """
@@ -289,7 +289,7 @@ def _build_parser() -> argparse.ArgumentParser:
     mappings.add_argument(
         "--strict",
         action="store_true",
-        help="exit 1 while any row is unverified (a release gate)",
+        help="exit 1 while any row is unverified (for a release check)",
     )
     for name, reason in STUBS.items():
         subcommands.add_parser(name, help=reason)

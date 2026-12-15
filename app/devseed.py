@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlparse
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -290,11 +290,26 @@ class DemoClient:
     manual: bool = False
 
 
+# The names a customer would see: plausible small businesses, each marked
+# "(synthetic)". Before 27.0.0 the four were named after their role ("Seed Tidy
+# Ltd" and so on); a client still under its former name is renamed, so the
+# Development site keeps its history under the new name (FORMER_NAMES).
+TIDY_CLIENT = "Ashby Dental Ltd (synthetic)"
+GAPS_CLIENT = "Kestrel Print Ltd (synthetic)"
+STALE_CLIENT = "Holm Builders Ltd (synthetic)"
+EMPTY_CLIENT = "Mill Bakery Ltd (synthetic)"
+FORMER_NAMES = {
+    "Seed Tidy Ltd (synthetic)": TIDY_CLIENT,
+    "Seed Gaps Ltd (synthetic)": GAPS_CLIENT,
+    "Seed Stale Ltd (synthetic)": STALE_CLIENT,
+    "Seed Empty Ltd (synthetic)": EMPTY_CLIENT,
+}
+
 # A client improving over two months, one that stays weak, one whose evidence went
 # stale before its only report, and one with nothing yet (the empty states).
 DEMO_CLIENTS = (
     DemoClient(
-        "Seed Tidy Ltd (synthetic)",
+        TIDY_CLIENT,
         (
             Stage(60, devdata.GAPS, 60),
             Stage(30, devdata.TIDY, 30),
@@ -303,7 +318,7 @@ DEMO_CLIENTS = (
         manual=True,
     ),
     DemoClient(
-        "Seed Gaps Ltd (synthetic)",
+        GAPS_CLIENT,
         (
             Stage(60, devdata.GAPS, 60),
             Stage(30, devdata.GAPS, 30),
@@ -311,7 +326,7 @@ DEMO_CLIENTS = (
         ),
     ),
     DemoClient(
-        "Seed Stale Ltd (synthetic)",
+        STALE_CLIENT,
         (Stage(75, devdata.TIDY, 0),),
         sources=(
             "entra-registration",
@@ -320,15 +335,15 @@ DEMO_CLIENTS = (
             "network-export",
         ),
     ),
-    DemoClient("Seed Empty Ltd (synthetic)"),
+    DemoClient(EMPTY_CLIENT),
 )
-MANUAL_REVIEWER = "Seed Reviewer"
+MANUAL_REVIEWER = "Office Manager"
 # A manual artefact (a file, a reviewer and a date) and an attestation (a statement
 # with no file), each under a source name of its own.
 MANUAL_ARTEFACT_SOURCE = "incident-plan"
 ATTESTATION_SOURCE = "access-review"
 MANUAL_ARTEFACT_TEXT = (
-    b"Synthetic incident response plan.\nOwner: the Seed Reviewer.\n"
+    b"Synthetic incident response plan.\nOwner: the office manager.\n"
     b"No real procedure, contact or credential is described here.\n"
 )
 REPORT_PERIOD_DAYS = 89
@@ -340,6 +355,7 @@ class DemoResult:
 
     created: tuple[str, ...] = ()
     unchanged: tuple[str, ...] = ()
+    renamed: tuple[str, ...] = ()
     evidence: int = 0
     reports: int = 0
 
@@ -444,6 +460,33 @@ async def seed_manual_evidence(
     return 2
 
 
+async def rename_former_clients(session: AsyncSession) -> list[str]:
+    """Give a client still under a former seed name its new name; its evidence,
+    reports and audit trail stay with it. A new name already taken leaves the
+    client as it is. Returns the new names given."""
+    given: list[str] = []
+    for former, name in FORMER_NAMES.items():
+        client = (
+            await session.execute(select(Client).where(Client.name == former).limit(1))
+        ).scalar_one_or_none()
+        if client is None:
+            continue
+        taken = select(Client.id).where(func.lower(Client.name) == func.lower(name))
+        if (await session.execute(taken.limit(1))).first() is not None:
+            continue
+        client.name = name
+        add_audit_event(
+            session,
+            "client.renamed",
+            target_type="client",
+            target_id=client.id,
+            detail={"reason": "development seed names"},
+        )
+        given.append(name)
+    await session.flush()
+    return given
+
+
 async def seed_demo_data(
     session_factory: async_sessionmaker[AsyncSession],
     ctx: EvidenceContext,
@@ -457,8 +500,14 @@ async def seed_demo_data(
     """
     created: list[str] = []
     unchanged: list[str] = []
+    renamed: list[str] = []
     evidence = 0
     reports = 0
+    async with session_factory() as session, session.begin():
+        await session.execute(
+            text("SELECT pg_advisory_xact_lock(:key)"), {"key": SETUP_LOCK_KEY}
+        )
+        renamed = await rename_former_clients(session)
     for client in DEMO_CLIENTS:
         async with session_factory() as session, session.begin():
             await session.execute(
@@ -480,7 +529,9 @@ async def seed_demo_data(
             if client.manual:
                 evidence += await seed_manual_evidence(session, ctx, row.id, now)
             created.append(client.name)
-    return DemoResult(tuple(created), tuple(unchanged), evidence, reports)
+    return DemoResult(
+        tuple(created), tuple(unchanged), tuple(renamed), evidence, reports
+    )
 
 
 async def _run_data(settings: Settings, now: datetime) -> DemoResult:
@@ -503,10 +554,11 @@ def run_dev_data(settings: Settings, now: datetime | None = None) -> None:
         logger.error("dev seed: data failed, %s", type(error).__name__)
         return
     logger.info(
-        "dev seed: data, %d clients created, %d unchanged, %d evidence items, "
-        "%d reports",
+        "dev seed: data, %d clients created, %d unchanged, %d renamed, "
+        "%d evidence items, %d reports",
         len(result.created),
         len(result.unchanged),
+        len(result.renamed),
         result.evidence,
         result.reports,
     )

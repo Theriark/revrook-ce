@@ -66,7 +66,7 @@ CHART_BOTTOM = 28
 # The distance between two stacked labels at the ends of the lines, in chart
 # units: a label is 12 units of text in a box of about 14, so at 14 two labels
 # touched (seen at 768px). At 18 two labels of two lines (14 apart) still read as
-# one block of four lines (Seed Gaps over Seed Stale at 1440px); 20 leaves 6 units
+# one block of four lines (two long client names at 1440px); 20 leaves 6 units
 # of air, three times the air inside a label. More pushed a crowded stack so far
 # up that the label of a higher line left its line end.
 LABEL_GAP = 20
@@ -78,8 +78,9 @@ LABEL_SIZE = 12
 LABEL_INSET = 10
 LABEL_ROOM = CHART_RIGHT - LABEL_INSET - 4
 # A long name is broken between its words onto a second line of its label, 14
-# units under the first ("Seed Gaps Ltd (synthetic)" was cut to "Seed
-# Gaps Ltd (sy..."); only a name longer than two lines still ends in "...".
+# units under the first (a name such as "Kestrel Print Ltd (synthetic)" was cut
+# to "Kestrel Print Ltd (sy..."); only a name longer than two lines still ends
+# in "...".
 LABEL_LINES = 2
 LINE_STEP = 14
 # A label pushed away from the end of its line is tied to it by a short leader

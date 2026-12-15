@@ -60,7 +60,7 @@ def test_the_room_of_a_label_is_the_gutter_of_the_drawing_less_its_air() -> None
     assert round(text_width("Design Review Sample", LABEL_SIZE)) == 153
 
 
-def test_the_founder_sample_is_whole_on_two_lines_within_the_room() -> None:
+def test_the_sample_name_is_whole_on_two_lines_within_the_room() -> None:
     lines = label_lines(SAMPLE)
     assert lines == ("Design Review", "Sample Client")
     assert " ".join(lines) == SAMPLE
