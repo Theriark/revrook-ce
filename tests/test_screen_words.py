@@ -38,8 +38,10 @@ def schedule(name: str, kind: str, cron: str, client: str | None) -> ScheduleLin
 
 
 def test_the_schedules_the_application_makes_read_in_words() -> None:
-    weekly = schedule("dns-check-client-21", "dns-check", "0 5 * * 1", "Seed Gaps Ltd")
-    assert weekly.title == "Public DNS check of Seed Gaps Ltd"
+    weekly = schedule(
+        "dns-check-client-21", "dns-check", "0 5 * * 1", "Kestrel Print Ltd"
+    )
+    assert weekly.title == "Public DNS check of Kestrel Print Ltd"
     assert weekly.kind_text == "Public DNS check"
     assert weekly.when_text == "Mondays at 05:00 UTC"
     assert not weekly.when_is_expression

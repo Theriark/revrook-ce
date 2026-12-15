@@ -46,8 +46,11 @@ def report(client_id: int, score: int) -> ReportPoint:
 
 
 def test_a_long_name_is_broken_between_its_words_not_cut() -> None:
-    # A cut name would read "Seed Gaps Ltd (sy..." for "Seed Gaps Ltd (synthetic)".
-    assert label_lines("Seed Gaps Ltd (synthetic)") == ("Seed Gaps Ltd", "(synthetic)")
+    # A cut name would read "Kestrel Print Ltd (sy...".
+    assert label_lines("Kestrel Print Ltd (synthetic)") == (
+        "Kestrel Print Ltd",
+        "(synthetic)",
+    )
     assert label_lines("Alder Ltd") == ("Alder Ltd",)
     assert label_lines(LONG_NAME) == ("Northwind Harbour", "Logistics Ltd")
     # Longer than two lines: the second ends in "...", every line within the room
@@ -58,7 +61,7 @@ def test_a_long_name_is_broken_between_its_words_not_cut() -> None:
 
 
 def test_two_line_labels_keep_their_air_and_stay_in_the_plot() -> None:
-    names = {1: "Seed Gaps Ltd (synthetic)", 2: "Seed Tidy Ltd (synthetic)"}
+    names = {1: "Kestrel Print Ltd (synthetic)", 2: "Ashby Dental Ltd (synthetic)"}
     chart = trend_chart([report(1, 50), report(2, 50)], names, AS_OF)
     first, second = sorted(chart.lines, key=lambda line: float(line.label_y))
     assert len(first.label) == len(second.label) == 2

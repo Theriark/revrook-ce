@@ -7,6 +7,7 @@ client whose evidence cannot be read today is listed under a warning instead of
 stopping the page.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
@@ -212,6 +213,33 @@ async def recent_events(session: AsyncSession) -> list[AuditEvent]:
 
 
 @dataclass(frozen=True)
+class MoreWork:
+    """A client with controls in need of work beyond those Home lists; the link
+    opens its checklist worst first, where the rest of them are."""
+
+    client_id: int
+    name: str
+    count: int
+
+    @property
+    def path(self) -> str:
+        return f"clients/{self.client_id}/checklist?sort=status"
+
+
+def more_work(rest: Iterable[AttentionItem]) -> list[MoreWork]:
+    """The clients of the controls Home counts but does not list, the most first."""
+    counts: dict[int, int] = {}
+    names: dict[int, str] = {}
+    for item in rest:
+        counts[item.client_id] = counts.get(item.client_id, 0) + 1
+        names[item.client_id] = item.client_name
+    found = [MoreWork(key, names[key], count) for key, count in counts.items()]
+    return sorted(
+        found, key=lambda item: (-item.count, item.name.casefold(), item.client_id)
+    )
+
+
+@dataclass(frozen=True)
 class ClientsToday:
     """Every active client read today, the way its overview reads it: what Home
     shows, and what the client ring of the Evidence Explorer draws."""
@@ -311,6 +339,10 @@ async def load_board(
         "stats": stat_cards(postures, weekly, evidence_summary(today.sources)),
         "attention": ranked[:HOME_ATTENTION],
         "attention_total": len(today.attention),
+        # The clients of the rest, each with its own count: the controls Home
+        # counts are today's, which the client list (posture of the last
+        # report) does not filter by.
+        "attention_more": more_work(ranked[HOME_ATTENTION:]),
         # The company card of each client in the scene.
         "card_focus": today.focus,
         "card_refresh": today.refresh,

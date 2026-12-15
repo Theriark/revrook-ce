@@ -78,6 +78,14 @@ caption {
   break-after: avoid;
 }
 
+/* A heading, its table's caption and header stay with the first rows: no page
+   ends between a heading and the table under it, nor before the first row. */
+.table-scroll,
+tbody tr:first-child {
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
 tr,
 .finding,
 dl.figures,

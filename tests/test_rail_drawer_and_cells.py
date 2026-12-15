@@ -199,7 +199,7 @@ def test_the_last_mark_stands_at_its_report_date_and_the_axis_ends_today() -> No
     points = [report(64, 17, "Critical"), report(34, 49, "Weak"), report(4, 49, "Weak")]
     days = history_days("all", points, now)
     assert days == 65
-    chart = trend_chart(points, {20: "Seed Tidy Ltd (synthetic)"}, now, days=days)
+    chart = trend_chart(points, {20: "Ashby Dental Ltd (synthetic)"}, now, days=days)
     (line,) = chart.lines
     assert [mark.day for mark in line.marks] == [
         iso_date(now - timedelta(days=64)),

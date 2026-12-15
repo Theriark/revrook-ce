@@ -71,7 +71,7 @@
 {% endfor %}
 </ol>
 {% if attention_total > attention|length %}
-<p class="rv-text-secondary rv-attention-more" id="attention-more"><a href="/clients?show=needs-work">{{ attention_total - attention|length }} more</a> on the checklists of the clients.</p>
+<p class="rv-text-secondary rv-attention-more" id="attention-more">{{ attention_total - attention|length }} more on the checklists of {% for more in attention_more %}<a href="/{{ more.path }}">{{ more.name }}</a> ({{ more.count }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
 {% endif %}
 {% else %}
 <div class="rv-empty" id="attention-empty">

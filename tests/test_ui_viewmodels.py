@@ -401,7 +401,11 @@ def test_a_period_is_read_and_checked() -> None:
     [
         ("2026-09-30", "2026-07-01", "ends before it starts"),
         ("2026-07-01", "2026-10-18", "cannot end in the future"),
-        ("2025-01-01", "2026-10-17", "longer than 400 days"),
+        (
+            "2025-01-01",
+            "2026-10-17",
+            "at most 401 days, counting the first and the last day",
+        ),
         ("yesterday", "", "start of the period must be a date"),
         ("", "30/09/2026", "end of the period must be a date"),
     ],
@@ -410,6 +414,15 @@ def test_a_bad_period_is_refused_with_a_422(start: str, end: str, message: str) 
     with pytest.raises(FormError, match=message) as caught:
         read_period(start, end, date(2026, 10, 17))
     assert caught.value.status_code == 422
+
+
+def test_the_longest_period_is_401_days_counting_the_first_and_the_last() -> None:
+    today = date(2026, 10, 17)
+    start = date(2025, 9, 12)
+    assert (today - start).days + 1 == 401
+    assert read_period(start.isoformat(), today.isoformat(), today) == (start, today)
+    with pytest.raises(FormError, match="at most 401 days"):
+        read_period("2025-09-11", today.isoformat(), today)
 
 
 @pytest.mark.parametrize(

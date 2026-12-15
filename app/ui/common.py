@@ -37,7 +37,13 @@ from app.snapshots import SnapshotNotFoundError
 from app.ui.auth import redirect, remember_next, render
 from app.web import current_session, session_factory
 
+# The end may lie at most this many days after the start: a period of at most
+# 401 days, counting the first and the last day, as the guides write it.
 MAX_PERIOD_DAYS = 400
+PERIOD_TOO_LONG = (
+    f"A period is at most {MAX_PERIOD_DAYS + 1} days, counting the first and the "
+    "last day."
+)
 ControlIdPath = Annotated[str, Path(pattern=r"^PC-[A-Z]{3}-[0-9]{2}$")]
 STORE_FAILED = "The evidence store failed. Nothing was changed."
 FRAGMENT = (
@@ -287,5 +293,5 @@ def read_period(start_text: str, end_text: str, today: date) -> tuple[date, date
     if end > today:
         raise FormError("The period cannot end in the future.")
     if (end - start).days > MAX_PERIOD_DAYS:
-        raise FormError(f"The period is longer than {MAX_PERIOD_DAYS} days.")
+        raise FormError(PERIOD_TOO_LONG)
     return start, end

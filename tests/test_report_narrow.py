@@ -107,3 +107,12 @@ def test_every_report_carries_the_narrow_rules_on_screen_only(kind: str) -> None
     assert NARROW not in printed
     # The comment that explains the rule stays in the source, not in the file.
     assert "A narrow screen: the file a client receives" not in text
+
+
+def test_print_keeps_a_heading_and_its_table_header_with_the_first_rows() -> None:
+    # No page ends under a heading, a caption or a table header: the heading, the
+    # table under it and its first row break together.
+    block = PRINT.split(".table-scroll,\ntbody tr:first-child {", 1)[1].split("}", 1)[0]
+    assert "break-before: avoid;" in block
+    keeps = PRINT.split("caption {", 1)[1].split("}", 1)[0]
+    assert "break-after: avoid;" in keeps

@@ -16,10 +16,9 @@
 # Reading guide
 #   weight        w3 critical, w2 important, w1 baseline.
 #   gate          a failure caps the overall score (see the scoring model).
-#   max_age_days  freshness maximum ages in days, automatic / manual. Where the
-#                 report names one number for a control it is stored as the
-#                 automatic age and the manual age is left empty (null): the
-#                 report does not say, and part 2 must settle it.
+#   max_age_days  freshness maximum ages in days, automatic / manual. Where a
+#                 control has one number it is stored as the automatic age and
+#                 the manual age is left empty (null): no manual age is set.
 #   fields        the fields the rule reads; the key of `field_map` or `unavailable`.
 #   rule          `text` is the report's rule. `kind` share, count or manual says
 #                 the rule is a plain threshold, and `pass`/`partial` then hold the

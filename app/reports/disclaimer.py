@@ -2,8 +2,8 @@
 
 It is printed at the foot of every printed page (a page-margin box, see print.css),
 in the footer of every section on screen and in full on the last page. The
-wording is final for 27.0.0 (Legal's version 2). Changing it is a change of this
-file and of the golden reports. It is a neutral baseline: the MSP's own agreement
+wording is final for 27.0.0. Changing it is a change of this file and of the
+golden reports. It is a neutral baseline: the MSP's own agreement
 with its client sets the terms between them, and an MSP may change this text.
 """
 

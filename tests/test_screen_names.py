@@ -170,11 +170,13 @@ def test_the_schedules_are_written_in_words() -> None:
     assert '<td data-label="Kind">{{ line.kind_text }}</td>' in system
     assert "{{ line.name }}" not in system and "{{ line.cron }}" not in system
     when = templates.env.from_string(line_of("system.html", 'data-label="When"'))
-    weekly = schedule("dns-check-client-21", "dns-check", "0 5 * * 1", "Seed Gaps Ltd")
+    weekly = schedule(
+        "dns-check-client-21", "dns-check", "0 5 * * 1", "Kestrel Print Ltd"
+    )
     assert when.render(line=weekly) == (
         '<td data-label="When">Mondays at 05:00 UTC</td>'
     )
-    odd = schedule("night-check", "dns-check", "*/15 2-4 * * 1-5", "Seed Gaps Ltd")
+    odd = schedule("night-check", "dns-check", "*/15 2-4 * * 1-5", "Kestrel Print Ltd")
     assert when.render(line=odd) == (
         '<td data-label="When"><code>*/15 2-4 * * 1-5</code></td>'
     )
@@ -210,7 +212,7 @@ def test_the_disclaimer_is_the_final_text_of_the_release() -> None:
     text = (ROOT / "app" / "reports" / "disclaimer.py").read_text(encoding="utf-8")
     assert "counsel" not in text and "draft" not in text
     assert "final for 27.0.0" in text
-    # Legal's version 2: the provider on the cover speaks to its client.
+    # The provider on the cover speaks to its client.
     assert DISCLAIMER == (
         "Prepared by the provider named on the cover for its client, this report "
         "summarises the security settings shown by the evidence imported for that "

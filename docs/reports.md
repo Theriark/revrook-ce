@@ -146,7 +146,8 @@ The licences of the browser and its libraries are in
 
 The report notice is a neutral baseline. Your own agreement with your client sets the
 terms between you; Revrook-CE does not supply one. You can change the text in
-`app/reports/disclaimer.py`.
+`app/reports/disclaimer.py`. The text is built into the image: after an edit, rebuild
+the image, and carry the edit over at each upgrade, which replaces the file.
 
 The disclaimer (`app/reports/disclaimer.py`, its final wording for 27.0.0) is in the footer
 of every section of the report on screen (each is one `.page` of the HTML) and in full on

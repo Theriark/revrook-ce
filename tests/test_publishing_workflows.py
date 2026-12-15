@@ -262,7 +262,7 @@ def test_public_delivery_files_name_no_internal_process() -> None:
 
 
 # The documents that describe the delivery workflows also use plain words: a
-# maintainer dispatches each button, no approval step or manual QA stage is named.
+# maintainer dispatches each button, and no step of an internal process is named.
 DELIVERY_DOCS = (
     "docs/ci-cd.md",
     "docs/release-candidate.md",

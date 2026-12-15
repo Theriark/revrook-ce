@@ -265,7 +265,7 @@ def create_app(
         """Readiness: 200 when the database answers, 503 otherwise.
 
         With ROLE=all this container is the whole product, so it is also not ready
-        while its worker has not reported a heartbeat in the last 90 seconds (I3).
+        while its worker has not reported a heartbeat in the last 90 seconds.
         The web role alone does not look at the worker: it may run elsewhere.
         """
         if not await check_database(request.app.state.engine):

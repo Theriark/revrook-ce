@@ -106,6 +106,44 @@ async def test_a_second_run_changes_nothing(
     assert after == before
 
 
+async def test_a_client_under_its_former_name_is_renamed_with_its_history(
+    db_engine: AsyncEngine, ui_ctx: EvidenceContext
+) -> None:
+    await make(db_engine, ui_ctx)
+    ids = await ids_by_name(db_engine)
+    former = {name: old for old, name in devseed.FORMER_NAMES.items()}
+    # The site as an earlier release left it: the clients under their former names.
+    async with async_sessionmaker(db_engine)() as session, session.begin():
+        for name in NAMES:
+            client = await session.get(Client, ids[name])
+            assert client is not None
+            client.name = former[name]
+    before = (
+        await count(db_engine, Client.id),
+        await count(db_engine, EvidenceItem.id),
+        await count(db_engine, Snapshot.id),
+    )
+    again = await make(db_engine, ui_ctx)
+    assert again.renamed == NAMES and again.created == ()
+    assert again.unchanged == NAMES
+    assert await ids_by_name(db_engine) == ids
+    after = (
+        await count(db_engine, Client.id),
+        await count(db_engine, EvidenceItem.id),
+        await count(db_engine, Snapshot.id),
+    )
+    assert after == before
+    assert (await make(db_engine, ui_ctx)).renamed == ()
+
+
+def test_the_seeded_names_are_plain_business_names() -> None:
+    for name in (*NAMES, devseed.MANUAL_REVIEWER):
+        assert "seed" not in name.casefold() and "test" not in name.casefold()
+        assert "sample" not in name.casefold()
+    assert all(name.endswith(" Ltd (synthetic)") for name in NAMES)
+    assert set(devseed.FORMER_NAMES.values()) == set(NAMES)
+
+
 async def test_the_reports_give_the_history_charts_something_to_draw(
     db_engine: AsyncEngine, ui_ctx: EvidenceContext
 ) -> None:
