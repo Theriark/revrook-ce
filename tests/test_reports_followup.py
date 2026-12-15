@@ -161,7 +161,7 @@ def test_every_printed_page_carries_the_disclaimer_at_its_foot() -> None:
 
 
 def test_the_running_footer_escapes_what_a_css_string_cannot_hold() -> None:
-    assert running_footer().startswith('"This report summarises')
+    assert running_footer().startswith('"Prepared by the provider named on the cover')
     assert running_footer().endswith('\\A Generated with revrook"')
     assert "\n" not in running_footer()
 
