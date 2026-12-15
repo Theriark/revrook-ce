@@ -10,8 +10,8 @@ report made today would show them, with the evidence behind each status.
 - The tools of the list sit in one band above it: a search over the name, the id, the
   domain and the owner of each control, a **Status** menu, an **Order** menu and **Show
   controls** (see [Search, filter and order the checklist](#search-filter-and-order-the-checklist)).
-- Under the tools two chips with counts: **All controls** and **Changed or needs a
-  look** (the controls whose status changed since the last report, and the controls
+- Under the tools two chips with counts: **All controls** and **What changed or needs
+  a look** (the controls whose status changed since the last report, and the controls
   that are Not protected, Needs attention or Not checked, whose evidence has expired or
   expires within 30 days, or that have an open exception). The line under them says how many rows are shown, the words searched for
   and the order in use.
@@ -62,8 +62,8 @@ as in the picture below. Below 600 px each takes the whole width.
 
 ## The drawer and the page of a control
 
-Press the name of a control on the checklist, or a control or **Open** in a Needs
-attention list on Home or on a client overview. With script, a drawer opens at the
+Press the name of a control on the checklist, or a control or **Open** in the **Needs
+work** list on Home or on a client overview. With script, a drawer opens at the
 right edge over the page (608 px wide from 768 px) with the same verdict, evidence,
 exceptions and notes as the page of the control; focus moves to its title, and
 **Close** or Escape puts it away and gives focus back to the link you pressed. **Open

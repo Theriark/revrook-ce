@@ -176,7 +176,9 @@ themes; the colours on it are the dark-theme status values of
 - `prefers-reduced-motion` stops the wall turning by itself, stops the flow of the
   client ring and makes every move (a turn, the glide to a chosen node and back)
   immediate, also when the setting changes while the page is open; otherwise it
-  turns slowly until the person touches it. Frames are drawn only when something
+  turns slowly until the person drags it, turns it (Turn left, Turn right, the arrow
+  keys or the brackets) or frames a choice (Show in scene, or any choice on the client
+  ring); a pointer choice on the wall leaves it turning. Frames are drawn only when something
   changed, the wall is turning or dots flow (the flow alone draws about 30 frames a
   second), never while the page is hidden or the stage is out of view. With the Not
   protected filter off and the turning stopped, an idle ring draws no frame at all.

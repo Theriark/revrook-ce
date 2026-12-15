@@ -17,8 +17,8 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
 
 1. **Choose the period.** The quarter the report covers; the last full quarter is
    chosen for you. Change the dates if you like and press **Use this period**. The
-   evidence is still read as it is today. A period may not be longer than 400 days or
-   end in the future.
+   evidence is still read as it is today. A period may not be longer than 401 days,
+   counting the first and the last day, or end in the future.
 2. **Write the details.** **Prepared by** goes on the cover; **Plan for next quarter**
    is one line per step and becomes the numbered plan under **Remediation roadmap and
    next quarter** in the review; the

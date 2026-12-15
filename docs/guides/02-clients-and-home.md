@@ -154,7 +154,8 @@ strip that scrolls sideways, with a chevron at its edge while more tabs lie beyo
 
 - The period picker at the top has two date fields, **The period starts** and **The
   period ends**: the period a report would cover, by default the last full calendar
-  quarter, at most 400 days and never ending in the future. **Show this period**
+  quarter, at most 401 days counting the first and the last day, and never ending in
+  the future. **Show this period**
   reloads the page for it. The evidence is always read as it is today.
 - **Where the client stands** is the posture ring with the band, the coverage, the
   exports to refresh, the sources **Not imported yet** (shown only when a source has
