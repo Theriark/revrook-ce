@@ -120,8 +120,9 @@ API Key**):
 UNIFI_URL=https://192.168.1.1 UNIFI_API_KEY=... ./export-unifi.sh ./contoso-2026-11
 ```
 
-`UNIFI_SITE` names the site to export, by its name or its internal reference; without
-it the console's first site is exported and any other site is left out.
+`UNIFI_SITE` names the site to export, by its name or its internal reference. Without
+it, or when it matches no site, the console's first site is exported, with no warning,
+and any other site is left out.
 
 The script checks the console's TLS certificate, like any other HTTPS site. A console
 with its own self-signed certificate fails that check: set `UNIFI_CA` to a CA file

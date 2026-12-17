@@ -24,7 +24,7 @@ evidence** on the evidence page of a client, which opens the page on that client
    (UTC)** at now, or set it to the time the tool made the exports: it is used for a
    CSV file without an `exported_at` column, while a Microsoft Graph file keeps the
    time it says it was made. Drop the exports on the area, or choose them: CSV or JSON,
-   up to 20 files and 20 MB in all. The names of the chosen files appear under the
+   up to 20 files and 20 MB in all. The names of the chosen files appear inside the
    area.
 2. **Import the files.** Nobody picks a source: each file is matched to the source
    whose columns (a CSV) or fields (a Graph JSON file) it has. A Graph answer without

@@ -1,9 +1,9 @@
 # Guides
 
 Step-by-step tutorials for every flow of the revrook Community Edition web interface,
-in the order a new installation meets them. Every picture is a capture of a test
-installation with synthetic data, with the 3D view shown (except one picture of guide 8
-that shows it hidden).
+in the order a new installation meets them. Every picture is a capture of a seeded
+installation with synthetic example data, with the 3D view shown (except one picture
+of guide 8 that shows it hidden).
 
 Pictures at 1440 px are the desktop view; pictures at 768 px and 390 px are labelled as
 tablet and phone views in their captions. The pictures are in

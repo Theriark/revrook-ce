@@ -218,7 +218,7 @@
   ],
   "knownLimits": [
     "the scenes were drawn by a hardware GPU in headless Chrome on one computer; no SwiftShader, phone or touch screen this time",
-    "the Development installation is shared test data and changes as tests go on: the pictures show its twelve clients as they were on 2026-12-15 (47 pictures) and, for the others, as they were on the day each was taken (2026-12-11, 2026-12-07 or 2026-11-13), so a later visit shows other numbers",
+    "the Development installation is shared example data and changes as checks go on: the pictures show its twelve clients as they were on 2026-12-15 (48 pictures) and, for the others, as they were on the day each was taken (2026-12-11, 2026-12-07 or 2026-11-13), so a later visit shows other numbers",
     "home-1440-scenes-hidden-dark.png shows the stage closed on purpose (guide 8 explains Show the 3D view with it); every other picture of a page with a scene shows the 3D view",
     "the Evidence Explorer turns by itself (Turn by itself on), so the angle of each of its pictures is the one of that moment",
     "report-preview-file-full-1440.png is 15333 px tall; it was judged by its structure and by the text of the page, not at full legibility in one view",
