@@ -226,7 +226,7 @@ def _serve_web(settings: Settings, port: int) -> int:  # pragma: no cover
     # The first-run page needs the tables, so the web role brings the schema up
     # to date before it listens (a locked, one-at-a-time step; see app.migrate).
     upgrade_to_head()
-    # Development only: creates the DEV_SEED_ACCOUNTS when DEV_SEED=1 (app.devseed).
+    # Development only: the synthetic clients, and the one-account check (app.devseed).
     run_dev_seed(settings)
     uvicorn.run(
         "app.main:create_app",

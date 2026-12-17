@@ -197,7 +197,7 @@ async def test_a_password_over_the_length_limit_is_refused_without_a_hash(
     assert hashed == []
 
 
-def test_the_gate_lets_in_up_to_its_limit_and_frees_a_place_on_leave() -> None:
+def test_the_sign_in_limit_lets_in_up_to_its_count_and_frees_a_place_on_leave() -> None:
     gate = ConcurrencyGate(2)
     assert gate.try_enter() and gate.try_enter()
     assert not gate.try_enter()
@@ -226,7 +226,7 @@ async def test_a_sign_in_over_the_limit_is_told_to_wait_and_nothing_is_checked(
     assert (await client.post("/login", data=form)).status_code == 303
 
 
-async def test_the_gate_is_released_after_every_sign_in(
+async def test_the_sign_in_limit_is_released_after_every_sign_in(
     web_app: FastAPI, client: httpx.AsyncClient, db_engine: AsyncEngine
 ) -> None:
     await create_admin(db_engine)

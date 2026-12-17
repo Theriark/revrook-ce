@@ -1,22 +1,17 @@
-"""Development-only test accounts (DEV_SEED=1).
+"""The Development seed (DEV_SEED=1): synthetic clients, and one sign-in account.
 
-The Development site needs sign-ins for the people and the browser checks that
-test it, and the first-run page creates only one administrator. When DEV_SEED=1
-the web role creates the accounts named in DEV_SEED_ACCOUNTS (a comma-separated
-list of sign-in names) at start-up, once each. The password of each comes from
-the environment at run time, from DEV_SEED_PASSWORD_<NAME>, where NAME is the
-part of the sign-in name before any "@" in capitals, with every other character
-turned into "_" (seed-admin@example.test is DEV_SEED_PASSWORD_SEED_ADMIN). A
-password is never in the code, the logs, the audit trail or the documentation,
-and this module never prints one.
-
-Community Edition has one role, so every seeded account is an ordinary CE
-account (the same administrator role as the first-run one). No role is invented.
+The Development site shows what a customer install shows, and a customer install
+has one account: the administrator the first-run page creates. The seed makes no
+account. Earlier releases made the accounts named in DEV_SEED_ACCOUNTS; at start
+the seed deactivates each account it made then (an account whose `user.created`
+audit row says `dev_seed`), so it can no longer sign in and is no longer listed.
+The account row and every audit row that names it stay, so the history keeps its
+names; the last active account is never deactivated.
 
 The seed refuses to run unless BASE_URL is localhost or the host DEV_SEED_HOST
 names, so a copy of the settings on Stage or production does nothing.
 
-It also makes synthetic clients with evidence from every source of the product
+It makes synthetic clients with evidence from every source of the product
 (app/devdata.py), so each page can be tried from the interface: DEV_SEED_DATA=0
 turns that part off. A client is made once, by its name; a client that exists is
 left as it is (delete it on the System page and restart to make it again). The
@@ -38,7 +33,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app import devdata
 from app.audit import add_audit_event
-from app.auth import SETUP_LOCK_KEY, normalise_username
+from app.auth import SETUP_LOCK_KEY
 from app.checks.library import ControlLibraryError, Library, load_library
 from app.clients import create_client
 from app.crypto import FieldCipher
@@ -50,9 +45,8 @@ from app.evidence.files import FileStore
 from app.evidence.locking import lock_client
 from app.evidence.service import EvidenceContext, NewEvidence, add_evidence
 from app.importers.registry import build_default_registry
-from app.models import AppUser, Client
+from app.models import AppUser, AuditEvent, Client
 from app.posture import load_live
-from app.security import hash_password, verify_password
 from app.settings import Settings
 from app.snapshots import store_snapshot
 from app.sources import DNS_SOURCE
@@ -60,14 +54,7 @@ from app.sources import DNS_SOURCE
 logger = logging.getLogger(__name__)
 
 ENABLE_VARIABLE = "DEV_SEED"
-ACCOUNTS_VARIABLE = "DEV_SEED_ACCOUNTS"
 DATA_VARIABLE = "DEV_SEED_DATA"
-PASSWORD_VARIABLE_PREFIX = "DEV_SEED_PASSWORD_"
-MAX_ACCOUNTS = 10
-# The sign-in name column holds 64 characters; "@" is allowed here because a
-# sign-in name may be an address (the sign-in form takes any text).
-ACCOUNT_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._@+-]{2,63}$")
-PASSWORD_PATTERN = re.compile(r"^[A-Za-z0-9._+-]{12,64}$")
 # The one host besides localhost that may be seeded: the host of the Development
 # site, given by the deployment (never written in the code).
 HOST_VARIABLE = "DEV_SEED_HOST"
@@ -80,12 +67,10 @@ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 
 @dataclass(frozen=True)
 class SeedResult:
-    """What one run did, by sign-in name. Names only, never a password."""
+    """What one run did to the accounts an earlier seed made, by sign-in name."""
 
-    created: tuple[str, ...] = ()
-    updated: tuple[str, ...] = ()
-    unchanged: tuple[str, ...] = ()
-    skipped: tuple[str, ...] = ()
+    retired: tuple[str, ...] = ()
+    kept: tuple[str, ...] = ()
 
 
 def seed_enabled(env: Mapping[str, str]) -> bool:
@@ -121,122 +106,72 @@ def environment_problem(base_url: str, env: Mapping[str, str]) -> str | None:
     return None
 
 
-def password_variable(name: str) -> str:
-    """The variable that holds the password of a sign-in name."""
-    local = name.split("@", 1)[0].upper()
-    return PASSWORD_VARIABLE_PREFIX + re.sub(r"[^A-Z0-9]", "_", local)
+async def retire_seeded_accounts(session: AsyncSession) -> SeedResult:
+    """Deactivate every active account an earlier seed made; the caller commits.
 
-
-def configured_accounts(env: Mapping[str, str]) -> list[str]:
-    """The valid, distinct sign-in names of DEV_SEED_ACCOUNTS, in order.
-
-    A malformed name, a second name that would share a password variable, and
-    names past the limit are left out and logged (the name only).
+    Deactivating keeps the row, so the audit trail, reports and exports that name
+    the account keep their names; deleting it would leave them pointing at no one.
+    An account that is the last active one is kept, so the site never loses its
+    only sign-in.
     """
-    accounts: list[str] = []
-    variables: set[str] = set()
-    for raw in env.get(ACCOUNTS_VARIABLE, "").split(","):
-        if not raw.strip():
-            continue
-        name = normalise_username(raw)
-        variable = password_variable(name)
-        if (
-            not ACCOUNT_PATTERN.match(name)
-            or variable in variables
-            or len(accounts) >= MAX_ACCOUNTS
-        ):
-            logger.warning("dev seed: %s left out of %s", name, ACCOUNTS_VARIABLE)
-            continue
-        variables.add(variable)
-        accounts.append(name)
-    return accounts
-
-
-async def seed_accounts(session: AsyncSession, env: Mapping[str, str]) -> SeedResult:
-    """Create or refresh the test accounts; the caller commits the transaction.
-
-    An account whose password variable is missing or malformed is skipped. An
-    existing account keeps its row; its password is set to the one in the
-    environment when it differs, and a lockout is cleared, so a re-seed with a
-    newly registered password makes the two agree.
-    """
-    created: list[str] = []
-    updated: list[str] = []
-    unchanged: list[str] = []
-    skipped: list[str] = []
     await session.execute(
         text("SELECT pg_advisory_xact_lock(:key)"), {"key": SETUP_LOCK_KEY}
     )
-    for name in configured_accounts(env):
-        variable = password_variable(name)
-        password = env.get(variable, "")
-        if not PASSWORD_PATTERN.match(password):
+    created = await session.execute(
+        select(AuditEvent.target_id, AuditEvent.detail).where(
+            AuditEvent.action == "user.created",
+            AuditEvent.target_type == "app_user",
+        )
+    )
+    seeded = {
+        int(target)
+        for target, detail in created.all()
+        if target is not None and target.isdecimal() and detail.get("dev_seed") is True
+    }
+    retired: list[str] = []
+    kept: list[str] = []
+    if not seeded:
+        return SeedResult()
+    users = await session.execute(
+        select(AppUser)
+        .where(AppUser.id.in_(seeded), AppUser.is_active.is_(True))
+        .order_by(AppUser.id)
+    )
+    for user in users.scalars():
+        others = await session.execute(
+            select(func.count(AppUser.id)).where(
+                AppUser.is_active.is_(True), AppUser.id != user.id
+            )
+        )
+        if int(others.scalar_one()) == 0:
             logger.warning(
-                "dev seed: %s skipped, %s is missing or not 12 to 64 of "
-                "letters, digits and . _ + -",
-                name,
-                variable,
+                "dev seed: %s kept, it is the only active account", user.username
             )
-            skipped.append(name)
+            kept.append(user.username)
             continue
-        user = (
-            await session.execute(select(AppUser).where(AppUser.username == name))
-        ).scalar_one_or_none()
-        if user is None:
-            user = AppUser(
-                username=name,
-                password_hash=await asyncio.to_thread(hash_password, password),
-                is_admin=True,
-            )
-            session.add(user)
-            await session.flush()
-            add_audit_event(
-                session,
-                "user.created",
-                actor_user_id=user.id,
-                target_type="app_user",
-                target_id=user.id,
-                detail={"dev_seed": True},
-            )
-            created.append(name)
-            continue
-        matches = await asyncio.to_thread(verify_password, user.password_hash, password)
-        if matches and user.is_active and user.locked_until is None:
-            unchanged.append(name)
-            continue
-        if not matches:
-            user.password_hash = await asyncio.to_thread(hash_password, password)
-        user.is_active = True
-        user.failed_login_count = 0
-        user.locked_until = None
+        user.is_active = False
         add_audit_event(
             session,
-            "user.dev_seed_refreshed",
-            actor_user_id=user.id,
+            "user.deactivated",
             target_type="app_user",
             target_id=user.id,
-            detail={"dev_seed": True, "password_changed": not matches},
+            detail={"dev_seed": True},
         )
-        updated.append(name)
-    return SeedResult(
-        created=tuple(created),
-        updated=tuple(updated),
-        unchanged=tuple(unchanged),
-        skipped=tuple(skipped),
-    )
+        retired.append(user.username)
+    return SeedResult(retired=tuple(retired), kept=tuple(kept))
 
 
-async def _run(database_url: str, env: Mapping[str, str]) -> SeedResult:
+async def _run(database_url: str) -> SeedResult:
     engine = make_engine(database_url)
     try:
         async with async_sessionmaker(engine)() as session, session.begin():
-            return await seed_accounts(session, env)
+            return await retire_seeded_accounts(session)
     finally:
         await engine.dispose()
 
 
 def run_dev_seed(settings: Settings, env: Mapping[str, str] | None = None) -> None:
-    """Seed the Development accounts when DEV_SEED=1; never stop the web role.
+    """Run the Development seed when DEV_SEED=1; never stop the web role.
 
     A refusal or a database error is logged (by type, never with the statement,
     which carries a password hash) and start-up goes on.
@@ -249,16 +184,14 @@ def run_dev_seed(settings: Settings, env: Mapping[str, str] | None = None) -> No
         logger.error("dev seed: refused, %s", problem)
         return
     try:
-        result = asyncio.run(_run(settings.database_url, source))
+        result = asyncio.run(_run(settings.database_url))
     except (SQLAlchemyError, OSError) as error:
         logger.error("dev seed: failed, %s", type(error).__name__)
     else:
         logger.info(
-            "dev seed: %d created, %d updated, %d unchanged, %d skipped",
-            len(result.created),
-            len(result.updated),
-            len(result.unchanged),
-            len(result.skipped),
+            "dev seed: accounts, %d retired, %d kept",
+            len(result.retired),
+            len(result.kept),
         )
     if data_enabled(source):
         run_dev_data(settings)
@@ -361,7 +294,7 @@ class DemoResult:
 
 
 def data_enabled(env: Mapping[str, str]) -> bool:
-    """On unless DEV_SEED_DATA is 0 (the accounts are seeded either way)."""
+    """On unless DEV_SEED_DATA is 0 (the accounts are checked either way)."""
     return env.get(DATA_VARIABLE, "").strip() != "0"
 
 
