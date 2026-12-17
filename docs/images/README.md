@@ -49,8 +49,8 @@ browser session on the Development deployment of `7ff2a8e` (the merge of pull re
 merge renamed the four clients of the development seed (Ashby Dental Ltd, Kestrel Print
 Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by "(synthetic)", each
 keeping its history under the new name), set the business name of the installation to
-"Brightwater IT Services" and called the accounts of the seed additional sign-in
-accounts. Every picture whose frame named one of them was taken again, so the set
+"Brightwater IT Services" and changed the words Settings used for the accounts of
+the seed. Every picture whose frame named one of them was taken again, so the set
 names every client as the site does.
 
 `checklist-390.png` was not: its frame showed the checklist search placeholder, which
@@ -260,9 +260,8 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 ## Kept out of the pictures
 
 **Recent changes** on Home stays out of the pictures: Home is pictured in a window that
-ends above it, because on the seeded installation its older entries keep the name of a
-sign-in account the development seed made before it stopped making accounts, as
-history. Settings is pictured in a window that ends above **Users and mappings**, which
+ends above it, because on the seeded installation its entries can name a sign-in account
+the development seed made before it stopped making accounts, kept as history. Settings is pictured in a window that ends above **Users and mappings**, which
 lists the one administrator. **Recent changes** of the client overview is pictured: on Kestrel
 Print Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and an

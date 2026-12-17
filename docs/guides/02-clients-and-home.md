@@ -49,8 +49,8 @@ From top to bottom:
    the newest entries of the audit trail that changed a client, its evidence, its
    exceptions or its reports, or the settings of the business, with who made each
    change. A deleted client is named by its number. This
-   row is not pictured: on the installation pictured, its older entries keep the name of
-   a sign-in account the development seed made before it stopped making accounts (see
+   row is not pictured: on the installation pictured, its entries can name a
+   sign-in account the development seed made before it stopped making accounts (see
    the [capture manifest](../images/README.md)).
 
 The picture above is the page at 1440 px wide down to the score drivers, ending above

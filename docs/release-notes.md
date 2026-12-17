@@ -46,7 +46,8 @@ What changed since the candidate of 2026-11-11:
   client's name; **Extra DKIM selectors** of the public DNS check no longer fills in
   selector1 and selector2 (they are always asked, never shown); **Items imported** counts
   the same items as **Everything imported**; **Who can sign in** leaves out a
-  deactivated account; and the Development seed runs only on the host it is given.
+  deactivated account; and the Development seed runs only on the host it is given and
+  makes no sign-in account, so the installation keeps its one administrator.
 - Plainer words in the interface: the System schedules, the sources of the profile
   editor, the cover of the report preview, **Needs work** on Home, the glossary and the
   Evidence Explorer; the glossary and the score drivers say that manual evidence is

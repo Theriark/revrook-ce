@@ -6,7 +6,6 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
-- The Development seed makes no sign-in account, so a seeded installation has one account like any other: at start it deactivates the accounts earlier releases of the seed made, keeping their history, and Settings no longer marks any account. `DEV_SEED_ACCOUNTS` and `DEV_SEED_PASSWORD_<NAME>` are no longer read.
 - The search field of the checklist names every field it reads in a placeholder that fits a phone screen ("Name, id, domain or owner").
 
 ## [27.0.0] - 2026-12-11
@@ -79,6 +78,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Changed
 
+- The development seed no longer makes a second sign-in account, so a seeded installation has one account like any other: at the next start it deactivates the account an earlier seed made, keeping its history, and Settings no longer marks any account. `DEV_SEED_ACCOUNTS` and `DEV_SEED_PASSWORD_<NAME>` are no longer read.
 - The published **container image** carries the standard OCI labels: title, description, vendor, licence (MIT), source repository, the full source commit and the version from `pyproject.toml`, set when CI builds the one image that Stage runs and the release publishes; `Promote - Stage` and `Release` refuse, before any write, an image whose version label is not the candidate or release version. The **package metadata** names Theriark as author, links the repository and its issues and lists its classifiers. The delivery workflows describe the Stage and release steps in plain words ([docs/ci-cd.md](docs/ci-cd.md)).
 - `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, so a Development application made again from the file carries the variable the Development seed needs; set it in Dokploy on that application to the host part of its `BASE_URL` ([configuration](docs/configuration.md)).
 - The Development site's test account is the reserved test name `seed-admin@example.test`, an account of its own beside the first-run administrator, and a test keeps company mailboxes out of every text file of the repository.

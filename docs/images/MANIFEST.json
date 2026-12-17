@@ -142,7 +142,7 @@
     "excluded": [
       {
         "what": "Recent changes on Home",
-        "why": "Home is pictured with a window that ends above the section, because on this shared installation its older entries keep the name of a sign-in account the development seed made before it stopped making accounts; that account can no longer sign in and its history is kept"
+        "why": "Home is pictured with a window that ends above the section, because on this shared installation its entries can name a sign-in account the development seed made before it stopped making accounts; that account can no longer sign in and its history is kept"
       }
     ],
     "included": "Recent changes of the client overview is now pictured (it stands beside Coverage by domain since pull request #130): on Kestrel Print Ltd (synthetic) its ten entries are all by revrook-admin: seven Evidence imported, one Exception added, one Exception closed and one Report made"
@@ -1074,7 +1074,7 @@
   },
   "recapture20261215": {
     "date": "2026-12-15",
-    "reason": "the four example clients of the development seed were renamed (Ashby Dental Ltd, Kestrel Print Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by (synthetic); app/devseed.py keeps each client's history under its new name), the business name of the installation became Brightwater IT Services and the accounts of the seed became additional sign-in accounts: every picture that named one of them was taken again on the build that carries the change",
+    "reason": "the four example clients of the development seed were renamed (Ashby Dental Ltd, Kestrel Print Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by (synthetic); app/devseed.py keeps each client's history under its new name), the business name of the installation became Brightwater IT Services and Settings changed the words it used for the accounts of the seed: every picture that named one of them was taken again on the build that carries the change",
     "commit": "7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb",
     "build": "7ff2a8ecedcf",
     "window": "2026-12-15 19:22:35 to 19:44:28 UTC, in one browser session",

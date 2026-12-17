@@ -36,7 +36,7 @@ Nothing in them is a real customer, a real address or a credential. The files im
 for guide 3 are invented too (two leavers at `seed.example.invalid`, a synthetic
 Conditional Access and Intune export, and a help-desk file that matches no source). The
 installation has one account, its administrator. **Recent changes** on Home stays out of
-the pictures: its older rows keep the name of a sign-in account the development seed
-made before it stopped making accounts, as history (see the capture manifest).
+the pictures: its rows can name a sign-in account the development seed made before it
+stopped making accounts, kept as history (see the capture manifest).
 **Recent changes** of a client overview is pictured: there it names only
 `revrook-admin`.
