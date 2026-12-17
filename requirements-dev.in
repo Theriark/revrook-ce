@@ -1,6 +1,6 @@
-# Development and test tools. Never installed in the final image (check 6).
-# Compile with pip-tools on Python 3.12 into requirements-dev.txt (the Lock
-# requirements workflow does it when dispatched manually); the runtime
+# Development and test tools. Never installed in the final image (check 9).
+# Compile with pip-tools on Python 3.12 into requirements-dev.txt (the lock job
+# of ci.yml does it when dispatched manually); the runtime
 # pins in requirements.txt are used as constraints so both locks agree.
 -r requirements.in
 -c requirements.txt

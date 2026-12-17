@@ -1,5 +1,5 @@
 {
-  "note": "Scoring vectors of clients A, B and C (the scoring design; hand-computed, tolerance 0.05). A control is [status, quality, age in days of its evidence at the pack date]; an age of null means no evidence time. The age limit M of a control is read from the control file (the manual one for a quality below 1). Client C is client A with the controls listed under changes.",
+  "note": "Scoring vectors of clients A, B and C (the scoring design; hand-computed, tolerance 0.05). A control is [status, quality, age in days of its evidence at the pack date]; an age of null means no evidence time. The age limit M of a control is read from the control file (the manual one for a quality below 1). Client C is client A with the controls listed under controls.",
   "as_of": "2026-10-17T08:00:00+00:00",
   "tolerance": "0.05",
   "clients": {
@@ -36,7 +36,7 @@
       }
     },
     "B": {
-      "story": "35 users; RMM export 9 days old (F7 controls f = 5/7); backup export 20 days old (F7 controls f = 0); several items missing. The statuses of LOG and GOV that the plan leaves open (it gives only the contributions 3.0 and 3.4 and the best-case domain scores 54.55 and 78.33) are chosen to fit those numbers: LOG-03 and LOG-05 unknown, GOV-02, GOV-04 and GOV-05 unknown, the rest fail.",
+      "story": "35 users; RMM export 9 days old (F7 controls f = 5/7); backup export 20 days old (F7 controls f = 0); several items missing. The statuses of LOG and GOV that the scoring design leaves open (it gives only the contributions 3.0 and 3.4 and the best-case domain scores 54.55 and 78.33) are chosen to fit those numbers: LOG-03 and LOG-05 unknown, GOV-02, GOV-04 and GOV-05 unknown, the rest fail.",
       "controls": {
         "PC-ACC-01": ["partial", "1", 0],
         "PC-ACC-02": ["pass", "1", 0],
