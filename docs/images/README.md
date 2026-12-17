@@ -3,7 +3,7 @@
 The pictures the [guides](../guides/README.md) and the [README](../../README.md) use.
 Every one is a live capture of the Development site of revrook CE, signed in as
 `revrook-admin`, the first-run administrator of that installation, with the synthetic
-test data of that installation only.
+example data of that installation only.
 No picture is a mock-up or was edited, and none holds a credential, a real person or a
 real customer.
 
@@ -118,8 +118,8 @@ show offices in scaffolding and the gauge a lower bound (23.7). The pictures sho
 state as it was. Changes made for the session: the example client above was deleted; three
 clients were chosen and the Make reports and Delete dialogs closed with Cancel; the
 control drawer was opened; the 3D view was hidden once and shown again and the rail
-folded and unfolded with their own buttons; and, last, the public DNS check of Seed
-Gaps Ltd (synthetic) was run once for `example.com` with the weekly box unticked.
+folded and unfolded with their own buttons; and, last, the public DNS check of Kestrel
+Print Ltd (synthetic) was run once for `example.com` with the weekly box unticked.
 
 At 19:13 UTC the same day `evidence-1440-dns-check-done.png` was taken again on the
 Development deployment of `15d10a9` (the merge of pull request #161): since then the
@@ -230,7 +230,7 @@ removed again the same day (no logo is saved there, as the picture shows), and t
 At 16:17 UTC the same day a sixth picture followed, `report-preview-1440.png`, on the
 Development deployment of `af35cfa59234ffafd435deaeecc0058fb2ab18de` (the merge of pull request
 #141, image `sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783`): the page **Preview and export** of report 18 of Ashby Dental Ltd
-(synthetic), whose paper sheet is now drawn as the file is. Only the theme of the test
+(synthetic), whose paper sheet is now drawn as the file is. Only the theme of the administrator's
 account was switched for it, and put back.
 
 At 19:20 UTC the same picture was taken once more, on the Development deployment of
@@ -290,7 +290,7 @@ was switched for the dark and the light pictures and put back to dark, as it was
   beyond ([design system](../design-system.md)).
 - The Evidence Explorer turns by itself until a person drags or turns it or frames a
   choice, so each of its pictures shows the scene at the angle of that moment.
-- `report-preview-file-full-1440.png` is the whole rendered review, 15,051 px tall,
+- `report-preview-file-full-1440.png` is the whole rendered review, 15,333 px tall,
   with the final disclaimer at the foot of every sheet; it was judged by its structure
   and the text of the page.
 
