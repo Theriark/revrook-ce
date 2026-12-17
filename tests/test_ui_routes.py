@@ -408,23 +408,16 @@ async def test_who_can_sign_in_leaves_out_deactivated_accounts(
                 ),
             ]
         )
-    monkeypatch.setenv("DEV_SEED", "1")
-    monkeypatch.setenv(
-        "DEV_SEED_ACCOUNTS",
-        "tester.synthetic@example.test,retired-3@example.test",
-    )
     page = await ui_browser.get("/settings")
     assert page.status_code == 200
     users = re.search(r'<ul id="users" class="rv-users">(.*?)</ul>', page.text, re.S)
     assert users is not None
     listed = users.group(1)
     assert "admin" in listed
-    # An additional sign-in account keeps its marking, in neutral words.
-    assert (
-        "tester.synthetic@example.test "
-        '<span class="rv-cell-note">Additional sign-in account</span>'
-    ) in listed
-    assert "test account" not in page.text
+    # Every active account is listed alike, with no marking of its own.
+    assert "tester.synthetic@example.test</li>" in listed
+    assert "rv-cell-note" not in listed
+    assert "test account" not in page.text and "additional sign-in" not in page.text
     # A deactivated account cannot sign in, so it is not listed at all.
     assert "retired-3@example.test" not in page.text
 

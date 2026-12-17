@@ -103,10 +103,10 @@
 
 <section class="rv-card" id="people" aria-labelledby="people-title">
 <h3 id="people-title" class="rv-card-title">Users and mappings</h3>
-<p class="rv-card-subtitle">Who can sign in. The Community Edition has one administrator{% if test_accounts %}; the others are additional sign-in accounts{% endif %}.</p>
+<p class="rv-card-subtitle">Who can sign in. The Community Edition has one administrator.</p>
 <ul id="users" class="rv-users">
 {% for name in usernames %}
-<li><span class="rv-user-mark" aria-hidden="true">{{ name[:1]|upper }}</span>{{ name }}{% if name in test_accounts %} <span class="rv-cell-note">Additional sign-in account</span>{% endif %}</li>
+<li><span class="rv-user-mark" aria-hidden="true">{{ name[:1]|upper }}</span>{{ name }}</li>
 {% endfor %}
 </ul>
 <h4 class="rv-card-heading">Mappings to other frameworks</h4>

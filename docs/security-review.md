@@ -45,7 +45,7 @@ lockout (SR-7, the installation holds one administrator account, made on its fir
 `tests/test_security_review.py::test_five_wrong_passwords_lock_the_account_even_for_the_right_one`,
 `tests/test_security_review.py::test_a_password_over_the_length_limit_is_refused_without_a_hash`,
 `tests/test_security_review.py::test_a_sign_in_over_the_limit_is_told_to_wait_and_nothing_is_checked`,
-`tests/test_security_review.py::test_the_gate_is_released_after_every_sign_in`; and
+`tests/test_security_review.py::test_the_sign_in_limit_is_released_after_every_sign_in`; and
 `tests/test_auth_flow.py`, `tests/test_api_access.py`, `tests/test_security.py`.
 
 ## 2. CSRF
@@ -181,7 +181,7 @@ queued once however often it is sent.
 of one process, so with several web processes each applies its own; revrook CE runs one.
 
 **Test:** `tests/test_security_review.py::test_the_api_refuses_a_request_over_the_limit_with_retry_after`,
-`tests/test_security_review.py::test_the_gate_lets_in_up_to_its_limit_and_frees_a_place_on_leave`,
+`tests/test_security_review.py::test_the_sign_in_limit_lets_in_up_to_its_count_and_frees_a_place_on_leave`,
 `tests/test_operations_followup.py::test_two_snapshot_requests_at_once_queue_one`; and
 `tests/test_ratelimit.py`.
 
