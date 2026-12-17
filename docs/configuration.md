@@ -63,7 +63,8 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
   applies only with `DEV_SEED=1`.
   The setup adds only
   variables that are missing, so a value already set is kept; after the application
-  is made again from the file, set it again or no account is seeded.
+  is made again from the file, set `DEV_SEED_HOST` again, or the seed refuses the host
+  and makes no example data.
 
 ## Where to set them
 
