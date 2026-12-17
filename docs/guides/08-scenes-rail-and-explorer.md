@@ -62,8 +62,8 @@ button, **Escape**, a press anywhere outside it, **Reset view** or **Hide the 3D
 When you choose with the keyboard the focus moves to the name on the card: **Left**,
 **Right** and **Enter** still work from there, Tab reaches its links, and **Escape**
 gives the focus back to the stage. A card taller than the stage scrolls inside it: at
-1440 px the card of a client with three controls to fix shows its name, score and
-**Needs work** first, and its exports to refresh and buttons below them. On a stage
+1440 px the card of a client with controls to fix shows its name, its score and the first
+controls of **Needs work** at its top, and its exports to refresh and buttons below them. On a stage
 narrower than 600 px (a phone) the card stands under the stage. The ring of every client against every control is in the
 [Evidence Explorer](#the-evidence-explorer).
 

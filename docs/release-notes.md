@@ -46,7 +46,8 @@ What changed since the candidate of 2026-11-11:
   client's name; **Extra DKIM selectors** of the public DNS check no longer fills in
   selector1 and selector2 (they are always asked, never shown); **Items imported** counts
   the same items as **Everything imported**; **Who can sign in** leaves out a
-  deactivated account; and the Development seed runs only on the host it is given.
+  deactivated account; and the Development seed runs only on the host it is given and
+  makes no sign-in account, so the installation keeps its one administrator.
 - Plainer words in the interface: the System schedules, the sources of the profile
   editor, the cover of the report preview, **Needs work** on Home, the glossary and the
   Evidence Explorer; the glossary and the score drivers say that manual evidence is
@@ -64,8 +65,9 @@ The same list is in the [README](../README.md#known-limits) and the
    ([controls.md](controls.md#the-check-engine)).
 3. Manual evidence (manual artefacts and attestations) can be recorded through the API
    but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a
-   control not applicable, so those seven controls and the eight manual-only controls
-   stay Not checked.
+   control not applicable, so those seven controls, the eight manual-only controls and
+   `PC-LOG-02` (whose log-retention table does not exist yet,
+   [controls.md](controls.md#known-limits-of-the-library)) stay Not checked.
 4. The Community Edition has one administrator account and no command to add an
    account or reset a lost password.
 5. The web interface cannot list or revoke an API token

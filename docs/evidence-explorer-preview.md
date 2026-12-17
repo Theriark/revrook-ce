@@ -82,7 +82,8 @@ What the ring shows beyond shapes and colours:
   kept inside the stage, hidden when behind the camera or when they would be drawn
   within 2 px of a name already placed (the chosen one first, then the domains, then
   the clients nearest first; measured as drawn, with their fractions), and faded
-  with their node. They use `--rv-fs-xs`, white on a dark chip.
+  with their node. They use `--rv-fs-xs`: a client name is white on a dark chip, a domain name has no
+  chip and is set in spaced capitals.
 - **Flow.** Small bright dots run along the not protected links, from the client to
   the control, while the Not protected filter shows them; with a node chosen, only
   along its own. Under `prefers-reduced-motion` there are none.

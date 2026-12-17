@@ -115,7 +115,9 @@ relay that does not offer STARTTLS gets no message and no password.
 
 ## What is removed, and when
 
-The `retention-purge` job removes, and writes an audit event for every removal:
+The `retention-purge` job removes the items below and writes an audit event for every
+raw file, snapshot, export and leftover folder it removes; the finished one-time schedules are only counted,
+in the one `retention.run` event of the run:
 
 - raw files whose `raw_expires_at` has passed (only when `RAW_RETENTION_DAYS` is above
   zero); their hashes stay in the hash chain (`evidence.raw_purged`);
@@ -123,7 +125,7 @@ The `retention-purge` job removes, and writes an audit event for every removal:
   the kept copy of an export unless another row still uses the file (`snapshot.purged`,
   `export.purged`);
 - the folder of a client that no longer exists (`files.leftover_removed`);
-- one-time schedules that ran more than 7 days ago.
+- one-time schedules that ran more than 7 days ago (counted, not logged one by one).
 
 Evidence items, facts, the hash chain and the audit trail are never purged here: they go
 with their client, and only then. A run that removed something also writes one
@@ -162,7 +164,7 @@ MB here is 1,048,576 bytes, as on the screens.
 | An evidence upload (API, Import evidence or profile editor; on Import evidence all its files together) | `IMPORT_MAX_BYTES`, 20 MB by default, plus 64 KiB of form overhead; it must declare its size in `Content-Length` | 413 over the limit; 411 without a size or with any `Transfer-Encoding` |
 | Rows of one imported file | `IMPORT_MAX_ROWS`, 200,000 | the file is refused |
 | Any other request body (POST, PUT, PATCH, DELETE) | 1 MB by `Content-Length`; a request with neither `Content-Length` nor `Transfer-Encoding` sends no body | 413 over the limit; 411 with any `Transfer-Encoding`, whatever its `Content-Length` says |
-| An id in an address or a request body | 1 to 9223372036854775807 | 422 (a value the database still refuses is also 422) |
+| An id in an address or a request body | 1 to 9223372036854775807 | 404 in the address of a page, as for an id that does not exist; 422 in an API address, a request body or a query value (a value the database still refuses is also 422) |
 | A report period | at most 401 days, counting the first and the last day, and it may not end in the future | 422 |
 | The data export | 256 MB of CSV text before compression | 413 |
 | API requests | 120 requests a minute per token | 429 with `Retry-After` |
@@ -231,7 +233,7 @@ docker compose cp web:/data/evidence/. backup/evidence
 ```
 
 `pg_dump` reads a consistent snapshot while the application runs; the evidence folder
-only ever gains files (a purge removes some), so copy it right after the dump and the
+only ever gains files (a purge or the deletion of a client removes some), so copy it right after the dump and the
 restore check below tells you if something is missing. Keep the two together, with the
 date in the folder name, and copy them off the machine.
 

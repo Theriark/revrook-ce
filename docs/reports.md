@@ -104,7 +104,7 @@ A report carries its typeface inside itself: the Latin file of Inter
 (`app/static/vendor/inter`, the font file under the SIL Open Font License 1.1) as a `data:` font in front of
 the stylesheet (`app/reports/render.py`), so it looks the same on the client's machine
 as in revrook, on screen and in a PDF. It adds about 97 KB to every report (a report of
-a worked client is about 155 KB). A letter the Latin file does not hold is drawn in the
+a worked client is about 170 KB). A letter the Latin file does not hold is drawn in the
 system font. An export keeps the bytes it was made with.
 
 ## The PDF of a report

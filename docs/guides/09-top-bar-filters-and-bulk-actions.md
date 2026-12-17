@@ -33,8 +33,8 @@ A search, a filter chip (**Needs work**, **No report yet**, **No evidence yet**)
 chip (**Weak**, **Critical**, ...) narrows the list. Each one in use is shown under **Filtered by**
 as a chip with a cross:
 
-1. Search from the top bar or the list, for example `Seed`: the chip reads
-   **Name contains "Seed"**.
+1. Search from the top bar or the list, for example `Kestrel`: the chip reads
+   **Name contains "Kestrel"**.
 2. Press **Needs work**: a second chip, **Needs work**, joins it, and **Clear all
    filters** appears beside them.
 3. Press a chip, or give it focus and press **Delete** or **Backspace**, to remove that

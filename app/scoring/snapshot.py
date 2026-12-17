@@ -10,8 +10,9 @@ pack, and the text written is the same bytes as the text stored.
 
 The text is canonical JSON: keys sorted, no spaces, ASCII only, one line and a final
 newline. There is no float in it: a fraction is written as `numerator/denominator`
-and a time as an ISO text in UTC. The last key, `sha256`, is the digest of all the
-others, so a pack that was edited is refused instead of read.
+and a time as an ISO text in UTC. The key `sha256` (sorted among the others, so not
+always last) is the digest of all the other keys, so a pack that was edited is refused
+instead of read.
 
 Trends compare only snapshots of the same ruleset and the same ruleset major version
 (see `ruleset_major`); score and coverage are compared separately.

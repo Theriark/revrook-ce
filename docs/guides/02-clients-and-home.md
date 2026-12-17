@@ -49,8 +49,9 @@ From top to bottom:
    the newest entries of the audit trail that changed a client, its evidence, its
    exceptions or its reports, or the settings of the business, with who made each
    change. A deleted client is named by its number. This
-   row is not pictured: on the installation pictured, Recent changes names one of its
-   additional sign-in accounts (see the [capture manifest](../images/README.md)).
+   row is not pictured: on the installation pictured, its entries can name a
+   sign-in account the development seed made before it stopped making accounts (see
+   the [capture manifest](../images/README.md)).
 
 The picture above is the page at 1440 px wide down to the score drivers, ending above
 Controls by domain and Recent changes. On a tablet the navigation wraps on two rows at
