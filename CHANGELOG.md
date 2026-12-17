@@ -6,6 +6,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
+- The Development seed makes no sign-in account, so a seeded installation has one account like any other: at start it deactivates the accounts earlier releases of the seed made, keeping their history, and Settings no longer marks any account. `DEV_SEED_ACCOUNTS` and `DEV_SEED_PASSWORD_<NAME>` are no longer read.
 - The search field of the checklist names every field it reads in a placeholder that fits a phone screen ("Name, id, domain or owner").
 
 ## [27.0.0] - 2026-12-11
@@ -67,7 +68,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 - Documentation of the release candidate: step-by-step guides for every flow of the web interface (`docs/guides/README.md`) with live screenshots of the Development site and a capture manifest (`docs/images/MANIFEST.json`: file, SHA-256, environment, page, viewport, capture time in Europe/Lisbon, the guide that uses each picture, and what was not captured), and release notes (`docs/release-notes.md`) that record the source commit, the image digest and the known limits of the release, the same list as the README's:
   1. The 321 mapping rows to outside frameworks are unverified, so no report prints an outside identifier.
   2. Seven controls (PC-ACC-06, PC-ACC-07, PC-BCK-02, PC-DEV-06, PC-END-03, PC-END-05 and PC-GOV-06) read fields no Community Edition importer provides.
-  3. Manual evidence (manual artefacts and attestations) can be recorded through the API but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a control not applicable, so those seven controls and the eight manual-only controls stay Not checked.
+  3. Manual evidence (manual artefacts and attestations) can be recorded through the API but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a control not applicable, so those seven controls, the eight manual-only controls and PC-LOG-02 (whose log-retention table does not exist yet) stay Not checked.
   4. The Community Edition has one administrator account and no command to add an account or reset a lost password.
   5. The web interface cannot list or revoke an API token.
   6. A preview reads the open exceptions of today, so a later preview of an older report prints an exception recorded after its snapshot; the export history keeps each exported file as it was sent.

@@ -26,11 +26,9 @@ is saved on the installation pictured.
   only after a person has checked it against its source. None is shown until then
   ([mapping verification](../mapping-verification.md)).
 
-The picture stops above the weights of the domains and **Users and mappings**. On an
-installation started with the development seed, that card also lists the additional
-sign-in accounts the seed made, each marked **Additional sign-in account**, so nobody
-takes one for a second administrator; an installation of your own has only its
-administrator.
+The picture stops above the weights of the domains and **Users and mappings**. That
+card lists who can sign in: the one administrator of the installation. An account that
+can no longer sign in is not listed.
 
 ## System
 

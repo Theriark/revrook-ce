@@ -142,11 +142,7 @@
     "excluded": [
       {
         "what": "Recent changes on Home",
-        "why": "Home is pictured with a window that ends above the section, because on this shared installation it can name its additional sign-in accounts besides revrook-admin (such as seed-admin@example.test)"
-      },
-      {
-        "what": "Users and mappings in Settings",
-        "why": "Settings is pictured with a window that ends above the weights card, for the same reason"
+        "why": "Home is pictured with a window that ends above the section, because on this shared installation its older entries keep the name of a sign-in account the development seed made before it stopped making accounts; that account can no longer sign in and its history is kept"
       }
     ],
     "included": "Recent changes of the client overview is now pictured (it stands beside Coverage by domain since pull request #130): on Kestrel Print Ltd (synthetic) its ten entries are all by revrook-admin: seven Evidence imported, one Exception added, one Exception closed and one Report made"
@@ -174,8 +170,12 @@
       "reason": "the Development installation already has its accounts; /setup sends to the sign-in page once an account exists"
     },
     {
-      "flow": "Recent changes on Home and Users and mappings in Settings",
-      "reason": "kept out of the frame (see privacy.excluded); both are described in words in guides 2 and 7"
+      "flow": "Recent changes on Home",
+      "reason": "kept out of the frame (see privacy.excluded); described in words in guide 2"
+    },
+    {
+      "flow": "Users and mappings in Settings",
+      "reason": "Settings is pictured with a window that ends above the weights card; Users and mappings lists the one administrator and is described in words in guide 7"
     },
     {
       "flow": "The run of export-m365.ps1",

@@ -259,10 +259,11 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 
 ## Kept out of the pictures
 
-**Recent changes** on Home and **Users and mappings** in Settings stay out of the
-pictures: Home and Settings are pictured in a window that ends above them, because on
-the seeded installation they can name its additional sign-in accounts besides
-`revrook-admin`. **Recent changes** of the client overview is pictured: on Kestrel
+**Recent changes** on Home stays out of the pictures: Home is pictured in a window that
+ends above it, because on the seeded installation its older entries keep the name of a
+sign-in account the development seed made before it stopped making accounts, as
+history. Settings is pictured in a window that ends above **Users and mappings**, which
+lists the one administrator. **Recent changes** of the client overview is pictured: on Kestrel
 Print Ltd (synthetic) its ten entries were all made by `revrook-admin`.
 Before every capture the text of the frame was read for an e-mail address and an
 issue-tracker key; none was found. The one address in a picture is
