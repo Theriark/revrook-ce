@@ -15,8 +15,9 @@ reads Python packages; the programs the image installs from Debian are recorded 
 
 ## Direct runtime dependencies
 
-"Date read" is the day the LICENSE file was read at its source. All files were
-read on 2026-10-17 from the default branch of the repository named in the
+"Date read" is the day the LICENSE file was read at its source. The files were
+read on 2026-10-17, those of jsonschema on 2026-10-18 and of markupsafe on 2026-10-19,
+from the default branch of the repository named in the
 "LICENSE file read" column.
 
 | Dependency | SPDX identifier | LICENSE file read | Date read | Notes |
@@ -99,10 +100,12 @@ with a notice; otherwise another HTTP client is needed. 27.0.0 changes neither.
 
 - Development group (`requirements-dev.in`): pytest, pytest-asyncio, pytest-cov,
   mypy, ruff, pip-tools, certifi, setuptools. Their LICENSE files have not been read. They never enter
-  the image, and the audit runs with `--allow-mpl-dev` for them.
+  the image, and CI does not audit them: check 6 installs `requirements.txt` only.
+  `tools/licence_audit.py --allow-mpl-dev` can audit a development environment by
+  hand; no workflow passes that flag.
 - Transitive runtime packages: `requirements.txt` is now produced by
   the lock mode of `ci.yml` and the licence audit (check 6) runs in CI on every
-  installed package, runtime and development. A package whose metadata is
+  runtime package installed from it, as in `docs/development.md`. A package whose metadata is
   ambiguous fails the audit and is resolved in `licence-exceptions.txt` after its
   LICENSE file is read; the exceptions recorded so far are the ones named in the
   tables above.

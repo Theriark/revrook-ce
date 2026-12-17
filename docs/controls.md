@@ -17,7 +17,7 @@ from stored facts.
 | `max_age_days` | freshness maximum age, `automatic` and `manual`; empty (null) where the scoring design names none |
 | `sources` | source codes G, X, R, B, N, D, T, H, M (see the file) |
 | `fields` | the fields the rule reads; each is a key of `field_map` or `unavailable` |
-| `rule` | `text` is the rule in words, as the ruleset states it; `kind` share, count or manual add exact numbers (`pass`, `partial`), `state` is written out in `text` only |
+| `rule` | `text` is the rule in words, as the ruleset states it; `kind` share or count add exact numbers (`pass`, `partial`); `manual` and `state` are written out in `text` only |
 | `automatic_unavailable` | CE cannot compute the automatic measure (licence tier, a permission outside the verified list, no importer): the control is unknown with reason `licence_or_scope`, never pass and never fail |
 | `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own |
 | `manual_alternative` | the check engine accepts a dated manual artefact for an automatic control, at quality 0.9 (in 27.0.0 the application passes no manual evidence to the engine, see below) |

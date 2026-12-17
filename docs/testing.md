@@ -8,7 +8,7 @@ tests measure and how.
 The rule: a page renders in under 500 ms of server time with 100 clients.
 
 What is measured. `tests/test_ui_routes.py::test_page_render_stays_under_half_a_second_with_100_clients`
-seeds 100 clients: one with the six generic fixtures, a report and an export, and 99
+seeds 100 clients: one with the six generic fixtures and a report, and 99
 more with one evidence item each (the six generic sources taken in turn), so the
 database holds 105 evidence items and every client in the list has evidence. It asks
 for each page once so its template is built, then times the second request of each

@@ -26,8 +26,8 @@ finding of High or Medium severity is open.**
 Argon2id (12 to 256 characters) and an unknown user costs the same hash check; five
 failed sign-ins lock the account for five minutes, even for the right password; the
 session is a signed, HttpOnly, SameSite=Lax cookie (Secure over https) that lasts 12
-hours; an API token is random, stored only as a SHA-256 hash, can be revoked and is
-limited per token; every route under `/api/v1` needs a valid token, and the session
+hours; an API token is random, stored only as a SHA-256 hash and limited per token,
+and cannot be revoked yet (no page, route or command of 27.0.0 revokes one); every route under `/api/v1` needs a valid token, and the session
 cookie is not accepted there; a burst of parallel sign-ins cannot use up the database
 connections.
 
@@ -90,7 +90,8 @@ file is kept only when `RAW_RETENTION_DAYS` is above zero.
 
 **Checked:** a text cell of the data export that starts with `=`, `+`, `-`, `@`, a tab
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
-export holds no free text typed by a person; text kept in a fact has the same
+export holds no free text typed by a person except the name of each client, which it
+needs to be read; text kept in a fact has the same
 protection; a number is never changed.
 
 **Result:** sound. No finding.
@@ -131,8 +132,9 @@ compared in constant time and the path answers 404 without it.
 **Result:** sound after documentation. Recorded as Low: `scripts/restore_check.sh`
 hands the database URL to the container as an environment argument, visible in the
 process list of the host while the check runs (documented in `docs/operations.md`);
-`GET /metrics` has no rate limit, so the length of its token (32 random characters) is
-its only protection (documented there too).
+`GET /metrics` has no rate limit, so its token is its only protection: 32 random
+characters are recommended and not enforced, since any non-empty `METRICS_TOKEN` turns
+the path on (documented there too).
 
 **Test:** `tests/test_security_review.py::test_secret_settings_stay_out_of_the_repr_of_the_settings`,
 `tests/test_security_review.py::test_a_bad_environment_is_reported_without_repeating_its_values`,
@@ -196,7 +198,7 @@ screens):
 | An evidence upload | 20 MB by default (`IMPORT_MAX_BYTES`), all the files of one import together, refused before it is read |
 | Rows of one imported file | 200,000 |
 | Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
-| An id in an address or a body | 1 to 9223372036854775807, else 422; a value the database still refuses is 422 |
+| An id in an address or a body | 1 to 9223372036854775807; else 404 in the address of a page and 422 in an API address, a body or a query value; a value the database still refuses is 422 |
 | A report period | at most 401 days, counting the first and the last day, not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
 | API requests | 120 requests a minute per token |

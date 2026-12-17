@@ -64,8 +64,9 @@ The same list is in the [README](../README.md#known-limits) and the
    ([controls.md](controls.md#the-check-engine)).
 3. Manual evidence (manual artefacts and attestations) can be recorded through the API
    but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a
-   control not applicable, so those seven controls and the eight manual-only controls
-   stay Not checked.
+   control not applicable, so those seven controls, the eight manual-only controls and
+   `PC-LOG-02` (whose log-retention table does not exist yet,
+   [controls.md](controls.md#known-limits-of-the-library)) stay Not checked.
 4. The Community Edition has one administrator account and no command to add an
    account or reset a lost password.
 5. The web interface cannot list or revoke an API token

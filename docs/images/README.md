@@ -13,12 +13,33 @@ The 62 pictures come from these sessions, each recorded in `MANIFEST.json`:
 
 | Date | Commit | Pictures |
 | --- | --- | --- |
+| 2026-12-17, 12:44 to 12:45 UTC | `b1c4afc6ac0393cfde766c0d9f0875494c443e4d` (merge of pull request #181) | 4: `control-drawer-1440.png`, `imports-390.png`, `clients-390-selected.png` and `home-1440-rook-chosen-dark.png` |
 | 2026-12-15, 22:31 UTC | `00ae7f3dd78894707c594591dff7fd45d8fff36d` (merge of pull request #179) | 2: `checklist-1440.png` and `checklist-390.png` |
-| 2026-12-15, 19:22 to 19:44 UTC | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` (merge of pull request #178) | 46: every other picture that names a client of the development seed or the business |
-| 2026-12-11, 17:16 to 17:52 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 9: the glossary, the problem page, `evidence-1440-dns-check.png`, the top of Home and of Import evidence on a phone, the selection row of the clients list on a phone and three of the keep pictures |
+| 2026-12-15, 19:22 to 19:44 UTC | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` (merge of pull request #178) | 44: every other picture that names a client of the development seed or the business |
+| 2026-12-11, 17:16 to 17:26 UTC | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` (merge of pull request #172) | 7: the glossary, the problem page, `evidence-1440-dns-check.png`, the top of Home on a phone and three of the keep pictures |
 | 2026-12-07, 19:13 UTC | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` (merge of pull request #161) | 1: `evidence-1440-dns-check-done.png` |
 | 2026-12-07, 16:37 to 16:41 UTC | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` | 2: `client-overview-390-keep.png` and `client-overview-390-keep-dark.png` |
 | 2026-11-13, 22:44 UTC | `0f705cace6f1d91c950693a2f1d67552904a2744` (merge of pull request #135) | 2: `sign-in-1440.png` and `sign-in-390.png` |
+
+### The pictures of 2026-12-17
+
+On 2026-12-17, between 12:44 and 12:45 UTC, four pictures were taken again in one
+browser session on the Development deployment of `b1c4afc` (the merge of pull request
+#181), whose System page showed `revrook 27.0.0, build b1c4afc6ac03, role all`:
+
+- `control-drawer-1440.png`: the checklist behind the drawer showed the earlier search
+  placeholder; it now reads **Name, id, domain or owner**, as in `checklist-1440.png`.
+- `imports-390.png` and `clients-390-selected.png`: both were taken before the clients
+  of the development seed were renamed. The Client list of Import evidence and the
+  clients list now open on **Ashby Dental Ltd (synthetic)**, and the three clients
+  chosen are Holm Builders Ltd, Kestrel Print Ltd and Mill Bakery Ltd.
+- `home-1440-rook-chosen-dark.png`: the card chosen before, of a client with no control
+  to fix, did not scroll. **Right** was pressed twice to choose **Example with gaps
+  (synthetic)**, whose card shows its name, score and the first controls of **Needs
+  work** and scrolls inside the stage for the rest, as guide 8 explains.
+
+The three clients were chosen and the selection cleared with **Clear the selection**,
+and the control drawer of PC-ACC-01 was opened; nothing was made, typed or deleted.
 
 ### The pictures of 2026-12-15
 
@@ -41,10 +62,9 @@ owner** and fits its field at 390 px. The two pages were only read.
 
 The other 14 pictures that were not taken again name no client of the development seed
 and no business in their frame: the two sign-in pictures, the problem page, the
-glossary, the top of Home on a phone, the top of Import evidence on a phone
-(`imports-390.png`, whose Client list opens on **Example with gaps (synthetic)**, a
-neutral synthetic name), the selection row of the clients list, the five keep pictures
-and the two DNS card pictures.
+glossary, the top of Home on a phone, the top of Import evidence on a phone and the
+selection row of the clients list (both taken again on 2026-12-17, see above), the five
+keep pictures and the two DNS card pictures.
 
 For the import pictures the three recognised files (a leavers list, a Conditional
 Access export and an Intune export, each a new revision of a source already imported)
@@ -325,9 +345,10 @@ commit the new picture was taken on, which was committed before the new picture
 
 | Pictures | The picture they replaced is in git at |
 | --- | --- |
+| the four of 2026-12-17, 12:44 to 12:45 | `b1c4afc6ac0393cfde766c0d9f0875494c443e4d` |
 | the two of 2026-12-15, 22:31 | `00ae7f3dd78894707c594591dff7fd45d8fff36d` |
-| the 46 of 2026-12-15, 19:22 to 19:44 | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` |
-| the nine of 2026-12-11, 17:16 to 17:52 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
+| the 44 of 2026-12-15, 19:22 to 19:44 | `7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb` |
+| the seven of 2026-12-11, 17:16 to 17:26 | `9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326` |
 | `evidence-1440-dns-check-done.png` (2026-12-07, 19:13) | `15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec` |
 | the two of 2026-12-07, 16:37 to 16:41 | `ec65799cc7a5927e8352eef0d864f15d76c7a51e` |
 | the two of 2026-11-13 | `0f705cace6f1d91c950693a2f1d67552904a2744` |

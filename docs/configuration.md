@@ -2,7 +2,8 @@
 
 revrook reads its settings once, from environment variables, when a role starts. A
 value that is not valid stops the start with a message that names every variable at
-fault and never prints a value (`DNS_RESOLVER` is the one exception, see
+fault and never prints a value. `DNS_RESOLVER` is checked later and stops the start with
+a traceback instead, which does not print its value either (see
 [Reading a start error](#reading-a-start-error)). `tests/test_docs.py` fails when this
 page and `app/settings.py` disagree about a variable or a default.
 
@@ -54,8 +55,9 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
   refused with a `dev seed: refused` log line and the application starts as usual.
   `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value because no host is
   written in this repository; set it on the application that runs the seed, to the
-  host part of its `BASE_URL`. An application without the DEV_SEED variables is never
-  seeded: the seed refuses any host but localhost and the one `DEV_SEED_HOST` names.
+  host part of its `BASE_URL`. An application without `DEV_SEED=1` is never seeded,
+  on any host: the seed stops before it reads the address, and the address guard above
+  applies only with `DEV_SEED=1`.
   The setup adds only
   variables that are missing, so a value already set is kept; after the application
   is made again from the file, set it again or no account is seeded.

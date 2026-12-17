@@ -198,6 +198,7 @@ without a `tool` column counts as one more tool, so the firewall export of anoth
 product needs no change. The checks measure the age of the evidence from the newest of
 these files; the **Sources** table of the evidence page shows the source as old as the
 oldest file that still counts, the first to go stale. A tool's file
-stops counting once it is more than 35 days older than the newest file of its kind (the
-default maximum age of an export), so a tool the client no longer uses drops out by
+stops counting once it is more than 35 days older than the newest file of its kind (a
+fixed window for the `tool` column, not the maximum age of the source, which is 7 days
+for a device inventory or backup jobs), so a tool the client no longer uses drops out by
 itself.

@@ -109,7 +109,7 @@ Open the client and its tab **Evidence and imports**.
   a mark where the export goes stale. An export is measured by the strictest control that reads it, the way
   the checklist measures it: a device export goes stale after 7 days, not after the
   35 days of the store, so this page and the checklist agree. An export that is out of
-  date counts for less, and for nothing at twice its age
+  date counts for less, and for nothing at twice its maximum age
   ([scoring engine](../scoring-engine.md)).
 - **Everything imported**: folded under **Everything imported (N items)**, N being the
   same number as **Items imported** in the verdict band; open it for every evidence
@@ -131,7 +131,7 @@ before it, so a record changed or removed afterwards breaks the chain at that po
    deletion itself can be proved; while they are intact they are folded into one line
    under the table, which opens to list them.
 
-![Evidence integrity after a check at 1440 px: the twelve clients listed, all 50 chains intact with 387 records, and under the table the folded line of the 38 clients deleted on the installation pictured](../images/evidence-integrity-1440.png)
+![Evidence integrity after a check at 1440 px: the twelve clients listed, all 54 chains intact with 420 records, and under the table the folded line of the 42 clients deleted on the installation pictured](../images/evidence-integrity-1440.png)
 
 What the check proves: that nothing in the log changed after it was written. It does
 not prove that the data in the source system was true, and it cannot see records cut

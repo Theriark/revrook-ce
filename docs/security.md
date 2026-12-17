@@ -93,8 +93,9 @@ own them when that matters.
   worker calls it every night (03:30 UTC), together with the removal of packs past
   `PACK_RETENTION_MONTHS`; every removal is an audit event (see `docs/operations.md`).
 - The capture time and the expiry given with an upload must lie between the year
-  2000 and the year 2199, and a capture time found inside a file must also not be
-  in the future.
+  2000 and the year 2199. A capture time, given with the upload or found inside a file,
+  must also not be in the future (five minutes of clock difference are allowed); only
+  the expiry may reach 2199.
 
 ## Importers
 
@@ -113,7 +114,9 @@ An importer reads a file the MSP exported from a tool. The file is untrusted.
 - What is stored: counts, flags, times the importer parsed itself, words from a
   fixed list and short printable text. Personal identifiers (user, device) are
   replaced by the client's pseudonym before anything is stored, and a stored value
-  that still looks like an email address refuses the upload.
+  that still looks like an email address refuses the upload. Text a person types in
+  the web interface (a note, a reviewer's name, the owner or reason of an exception)
+  is free text and is not pseudonymised: a name typed there is stored as typed.
 - Dropped: `imei`, `phoneNumber` and `activationLockBypassCode` are never read.
   Device names, serial numbers and policy names are not read either.
 - Spreadsheet formulas: text kept in a fact that starts with `=`, `+`, `-` or `@`

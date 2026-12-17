@@ -58,8 +58,8 @@ established.
 ## What version 1 does not do yet
 
 Version 1 freezes the **contract**: the shapes above, the loader and the registry. The
-Community Edition reads the registry at start-up but does not yet call every point from
-its own pages and jobs; a later edition wires the points it needs. A plugin must not
+Community Edition reads the registry at start-up and keeps it, but calls none of the
+points from its own pages and jobs yet; a later edition wires the points it needs. A plugin must not
 rely on any behaviour that this document does not state, on private names in `app`, or
 on the order in which plugins load (they load sorted by entry point name).
 

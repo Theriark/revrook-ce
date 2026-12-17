@@ -10,7 +10,8 @@ Source codes: `entra-registration`, `secure-score`, `intune-devices`,
 `conditional-access`, `directory-roles` (the Microsoft sources), `reference-csv`
 (used only to prove the pipeline) and the six generic sources `device-inventory`,
 `backup-export`, `network-export`, `training-csv`, `leavers-csv` and
-`exchange-export`.
+`exchange-export`; and `dns-check`, the public DNS check that revrook runs itself (see
+[the public DNS check](#the-public-dns-check) below).
 
 ## How a file is read
 
@@ -511,8 +512,10 @@ exists, or is read by no control. The list is kept equal to
 ### Fields no CE importer reads
 
 These fields are named by a control and are not carried by any importer. The check
-engine gives such a control `unknown` for them, with the reason below, and never a
-guess. They are listed so that the gap is explicit and so that the test can tell a
+engine gives such a control `unknown` for them, never a guess; the only reason it
+gives is `licence_or_scope`. The other two words of the table say where the field
+comes from instead: `dnscheck`, the public DNS check, and `shipped_list`, a table we
+ship. They are listed so that the gap is explicit and so that the test can tell a
 known gap from an orphan.
 
 | Field | Reason | Why |
