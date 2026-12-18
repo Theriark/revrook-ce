@@ -462,7 +462,7 @@
     } else if (action === "delete") {
       openDialog({
         title: "Delete " + plural(list.length, "client", "clients") + " for good",
-        text: "Each client loses its evidence, facts, reports, exports, kept files and pseudonym key. Only the audit entry and the hash chain remain. This cannot be undone.",
+        text: "Each client loses its evidence, facts, reports, exports, kept files and pseudonym key. Their audit entries and their hash chains remain. This cannot be undone.",
         confirm: "Delete " + plural(list.length, "client", "clients") + " for good",
         danger: true,
         fill: deleteFields(list),

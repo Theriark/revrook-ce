@@ -681,9 +681,12 @@ def test_conditional_access_policies_become_flags_never_names() -> None:
     assert policies[4]["all_users"] is False
 
 
-def test_conditional_access_empty_list_is_the_state_security_defaults() -> None:
+def test_conditional_access_empty_list_is_not_read_as_security_defaults() -> None:
+    # The export does not hold the security-defaults setting: an empty list says
+    # only that there is no policy, and the setting stays unread.
     summary = summary_of(parse("conditional-access", to_json({"value": []})))
-    assert summary["tenant_state"] == "security-defaults"
+    assert summary["tenant_state"] == "no-policies"
+    assert summary["security_defaults"] is None
     assert summary["policies"] == 0
 
 
