@@ -2,7 +2,7 @@
 {% import "_icons.html" as i %}
 {% block content %}
 <div class="rv-page-header">
-<div><h1>Evidence integrity</h1><p class="rv-page-purpose">Every client has a chain of evidence records. Each record stores the hash of the record before it, so a record that was changed or removed afterwards breaks the chain at that point.</p></div>
+<div><h1>Evidence integrity</h1><p class="rv-page-purpose">A client's chain of evidence records starts with its first evidence, or with its deletion when it had none. Each record stores the hash of the record before it, so a record that was changed or removed afterwards breaks the chain at that point.</p></div>
 {% if rows is not none %}
 <div class="rv-page-actions">
 <form class="rv-inline-form" method="post" action="/evidence/integrity">

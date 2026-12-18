@@ -86,7 +86,8 @@ token (403), a file that is too large (413) or a value of the wrong form for a p
 (422) shows the problem page with the status code, the message and two ways back
 (**Home** and **Back to the clients**). A form that checks what was typed, such as
 Settings, the public DNS check card and the first-run form, comes back itself with
-the message and status 422 instead. The API, the probes and the static files keep
+the message and status 422 instead, and the profile editor comes back itself with a
+file that is too large and status 413. The API, the probes and the static files keep
 their JSON answers, and so does a theme or rail value the switch does not offer or a
 number too large for the database (both 422).
 

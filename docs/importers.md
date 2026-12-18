@@ -67,8 +67,9 @@ of the evidence item the date came from, so re-reading or re-importing a file ne
 makes its evidence younger or older:
 
 - the capture time is the time the file or its tool gives (`capture_time_source` is
-  `file`); a CSV without `exported_at` carries none, so the time given with the upload
-  is used and the summary says `upload`;
+  `file`); a CSV without `exported_at` carries none, except a Secure Score CSV, which
+  is dated by its newest Date, so for any other CSV the time given with the upload is
+  used and the summary says `upload`;
 - a date with no time zone is read as UTC (`timezone_assumed_utc`), and a date
   without a time, such as `2026-10-01`, is midnight UTC, so an age taken from it can
   be up to 24 hours older than the real event;

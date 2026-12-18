@@ -27,7 +27,7 @@ move is immediate.
 Under **What moves the score**, a dark panel holds the gauge of the mean score on its
 left and the stage on its right. On the stage the clients stand as offices along a
 street, with a road, a pavement, trees and street lamps (models of Kenney's City Kits,
-www.kenney.nl, CC0). Each office is as tall as its score: a low building below 25, a
+www.kenney.nl, CC0). Each office's building follows its score in steps: a low building below 25, a
 three-storey one from 25, a taller one from 50, a tower from 75 and the tallest towers
 from 90. It is as wide as its number of people or devices (the people in its newest Entra
 export, else its devices). The light round its roof is its band: green for strong or good, amber for
@@ -37,7 +37,8 @@ imported yet; and each small red lit window on the street side is a control that
 work, up to 12 windows: a client with more than 12 such controls still shows 12. The
 models are fetched only when the 3D view is shown; if one cannot be loaded, that office
 is drawn as a plain office built in code (2 to 12 floors for the score) and the scene
-still works.
+still works; such an office shows at most as many red windows as its facade has
+window places.
 
 ![The client street on Home at 1440 px, dark theme](../images/home-1440-dark.png)
 

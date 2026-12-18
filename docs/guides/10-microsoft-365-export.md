@@ -30,8 +30,9 @@ export script** in the head of **Supported exports** on Import evidence points t
   that is not available.
 
 The script only reads: it changes no setting of the tenant. It signs in with your own
-account in the browser window PowerShell opens, and it writes no password, token or
-secret.
+account, up to three times (Microsoft Graph, Exchange Online, Security & Compliance), in
+the sign-in window PowerShell opens or, with `-UseDeviceCode`, with a code you enter in
+any browser; it writes no password, token or secret.
 
 ## Run it, in four steps
 
@@ -84,7 +85,11 @@ A tenant with nothing to report in one of them (no Conditional Access policy, fo
 example) still gets its file, with an empty `value`; Import evidence recognises it by
 its `@odata.context` and stores it. An empty Conditional Access file is not read as
 security defaults: the export does not hold that setting, so with no policy the two
-controls it decides, MFA enforced and legacy sign-in blocked, stay Not checked.
+controls it decides, MFA enforced and legacy sign-in blocked, stay Not checked. The
+quarterly review lists them under **Read, but the export does not decide these
+controls**, with the Conditional Access export they were read from and the reason:
+"The Conditional Access export has no policy and does not show whether security
+defaults are on: that setting is not in the export." They wait for no export.
 
 ## Privacy
 
@@ -92,7 +97,8 @@ The script reads the tenant and writes the files on your machine only; revrook n
 connects to Microsoft 365 itself. The files hold identifiers of users, devices and
 mailboxes. The facts revrook reads from them hold the client's pseudonyms, not the
 original values; a file kept while `RAW_RETENTION_DAYS` is above 0 is stored as
-uploaded, with the identifiers in clear, until that many days have passed
+uploaded, with the identifiers in clear, until the first `retention-purge` run (daily at
+03:30 UTC by default) after that many days have passed
 ([configuration](../configuration.md)). The Intune export leaves serial numbers, IMEIs
 and phone numbers out before the file is written. Keep the folder where your own
 policy keeps client exports, and delete it once imported: revrook keeps what it needs

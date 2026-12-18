@@ -77,7 +77,8 @@ on the order in which plugins load (they load sorted by entry point name).
 The image holds the application, its migrations and its data files, the Python
 packages of `requirements.txt`, the two pinned three.js files, and the Debian packages
 of the PDF printer (`chromium-headless-shell` and `fonts-dejavu-core`); it holds no
-plugin. `tests/test_extension_api.py` checks that the Dockerfile copies nothing else from
-the repository (it does not read a `COPY --from=` line), that no Python, HTML, CSS,
+plugin. `tests/test_extension_api.py` checks that every plain `COPY <source> <destination>` line of
+the Dockerfile copies one of these (it does not read a `COPY` with a flag such as
+`--from=` or `--chown=`, a `COPY` of several sources or an `ADD` line), that no Python, HTML, CSS,
 JSON, YAML, INI or Mako file it copies outside a `vendor` folder holds a name that
 belongs to a later edition, and that the package declares the entry point group empty.

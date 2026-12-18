@@ -158,8 +158,8 @@ candidate.
    Development runs.
 2. The version is `27.0.0` in `pyproject.toml` and `app/__init__.py`, and the
    Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`, dated
-   2026-12-11, the day it was made; changes made after that day up to the release are
-   in the same entry.
+   2026-12-11, the day it was last re-dated (it was first made on 2026-11-27); changes
+   made after that day up to the release are in the same entry.
 3. A maintainer dispatches `Promote - Stage`, which tags the candidate and deploys it
    to Stage; `stage` is fast-forwarded to the candidate tag outside the workflow, and
    Stage is checked by hand.

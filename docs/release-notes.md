@@ -12,8 +12,8 @@ The first release of the Community Edition. It is the release candidate that Sta
 released without a rebuild: the GitHub Release names its
 candidate tag `v27.0.0-rc.N`, the commit and the image digest. The application reports
 `27.0.0`, with the build commit beside it on the System page. The date of 27.0.0 in
-the CHANGELOG, 2026-12-11, is the day its entry was made; the changes made after that
-day up to the release are in the same entry. The tag `v27.0.0` and the GitHub Release
+the CHANGELOG, 2026-12-11, is the day the entry was last re-dated (it was first made on
+2026-11-27); the changes made after that day up to the release are in the same entry. The tag `v27.0.0` and the GitHub Release
 carry the day the release is made.
 
 What changed since the candidate of 2026-11-11:

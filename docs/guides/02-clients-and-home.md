@@ -53,7 +53,7 @@ From top to bottom:
 5. **Controls by domain** as one bar per domain, beside **Recent changes** from 1280 px:
    the newest entries of the audit trail that changed a client, its evidence, its
    exceptions or its reports, or the settings of the business, with who made each
-   change. A deleted client is named by its number. This
+   change; the entries of the nightly retention purge are not listed. A deleted client is named by its number. This
    row is not pictured: on the installation pictured, its entries can name a
    sign-in account the development seed made before it stopped making accounts (see
    the [capture manifest](../images/README.md)).
@@ -183,7 +183,8 @@ strip that scrolls sideways, with a chevron at its edge while more tabs lie beyo
   every source with its age. A new client, whose sources have never been imported,
   reads "N sources have never been imported" and is not told it needs a fresh export.
 - **Recent changes** holds up to the ten newest entries of the audit trail that changed
-  this client, its evidence, its exceptions or its reports, beside **Coverage by domain** (pictured: on this client it names only
-  `revrook-admin`).
+  this client, its evidence, its exceptions or its reports (the entries of the nightly
+  retention purge are not listed), beside **Coverage by domain** (pictured: on this
+  client it names only `revrook-admin`).
 
 Next: [3. Import evidence](03-import-evidence.md).

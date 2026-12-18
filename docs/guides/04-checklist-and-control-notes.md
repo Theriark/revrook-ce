@@ -32,8 +32,9 @@ report made today would show them, with the evidence behind each status.
 
 A status is never shown by colour alone. **Not checked** means the control has no
 dated evidence, its rule could not tell a result from the evidence, or its evidence
-is past its maximum age (the row then says "Evidence expired"; import a newer export
-to check it again) ([controls](../controls.md)).
+is past its maximum age (the row then says "Evidence expired"; import a newer export,
+or for a mail control fed by the public DNS check run the check again, to check it
+again) ([controls](../controls.md)).
 
 ## Search, filter and order the checklist
 

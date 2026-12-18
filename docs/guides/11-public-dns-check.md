@@ -45,8 +45,9 @@ its SPF record, followed through each included or redirected record in turn up t
 limit of ten lookups. No client name, pseudonym, file or score is ever in a question.
 The facts of a run hold the domain as the client's pseudonym. A weekly check keeps the
 domains in clear, cleaned (lower case, punycode, no trailing dot, each once), so the
-card can show them, and the file of the run, domains in
-clear, is kept as it was made while `RAW_RETENTION_DAYS` is above 0.
+card can show them. While `RAW_RETENTION_DAYS` is above 0, the file of the run,
+domains in clear, is kept as it was made for that many days, then removed by the
+nightly retention purge.
 
 ## Keep it current every Monday
 

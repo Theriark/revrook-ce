@@ -108,13 +108,14 @@ so every rule there still reads `var(--rv-text)` on `var(--rv-surface)`.
 Rules `tests/test_brand_contrast.py` enforces on `revrook.css`: every rule that sets a
 text colour also sets its background; no rule draws text in charcoal or the accent,
 or a surface in white or charcoal, and the accent face of a button is the one surface
-in the accent; gray is never text on the surface or the canvas, and the one rule
-that names it for text, the "rook" of the wordmark on the rail and on the sign-in
-panel, draws in a link colour, since both grounds set the token to one; the link
-colour is never text on ink; the status colours and secondary text are text on the
+in the accent; gray is never text on the surface or the canvas; the link colour is
+never text on ink; the status colours and secondary text are text on the
 surface only; the dark block redefines roles only, and the block for the system theme
 holds the same values. A status is never shown by colour alone: that is a design rule
-every page follows, and this test does not check it. The other stylesheets
+every page follows, and this test does not check it. Nor does it check the one rule
+of `revrook.css` that names gray for text, the "rook" of the wordmark on the rail and
+on the sign-in panel: `revamp.css`, which the test does not read, sets the token to a
+link colour on both grounds. The other stylesheets
 are not read by it: there a few rules set a text colour alone (the breadcrumb of the
 top bar, the head of the sources table, the keep), the status words of a pill sit on
 their tints (`tests/test_revamp.py` checks those pairs), and secondary text also sits

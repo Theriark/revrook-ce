@@ -19,7 +19,7 @@ from stored facts.
 | `fields` | the fields the rule reads; each is a key of `field_map` or `unavailable` |
 | `rule` | `text` is the rule in words, as the ruleset states it; `kind` share or count add exact numbers (`pass`, `partial`); `manual` and `state` are written out in `text` only |
 | `automatic_unavailable` | CE cannot compute the automatic measure (licence tier, a permission outside the verified list, no importer): the control is unknown with reason `licence_or_scope`, never pass and never fail |
-| `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own, except the `pct` of 100 that PC-EML-03 needs for a pass (`app/checks/email.py`) |
+| `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own, except the `pct` of 100 that PC-EML-03 needs for a pass and the one SPF record and one DMARC record that PC-EML-01 and PC-EML-03 require (any other count fails; `app/checks/email.py`) |
 | `manual_alternative` | the check engine accepts a dated manual artefact for an automatic control, at quality 0.9 (in 27.0.0 the application passes no manual evidence to the engine, see below) |
 | `mappings` | external framework identifiers, identifiers only, each with `verified: false` |
 
@@ -88,23 +88,52 @@ order:
 3. An automatic control that CE cannot measure is `unknown` with the reason
    `licence_or_scope`. Otherwise its rule reads the facts. A field that is absent is
    never `pass` and never `fail`: it is `unknown` with `licence_or_scope`. An export
-   that holds no row of the kind a rule reads is `unknown` too: with
+   that holds no row of the kind a rule reads leaves most rules `unknown`: with
    `licence_or_scope`, with `empty_population` (the share rules and some others, such
-   as PC-ACC-02) or, for PC-ACC-05, with `no_permanent_assignment`. An empty
+   as PC-ACC-02) or, for PC-ACC-05, with `no_permanent_assignment`. The exceptions:
+   PC-DEV-01 fails (0 of N) when one of its two exports, the device inventory or the
+   Intune export, holds no device; PC-GOV-03 fails (0 of N) when the training export
+   holds no completion; PC-EML-02 is `unknown` with `lookup_failed` when the DNS check
+   holds no domain; PC-DEV-03 and PC-DEV-04 are decided from the device inventory when
+   only the Intune export is empty, and PC-LOG-06 from the network export when only the
+   device inventory is empty. An empty Conditional Access export leaves PC-ACC-03 and
+   PC-ACC-04 `unknown` with `licence_or_scope`: it does not show whether security
+   defaults are on. An empty
    population inside an export that does have the field is `unknown` with
    `empty_population` for a share rule, and `pass` for a rule where nothing is wanted
    (no administrator, no shared mailbox, no leaver past the grace period), as the
    scoring design says.
-   A value that cannot be told (a flag that is missing, a lookup that failed) is
-   `unknown` with `unresolved_values` or `lookup_failed` and is never read kindly: it
-   cannot lift a failure and cannot complete a pass. Two rules are exceptions and
-   leave such rows out: PC-BCK-04 works its share over the assets whose `immutable`
-   flag is given (99 blank and 1 immutable is a pass of 1 of 1), and PC-ACC-05 counts
-   the assignments marked permanent and skips a blank one. Each is `unknown` with
-   `licence_or_scope` only when no row gives the flag.
+   A value that cannot be told (a flag that is missing, a lookup that failed) in the
+   field a rule measures is `unknown` with `unresolved_values` or `lookup_failed` and is
+   not read kindly: it cannot lift a failure and cannot complete a pass. These rules
+   are exceptions and leave such rows out, so they can pass on the rows that remain:
+   - PC-BCK-04 works its share over the assets that are named and whose `immutable`
+     flag is given (99 blank and 1 immutable is a pass of 1 of 1);
+   - PC-ACC-05 skips an assignment whose `permanent`, `global_admin` or `user` is
+     blank, and counts a blank `enabled` as enabled;
+   - PC-EML-05 skips an outbound policy whose mode or type is blank, and PC-EML-06 a
+     mailbox whose recipient type is blank;
+   - PC-GOV-04 never counts a leaver whose leave date is blank as overdue;
+   - PC-NET-01 judges a firewall whose end of support is blank by its firmware date
+     alone, and PC-NET-04 reads the isolation of a network only when it is marked as a
+     guest network;
+   - PC-BCK-03 leaves out a restore test whose date is blank, and puts the jobs whose
+     asset type is blank in one class, `other`;
+   - PC-DEV-03 leaves out a device whose operating system, build or form factor is
+     blank, as one the table does not hold.
+
+   Each is `unknown` with `licence_or_scope` only when no row gives the field at all.
+   A blank value in a field that chooses which rows a rule counts is read as "not
+   counted", and the row is left out: a device whose last seen time is blank is not
+   counted as active (PC-DEV-01, 02, 03, 04, 05 and 07, PC-END-01, 02 and 04,
+   PC-NET-05, PC-BCK-01 and PC-LOG-06), and a row with a blank device, perimeter
+   flag, form factor, operating system or user is left out where that field chooses
+   the rows (PC-DEV-01, 03 and 04, PC-BCK-01, PC-NET-01 and 03, PC-LOG-06, PC-END-01
+   and PC-GOV-03).
    A share rule (PC-ACC-01, PC-DEV-02, 04, 05 and 07, PC-END-01, 02 and 04,
    PC-NET-05, PC-BCK-01 for a server whose successful job gives no schedule,
-   PC-BCK-05, PC-LOG-06) keeps such rows in the denominator. It works the share out
+   PC-BCK-05, PC-LOG-06) keeps a row whose measured value cannot be told in the
+   denominator. It works the share out
    twice, with every row that cannot be told counted as a pass and as a fail, and
    the control has a status only when both ends give the same one; otherwise it is
    `unknown` with `unresolved_values`, as for a count rule. 100 members of whom 99
@@ -167,7 +196,9 @@ python3 tools/make_vectors.py
 ### Nothing external is rendered while it is unverified
 
 `app/checks/render.py` is the one place that prints a control with its external
-identifiers. In 27.0.0 only the tests call it: no report or page prints an external
+identifiers for a reader; `revrook verify-mappings --list` also prints each unverified
+row (control, framework, identifier) for the person who checks them
+(`app/checks/mappings.py`, `app/cli.py`). In 27.0.0 only the tests call `render.py`: no report or page prints an external
 identifier, and a report prints the title and label of a control through
 `app/reports/view.py` and its templates. It takes the external identifiers from `app.checks.library.visible_mappings` and prints only
 the rows a person marked `verified: true`, with the NIST name and credit for those

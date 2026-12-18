@@ -8,7 +8,7 @@ By submitting a contribution you agree that it is licensed under the [MIT licenc
 
 ## Branches and pull requests
 
-- Never commit directly to `development`, `stage` or `main`; open a pull request. The one exception is the release flow, where a maintainer fast-forwards `stage` to a release candidate and merges `stage` into `main` ([docs/ci-cd.md](docs/ci-cd.md#the-three-workflows)).
+- Never commit directly to `development`, `stage` or `main`; open a pull request. The exceptions belong to the release flow: a maintainer fast-forwards `stage` to a release candidate and merges `stage` into `main`, and copies a workflow file from `development` to `main` once its latest change came from a merged pull request ([docs/ci-cd.md](docs/ci-cd.md#the-three-workflows)).
 - Work on a feature branch named `feat/revrook-ce-<topic>` and open a draft pull request into `development` (or into another feature branch when stacked).
 - Commit messages, branch names and pull request titles are public: describe the change in plain words and never use an internal ticket key. Name the branch by its topic, for example `feat/revrook-ce-import-page`.
 - Keep one pull request to one reviewable change.

@@ -69,7 +69,9 @@ card then says that older ones are left out. A point opens that report.
   exception recorded after the snapshot, and the band counts it. The same snapshot
   with the same details, notes, business name, logo, exceptions, date and preparer
   gives the same bytes (when **Prepared by** was never saved, the preparer is whoever
-  makes the file). The export history keeps each exported file exactly as it was sent for
+  makes the file) while the earlier report it is compared with is still kept; once the
+  retention purge removes that report, the summary says there is no earlier report to
+  compare with. The export history keeps each exported file exactly as it was sent for
   `PACK_RETENTION_MONTHS` after the export (25 by default), then deletes it.
 
 ## The rendered report
@@ -93,7 +95,10 @@ control; what you write under **What we recommend** takes its place. Notes you w
 for a control outside the top findings follow under **Notes on other controls**; a
 control the roadmap carries is listed there only when it has **What we did** or
 **What we need from you**. **What could not
-be checked** lists the kinds of evidence the unchecked controls wait for. The roadmap
+be checked** lists the kinds of evidence the unchecked controls wait for, and under
+**Read, but the export does not decide these controls** the controls whose export was
+read but does not hold what decides them, with the export and the reason (an empty
+Conditional Access export, for MFA enforced and legacy sign-in blocked). The roadmap
 and the plan for next quarter are printed only when you wrote them.
 
 The whole file, from the cover to the appendix of each domain and the important

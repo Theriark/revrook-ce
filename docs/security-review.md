@@ -206,7 +206,7 @@ screens):
 | --- | --- |
 | An evidence upload | 20 MB by default (`IMPORT_MAX_BYTES`), all the files of one import together, refused before it is read |
 | Rows of one imported file | 200,000 by default (`IMPORT_MAX_ROWS`) |
-| Any other request body | 1 MB (413; on a POST, PUT, PATCH or DELETE any Transfer-Encoding, with or without a Content-Length, is 411) |
+| Any other POST, PUT, PATCH or DELETE body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411); other methods are not checked |
 | An id in an address or a body | 1 to 9223372036854775807; else 404 in the address of a page and 422 in an API address, a body or a query value; a value the database still refuses is 422 |
 | A report period | at most 401 days, counting the first and the last day, not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
@@ -292,9 +292,11 @@ request through a real uvicorn socket.
 - **SR-14.** A byte order mark is a real part of how the importers read files, and the
   tests that write one need it. `tests/test_operations_followup.py` allows it in those
   three files only, and refuses it and a listed set of hidden and reordering characters
-  in every other file that `tests/repo_files.py` lists: the files with a suffix of its
-  `SOURCE_SUFFIXES` and a few named files such as the `Dockerfile`, outside `vendor/`,
-  `build/` and the cache folders. A `.js` file is not on that list and is not checked.
+  in every other file that `source_files()` of `tests/repo_files.py` returns: the files
+  with a suffix of its `SOURCE_SUFFIXES` (Python, HTML, Markdown, shell, YAML, CSS,
+  JSON, TOML, text, `.in`, Mako, `.cfg` and `.ini`) and four named files such as the
+  `Dockerfile`, outside `.git`, `vendor`, `build`, `node_modules` and the cache folders.
+  Other files, such as `.js`, `.ps1` and `.svg` files, are not checked.
 
 ## Not covered
 
