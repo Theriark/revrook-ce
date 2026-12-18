@@ -39,8 +39,9 @@ LABELS = (PROTECTED, NEEDS_ATTENTION, NOT_PROTECTED, NOT_CHECKED, NOT_APPLICABLE
 COUNTED_LABELS = (PROTECTED, NEEDS_ATTENTION, NOT_PROTECTED, NOT_CHECKED)
 
 # The evidence type, from the quality factor of the scoring model.
+AUTOMATIC_EXPORT = "Automatic export"
 ASSURANCE_BY_QUALITY = {
-    Fraction(1): "Automatic export",
+    Fraction(1): AUTOMATIC_EXPORT,
     Fraction(9, 10): "Manual artefact",
     Fraction(3, 5): "Attestation",
 }

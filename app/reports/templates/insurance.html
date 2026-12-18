@@ -31,7 +31,7 @@
 <thead><tr><th scope="col">Control</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">Evidence dated</th><th scope="col">Evidence type</th></tr></thead>
 <tbody>
 {% for row in item.rows %}
-<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}{% if row.label.key == "not-checked" and row.read_undecided %}<p class="note">Not checked: {{ ctx.observed.get(row.control_id) or undecided_text }}</p>{% endif %}</td><td>{{ m.status(row.label) }}</td><td>{{ row.read_from|join(", ") }}</td><td class="date">{{ row.evidence_at|day }}</td><td>{{ row.assurance }}</td></tr>
+<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}{% if row.label.key == "not-checked" and row.undecided_reason %}<p class="note">Not checked: {{ row.undecided_reason }}</p>{% endif %}</td><td>{{ m.status(row.label) }}</td><td>{{ row.read_from|join(", ") }}</td><td class="date">{{ row.evidence_at|day }}</td><td>{{ row.assurance }}</td></tr>
 {% endfor %}
 </tbody>
 {% endcall %}
