@@ -78,7 +78,7 @@
 
 <section class="rv-card" id="your-data" aria-labelledby="your-data-title">
 <h2 id="your-data-title" class="rv-card-title">Your data</h2>
-<p class="rv-card-subtitle">A zip of CSV files: the clients by name, their evidence, facts, reports, exceptions, export history and schedules, and the audit trail. Left out: user accounts, password hashes and API tokens, who made each audit entry, the pseudonym keys of the clients, the text people typed (notes, reviewer names, exception owners, reasons and compensating controls, report notes), the kept files, the business settings and the import profiles.</p>
+<p class="rv-card-subtitle">A zip of CSV files: the clients by name, their evidence, facts, reports, exceptions, export history and schedules (with the names given to them), and the audit trail. Two names a person types are included: client names and schedule names. Left out: user accounts, password hashes and API tokens, who made each audit entry, the pseudonym keys of the clients, the other text people typed in the pages (notes, reviewer names, exception owners, reasons and compensating controls, report notes), the kept files, the business settings and the import profiles.</p>
 <p class="rv-card-text">For a full backup that can be restored, copy the database and the evidence folder as described in the operations guide, docs/operations.md, section Backup.</p>
 <form id="export-form" method="post" action="/system/export">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
