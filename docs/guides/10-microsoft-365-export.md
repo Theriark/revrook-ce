@@ -97,8 +97,9 @@ The script reads the tenant and writes the files on your machine only; revrook n
 connects to Microsoft 365 itself. The files hold identifiers of users, devices and
 mailboxes. The facts revrook reads from them hold the client's pseudonyms, not the
 original values; a file kept while `RAW_RETENTION_DAYS` is above 0 is stored as
-uploaded, with the identifiers in clear, until the first `retention-purge` run (daily at
-03:30 UTC by default) after that many days have passed
+uploaded, with the identifiers in clear, until a `retention-purge` run (daily at 03:30
+UTC by default) after that many days have passed removes it; one run removes at most
+50,000 files, so a larger backlog waits for the next runs
 ([configuration](../configuration.md)). The Intune export leaves serial numbers, IMEIs
 and phone numbers out before the file is written. Keep the folder where your own
 policy keeps client exports, and delete it once imported: revrook keeps what it needs
