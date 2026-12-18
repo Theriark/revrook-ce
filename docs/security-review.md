@@ -26,7 +26,8 @@ finding of High or Medium severity is open.**
 Argon2id (12 to 256 characters) and an unknown user costs the same hash check; five
 failed sign-ins lock the account for five minutes, even for the right password; the
 session is a signed, HttpOnly, SameSite=Lax cookie (Secure over https) that lasts 12
-hours; an API token is random, stored only as a SHA-256 hash and limited per token,
+hours; an API token is random, stored as a SHA-256 hash and its first 12 characters,
+and limited per token,
 and cannot be revoked yet (no page, route or command of 27.0.0 revokes one); every route under `/api/v1` needs a valid token, and the session
 cookie is not accepted there; a burst of parallel sign-ins cannot use up the database
 connections.
@@ -76,8 +77,9 @@ and an upload without a size is refused (411); the name of an uploaded file is n
 kept, files are stored under the SHA-256 of their content in a folder per client, and
 a storage key that is not exactly that layout is refused; a file that is not text
 (NUL bytes), has no known header or has too many rows is refused with a message, not an
-error; a personal identifier in a file is replaced before anything is stored; a raw
-file is kept only when `RAW_RETENTION_DAYS` is above zero.
+error; a personal identifier read from a file is replaced before the facts are stored;
+the file itself is stored as uploaded, identifiers included, when it is kept: a manual
+artefact always, a raw file only when `RAW_RETENTION_DAYS` is above zero.
 
 **Result:** sound. No finding. The cap of other request bodies is item 10.
 
@@ -90,9 +92,10 @@ file is kept only when `RAW_RETENTION_DAYS` is above zero.
 
 **Checked:** a text cell of the data export that starts with `=`, `+`, `-`, `@`, a tab
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
-export holds no free text typed by a person except the name of each client, which it
-needs to be read; text kept in a fact has the same
-protection; a number is never changed.
+export holds no free text typed by a person except two kinds of name: the name of each
+client, which it needs to be read, and the name of each schedule, which an API caller
+may set to up to 100 characters with no control characters; the same rule covers those
+cells; text kept in a fact has the same protection; a number is never changed.
 
 **Result:** sound. No finding.
 
@@ -105,10 +108,12 @@ protection; a number is never changed.
 **Checked:** every page is rendered with Jinja2 autoescape; no template uses `|safe` or
 turns escaping off, and trusted markup is built in exactly two places (the charts and the
 report style sheet); the content security policy is `default-src 'self'` with no inline
-script or style, and the report preview forbids everything but its own style; a client
+script or style, and the report preview allows only its own inline style and fonts and images from
+`data:` addresses; a client
 name, a note, an owner or an exception text that holds `<script>` or an attribute breaker
 comes out escaped on every page and in the report preview; texts that can reach a report
-refuse bidirectional controls and zero-width characters.
+refuse bidirectional controls and zero-width characters, except the zero-width joiner
+and non-joiner that some scripts need.
 
 **Result:** sound. No finding.
 
@@ -121,12 +126,13 @@ and `tests/test_reports.py`, `tests/test_web_pages_followup.py`.
 
 **Checked:** `SECRET_KEY`, `FERNET_KEY`, `DATABASE_URL`, the mail password and the
 metrics token stay out of the representation of the settings, and a bad environment is
-reported by variable name without repeating a value; an API token and a password exist
-only as hashes in the database, and the audit trail holds the 12-character prefix of a
-token and nothing more; no file of the repository holds a token, a private key or a
+reported by variable name without repeating a value; an API token exists in the database only
+as a SHA-256 hash and its first 12 characters, and a password only as an Argon2id hash;
+the audit trail holds the 12-character prefix of a token and nothing more; no file of the repository holds a token, a private key or a
 cloud key that looks real, or a company mailbox in any text file (an invented address
 uses a reserved name such as `example.test`); `HEARTBEAT_URL` is never logged; the metrics token is
-compared in constant time and the path answers 404 without it.
+compared in constant time; the path answers 404 while `METRICS_TOKEN` is not set, and 401
+to a request without the right token when it is.
 
 **Result:** sound after documentation. Recorded as Low: `scripts/restore_check.sh`
 hands the database URL to the container as an environment argument, visible in the
@@ -145,10 +151,12 @@ and `tests/test_settings.py`, `tests/test_crypto.py`.
 
 **Checked:** each client has its own random 32-byte key, stored encrypted with
 `FERNET_KEY`; user and device identifiers are replaced by a keyed hash of that key
-before anything is stored, so the same person has different pseudonyms at two clients;
+before the facts are stored, so the same person has different pseudonyms at two clients
+(a file that is kept is stored as uploaded, see item 3);
 a stored value that still looks like an email address refuses the upload; deleting the
 client deletes the key and with it the ability to reverse a pseudonym; the data export
-leaves out accounts, tokens and typed text.
+leaves out accounts, tokens and typed text, except the names of clients and of
+schedules and the 12-character prefix of each token issued, which its audit event holds.
 
 **Result:** sound. No finding. The limit stays as stated in `docs/security.md`: a name
 typed into a note by a person is free text and is not pseudonymised.
@@ -160,7 +168,8 @@ typed into a note by a person is free text and is not pseudonymised.
 ## 8. Retention
 
 **Checked:** a raw file is never written with the default `RAW_RETENTION_DAYS=0`; a kept
-file is removed exactly when its retention date has passed, as an audited event;
+raw file is removed by the next `retention-purge` run (daily at 03:30 UTC by default)
+after its retention date has passed, at most 50,000 files a run, as an audited event;
 snapshots and exports older than `PACK_RETENTION_MONTHS` go; deleting a client removes
 its rows, its files, its draft notes and its key, and leaves the audit entry and the hash
 chain record, which hold ids, hashes and counts only.
@@ -175,8 +184,9 @@ and `tests/test_evidence_store.py`, `tests/test_evidence_deletion.py`,
 
 **Checked:** the API allows 120 requests a minute per token and answers 429 with
 `Retry-After`; the sign-in lockout (five failures, five minutes) and the parallel
-sign-in limit (four checks at once, then 429 with `Retry-After: 5`) hold; a snapshot request is
-queued once however often it is sent.
+sign-in limit (four checks at once, then 429 with `Retry-After: 5`) hold; while a
+snapshot request of a client is still waiting for the worker, asking again returns it
+and queues nothing new.
 
 **Result:** sound. Recorded as Low: the API limit and the parallel sign-in limit live in the memory
 of one process, so with several web processes each applies its own; revrook CE runs one.
@@ -195,8 +205,8 @@ screens):
 | What | Limit |
 | --- | --- |
 | An evidence upload | 20 MB by default (`IMPORT_MAX_BYTES`), all the files of one import together, refused before it is read |
-| Rows of one imported file | 200,000 |
-| Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
+| Rows of one imported file | 200,000 by default (`IMPORT_MAX_ROWS`) |
+| Any other POST, PUT, PATCH or DELETE body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411); other methods are not checked |
 | An id in an address or a body | 1 to 9223372036854775807; else 404 in the address of a page and 422 in an API address, a body or a query value; a value the database still refuses is 422 |
 | A report period | at most 401 days, counting the first and the last day, not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
@@ -205,7 +215,7 @@ screens):
 | A password | at most 256 characters |
 
 **Result:** sound after fixes. Medium, fixed: only evidence uploads were capped, so any
-other POST body could be as large as the sender liked (now 1 MB for every POST, PUT,
+other POST body could be as large as the sender liked (now 1 MB for every other POST, PUT,
 PATCH and DELETE); the data export was built whole in memory (now streamed through a
 64 KiB buffer into a temporary file and capped at 256 MB). Low, fixed: an API id
 past 2^63 - 1 reached the database and gave a 500 (now bounded in the route, with a
@@ -214,7 +224,8 @@ the error). A report period longer than 401 days, counting the first and the las
 day, is refused with 422 and is now tested over HTTP. Medium, fixed (SR-5): a request that carried
 `Transfer-Encoding: chunked` next to a small `Content-Length` passed the size check,
 because the HTTP parser (h11) frames the body by Transfer-Encoding and uvicorn hands
-both headers on; any Transfer-Encoding is now refused with 411, and the test sends the
+both headers on; any Transfer-Encoding on a POST, PUT, PATCH or DELETE is now refused
+with 411, and the test sends the
 request through a real uvicorn socket.
 
 **Test:** `tests/test_security_review.py::test_the_resource_limits_are_the_documented_numbers`,
@@ -280,8 +291,12 @@ request through a real uvicorn socket.
   streaming writer on a worker thread would remove both and is not needed at this size.
 - **SR-14.** A byte order mark is a real part of how the importers read files, and the
   tests that write one need it. `tests/test_operations_followup.py` allows it in those
-  three files only and refuses it, and every hidden or reordering character, anywhere
-  else.
+  three files only, and refuses it and a listed set of hidden and reordering characters
+  in every other file that `source_files()` of `tests/repo_files.py` returns: the files
+  with a suffix of its `SOURCE_SUFFIXES` (Python, HTML, Markdown, shell, YAML, CSS,
+  JSON, TOML, text, `.in`, Mako, `.cfg` and `.ini`) and four named files such as the
+  `Dockerfile`, outside `.git`, `vendor`, `build`, `node_modules` and the cache folders.
+  Other files, such as `.js`, `.ps1` and `.svg` files, are not checked.
 
 ## Not covered
 

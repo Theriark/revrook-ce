@@ -28,15 +28,17 @@ Source codes: `entra-registration`, `secure-score`, `intune-devices`,
    (source ...)`.
 4. A row that cannot be read is counted in `rows_rejected`, its reason (the column,
    never the content) is kept as a `<prefix>.reject` fact for the first 50 rows, and
-   the rest of the file is still imported. A file in which no row can be read is
-   refused.
+   the rest of the file is still imported. A file that has rows, none of which can
+   be read, is refused; a file with a header and no rows is accepted and stores only
+   its summary.
 5. Limits: 20 MB, 200,000 rows, JSON nested at most 12 levels deep, no JSON list
    longer than the row limit, no CSV field above 131,072 characters. The file is
    read in memory, bounded by the 20 MB limit that the evidence store enforces
    before the importer sees it; it is not streamed.
 
-Every file gets one summary fact, `<prefix>.summary`, with its counts and three
-flags that are the same for every source:
+Every file of a product source gets one summary fact, `<prefix>.summary`, with its
+counts and three flags that are the same for every source (the internal
+`reference-csv` summary has its counts only):
 
 | Field | Meaning |
 | --- | --- |
@@ -57,14 +59,17 @@ no time zone it is read as UTC, stored as UTC, and the summary of the file sets
 
 ### Dates and the capture time: how an age is measured
 
-A date in a file is never compared with the day the file is read. Every age (how
+A date in a row is never compared with the day the file is read; only a capture time
+is (the file's or the upload's): one more than five minutes in the future, or before
+the year 2000, refuses the upload. Every age (how
 old a patch, a backup, a sign-in or an export is) is measured from the capture time
 of the evidence item the date came from, so re-reading or re-importing a file never
 makes its evidence younger or older:
 
 - the capture time is the time the file or its tool gives (`capture_time_source` is
-  `file`); a CSV carries none, so the time given with the upload is used and the
-  summary says `upload`;
+  `file`); a CSV without `exported_at` carries none, except a Secure Score CSV, which
+  is dated by its newest Date, so for any other CSV the time given with the upload is
+  used and the summary says `upload`;
 - a date with no time zone is read as UTC (`timezone_assumed_utc`), and a date
   without a time, such as `2026-10-01`, is midnight UTC, so an age taken from it can
   be up to 24 hours older than the real event;
@@ -143,8 +148,9 @@ files for one client in one form: up to 20 files and the upload limit
    others. The page lists each file with its source, the facts stored and the rows
    refused. The file name is shown in that list only and never stored.
 
-A CSV file without an `exported_at` column carries no capture time, so the page asks
-when the files were exported (default: now); a Graph file keeps its own `capturedAt`
+A CSV file carries a capture time only in an `exported_at` column or, for Secure
+Score, in its newest Date; for any other CSV file the page asks when the files were
+exported (default: now); a Graph file keeps its own `capturedAt`
 and a CSV file its own `exported_at`. The internal
 `reference-csv` source is not offered (`app.sources.INTERNAL_SOURCES`).
 
@@ -157,7 +163,8 @@ IMEI or phone number is written; mailboxes are written by their directory id.
 
 `app/static/scripts/export-aws.sh` writes an AWS account's inbound security group
 rules as a `network-export`, its running EC2 instances as a `device-inventory` and its
-AWS Backup jobs as a `backup-export`, with describe and list calls only
+AWS Backup jobs as a `backup-export`, with read-only calls: describe and list calls,
+and one `sts get-caller-identity` to check the sign-in
 ([guide 12](guides/12-cloud-exports.md)). `app/static/scripts/export-gcp.sh` writes the
 ingress VPC firewall rules, running VMs and disk snapshots of Google Cloud projects in the
 same three formats, with list calls only, and skips a project without the Compute Engine
@@ -189,7 +196,8 @@ each tool on its own (`app/evidence/tools.py`).
 
 Fields and columns marked **INFERRED** are not in the design list of fields for
 the source. They follow the Microsoft Graph names or a
-sensible convention, and no control depends on them yet. Fixtures use them
+sensible convention. Controls read several of them, among them `mfa_registered`,
+`is_admin`, `user_type`, `encrypted` and `permanent`. Fixtures use them
 because the adapters accept them.
 
 ### `entra-registration` (prefix `entra`)
@@ -248,8 +256,9 @@ The Intune export job as CSV, or Graph `deviceManagement/managedDevices` as JSON
 | `upn` | UPN | `userPrincipalName` | no |
 | `encrypted` | IsEncrypted (INFERRED; also Encrypted) | `isEncrypted` | no |
 
-`DeviceName`, serial numbers, `imei`, `phoneNumber` and `activationLockBypassCode`
-are never read. The summary says `sensitive_fields_dropped` when the file had `imei`,
+The contract has no column for `DeviceName`, serial numbers, `imei`, `phoneNumber` or
+`activationLockBypassCode`, so they are not read unless a saved column mapping points
+one of them at a column of the contract. The summary says `sensitive_fields_dropped` when the file had `imei`,
 `phoneNumber` or `activationLockBypassCode` (a CSV column or a field of a JSON record);
 a device name or a serial number does not set it.
 The device id and the user are identifiers (pseudonyms). Facts: `intune.device`
@@ -301,7 +310,7 @@ values are known (`*_known`), so a missing column is never read as `false`.
 
 ### When the file was exported: the `exported_at` column
 
-Every CSV source takes an optional `exported_at` column (aliases `exported`,
+Each of the six generic sources takes an optional `exported_at` column (aliases `exported`,
 `exported_utc`; a time, read as UTC when it has no zone). The newest value of the
 file is its capture time (`capture_time_source` is `file`), so a script that writes
 it dates its evidence itself, and the form's time is not needed. It also keeps a new
@@ -313,15 +322,18 @@ Exchange CSV of `export-m365.ps1`) write it on every
 line. Without the column the capture time is the upload's (`capture_time_source` is
 `upload`).
 Personal identifiers (a user, a device, a mailbox, a mail domain, a network name)
-are named as identifiers and become pseudonyms; serial numbers and client names are
-never read, and the summary says `unread_columns_present` when the file had such a
-column. Words from a fixed list are stored as one of the listed words (`other`
+are named as identifiers and become pseudonyms; serial numbers and client names
+have no column in any contract, so they are not read unless a saved column mapping
+points one at a column (the profile editor does not offer a column named Serial,
+Serial number or Client name), and the summary says `unread_columns_present`
+when the file had such a column. Words from a fixed list are stored as one of the listed words (`other`
 for any other word); free text is cut to 100 characters, never starts like a
 spreadsheet formula, and a text that looks like an email address rejects the row.
 Counts accept at most 18 digits.
 
-The columns marked **INFERRED** have no counterpart in the scoring design:
-they are our choice of name or accepted word list, and no control depends on them.
+The columns marked **INFERRED** have no counterpart in the scoring design: they
+are our choice of name or accepted word list. Controls read two of them:
+`form_factor` (PC-BCK-01, PC-DEV-03 and PC-LOG-06) and `asset_type` (PC-BCK-03).
 
 ### `device-inventory` (prefix `inventory`)
 
@@ -418,7 +430,9 @@ identifiers; the syslog target is reduced to whether one is set.
 #### The source of a rule: `any`, `restricted` or unknown
 
 The source of a firewall rule is read word by word (a comma, a semicolon or a
-space separates words):
+space separates words). The spaces around a dash are removed first, so
+`0.0.0.0 - 255.255.255.255` is one range, and `0.0.0.0/0 - LAN` is one word that is
+unknown, not `any`:
 
 - `any` as soon as one word reaches the whole internet: `any`, `*`, `all`,
   `anywhere`, `internet`, or an address block with no fixed bits in any spelling
@@ -511,14 +525,25 @@ no column, has a column in more than one adapter, names a column that no longer
 exists, or is read by no control. The list is kept equal to
 `data/controls.yaml`.
 
-### Fields no CE importer reads
+### Fields no file importer reads
 
-These fields are named by a control and are not carried by any importer. The check
-engine gives such a control `unknown` for them, never a guess; the only reason it
-gives is `licence_or_scope`. The other two words of the table say where the field
-comes from instead: `dnscheck`, the public DNS check, and `shipped_list`, a table we
-ship. They are listed so that the gap is explicit and so that the test can tell a
-known gap from an orphan.
+These fields are named by a control and are not carried by any file importer. They are
+listed so that the gap is explicit and so that the test can tell a known gap from an
+orphan. What the control gets depends on the word in the **Reason** column:
+
+- `licence_or_scope`: the field needs a licence tier or a permission outside the
+  verified list. A control marked `automatic_unavailable` is `unknown` with
+  `licence_or_scope` even when it reads another field too (PC-ACC-07, PC-BCK-02), never
+  a guess; PC-END-01, PC-END-02 and PC-BCK-01 are not marked, leave the field out and are
+  measured on the fields an importer carries.
+- `dnscheck`: the field comes from the public DNS check (source `dns-check`, see
+  [the public DNS check](#the-public-dns-check)). Until a client has a DNS check with a
+  mail domain, PC-EML-01, PC-EML-02 and PC-EML-03 are `unknown`; once one has run they
+  are measured on its result like any imported field (PC-EML-02 also needs the Exchange
+  export).
+- `shipped_list`: the field would be compared with a table we ship, but no importer
+  carries it, so its control (PC-END-05) stays `unknown`, with the reason
+  `licence_or_scope`.
 
 | Field | Reason | Why |
 | --- | --- | --- |

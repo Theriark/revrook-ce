@@ -50,15 +50,22 @@ Open **System** in the Administration group.
   ([11. The public DNS check](11-public-dns-check.md)).
 - **Reminders and outside services**: one tile each for the mail relay, the reminder
   address, the outside heartbeat and the metrics endpoint, saying whether it is set.
-- **Your data**: **Download all data as CSV files** is one zip with everything revrook
-  holds, without user accounts, names typed by people or the kept files; for a full
+- **Your data**: **Download all data as CSV files** is one zip of CSV files: the clients
+  by name, their evidence, facts, reports, exceptions, export history and schedules
+  (with the names given to them), and the audit trail. Two names a person types are
+  included: client names and schedule names. It leaves out user accounts, password
+  hashes and API tokens, who made each audit entry, the pseudonym keys of the clients,
+  the other text people typed in the pages (notes, reviewer names, exception owners,
+  reasons and compensating controls, report notes), the kept files, the business
+  settings and the import profiles. For a full
   backup that restores, copy the database and the evidence folder instead
   ([operations](../operations.md#backup)). **Check the evidence hash chains** opens the
   integrity page ([3. Import evidence](03-import-evidence.md#check-the-hash-chains)).
 - **Delete a client**: a grid of buttons, one per client. Press **Delete** *client* (for example **Delete Example Client
   Ltd**) to open the confirmation, type the exact name of the client in the
   field it shows and press **Delete** *client* **for good**. Its evidence, facts,
-  reports, exports, kept files and pseudonym key go for good; only the audit entry and the hash chain remain. This cannot be undone.
+  reports, exports, kept files and pseudonym key go for good; its audit entries and its
+  hash chain remain. This cannot be undone.
 
 ## The glossary
 
@@ -75,8 +82,15 @@ link can open the glossary at that term.
 
 An address that answers nothing or an id that was deleted or is not a number (404), a
 method a page does not take (405), a form sent with a missing or out-of-date security
-token (403), a file that is too large (413) or a value a page cannot use (422) shows
-the problem page with the status code, the message and two ways back (**Home** and **Back to the clients**). The API, the probes and the
-static files keep their JSON answers.
+token (403), a file that is too large (413) or a value of the wrong form for a page
+(422) shows the problem page with the status code, the message and two ways back
+(**Home** and **Back to the clients**). A form that checks what was typed, such as
+Settings, the public DNS check card and the first-run form, comes back itself with
+the message and status 422 instead. The profile editor, given a file over the upload
+limit that still fits the request, shows the message in place with status 413; a
+larger request gets the short refused box in place with script, or the problem page
+without it. The API, the probes and the static files keep
+their JSON answers, and so does a theme or rail value the switch does not offer or a
+number too large for the database (both 422).
 
 ![The problem page for a missing client at 1440 px](../images/not-found-1440.png)

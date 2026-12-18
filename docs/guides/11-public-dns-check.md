@@ -30,17 +30,24 @@ the client.
 
 After a run the card does not show what that run asked. It shows the client's saved
 weekly check: the **Mail domains** and the **Extra DKIM selectors** of the last run
-with **Run it again every Monday** ticked, also once that weekly check is switched off.
-A client with no saved weekly check has both fields empty after every run, and a run
-with the box unticked never changes what the card shows. `selector1` and `selector2`
-are asked on every run and are never shown under **Extra DKIM selectors**. In the
-picture, Kestrel Print Ltd (synthetic) has a weekly check saved for `example.com` with no
-extra selector (switched off), so the card shows `example.com` and an empty field.
+with **Run it again every Monday** ticked, also once that weekly check is switched
+off. A client with no saved weekly check has both fields empty after every run. A run
+with the box unticked leaves the domains and selectors on the card as they were, but
+when a weekly check was on it switches it off, so **Run it again every Monday** is no
+longer ticked. `selector1` and `selector2` are asked on every run and are never shown
+under **Extra DKIM selectors**. In the picture, Kestrel Print Ltd (synthetic) has a
+weekly check saved for `example.com` with no extra selector (switched off), so the
+card shows `example.com` and an empty field.
 
-Only DNS questions about the entered names leave revrook: the domain, `_dmarc.` and
-the `_domainkey` names of the selectors, and the `include:` and `redirect=` targets the
-SPF record itself names. No client name, pseudonym, file or score is ever in a
-question, and the domain is stored as the client's pseudonym.
+Only DNS questions leave revrook. They ask for the entered domain, its `_dmarc.` name,
+the `_domainkey` names of the selectors, and the `include:` and `redirect=` targets of
+its SPF record, followed through each included or redirected record in turn up to the
+limit of ten lookups. No client name, pseudonym, file or score is ever in a question.
+The facts of a run hold the domain as the client's pseudonym. A weekly check keeps the
+domains in clear, cleaned (lower case, punycode, no trailing dot, each once), so the
+card can show them. While `RAW_RETENTION_DAYS` is above 0, the file of the run,
+domains in clear, is kept as it was made for that many days, then removed by the
+nightly retention purge.
 
 ## Keep it current every Monday
 

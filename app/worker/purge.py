@@ -11,8 +11,9 @@ Three things expire, each with its own rule, and every removal is an audit event
 * A folder of files whose client no longer exists (a deletion that stopped half way)
   is removed.
 
-Only rows past their date are touched. Evidence items, facts, the hash chain and the
-audit trail are never purged here: they go with their client, and only then.
+Only rows past their date are touched. Evidence items and facts are never purged
+here: they go when their client is deleted, and only then. The hash chain and the
+audit trail are never removed, not even then.
 """
 
 import asyncio

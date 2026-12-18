@@ -70,7 +70,8 @@ curl -fsS http://localhost:8080/readyz
 ```
 
 The web role brings the database schema up to date when it starts (a locked,
-one-at-a-time step), so there is no separate migration command. The first start of a new
+one-at-a-time step), so you need not run the `migrate` command that
+[upgrade.md](upgrade.md) describes. The first start of a new
 volume takes a little longer.
 
 Then open the address and make the first account on the first-run page. The page works
@@ -93,10 +94,12 @@ request with its `Content-Length`; a proxy that streams a chunked request throug
 
 ## 4. Settings
 
-Everything else is set by environment variables: reminders by email, retention, limits,
-metrics, the heartbeat, the DNS resolver. [configuration.md](configuration.md) lists
-every one with its default and shows how to set them in compose. The business name that
-goes on the cover of the reports is set in the web interface, under **Settings**.
+The other settings are environment variables: the mail relay of the reminders,
+retention, limits, metrics, the heartbeat, the DNS resolver.
+[configuration.md](configuration.md) lists every one with its default and shows how to
+set them in compose. The business name and the logo that go on the cover of the reports,
+and the address that gets the reminders, are set in the web interface, under
+**Settings**. Reminders need both that address and the mail relay.
 
 ## Running the image without compose
 

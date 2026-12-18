@@ -46,9 +46,10 @@ change to a check rule or to the control file cannot alter a pack already made;
 pack is refused by its digest.
 
 `tests/scoring_vectors/golden-snapshot-client-b-pc-rules-0.1.json` is such an old
-snapshot. It is written once per ruleset version by `tools/make_scoring_golden.py`
-and never rewritten while the version stands; if scoring changes, the ruleset version
-changes and the old file stays.
+snapshot, written by `tools/make_scoring_golden.py`. It is meant to be written once
+per ruleset version and kept when the version changes, but nothing enforces that: the
+tool writes this one path whatever the ruleset version and overwrites the file without
+a check, so a run for a new version replaces it unless it was copied first.
 
 Trends compare only packs of the same ruleset and the same major version
 (`ruleset_major`). Version 0 promises no stability, so for 0.x the minor number counts

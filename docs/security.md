@@ -113,12 +113,19 @@ An importer reads a file the MSP exported from a tool. The file is untrusted.
   the message says when it looks like another source.
 - What is stored: counts, flags, times the importer parsed itself, words from a
   fixed list and short printable text. Personal identifiers (user, device) are
-  replaced by the client's pseudonym before anything is stored, and a stored value
-  that still looks like an email address refuses the upload. Text a person types in
+  replaced by the client's pseudonym before the facts are stored, and a stored value
+  that still looks like an email address refuses the upload. A file that is kept (a
+  manual artefact always, a raw export while `RAW_RETENTION_DAYS` is above zero) is
+  stored as uploaded, with its identifiers in clear. Text a person types in
   the web interface (a note, a reviewer's name, the owner or reason of an exception)
   is free text and is not pseudonymised: a name typed there is stored as typed.
 - Dropped: `imei`, `phoneNumber` and `activationLockBypassCode` are never read.
-  Device names, serial numbers and policy names are not read either.
+  Serial numbers and policy names are not read either, nor are device names, except
+  where a generic CSV source takes one as its device identifier (the `hostname` of a
+  device inventory, the `device_id` of a network export, the `system_or_device` of a
+  backup export), and then it becomes a pseudonym. The `tool` column of a generic
+  source is kept in lower case as written, not as a pseudonym: `export-unifi.sh` writes
+  `unifi:` and the gateway's name there, so that name is stored in clear.
 - Spreadsheet formulas: text kept in a fact that starts with `=`, `+`, `-` or `@`
   gets a leading apostrophe, so exporting the facts to a spreadsheet cannot run it.
 - Row errors: a row that cannot be read is counted, the first 50 reasons are kept
@@ -145,8 +152,10 @@ stopped after it, at most one at a time, by a signed-in person only.
 
 - Sign-out replaces the session cookie with a signed-out one but cannot revoke a
   stolen signed cookie before it expires (there is no server-side session table).
-- There is no limit on sign-in attempts for unknown usernames, and the lockout is
-  per account, not per address.
+- Sign-in attempts for unknown usernames are recorded as `login.failed` audit events,
+  but they count toward no lockout and are not limited by rate (only the limit of four
+  sign-ins checked at once applies to them), and the lockout is per account, not per
+  address.
 - The in-memory API rate limit is per process.
 - Internal server errors (500) are produced outside the middleware stack and do
   not carry the security headers.

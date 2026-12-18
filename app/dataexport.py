@@ -12,8 +12,9 @@ hashes, API tokens and the id of the user behind an audit event; the encrypted
 pseudonym key of a client; the free text a person typed (reviewer names, notes, the
 owner, reason and compensating control of an exception, the saved notes of a report)
 and the kept files themselves. The facts are the pseudonymised values that were
-stored at import, so a user principal name is not in them. A client's name is
-included: it is the business the MSP serves and the only way to read the rest.
+stored at import, so a user principal name is not in them. Two names a person types
+are included: a client's name, because it is the business the MSP serves and the only
+way to read the rest, and a schedule's name, which an API caller may set.
 
 A cell that begins with `=`, `+`, `-`, `@`, a tab or a carriage return would be run
 as a formula by a spreadsheet. Such a text cell gets a leading apostrophe.
@@ -71,7 +72,8 @@ Not in this export, because a person could be named by it: user accounts, passwo
 hashes, API tokens, the user behind an audit event, the encrypted pseudonym key of a
 client, free text typed by a person (reviewer, notes, exception owner, reason and
 compensating control, saved report notes) and the kept files. The facts hold the
-pseudonymised values stored at import. The client name is included.
+pseudonymised values stored at import. The client name and the schedule name are
+included.
 
 A text cell that began with =, +, -, @, a tab or a carriage return has a leading
 apostrophe added, so that a spreadsheet does not run it as a formula.

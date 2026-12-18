@@ -1,9 +1,10 @@
 # Screenshots of the web interface
 
 The pictures the [guides](../guides/README.md) and the [README](../../README.md) use.
-Every one is a live capture of the Development site of revrook CE, signed in as
-`revrook-admin`, the first-run administrator of that installation, with the synthetic
-example data of that installation only.
+Every one is a live capture of the Development site of revrook CE, with the synthetic
+example data of that installation only. The two sign-in pictures were taken signed
+out; every other picture was taken signed in as the first-run administrator of that
+installation (username `revrook-admin`).
 No picture is a mock-up or was edited, and none holds a credential, a real person or a
 real customer.
 
@@ -60,11 +61,12 @@ same day, once the merge of pull request #179 (`00ae7f3`, whose System page show
 `checklist-1440.png` were taken again: the placeholder reads **Name, id, domain or
 owner** and fits its field at 390 px. The two pages were only read.
 
-The other 14 pictures that were not taken again name no client of the development seed
-and no business in their frame: the two sign-in pictures, the problem page, the
-glossary, the top of Home on a phone, the top of Import evidence on a phone and the
-selection row of the clients list (both taken again on 2026-12-17, see above), the five
-keep pictures and the two DNS card pictures.
+The other 14 pictures were not taken again because they named no client of the
+development seed and no business in their frame that day: the two sign-in pictures,
+the problem page, the glossary, the top of Home on a phone, the top of Import evidence
+on a phone and the selection row of the clients list, the five keep pictures and the
+two DNS card pictures. The two of Import evidence and the clients list were taken again
+on 2026-12-17 (see above) and now name clients of the development seed.
 
 For the import pictures the three recognised files (a leavers list, a Conditional
 Access export and an Intune export, each a new revision of a source already imported)
@@ -183,7 +185,7 @@ a hardware GPU and reached the site over its public address.
 | Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-15, see above) |
 | Version shown | `27.0.0.dev0` on the System page, with the build commit beside it |
 | Browser | Playwright for Python driving the installed Chrome 157, headless, CSS-pixel scale |
-| Account | `revrook-admin`, signed in with a session cookie made on the Development server; no password typed |
+| Account | the first-run administrator (username `revrook-admin`), signed in with a session cookie made on the Development server; no password typed |
 
 `MANIFEST.json` in this folder is the capture manifest (schema 4): for every picture its
 file name, SHA-256, size in bytes and pixels, the page, the window it was taken in
@@ -199,8 +201,9 @@ tablet and phone views and say so in the captions of the guides and the README.
 
 What is pictured:
 
-- **The top bar** on every signed-in page: the breadcrumb, the search, the theme toggle
-  and the account menu (closed: its initial and name).
+- **The top bar** on every signed-in page of the app shell: the breadcrumb, the search
+  (left out on the clients list, which has its own), the theme toggle and the account
+  menu (closed: its initial and name). A report preview has no top bar.
 - **The import page**: Import evidence as it opens on a client, four synthetic files
   chosen, and the result table with three files imported and one refused as not
   recognised; the page on a phone.
@@ -263,10 +266,10 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 ends above it, because on the seeded installation its entries can name a sign-in account
 the development seed made before it stopped making accounts, kept as history. Settings is pictured in a window that ends above **Users and mappings**, which
 lists the one administrator. **Recent changes** of the client overview is pictured: on Kestrel
-Print Ltd (synthetic) its ten entries were all made by `revrook-admin`.
-Before every capture the text of the frame was read for an e-mail address and an
-issue-tracker key; none was found. The one address in a picture is
-`reminders@example.test` in the reminder field of Settings, a reserved test domain.
+Print Ltd (synthetic) its ten entries were all made by the administrator (username
+`revrook-admin`). Before every capture the text of the frame was read
+for an e-mail address and an issue-tracker key: no key was found, and the one address
+is `reminders@example.test` in the reminder field of Settings, a reserved test domain.
 The **Export history** of Kestrel Print Ltd (synthetic) stays out too: one of its rows
 names a seeded sign-in account.
 
@@ -298,7 +301,8 @@ was switched for the dark and the light pictures and put back to dark, as it was
   seed (Ashby Dental, Kestrel Print, Holm Builders and Mill Bakery) and eight example
   clients whose evidence comes from synthetic export packs. Their evidence has aged, so
   every client has too little evidence for a score and is drawn in scaffolding with a
-  lower bound (the gauge reads 23.7). Each picture shows the state of its day.
+  lower bound (the gauge read 23.7 when it was pictured on 2026-12-15). Each picture
+  shows the state of its day.
 - The business name of the installation pictured is "Brightwater IT Services", a
   made-up name, so the report pictures print it and the preview says the report is
   ready to export. Ashby Dental has one open exception and one kept export. Example

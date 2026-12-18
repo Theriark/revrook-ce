@@ -32,8 +32,10 @@ mypy app
 
 ## Tests
 
-The tests need a PostgreSQL 16 database of their own. Every database test empties
-the data tables first (`TRUNCATE ... CASCADE` in `tests/conftest.py`), so never point
+The tests need a PostgreSQL 16 database of their own. A database test that uses
+the `db_engine` fixture empties the data tables first (`TRUNCATE ... CASCADE` in
+`tests/conftest.py`; the append-only `audit_event` and `evidence_log` are kept), and
+the migration test takes the schema down to the base and up again, so never point
 `DATABASE_URL` at the database of a stack whose data you keep. With the compose
 database, make a separate test database in it:
 
@@ -56,8 +58,10 @@ pytest -q --cov=app --cov-report=term-missing
 ```
 
 Without `DATABASE_URL` the database tests are skipped, so a local run proves
-less than CI. A socket guard in `tests/conftest.py` fails any test that opens a
-connection to anything but loopback or the database host.
+less than CI. A socket guard in `tests/conftest.py` blocks every connection to
+anything but loopback or the database host: the call raises an error, which fails the
+test unless the code catches it (dnspython turns it into a failed lookup), so a test
+that must be sure reads the list of blocked hosts.
 
 ## Run the stack
 

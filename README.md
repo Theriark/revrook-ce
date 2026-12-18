@@ -18,7 +18,7 @@ The Community Edition has one account: the administrator, created on the first-r
 
 ## What the output is
 
-Revrook produces a configuration evidence summary. It is not a certification, audit or legal advice. Every evidence item shows its evidence date, and every score shows the ruleset version used to produce it.
+Revrook produces a configuration evidence summary. It is not a certification, audit or legal advice. Every evidence item shows its evidence date, and the cover of every report names the ruleset version used to produce its results; the scores on Home, the clients list and a client overview do not name it.
 
 **Scores are uncalibrated design choices.** The weights, thresholds and bands of the ruleset are our own written-down judgement. They have not been calibrated against real incidents, insurers or auditors. Read a score to compare a client with its own earlier state and to see what to fix first, not as a measurement.
 
@@ -38,7 +38,7 @@ picture were taken on 2026-12-11, the other pictures on 2026-12-15
 **Home**: the title and the one primary action on the page, the four stat cards as one
 ledger, **Needs work** beside the score over time, and under **What moves the
 score** the gauge of the mean score beside the client street, one office per client,
-its building picked by the band of its score and as wide as its number of people or devices. The 3D view
+its building picked by its score in fixed steps (below 25, 25 to 50, 50 to 75, 75 to 90, 90 and over, not the score bands) and as wide as its number of people or devices. The 3D view
 opens hidden and is drawn once **Show the 3D view** is pressed, as here
 ([guide 2](docs/guides/02-clients-and-home.md),
 [guide 8](docs/guides/08-scenes-rail-and-explorer.md)).
@@ -125,7 +125,7 @@ The release keeps these limits in the open ([docs/release-notes.md](docs/release
 3. Manual evidence (manual artefacts and attestations) can be recorded through the API but does not count in the scoring or the reports yet, and 27.0.0 has no way to mark a control not applicable, so those seven controls, the eight manual-only controls and PC-LOG-02 (whose log-retention table does not exist yet) stay Not checked.
 4. The Community Edition has one administrator account and no command to add an account or reset a lost password.
 5. The web interface cannot list or revoke an API token.
-6. A preview reads the open exceptions of today, so a later preview of an older report prints an exception recorded after its snapshot; the export history keeps each exported file as it was sent.
+6. A preview reads the open exceptions of today, so a later preview of an older report prints an exception recorded after its snapshot; the export history keeps each exported file as it was sent for `PACK_RETENTION_MONTHS` after the export (25 by default), then deletes it.
 7. The bulk actions of the clients list run one client after another in the browser, and a deletion takes ten clients at most.
 8. The score drivers and the scores on Home and the client overview are worked out from today's evidence, not read from a stored report; the clients list and Score over time show the stored reports.
 9. The run of the Microsoft 365 export script is not pictured: it runs on the MSP's own machine against a tenant.

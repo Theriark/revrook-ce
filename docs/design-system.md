@@ -13,9 +13,12 @@ that needs more links its own after them: Home `drivers.css` and the clients lis
 Evidence Explorer `evidence-explorer.css` (listed with its scripts in `EXPLORER_ASSETS`
 of `app/ui/explorer.py`). There is no build
 chain, the typeface (Inter) is served by the installation itself, nothing is loaded
-from outside the installation, and no page carries an inline style or script
-([docs/security.md](security.md)). This page records the tokens, the shell and the
-components so that every page is built from the same parts.
+from outside the installation, and no page of the interface carries an inline style or
+script ([docs/security.md](security.md)). The report preview is the exception: it is
+the report file itself, with its own inline `<style>` and a `style` attribute, under
+a policy of its own that allows inline styles and `data:` fonts and images and nothing
+else (`PREVIEW_POLICY` in `app/ui/reports.py`). This page records the tokens, the shell
+and the components so that every page is built from the same parts.
 
 ## What it is for
 
@@ -25,9 +28,11 @@ dense and readable: charcoal and white with one violet-blue accent, status alway
 an icon and its words, and motion only where it says something: a page change, an
 arrival, the score (Motion, under Tokens).
 
-Every signed-in page has a top bar with the breadcrumb trail, the search, the theme
-button and the account menu (see The shell below); the page title, its purpose and the
-one primary action stand on the page under it. The rail on the left carries the brand
+Every signed-in page of the app shell has a top bar with the breadcrumb trail, the
+search, the theme button and the account menu (see The shell below); the clients list
+leaves out the search of the bar, since it has its own, and a report preview is the
+report file, with no top bar. The page title, its purpose and the one primary action
+stand on the page under the bar. The rail on the left carries the brand
 lockup and the navigation, with a 3 px violet-blue mark on the current page; it is a
 light stone in the light theme and a near-black in the dark one. Signed-out pages show
 the charcoal as a panel with the stacked lockup next to the form; from 1024 px the
@@ -35,12 +40,17 @@ words of the panel are one column of 24rem in the middle of it, read from the le
 
 ## Tokens
 
-Colours. The five brand colours are never changed, in either theme. Every rule draws
-with a role (what the colour is for) or a derived token, never with a palette colour
-for text or a surface, so the dark theme redefines the roles and nothing else; the
-accent face of a primary button is the one rule that keeps the brand accent in both
-themes. `tests/test_brand_contrast.py` checks every pair of the stylesheet in both
-themes, `tests/test_theme.py` the recorded values and the switch.
+Colours. The five brand colours keep their values in both themes: no theme block
+redefines them. Inside some parts a rule points one at another token: stone, gray and
+white in the rail, and the gray on the sign-in panel and in the head of the report
+sheet (`revamp.css`, see the table). Rules draw with a role (what the colour is for)
+or a derived token, so the dark theme redefines the roles and nothing else. Charcoal
+and the accent are never text, and white and charcoal never a surface, except the
+accent face of a primary button (the one rule that keeps the brand accent in both
+themes) and the charcoal ground of a scene stage (`scenes.css`,
+`evidence-explorer.css`); white and stone are text on dark or accent grounds (button
+faces, the skip link, the sign-in panel, tooltips). `tests/test_brand_contrast.py` checks every pair of
+`revrook.css` in both themes, `tests/test_theme.py` the recorded values and the switch.
 
 | Token | Light | Dark | Role |
 | --- | --- | --- | --- |
@@ -50,11 +60,11 @@ themes, `tests/test_theme.py` the recorded values and the switch.
 | `--rv-gray` | `#8a8f98` | same | Brand: the border of a field (3.25 to 1 on the white of the field, 5.0 to 1 in dark). Its own value is never text: in the rail it is set to `--rv-link` and on the sign-in panel to `#8b97f2`, the colours of the "rook" of the wordmark there |
 | `--rv-white` | `#ffffff` | same | Brand: text on ink, on a button face and on the sign-in panel; the surface in light. In the rail it is set to `--rv-rail-strong` |
 | `--rv-text` | charcoal | `#e6e7ec` | Text on the surface and the canvas; chart lines and the quote rule |
-| `--rv-text-secondary` | `#5a5e6b` | `#aab0bd` | Secondary text, on the surface only; the dashed border of the import area |
+| `--rv-text-secondary` | `#5a5e6b` | `#aab0bd` | Secondary text, on the surface, and on the canvas in the head of a table and the key of the top-bar search; the dashed border of the import area |
 | `--rv-surface` | white | `#1e2028` | The page and every surface that carries status text |
 | `--rv-canvas` | `#f4f3ef` | `#272a34` | Table headers, code, the import area and toolbars |
 | `--rv-line` | `#e4e2db` | `#3a3e4b` | Borders and dividers |
-| `--rv-line-strong` | stone | `#4d5261` | Decoration only: dashed borders, the underline of a link, the track of the busy indicator; never the boundary of a control or a graphic that carries meaning (2.09 to 1 on the dark surface) |
+| `--rv-line-strong` | stone | `#4d5261` | Decoration: dashed borders, the underline of a link, the track of the busy indicator, the ticks of the gauge, the axis of the exception horizon, the track of the report dial and the thumb of a scrollbar; never a graphic that carries meaning, and the boundary of one control only, the removable filter chip of the clients list, whose words name it (`filter-chips.css`; 2.09 to 1 on the dark surface) |
 | `--rv-mark-edge` | `rgba(255, 254, 245, 0.7)` | same | The thin edge round the rook mark of the brand lockup (no tile): the cream of the approved logo files, so the black head stays apart from a dark rail or the sign-in panel |
 | `--rv-rail` | charcoal | `#15161c` | The sign-in panel; the rail rules of `revrook.css` draw on it, and in the rail of the app shell it is set to `--rv-rail-ground` |
 | `--rv-charcoal-deep` | `#22242d` | `#0e0f13` | The pill of the current page in the rail rules of `revrook.css`; in the rail it is set to `--rv-rail-current` |
@@ -69,10 +79,10 @@ themes, `tests/test_theme.py` the recorded values and the switch.
 | `--rv-focus` | charcoal | `#ffffff` | The focus ring, in the rail too; white on the sign-in panel and on a keep surface in both themes |
 | `--rv-danger-fill` | `#b3261e` | same | The face of a danger button, white words in both themes |
 | `--rv-veil` | charcoal at 55 % | black at 60 % | Behind a dialog and the control drawer |
-| `--rv-status-protected` | `#1b6e3c` | `#4fbf7a` | Protected, on the surface only, with an icon |
-| `--rv-status-needs-attention` | `#8a5a00` | `#e0a93c` | Needs attention, on the surface only, with an icon |
-| `--rv-status-not-protected` | `#b3261e` | `#ff8a80` | Not protected, on the surface only, with an icon |
-| `--rv-status-not-checked` | `#5a5e6b` | `#aab0bd` | Not checked and not applicable, on the surface only |
+| `--rv-status-protected` | `#1b6e3c` | `#4fbf7a` | Protected, with an icon, on the surface or on its tint in a status pill |
+| `--rv-status-needs-attention` | `#8a5a00` | `#e0a93c` | Needs attention, with an icon, on the surface or on its tint in a status pill |
+| `--rv-status-not-protected` | `#b3261e` | `#ff8a80` | Not protected, with an icon, on the surface or on its tint in a status pill |
+| `--rv-status-not-checked` | `#5a5e6b` | `#aab0bd` | Not checked and not applicable, on the surface or on its tint in a status pill |
 
 The layer `revamp.css` adds these tokens, with the same light, dark and system blocks:
 
@@ -95,14 +105,21 @@ The layer `revamp.css` adds these tokens, with the same light, dark and system b
 Inside a keep surface (`.rv-keep`) the roles take their dark values in both themes,
 so every rule there still reads `var(--rv-text)` on `var(--rv-surface)`.
 
-Rules the tests enforce: every rule that sets a text colour also sets its background;
-no rule draws text or a surface with a palette colour (the accent face of a button is
-the one exception); gray is never text on the surface or the canvas, and the one rule
-that names it for text, the "rook" of the wordmark on the rail and on the sign-in
-panel, draws in a link colour, since both grounds set the token to one; the link
-colour is never text on ink; the status colours and secondary text are text on the
-surface only; a status is never shown by colour alone; the dark block redefines roles
-only, and the block for the system theme holds the same values.
+Rules `tests/test_brand_contrast.py` enforces on `revrook.css`: every rule that sets a
+text colour also sets its background; no rule draws text in charcoal or the accent,
+or a surface in white or charcoal, and the accent face of a button is the one surface
+in the accent; gray is never text on the surface or the canvas; the link colour is
+never text on ink; the status colours and secondary text are text on the
+surface only; the dark block redefines roles only, and the block for the system theme
+holds the same values. A status is never shown by colour alone: that is a design rule
+every page follows, and this test does not check it. The one rule of `revrook.css`
+that names gray for text, the "rook" of the wordmark on the rail and on the sign-in
+panel, it checks only with the gray of `revrook.css`; `revamp.css`, which the test
+does not read, sets the token to a link colour on both grounds. The other stylesheets
+are not read by it: there a few rules set a text colour alone (the breadcrumb of the
+top bar, the head of the sources table, the keep), the status words of a pill sit on
+their tints (`tests/test_revamp.py` checks those pairs), and secondary text also sits
+on the canvas (the head of a table, the key of the top-bar search).
 
 Type: Inter, one family for the words of every page, so a page looks the same on every
 machine. It is the variable upright face with the weight and optical-size axes (the
@@ -128,12 +145,15 @@ their own sizes (`app/reports/templates`) and the same typeface, carried inside 
 file ([the PDF of a report](reports.md#the-pdf-of-a-report)).
 
 Spacing 4, 8, 12, 16, 24, 32 and 48 px. Radius 8 px on controls and 14 px on cards,
-tables and ledgers (`--rv-radius-card`). Three elevations: a card has none;
-`--rv-shadow-1` lifts small raised parts such as the pill of the current page in the
-rail, `--rv-shadow-ledger` the ledger of Home and the verdict ledger of a page, and
-`--rv-shadow-2` a dialog, the control drawer and the report sheet.
+tables and ledgers (`--rv-radius-card`). Three elevations: a card (`.rv-card`) has
+none; `--rv-shadow-1` lifts small raised parts such as the pill of the current page in
+the rail, and the score-driver cards of Home and their summary (`drivers.css`);
+`--rv-shadow-ledger` the ledger of Home and the verdict ledger of a page; and
+`--rv-shadow-2` what floats over the page: dialogs, the control drawer, menus and
+tooltips, the bulk bar and its result, the report sheet and the card that stands over a
+scene (`scenes.css`).
 
-Motion. Three speeds, each with its token. Feedback: hover, focus and a pressed
+Motion. Three speeds have a token each. Feedback: hover, focus and a pressed
 control, 150 ms ease-out (`--rv-motion`). Arrival: something that enters or changes
 place, 320 ms on a curve that starts fast and settles (`--rv-motion-enter`,
 `--rv-ease-out`): the control drawer as it opens, and a list that opens a page (the
@@ -142,10 +162,11 @@ stat cards of Home, the rows of a Needs work list), row by row. The focal moment
 client draws from nothing to its value once (the rings of a table row do not), and the
 domain bars of Home and of the client overview and the bar of Controls by status grow
 from their left end, the domains 40 ms apart. A chart answers in 120 ms (a tooltip, a segment
-that steps back) and a swapped drawing rises in 180 ms (Charts, below). A loading
-skeleton pulses and the busy indicator turns while they are shown. A page change
-cross-fades the page column in about 220 ms while the rail and the top bar stay where
-they are (`@view-transition` in `revamp.css`; a browser without view transitions
+that steps back) and a swapped drawing rises in 180 ms (Charts, below); `charts.css`
+writes these as plain durations, with no token. A loading skeleton pulses and the busy
+indicator turns while they are shown. A page change cross-fades the page column in
+about 220 ms while the rail and the top bar stay where they are (`@view-transition` in
+`revamp.css`, a plain 220 ms with no token; a browser without view transitions
 changes page at once). A browser decides that when it meets `<body>`, so `base.html`
 links `js/page-change.js` without `defer` after the stylesheets: the parser then waits
 for them. That file runs one thing: a report preview is the report as the client gets
@@ -194,10 +215,13 @@ the sign-in page. With script, a post the server refuses (403 when the session e
 since nothing was remembered. The brand is the same lockup in both themes (The shell).
 
 Non-text contrast. The boundary of a control (the border of a field against the
-field, the focus ring, the mark of a checkbox) and a graphic that carries meaning (the arc and the track of a
-posture ring, the sparkline, the segments of a bar) reach 3 to 1 against what they
-sit on in both themes; `tests/test_brand_contrast.py` lists those pairs. The strong
-line is decoration and is kept out of them.
+field, the focus ring, the mark of a checkbox) and a graphic that carries meaning (the
+arc of a posture ring, against the surface and against its track, the sparkline, the
+segments of a bar) reach 3 to 1 against what they sit on in both themes;
+`tests/test_brand_contrast.py` lists those pairs. The track of a ring is drawn in the
+line colour (`--rv-line`, about 1.3 to 1 on the light surface and 1.5 to 1 on the dark
+one) and reaches 3 to 1 only when the evidence is too thin for a score, where it takes
+the secondary text colour. The strong line is decoration and is kept out of them.
 
 ## The shell
 
@@ -1368,8 +1392,10 @@ the elements those rules select, where the selectors expect them.
 ## Floors every page keeps
 
 - Works at 390, 768 and 1440 px without horizontal overflow.
-- A 3 px focus ring on every control (charcoal in the light theme; white in the dark
-  theme, on the sign-in panel and on a keep surface), a label on every field,
+- A focus ring on every control (charcoal in the light theme; white in the dark
+  theme, on the sign-in panel and on a keep surface): 3 px, and 2 px on the theme
+  switch, the account menu button, a bar segment of a chart and the title of the card
+  over a scene. A label on every field,
   one `h1` and one `main`, and no element inside a `<p>` that a browser would close
   early (`tests/html_structure.py`, see [docs/testing.md](testing.md)).
 - Empty, loading, error and success states designed; copy in plain words, active
