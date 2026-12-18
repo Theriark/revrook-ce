@@ -589,8 +589,10 @@ def _object(value: object) -> Mapping[str, object]:
 class ConditionalAccessAdapter(MicrosoftAdapter):
     """Graph conditionalAccess/policies (JSON only).
 
-    Policy names are never read. An empty list is reported as the tenant state
-    `security-defaults`, never as a failure.
+    Policy names are never read. An empty list is the tenant state `no-policies`:
+    it is not evidence of security defaults, which this export does not hold. The
+    summary key `security_defaults` is None here; a reading of the tenant's
+    security-defaults setting would set it to True or False.
     """
 
     source_code = "conditional-access"
@@ -641,13 +643,16 @@ class ConditionalAccessAdapter(MicrosoftAdapter):
             with rejects.row(number):
                 policies.append(self.read_policy(record, flags))
         rejects.require_usable(len(policies))
-        tenant_state = "conditional-access" if policies else "security-defaults"
+        tenant_state = "conditional-access" if policies else "no-policies"
         counts: dict[str, FactValue] = {
             "policies": len(policies),
             "enabled": _count_equal(policies, "state", "enabled"),
             "report_only": _count_equal(policies, "state", "report-only"),
             "disabled": _count_equal(policies, "state", "disabled"),
             "tenant_state": tenant_state,
+            # Not in this export: only a reading of the security-defaults policy
+            # can say whether the defaults are on.
+            "security_defaults": None,
         }
         return self.finish(policies, counts, rejects, flags, captured_at)
 

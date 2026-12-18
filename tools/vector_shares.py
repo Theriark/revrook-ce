@@ -444,9 +444,7 @@ def rich_evidence() -> dict[str, Any]:
             "backup-export": src({"job": [rep(2, JOB, "asset")]}),
             "training-csv": src({"completion": [rep(2, {}, "user")]}),
             "leavers-csv": src({"leaver": [rep(1, {}, "user")]}),
-            "conditional-access": src(
-                {"policy": []}, {"tenant_state": "security-defaults"}
-            ),
+            "conditional-access": src({"policy": []}),
             "directory-roles": src({"assignment": [admin]}),
         }
     )

@@ -2,7 +2,10 @@
   "control": "PC-ACC-04",
   "ruleset": "PC-RULES 0.1",
   "vectors": [
-    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "security-defaults"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "security-defaults"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"security_defaults": true, "tenant_state": "no-policies"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "security-defaults-read-on"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"security_defaults": false, "tenant_state": "no-policies"}}}}, "expect": {"reason": null, "status": "fail"}, "name": "security-defaults-read-off"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "no-policies"}}}}, "expect": {"reason": "licence_or_scope", "status": "unknown"}, "name": "empty-list-is-not-defaults"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "security-defaults"}}}}, "expect": {"reason": "licence_or_scope", "status": "unknown"}, "name": "empty-list-of-an-earlier-import"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": true, "blocks": true, "exclusions": 0, "legacy_clients": true, "requires_mfa": false, "state": "enabled", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "blocking-for-all-users"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": false, "blocks": true, "exclusions": 0, "legacy_clients": true, "requires_mfa": false, "state": "enabled", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "partial"}, "name": "blocking-some-users"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": true, "blocks": true, "exclusions": 0, "legacy_clients": true, "requires_mfa": false, "state": "report-only", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "partial"}, "name": "report-only-block"},

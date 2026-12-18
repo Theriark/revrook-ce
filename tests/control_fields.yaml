@@ -113,7 +113,7 @@ fields:
   G.ca.grantControls.block: {adapter: conditional-access, column: blocks}
   G.ca.clientAppTypes: {adapter: conditional-access, column: legacy_clients}
   G.ca.exclusions: {adapter: conditional-access, column: exclusions}
-  G.securityDefaults: {adapter: conditional-access, column: tenant_state}
+  G.securityDefaults: {adapter: conditional-access, column: security_defaults}
   # Directory roles
   G.role.displayName: {adapter: directory-roles, column: role}
   G.role.permanent: {adapter: directory-roles, column: permanent}

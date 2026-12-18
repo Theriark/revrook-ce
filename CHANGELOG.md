@@ -133,6 +133,8 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Fixed
 
+- An empty Conditional Access export is no longer read as security defaults: the export does not hold that setting, so with no policy PC-ACC-03 (MFA enforced) and PC-ACC-04 (legacy sign-in blocked) are Not checked, with a reason that names the missing evidence, instead of Protected. Evidence imported earlier is read the same way. A reading of the security-defaults setting can be added later without changing the rules.
+- System: Your data names what the export leaves out, and that the client names are in it; deleting a client keeps all its audit entries and its hash chain, as the page now says. The comment of the Checkmk export script gives the real mapping of the update service state.
 - **What moves the score** on Home charges lost points to the status the pages show: a control whose evidence expired is shown Not checked, so its points count as Not checked, not Not protected. The score itself does not change.
 - A control whose evidence expired is shown **Not checked** whatever its result, on every page and in the reports (before, a pass on evidence expired less than twice its maximum age ago showed Needs attention). The score does not change.
 - The **Sources** of the evidence page, Home and the report's **Data sources** leave out the Microsoft Secure Score export, which no control reads (Import evidence still takes it); the reports and the control page name what a control reads with the source names of the evidence page; a network, device or backup file that names no tool is listed as "another tool".

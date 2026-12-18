@@ -16,8 +16,8 @@
 # CHECKMK_HOSTS (a regular expression on the host name) keeps only the client's hosts. A
 # host without the agent's operating-system labels (a switch read by SNMP) is not a device
 # of this file. Patch state is read from an "APT Updates", "Windows Updates", "Zypper
-# Updates" or "YUM Updates" service when one is monitored (OK: up to date; WARN or CRIT:
-# pending); antivirus and disk encryption are not read, so revrook shows them unknown.
+# Updates" or "YUM Updates" service when one is monitored (OK: up to date; any other
+# state, UNKNOWN included: pending); antivirus and disk encryption are not read, so revrook shows them unknown.
 # Served by revrook at /static/scripts/export-checkmk.sh; guide:
 # docs/guides/12-cloud-exports.md.
 set -euo pipefail

@@ -6,7 +6,9 @@ files or render reports and run anywhere.
 
 import asyncio
 import re
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
+from datetime import UTC, timedelta
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -16,6 +18,7 @@ import pytest
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker
 
+from app.checks.identity import NO_DEFAULTS_READING
 from app.checks.library import load_library
 from app.clients import create_client
 from app.evidence.errors import ClientNotFoundError
@@ -26,10 +29,12 @@ from app.reports.completeness import completeness_problems
 from app.reports.disclaimer import DISCLAIMER, GENERATED_WITH
 from app.reports.export import ExportNotFoundError, export_report, read_export
 from app.reports.render import QBR, render_report, running_footer
+from app.reports.render import _waiting as waiting_of
 from app.reports.view import ReportError, ReportView, build_view
 from app.scoring.snapshot import parse_snapshot, render_snapshot
 from app.textcheck import control_character
 from app.ui import reports as ui_reports
+from app.ui.viewmodels import reason_text
 from helpers import create_test_client
 from tools import report_clients
 from ui_helpers import (
@@ -355,3 +360,130 @@ async def test_an_unknown_report_kind_is_refused_with_a_4xx(
         data={"csrf_token": csrf, "period_start": QUARTER[1], "period_end": QUARTER[0]},
     )
     assert bad_period.status_code == 422
+
+
+# --- an export that was read but does not decide a control -------------------------
+
+
+def _undecided_view(observed: Mapping[str, str], controls: Sequence[str]) -> Any:
+    """Client A with `controls` unknown on an export read three days before the
+    pack date and still current, with the sentences `observed` kept for them."""
+    library = load_library()
+    snapshot = report_clients.inputs(library, "A", report_clients.AS_OF)
+    read_at = report_clients.AS_OF - timedelta(days=3)
+    changed = tuple(
+        # As the engine stores an unknown result: no quality, the export's date.
+        replace(item, status="unknown", quality=Fraction(0), evidence_at=read_at)
+        if item.control_id in controls
+        else item
+        for item in snapshot.controls
+    )
+    context = replace(report_clients.context_for("A"), observed=dict(observed))
+    return build_view(
+        render_snapshot(replace(snapshot, controls=changed)), library, context
+    )
+
+
+UNDECIDED = ("PC-ACC-03", "PC-ACC-04")
+NO_READING = {key: NO_DEFAULTS_READING for key in UNDECIDED}
+# Unknowns with a dated, current export for other causes: nothing of the kind to
+# check (EMPTY_POPULATION) and a lookup that failed (LOOKUP_FAILED). A newer export
+# can decide them, so they keep waiting for it.
+OTHER_UNKNOWNS = {
+    "PC-BCK-01": "The backup export lists no job to check.",
+    "PC-EML-01": "A lookup failed, so nothing is claimed.",
+}
+
+
+def _unchecked_page(html: str) -> str:
+    return html.split('id="unchecked"', 1)[1].split("</section>", 1)[0]
+
+
+def _waiting_table(html: str) -> str:
+    return (
+        _unchecked_page(html)
+        .split('id="unchecked-caption"', 1)[1]
+        .split("</table>", 1)[0]
+    )
+
+
+def _appendix_row(html: str, control: str) -> str:
+    domain = control.split("-")[1].lower()
+    appendix = html.split(f'id="appendix-{domain}"', 1)[1]
+    return appendix.split(f'<p class="note">{control}', 1)[1].split("</tr>", 1)[0]
+
+
+def test_the_qbr_names_a_read_export_and_why_it_does_not_decide() -> None:
+    html = render_report(QBR, _undecided_view(NO_READING, UNDECIDED)).decode("utf-8")
+    unchecked = _unchecked_page(html)
+    # Not listed as waiting for the export that was already read ...
+    if 'id="unchecked-caption"' in unchecked:
+        assert all(control not in _waiting_table(html) for control in UNDECIDED)
+    # ... but as read, with the date of the export and the reason.
+    undecided = unchecked.split('id="undecided-caption"', 1)[1].split("</table>")[0]
+    for control in UNDECIDED:
+        assert control in undecided
+    assert undecided.count(NO_DEFAULTS_READING) == len(UNDECIDED)
+    read_on = (report_clients.AS_OF - timedelta(days=3)).astimezone(UTC).date()
+    assert read_on.isoformat() in undecided
+    # The appendix gives the date, the type and the reason, not "No evidence".
+    for control in UNDECIDED:
+        row = _appendix_row(html, control)
+        assert f"Not checked: {NO_DEFAULTS_READING}" in row
+        assert "<td>Automatic export</td>" in row
+        assert "No evidence" not in row and "No date" not in row
+        assert "Other evidence" not in row
+
+
+def test_the_insurance_pack_names_a_read_export_and_why() -> None:
+    view = _undecided_view(NO_READING, UNDECIDED)
+    html = render_report("insurance", view).decode("utf-8")
+    for control in UNDECIDED:
+        row = html.split(f'<p class="note">{control}</p>', 1)[1].split("</tr>", 1)[0]
+        assert f"Not checked: {NO_DEFAULTS_READING}" in row
+        assert "<td>Automatic export</td>" in row
+        assert "No evidence" not in row and "No date" not in row
+        assert "Other evidence" not in row
+
+
+@pytest.mark.parametrize(
+    ("observed", "controls"),
+    [({}, UNDECIDED), (OTHER_UNKNOWNS, tuple(OTHER_UNKNOWNS))],
+    ids=["no-kept-sentence", "empty-population-and-lookup-failed"],
+)
+def test_other_unknowns_with_a_dated_export_still_wait_for_it(
+    observed: Mapping[str, str], controls: Sequence[str]
+) -> None:
+    # Only a cause the check named itself takes a control out of the waiting table:
+    # a snapshot without kept sentences, an empty population or a failed lookup
+    # stay where they were, with no "Not checked:" note.
+    view = _undecided_view(observed, controls)
+    assert not any(row.read_undecided for row in view.rows)
+    for kind in (QBR, "insurance"):
+        html = render_report(kind, view).decode("utf-8")
+        assert "Not checked: " not in html
+        assert 'id="undecided-caption"' not in html
+    html = render_report(QBR, view).decode("utf-8")
+    table = _waiting_table(html)
+    assert all(control in table for control in controls)
+    listed = {control for item in waiting_of(view) for control in item.control_ids}
+    assert set(controls) <= listed
+
+
+def test_a_control_without_evidence_still_waits_for_its_export() -> None:
+    # The control client A has no evidence for keeps its place under the export it
+    # waits for; the two read but undecided controls are not there.
+    view = _undecided_view(NO_READING, UNDECIDED)
+    rows = {row.control_id: row for row in view.rows}
+    assert all(rows[control].read_undecided for control in UNDECIDED)
+    waiting = [row for row in view.rows if row.label.key == "not-checked"]
+    others = [row for row in waiting if row.control_id not in UNDECIDED]
+    assert others and not any(row.read_undecided for row in others)
+    listed = {control for item in waiting_of(view) for control in item.control_ids}
+    assert {row.control_id for row in others} <= listed
+    assert not listed & set(UNDECIDED)
+
+
+def test_the_control_page_gives_no_generic_cause_when_the_detail_says_it() -> None:
+    assert reason_text("licence_or_scope", NO_DEFAULTS_READING) == ""
+    assert reason_text("licence_or_scope", "No device matches the lifecycle table.")
