@@ -86,61 +86,14 @@ order:
    with the reason `no_artefact`, which in 27.0.0 is always the case in the
    application.
 3. An automatic control that CE cannot measure is `unknown` with the reason
-   `licence_or_scope`. Otherwise its rule reads the facts. A field that is absent is
-   never `pass` and never `fail`: it is `unknown` with `licence_or_scope`. An export
-   that holds no row of the kind a rule reads leaves most rules `unknown`: with
-   `licence_or_scope`, with `empty_population` (the share rules and some others, such
-   as PC-ACC-02) or, for PC-ACC-05, with `no_permanent_assignment`. The exceptions:
-   PC-DEV-01 fails (0 of N) when one of its two exports, the device inventory or the
-   Intune export, holds no device; PC-GOV-03 fails (0 of N) when the training export
-   holds no completion; PC-EML-02 is `unknown` with `lookup_failed` when the DNS check
-   holds no domain; PC-DEV-03 and PC-DEV-04 are decided from the device inventory when
-   only the Intune export is empty, and PC-LOG-06 from the network export when only the
-   device inventory is empty. An empty Conditional Access export leaves PC-ACC-03 and
-   PC-ACC-04 `unknown` with `licence_or_scope`: it does not show whether security
-   defaults are on. An empty
-   population inside an export that does have the field is `unknown` with
-   `empty_population` for a share rule, and `pass` for a rule where nothing is wanted
-   (no administrator, no shared mailbox, no leaver past the grace period), as the
-   scoring design says.
-   A value that cannot be told (a flag that is missing, a lookup that failed) in the
-   field a rule measures is `unknown` with `unresolved_values` or `lookup_failed` and is
-   not read kindly: it cannot lift a failure and cannot complete a pass. These rules
-   are exceptions and leave such rows out, so they can pass on the rows that remain:
-   - PC-BCK-04 works its share over the assets that are named and whose `immutable`
-     flag is given (99 blank and 1 immutable is a pass of 1 of 1);
-   - PC-ACC-05 skips an assignment whose `permanent`, `global_admin` or `user` is
-     blank, and counts a blank `enabled` as enabled;
-   - PC-EML-05 skips an outbound policy whose mode or type is blank, and PC-EML-06 a
-     mailbox whose recipient type is blank;
-   - PC-GOV-04 never counts a leaver whose leave date is blank as overdue;
-   - PC-NET-01 judges a firewall whose end of support is blank by its firmware date
-     alone, and PC-NET-04 reads the isolation of a network only when it is marked as a
-     guest network;
-   - PC-BCK-03 leaves out a restore test whose date is blank, and puts the jobs whose
-     asset type is blank in one class, `other`;
-   - PC-DEV-03 leaves out a device whose operating system, build or form factor is
-     blank, as one the table does not hold.
-
-   Each is `unknown` with `licence_or_scope` only when no row gives the field at all.
-   A blank value in a field that chooses which rows a rule counts is read as "not
-   counted", and the row is left out: a device whose last seen time is blank is not
-   counted as active (PC-DEV-01, 02, 03, 04, 05 and 07, PC-END-01, 02 and 04,
-   PC-NET-05, PC-BCK-01 and PC-LOG-06), and a row with a blank device, perimeter
-   flag, form factor, operating system or user is left out where that field chooses
-   the rows (PC-DEV-01, 03 and 04, PC-BCK-01, PC-NET-01 and 03, PC-LOG-06, PC-END-01
-   and PC-GOV-03).
-   A share rule (PC-ACC-01, PC-DEV-02, 04, 05 and 07, PC-END-01, 02 and 04,
-   PC-NET-05, PC-BCK-01 for a server whose successful job gives no schedule,
-   PC-BCK-05, PC-LOG-06) keeps a row whose measured value cannot be told in the
-   denominator. It works the share out
-   twice, with every row that cannot be told counted as a pass and as a fail, and
-   the control has a status only when both ends give the same one; otherwise it is
-   `unknown` with `unresolved_values`, as for a count rule. 100 members of whom 99
-   have a blank `mfa_capable` are `unknown`, never a pass of 1 of 1. A row that is
-   certainly not a pass (a failed backup job, an end-of-support firewall) still fails
-   whatever its other values. PC-NET-04 treats a Wi-Fi security mode the importer did
-   not recognise (`other`) like a missing one: unknown, not a pass.
+   `licence_or_scope`. Otherwise its rule reads the facts. How a rule treats a blank
+   or missing value depends on the rule: some leave the value out, some read it as not
+   satisfied, some leave the whole row out, and some give `unknown` (with
+   `unresolved_values`, `lookup_failed` or `licence_or_scope`). An export that holds no
+   row of the kind a rule reads usually gives Not checked (`unknown`, with
+   `licence_or_scope`, `empty_population` or `no_permanent_assignment`), but it can give
+   a fail. The text of each control and its test vectors (`tests/vectors/<id>.json`)
+   show exactly what it does with blank values, an empty export and each threshold.
 4. When the automatic result is `unknown` and the engine is given a manual artefact
    or an attestation for the control, that judgement is used, at the quality of the
    manual evidence. In 27.0.0 the application gives it none, so the result stays

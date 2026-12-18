@@ -86,8 +86,8 @@ example) still gets its file, with an empty `value`; Import evidence recognises 
 its `@odata.context` and stores it. An empty Conditional Access file is not read as
 security defaults: the export does not hold that setting, so with no policy the two
 controls it decides, MFA enforced and legacy sign-in blocked, stay Not checked. The
-quarterly review lists them under **Read, but the export does not decide these
-controls**, with the Conditional Access export they were read from and the reason:
+quarterly review lists them, while that export has not expired, under **Read, but
+the export does not decide these controls**, with the Conditional Access export they were read from and the reason:
 "The Conditional Access export has no policy and does not show whether security
 defaults are on: that setting is not in the export." They wait for no export.
 
