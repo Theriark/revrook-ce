@@ -2,12 +2,15 @@
 
 Three pages carry a scene drawn in the browser: the client street on **Home**, the
 domain keep on the overview of a client, and the **Evidence Explorer** (the client
-ring, or the evidence wall of one client). Each scene draws facts the page already shows: the cards, the bars and the
-tables under it stay the record, and a scene adds nothing to a report. The scenes
-start hidden: a page opens on its cards and bars, with the button **Show the 3D
-view** above the stage, and nothing is drawn (and no scene library loaded) until you
-press it ([hide or show the scenes](#hide-or-show-the-scenes)). The pictures of this
-guide show the scenes after that press, except the picture under
+ring, or the evidence wall of one client). Each scene draws facts the page already
+shows, except the width of an office (the client's number of people or devices): the
+detail line of the street names it; the Evidence Explorer does not. The cards, the bars and the
+tables under a scene stay the record, and a scene adds nothing to a report. The scenes
+start hidden: a page opens on its cards and bars, with the button **Show the 3D view**
+above the stage, and nothing is drawn (and no scene library loaded) until it is
+pressed. From then on the pages of that browser open with the scenes shown, until
+**Hide the 3D view** is pressed ([hide or show the scenes](#hide-or-show-the-scenes)).
+The pictures of this guide show the scenes after that press, except the picture under
 [hide or show the scenes](#hide-or-show-the-scenes). How the scenes are built is in the
 [design system](../design-system.md#scenes).
 
@@ -24,16 +27,18 @@ move is immediate.
 Under **What moves the score**, a dark panel holds the gauge of the mean score on its
 left and the stage on its right. On the stage the clients stand as offices along a
 street, with a road, a pavement, trees and street lamps (models of Kenney's City Kits,
-www.kenney.nl, CC0). Each office is as tall as its score: a low building below 25, a
+www.kenney.nl, CC0). Each office's building follows its score in steps: a low building below 25, a
 three-storey one from 25, a taller one from 50, a tower from 75 and the tallest towers
 from 90. It is as wide as its number of people or devices (the people in its newest Entra
 export, else its devices). The light round its roof is its band: green for strong or good, amber for
 fair, red for weak or critical. A building in scaffolding means the evidence is too thin
 for a score (its height is then a lower bound); an empty, fenced lot means nothing is
-imported yet; and every small red lit window on the street side is a control that needs
-work. The models are fetched only when the 3D view is shown; if one cannot be loaded,
-that office is drawn as a plain office built in code (2 to 12 floors for the score)
-and the scene still works.
+imported yet; and each small red lit window on the street side is a control that needs
+work, up to 12 windows: a client with more than 12 such controls still shows 12. The
+models are fetched only when the 3D view is shown; if one cannot be loaded, that office
+is drawn as a plain office built in code (2 to 12 floors for the score) and the scene
+still works; such an office shows at most as many red windows as its facade has
+window places.
 
 ![The client street on Home at 1440 px, dark theme](../images/home-1440-dark.png)
 
@@ -108,14 +113,15 @@ every width; from 600 px the stage is 16 by 9.
 
 ## Hide or show the scenes
 
-A page opens with its scenes hidden: the lead line of the stage says what the 3D view
-would show, and the button beside it reads **Show the 3D view**. On Home the gauge
-keeps its place in the panel. Press the button and every stage of the page opens, the
-library is loaded once, and the scene is drawn; the button then reads **Hide the 3D
-view** and puts the scenes away again: the stage, its buttons and its detail line go,
-and the cards and the bars stay where they were. The choice is kept in this browser
-only (another browser, or another person, still opens on the cards), and it holds for
-Home, the client overview and the Evidence Explorer together.
+Until **Show the 3D view** is pressed in a browser, a page opens with its scenes
+hidden: the lead line of the stage says what the 3D view would show, and the button
+beside it reads **Show the 3D view**. On Home the gauge keeps its place in the panel.
+Press the button and every stage of the page opens, the library is loaded once, and
+the scene is drawn; the button then reads **Hide the 3D view** and puts the scenes
+away again: the stage, its buttons and its detail line go, and the cards and the bars
+stay where they were. The choice is kept in this browser only (another browser, or
+another person, still opens on the cards), and it holds for Home, the client overview
+and the Evidence Explorer together.
 
 ![What moves the score as Home opens, the 3D view hidden, at 1440 px, dark theme](../images/home-1440-scenes-hidden-dark.png)
 

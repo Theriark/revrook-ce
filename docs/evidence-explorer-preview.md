@@ -8,8 +8,9 @@ scene card) it is the **evidence wall** of that client: which evidence exports f
 which controls, and where the evidence behind a status is stale or missing. The page
 is an optional view of the interface, drawn like the scenes of Home and the client
 overview ([design-system.md](design-system.md), Scenes). It is not part of any report,
-it stores nothing, and it loads nothing from outside the installation. Its address
-keeps the `/experiments/` path so that no link or bookmark breaks.
+it stores nothing on the server (it keeps only the 3D-view choice in this browser, see
+below), and it loads nothing from outside the installation. Its address keeps the
+`/experiments/` path so that no link or bookmark breaks.
 
 ![The Evidence Explorer at 1440 px, dark theme](images/evidence-explorer-1440-dark.png)
 
@@ -156,8 +157,9 @@ themes; the colours on it are the dark-theme status values of
 ## How it is built, and what it does without
 
 - `app/static/js/evidence-explorer.js` is an ES module loaded by this page alone,
-  under the same content security policy as every page (`default-src 'self'`, no
-  inline script, no `unsafe-eval`). It checks for WebGL 2 first and only then
+  under the content security policy of every page of the interface (`default-src
+  'self'`, no inline script, no `unsafe-eval`); only the report preview has a policy
+  of its own. It checks for WebGL 2 first and only then
   imports the library, so a browser without WebGL 2 never downloads it.
 - three.js r186 (npm `three@0.186.1`, MIT) is served unmodified from
   `app/static/vendor/three`: `three.module.js` and `three.core.js` as published.

@@ -29,7 +29,8 @@ Open a client and its tab **Reports** (or **Prepare a report** on the overview).
    the notes that were written, never a placeholder for an empty one.
 3. **Make the report.** Press **Make the report for this period**. This stores the
    state of the client today as a snapshot and opens the preview page. A second press
-   within 30 seconds opens the report the first press made instead of storing another.
+   within 30 seconds, for the same period and with the same evidence and results,
+   opens the report the first press made instead of storing another.
 
 The three steps are joined by a line down their left side. **Reports made before**
 lists up to the 20 newest reports of this client, the newest first, each with its
@@ -39,8 +40,8 @@ including 20), and **The 20 newest reports of this client** once there are more 
 older ones are left out; a client without a report has no note, only the empty list.
 **Preview and export** opens each from the snapshot it was made from. From 1280 px it
 stands beside the steps. **Score over time**, under them, draws the score of this client
-at every report made before (90 days, a year or all reports); a point opens that
-report.
+at every report made before (90 days, a year or all reports), up to the 400 newest; the
+card then says that older ones are left out. A point opens that report.
 
 ## Preview and export
 
@@ -65,9 +66,13 @@ report.
   made: the details of step 2, the notes written for each control, the name of your
   business and the logo in Settings, the open exceptions of the client and the date it
   is generated. A preview or an export made later of the same report therefore shows an
-  exception recorded after the snapshot, and the band counts it. The same snapshot,
-  details, exceptions and date give the same bytes, and the export history keeps every
-  exported file exactly as it was sent.
+  exception recorded after the snapshot, and the band counts it. The same snapshot
+  with the same details, notes, business name, logo, exceptions, date and preparer
+  gives the same bytes (when **Prepared by** was never saved, the preparer is whoever
+  makes the file) while the earlier report it is compared with is still kept; once the
+  retention purge removes that report, the summary says there is no earlier report to
+  compare with. The export history keeps each exported file exactly as it was sent for
+  `PACK_RETENTION_MONTHS` after the export (25 by default), then deletes it.
 
 ## The rendered report
 
@@ -87,8 +92,13 @@ the controls by status as one bar above their table), the coverage by domain, an
 from and its date, **what was checked** (what the check found when the report was
 made) and, when you wrote no recommendation for it, the **usual next step** of that
 control; what you write under **What we recommend** takes its place. Notes you wrote
-for any other control follow under **Notes on other controls**. **What could not
-be checked** lists the kinds of evidence the unchecked controls wait for. The roadmap
+for a control outside the top findings follow under **Notes on other controls**; a
+control the roadmap carries is listed there only when it has **What we did** or
+**What we need from you**. **What could not
+be checked** lists the kinds of evidence the unchecked controls wait for, and under
+**Read, but the export does not decide these controls** the controls whose export was
+read but does not hold what decides them, with the export and the reason (an empty
+Conditional Access export, for MFA enforced and legacy sign-in blocked). The roadmap
 and the plan for next quarter are printed only when you wrote them.
 
 The whole file, from the cover to the appendix of each domain and the important
@@ -121,11 +131,13 @@ Open the tab **Export history** of the client.
 ![The export history at 1440 px](../images/export-history-1440.png)
 
 The verdict band counts the kept files, the newest export, their total size and how
-many people exported them. Every file that was exported is kept as it was sent, with the time (UTC), the
-report, the file name, the size, the SHA-256 and who exported it; under each SHA-256
-its first eight characters stand as the seal of the row, to compare by eye with the
-copy a client holds. **Download** sends the kept
-copy, checked against that hash, and never makes it again; a copy altered on disk is
-reported instead of sent. Deleting the client deletes its exports.
+many people exported them. Each exported file is kept as it was sent for
+`PACK_RETENTION_MONTHS` after the export (25 by default,
+[configuration](../configuration.md)), with the time (UTC), the report, the file name,
+the size, the SHA-256 and who exported it; under each SHA-256 its first eight
+characters stand as the seal of the row, to compare by eye with the copy a client
+holds. **Download** sends the kept copy, checked against that hash, and never makes it
+again; a copy altered on disk is reported instead of sent. Deleting the client deletes
+its exports.
 
 Next: [7. Settings, System and the glossary](07-settings-system-and-glossary.md).

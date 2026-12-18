@@ -15,7 +15,7 @@ image (`app/reports/pdf.py`, see [The PDF of a report](#the-pdf-of-a-report)).
 | Charts | `app/reports/charts.py` | Inline SVG, written here: the bar chart of the domains, the status bar of the summary and the score dial of the cover, each with a title and a description, its numbers printed beside it as text or as a table. |
 | Check | `app/reports/completeness.py` | Blocks an export that claims more than its evidence shows. |
 | Render | `app/reports/render.py` | Jinja2 with autoescape to one HTML file with its stylesheets inlined. |
-| History | `app/reports/export.py` | Keeps an immutable copy and the SHA-256 of every file made. |
+| History | `app/reports/export.py` | Keeps an immutable copy and the SHA-256 of every exported file (a PDF is not kept). |
 
 The same snapshot and the same context give the same bytes: the renderer reads no
 clock, no random value and no unordered dictionary. The context is put together when a
@@ -24,7 +24,8 @@ the open exceptions of the client as they are at that moment (`open_exceptions` 
 `app/posture.py`, not a copy kept in the snapshot) and the date of generation from the
 clock of the application. A later preview of an older report therefore prints an
 exception recorded after its snapshot; the export history keeps each exported file as
-it was sent. `tests/golden/reports` holds the six
+it was sent for `PACK_RETENTION_MONTHS` after the export (25 by default), then deletes
+it. `tests/golden/reports` holds the six
 reports of the worked clients A, B and C (written by `tools/make_report_golden.py`, read
 by `tests/test_reports.py`).
 
@@ -41,10 +42,11 @@ Every counted control gets one of four labels (`label_for` of `app/reports/statu
 A control marked not applicable (27.0.0 has no way to mark one yet) is listed as Not
 applicable and left out of every count. So a Protected label without dated, current evidence cannot be produced (a
 property test draws 500 random states of all 51 controls and checks it). The
-completeness check goes further and stops the export when the snapshot holds a result with no date, evidence dated after the
-pack date, a control marked not applicable with no reason (and no second reviewer for a
-gate control), a finding or exception that names no control, or details that are empty or
-too long.
+completeness check goes further and stops the export when the snapshot holds a pass,
+partial or fail with no date or with evidence dated after the pack date (an unknown
+result with no date does not stop it), a control marked not applicable with no reason
+(and no second reviewer for a gate control), a finding or exception that names no
+control, or details that are empty or too long.
 
 ## Escaping
 
@@ -75,9 +77,12 @@ each of the 51 controls, outside the ruleset; a control that passes on evidence 
 old asks for a fresh export instead); what the technician recommends takes its place.
 The evidence
 a control is read from is named as the evidence page names it (`read_from` of
-`app/sources.py`): only the exports the control reads, for example "Microsoft Entra
-registration export" or "Backup jobs export", never the shorthand of the library. A
-control no export of this edition fills reads "No export of this edition". Manual
+`app/sources.py`): the exports that carry a field the control reads, for example
+"Microsoft Entra registration export" or "Backup jobs export", never the shorthand of
+the library. A control with no such export reads "No export of this edition". PC-ACC-07
+and PC-BCK-02 are the exception: no export of this edition fills them, yet each maps
+one field to an export, so they name the Microsoft Entra registration export and the
+Backup jobs export and stay Not checked whatever is imported. Manual
 evidence is recorded but does not count in 27.0.0, so a report never names it as read.
 **What could not be checked** lists the kinds of evidence the controls that were not
 checked read, the kind most of them wait for first; it is left out when every control
@@ -171,6 +176,10 @@ stylesheets, as `tests/test_brand_contrast.py` does for the application.
 
 `export_report` runs the completeness check, renders the HTML, stores the bytes in the
 evidence store under their SHA-256 and writes one `report_export` row (hash, size,
-file name, key, user). The database refuses to change that row afterwards (migration 0004).
+file name, key, user). The database refuses any change to that row afterwards except
+clearing its link to the snapshot or the user, which the foreign keys do when that
+snapshot or user is deleted (migration 0004).
 `read_export` checks the stored copy against the hash every time, so a copy altered on disk
-is reported and never sent. Deleting a client deletes its exports and their files.
+is reported and never sent. Deleting a client deletes its exports and their files, and
+the retention purge deletes an export and its kept copy (unless another row still uses
+it) `PACK_RETENTION_MONTHS` after it was made, 25 by default.

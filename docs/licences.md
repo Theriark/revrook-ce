@@ -1,8 +1,10 @@
 # Dependency licences
 
 revrook CE is MIT licensed. This file records the licence of every direct
-dependency, read from the LICENSE file in the project's own source repository,
-and the decision on the database driver. Datasets are recorded separately
+runtime dependency and of httpx, read from the LICENSE file in the project's own
+source repository, and the decision on the database driver. The licences of the
+other direct development dependencies have not been read (see
+[Packages not yet read](#packages-not-yet-read)). Datasets are recorded separately
 in `LICENSES-CONTENT.md`.
 
 Policy (CI check 6, the SPDX licence audit): MIT, MIT-0, BSD-2-Clause, BSD-3-Clause, Apache-2.0,

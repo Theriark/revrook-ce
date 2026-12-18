@@ -12,8 +12,9 @@ The first release of the Community Edition. It is the release candidate that Sta
 released without a rebuild: the GitHub Release names its
 candidate tag `v27.0.0-rc.N`, the commit and the image digest. The application reports
 `27.0.0`, with the build commit beside it on the System page. The date of 27.0.0 in
-the CHANGELOG, 2026-12-11, is the day of the last change it holds; the tag `v27.0.0`
-and the GitHub Release carry the day the release is made.
+the CHANGELOG, 2026-12-11, is the day the entry was last re-dated (it was first made on
+2026-11-27); the changes made after that day up to the release are in the same entry. The tag `v27.0.0` and the GitHub Release
+carry the day the release is made.
 
 What changed since the candidate of 2026-11-11:
 
@@ -31,8 +32,8 @@ What changed since the candidate of 2026-11-11:
   the TLS certificate of the console by default (`UNIFI_CA` or `XO_CA` for a
   self-signed one, `UNIFI_INSECURE=1` or `XO_INSECURE=1` to turn the check off).
 - Several tools per source: the device, backup and network exports take an optional
-  `tool` column and count the newest file of each tool together; every CSV source takes
-  an optional `exported_at` column that dates the file itself.
+  `tool` column and count the newest file of each tool together; each of the six
+  generic CSV sources takes an optional `exported_at` column that dates the file itself.
 - `PC-DEV-03` (no operating system past vendor support) can be decided:
   `data/lifecycle.yaml` ships the end-of-support dates of Windows and Ubuntu LTS.
 - The fixes of 2026-11-23 (the theme button, the Evidence Explorer
@@ -46,7 +47,7 @@ What changed since the candidate of 2026-11-11:
   client's name; **Extra DKIM selectors** of the public DNS check no longer fills in
   selector1 and selector2 (they are always asked, never shown); **Items imported** counts
   the same items as **Everything imported**; **Who can sign in** leaves out a
-  deactivated account; and the Development seed runs only on the host it is given and
+  deactivated account; and the Development seed runs only on localhost or the host it is given and
   makes no sign-in account, so the installation keeps its one administrator.
 - Plainer words in the interface: the System schedules, the sources of the profile
   editor, the cover of the report preview, **Needs work** on Home, the glossary and the
@@ -74,7 +75,8 @@ The same list is in the [README](../README.md#known-limits) and the
    ([security.md](security.md#api-tokens)).
 6. A preview reads the open exceptions of today, so a later preview of an older report
    prints an exception recorded after its snapshot; the export history keeps each
-   exported file as it was sent ([reports.md](reports.md)).
+   exported file as it was sent for `PACK_RETENTION_MONTHS` after the export (25 by
+   default), then deletes it ([reports.md](reports.md)).
 7. The bulk actions of the clients list run one client after another in the browser,
    and a deletion takes ten clients at most.
 8. The score drivers and the scores on Home and the client overview are worked out from
@@ -276,7 +278,7 @@ These are visible in the product and in the documentation; none is hidden by a l
 2. **No importer for `PC-END-03` and `PC-END-05`.** They need the threat list and the
    installed software of a device, which no Community Edition importer reads; both are
    Not checked until an importer exists ([controls.md](controls.md#known-limits-of-the-library),
-   [importers.md](importers.md#fields-no-ce-importer-reads)).
+   [importers.md](importers.md#fields-no-file-importer-reads)).
 3. **No PDF export.** Both reports are one HTML file with a print stylesheet; print it to
    PDF from the browser. Closed on 2026-11-14: the
    application prints the PDF itself (**Download PDF**,

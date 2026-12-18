@@ -39,15 +39,18 @@ slower machine needs a looser limit, not a change of the check.
 
 ## Structure of the pages and reports (no axe)
 
-The pages and the reports are checked for colour contrast and for the structure of
-their HTML. axe-core needs a browser and html5lib is not in the development lock, so
-neither is run, and no dependency is added for it: `tests/html_structure.py` reads
-each page with `html.parser` of the standard library and lists what is wrong.
+The pages and the reports are checked for colour contrast, and the pages and reports
+listed under "Where it runs" for the structure of their HTML. axe-core needs a browser
+and html5lib is not in the development lock, so neither is run, and no dependency is
+added for it: `tests/html_structure.py` reads each page with `html.parser` of the
+standard library and lists what is wrong.
 
-What it checks, on every page:
+What it checks, on each page it reads (the Account page and Import evidence are not
+read):
 
 - every element that is opened is closed in order, and nothing is closed that was
-  not opened; a paragraph holds no block element;
+  not opened; no block element opens directly inside a paragraph (one inside an
+  inline element of the paragraph, such as `<p><span><div>`, is not caught);
 - the root element has a `lang` attribute; there is exactly one `h1` and one `main`;
 - every `id` is used once, and every `label for`, `aria-labelledby`,
   `aria-describedby`, `aria-controls` and `hx-target` names an `id` that exists;

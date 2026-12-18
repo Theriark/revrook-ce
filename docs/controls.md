@@ -19,7 +19,7 @@ from stored facts.
 | `fields` | the fields the rule reads; each is a key of `field_map` or `unavailable` |
 | `rule` | `text` is the rule in words, as the ruleset states it; `kind` share or count add exact numbers (`pass`, `partial`); `manual` and `state` are written out in `text` only |
 | `automatic_unavailable` | CE cannot compute the automatic measure (licence tier, a permission outside the verified list, no importer): the control is unknown with reason `licence_or_scope`, never pass and never fail |
-| `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own |
+| `params` | the numbers and words a rule uses besides its `pass` and `partial` thresholds (a window in days, a share, the risky ports); the engine reads each one from here and holds no number of its own, except the `pct` of 100 that PC-EML-03 needs for a pass and the one SPF record and one DMARC record that PC-EML-01 and PC-EML-03 require (any other count fails; `app/checks/email.py`) |
 | `manual_alternative` | the check engine accepts a dated manual artefact for an automatic control, at quality 0.9 (in 27.0.0 the application passes no manual evidence to the engine, see below) |
 | `mappings` | external framework identifiers, identifiers only, each with `verified: false` |
 
@@ -86,25 +86,15 @@ order:
    with the reason `no_artefact`, which in 27.0.0 is always the case in the
    application.
 3. An automatic control that CE cannot measure is `unknown` with the reason
-   `licence_or_scope`. Otherwise its rule reads the facts. A field that is absent is
-   never `pass` and never `fail`: it is `unknown` with `licence_or_scope`; so is an
-   export that holds no row of the kind a rule reads. An empty population inside an
-   export that does have the field is `unknown` with `empty_population` for a share
-   rule, and `pass` for a rule where nothing is wanted (no administrator, no shared
-   mailbox, no leaver past the grace period), as the scoring design says.
-   A value that cannot be told (a flag that is missing, a lookup that failed) is
-   `unknown` with `unresolved_values` or `lookup_failed` and is never read kindly: it
-   cannot lift a failure and cannot complete a pass.
-   A share rule (PC-ACC-01, PC-DEV-02, 04, 05 and 07, PC-END-01, 02 and 04,
-   PC-NET-05, PC-BCK-01 for a server whose successful job gives no schedule,
-   PC-BCK-05, PC-LOG-06) keeps such rows in the denominator. It works the share out
-   twice, with every row that cannot be told counted as a pass and as a fail, and
-   the control has a status only when both ends give the same one; otherwise it is
-   `unknown` with `unresolved_values`, as for a count rule. 100 members of whom 99
-   have a blank `mfa_capable` are `unknown`, never a pass of 1 of 1. A row that is
-   certainly not a pass (a failed backup job, an end-of-support firewall) still fails
-   whatever its other values. PC-NET-04 treats a Wi-Fi security mode the importer did
-   not recognise (`other`) like a missing one: unknown, not a pass.
+   `licence_or_scope`. Otherwise its rule reads the facts. How a rule treats a blank
+   or missing value depends on the rule: some leave the value out, some read it as not
+   satisfied, some read it as a default value, some leave the whole row out, and some
+   give `unknown` (with `unresolved_values`, `lookup_failed` or `licence_or_scope`). An
+   export that holds no row of the kind a rule reads usually gives Not checked
+   (`unknown`, with `licence_or_scope`, `empty_population`, `no_permanent_assignment`
+   or `lookup_failed`), but it can give a fail or a pass. The text of each control and its
+   test vectors (`tests/vectors/<id>.json`) show what it does in the cases they cover
+   (blank values, an empty export, each threshold).
 4. When the automatic result is `unknown` and the engine is given a manual artefact
    or an attestation for the control, that judgement is used, at the quality of the
    manual evidence. In 27.0.0 the application gives it none, so the result stays
@@ -141,9 +131,11 @@ entry lacks before it is saved. The register is the page **Exceptions** of each 
 ### Vectors
 
 `tests/vectors/<control>.json` holds the vectors of every control that is evaluated
-from evidence (43 files, at least 6 vectors each: pass, partial and fail at and one
-step either side of each threshold, an absent field, a missing source, an empty
-population). They are written by `tools/make_vectors.py` from `data/controls.yaml`:
+from evidence (43 files, at least 6 vectors each). The 36 files of the controls with
+a rule hold the statuses the rule can give at and one step either side of each
+threshold, an absent field, a missing source (all but PC-LOG-02) and an empty
+population; the 7 files of the `automatic_unavailable` controls hold 6 vectors that
+all expect `unknown`. They are written by `tools/make_vectors.py` from `data/controls.yaml`:
 the expected share or count is worked out from the thresholds of the file with exact
 fractions, not by the engine, and a rule written out in words has its expected
 result written by hand from the rule text. `tests/test_check_vectors.py` runs the
@@ -157,8 +149,12 @@ python3 tools/make_vectors.py
 
 ### Nothing external is rendered while it is unverified
 
-`app/checks/render.py` is the one place that prints a control for a report. It takes
-the external identifiers from `app.checks.library.visible_mappings` and prints only
+`app/checks/render.py` is the one place that prints a control with its external
+identifiers for a reader; `revrook verify-mappings --list` also prints each unverified
+row (control, framework, identifier) for the person who checks them
+(`app/checks/mappings.py`, `app/cli.py`). In 27.0.0 only the tests call `render.py`: no report or page prints an external
+identifier, and a report prints the title and label of a control through
+`app/reports/view.py` and its templates. It takes the external identifiers from `app.checks.library.visible_mappings` and prints only
 the rows a person marked `verified: true`, with the NIST name and credit for those
 rows. A row that is still `verified: false` never reaches the output: not its
 identifier, not its framework label, not its NIST name or credit. A test renders all
@@ -177,8 +173,9 @@ NIST CSF 2.0 and NIST SP 800-171 Rev 3 names come from the NIST OSCAL content
 repository (public domain, and CC0 1.0): `data/nist/nist-csf-2.0-names.json` and
 `data/nist/nist-sp800-171r3-names.json`, each with its credit, source file, commit
 and licence, and a row in `LICENSES-CONTENT.md`. Only the identifiers the file maps
-to are included. A NIST name is shown only for a verified row, with the credit
-(`app.checks.reference.credit_lines`).
+to are included. A NIST name is shown only for a verified row, with the credit of
+its dataset (`app.checks.render.credit_lines`); `app.checks.reference.credit_lines`
+returns the credit of every loaded dataset, verified or not.
 
 ## Known limits of the library
 
