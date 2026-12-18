@@ -87,7 +87,7 @@ field_map:
   G.ca.grantControls.block: {adapter: conditional-access, column: blocks}
   G.ca.clientAppTypes: {adapter: conditional-access, column: legacy_clients}
   G.ca.exclusions: {adapter: conditional-access, column: exclusions}
-  G.securityDefaults: {adapter: conditional-access, column: tenant_state}
+  G.securityDefaults: {adapter: conditional-access, column: security_defaults}
   G.role.displayName: {adapter: directory-roles, column: role}
   G.role.permanent: {adapter: directory-roles, column: permanent}
   G.role.memberEnabled: {adapter: directory-roles, column: enabled}
@@ -246,7 +246,7 @@ controls:
       - G.securityDefaults
     rule:
       kind: state
-      text: "Conditional Access policies (state, users, applications, grantControls) and the security-defaults policy. Pass if security defaults are on or an enabled policy targets all users and all applications with an MFA grant and at most 2 exclusions; partial if report-only or admins only; fail otherwise. A tenant on security defaults has an empty policy list and is shown as security-defaults."
+      text: "Conditional Access policies (state, users, applications, grantControls) and the security-defaults policy. Pass if security defaults are read as on or an enabled policy targets all users and all applications with an MFA grant and at most 2 exclusions; partial if report-only or admins only; fail otherwise. An empty policy list is not evidence of security defaults, which the export does not hold: with no policy and no reading of the setting the control is not checked."
     params: {max_exclusions: 2}
     manual_alternative: true
     mappings:
@@ -268,7 +268,7 @@ controls:
     fields: [G.ca.state, G.ca.grantControls.block, G.ca.clientAppTypes, G.securityDefaults]
     rule:
       kind: state
-      text: "Conditional Access policy client app types, or security defaults. Pass if an enabled policy blocks legacy types for all users or defaults are on; partial report-only or partial scope; fail otherwise."
+      text: "Conditional Access policy client app types, or security defaults. Pass if an enabled policy blocks legacy types for all users or security defaults are read as on; partial report-only or partial scope; fail otherwise. An empty policy list is not evidence of security defaults: with no policy and no reading of the setting the control is not checked."
     manual_alternative: true
     mappings:
       - {framework: csf, id: "PR.AA-03", verified: false}

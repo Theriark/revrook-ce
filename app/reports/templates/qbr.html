@@ -94,9 +94,10 @@
 {% endfor %}
 {% endcall %}{% endif %}
 
-{% if waiting %}
+{% if waiting or undecided %}
 {% call m.page("unchecked", "What could not be checked") %}
-<p>{{ not_checked }} of the {{ view.rows|length }} controls could not be checked: no dated evidence covers them, or it is too old to count. They are neither good nor bad news until they are checked.</p>
+<p>{{ not_checked }} of the {{ view.rows|length }} controls could not be checked: no dated evidence covers them{% if undecided %}, it is too old to count, or the export that was read does not hold what decides them{% else %}, or it is too old to count{% endif %}. They are neither good nor bad news until they are checked.</p>
+{%- if waiting %}
 {% call m.table("The evidence these controls read, the kind most of them wait for first", "unchecked-caption") %}
 <thead><tr><th scope="col">Evidence</th><th scope="col" class="num">Controls waiting</th><th scope="col">Which</th></tr></thead>
 <tbody>
@@ -106,6 +107,18 @@
 </tbody>
 {% endcall %}
 <p class="note">A control that reads two kinds of evidence is listed under both. The appendix lists every control with its status.</p>
+{%- endif %}
+{%- if undecided %}
+{% call m.table("Read, but the export does not decide these controls", "undecided-caption") %}
+<thead><tr><th scope="col">Control</th><th scope="col">Read from</th><th scope="col">Evidence dated</th><th scope="col">Why it is not checked</th></tr></thead>
+<tbody>
+{% for item in undecided %}
+<tr><td>{{ item.row.title }}<p class="note">{{ item.row.control_id }}</p></td><td>{{ item.row.read_from|join(", ") }}</td><td class="date">{{ item.row.evidence_at|day }}</td><td>{{ item.why }}</td></tr>
+{% endfor %}
+</tbody>
+{% endcall %}
+<p class="note">These controls wait for no export: the evidence that would decide them is not in the exports this edition reads.</p>
+{%- endif %}
 {% endcall %}
 {% endif %}
 
@@ -176,7 +189,7 @@
 <thead><tr><th scope="col">Control</th><th scope="col" class="num">Weight</th><th scope="col">Status</th><th scope="col">Evidence dated</th><th scope="col">Expires</th><th scope="col">Evidence type</th></tr></thead>
 <tbody>
 {% for row in rows %}
-<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}{% if row.gate %} &middot; gate control{% endif %}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}</td><td class="num">{{ row.weight }}</td><td>{{ m.status(row.label) }}</td><td class="date">{{ row.evidence_at|day }}</td><td class="date">{{ row.expires_at|day }}</td><td>{{ row.assurance }}</td></tr>
+<tr><td>{{ row.title }}<p class="note">{{ row.control_id }}{% if row.gate %} &middot; gate control{% endif %}</p>{% if row.na_note %}<p class="note">Not applicable: {{ row.na_note }}</p>{% endif %}{% if row.label.key == "not-checked" and row.undecided_reason %}<p class="note">Not checked: {{ row.undecided_reason }}</p>{% endif %}</td><td class="num">{{ row.weight }}</td><td>{{ m.status(row.label) }}</td><td class="date">{{ row.evidence_at|day }}</td><td class="date">{{ row.expires_at|day }}</td><td>{{ row.assurance }}</td></tr>
 {% endfor %}
 </tbody>
 {% endcall %}

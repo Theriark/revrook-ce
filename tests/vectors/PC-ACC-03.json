@@ -2,7 +2,10 @@
   "control": "PC-ACC-03",
   "ruleset": "PC-RULES 0.1",
   "vectors": [
-    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "security-defaults"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "security-defaults"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"security_defaults": true, "tenant_state": "no-policies"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "security-defaults-read-on"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"security_defaults": false, "tenant_state": "no-policies"}}}}, "expect": {"reason": null, "status": "fail"}, "name": "security-defaults-read-off"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "no-policies"}}}}, "expect": {"reason": "licence_or_scope", "status": "unknown"}, "name": "empty-list-is-not-defaults"},
+    {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": []}, "summary": {"tenant_state": "security-defaults"}}}}, "expect": {"reason": "licence_or_scope", "status": "unknown"}, "name": "empty-list-of-an-earlier-import"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": true, "blocks": false, "exclusions": 0, "legacy_clients": false, "requires_mfa": true, "state": "enabled", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "enforced-policy"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": true, "blocks": false, "exclusions": 2, "legacy_clients": false, "requires_mfa": true, "state": "enabled", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "pass"}, "name": "exclusions-at-the-limit"},
     {"evidence": {"sources": {"conditional-access": {"kinds": {"policy": [{"all_apps": true, "all_users": true, "blocks": false, "exclusions": 3, "legacy_clients": false, "requires_mfa": true, "state": "enabled", "targets_roles": false}]}, "summary": {"tenant_state": "conditional-access"}}}}, "expect": {"reason": null, "status": "fail"}, "name": "exclusions-over-the-limit"},

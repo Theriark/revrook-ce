@@ -241,7 +241,7 @@ def _waiting(view: ReportView) -> list[Waiting]:
     """
     by_source: dict[str, list[str]] = {}
     for row in view.rows:
-        if row.label != NOT_CHECKED:
+        if row.label != NOT_CHECKED or row.read_undecided:
             continue
         # A control that no export of this edition fills still waits, under its
         # own line rather than under no kind at all.
@@ -249,6 +249,23 @@ def _waiting(view: ReportView) -> list[Waiting]:
             by_source.setdefault(source, []).append(row.control_id)
     ordered = sorted(by_source.items(), key=lambda item: (-len(item[1]), item[0]))
     return [Waiting(source, tuple(ids)) for source, ids in ordered]
+
+
+@dataclass(frozen=True)
+class Undecided:
+    """A control whose export was read but does not decide it, and why."""
+
+    row: ControlRow
+    why: str
+
+
+def _undecided(view: ReportView) -> list[Undecided]:
+    """The controls not checked although their export was read, in library order."""
+    return [
+        Undecided(row, row.undecided_reason)
+        for row in view.rows
+        if row.label == NOT_CHECKED and row.undecided_reason is not None
+    ]
 
 
 def _next_steps(view: ReportView) -> dict[str, str]:
@@ -320,6 +337,7 @@ def render_qbr(view: ReportView) -> bytes:
         score_dial=dial_of(view),
         status_chart=status_chart_of(view),
         waiting=_waiting(view),
+        undecided=_undecided(view),
         next_steps=_next_steps(view),
         not_checked=sum(1 for row in view.rows if row.label == NOT_CHECKED),
         domain_chart=_domain_chart(view),

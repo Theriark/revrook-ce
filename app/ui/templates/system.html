@@ -7,7 +7,7 @@
 <div><h1>System</h1><p class="rv-page-purpose">Worker, connections, data export and client deletion. revrook {{ version }}{% if revision %}, build {{ revision }}{% endif %}, role {{ role }}.</p></div>
 </div>
 {% if deleted %}
-<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>The client was deleted, with its evidence, reports and files. Only the audit entry and the hash chain remain.</span></p>
+<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>The client was deleted, with its evidence, reports and files. Its audit entries and its hash chain remain.</span></p>
 {% endif %}
 {% include "_errors.html" %}
 
@@ -78,7 +78,7 @@
 
 <section class="rv-card" id="your-data" aria-labelledby="your-data-title">
 <h2 id="your-data-title" class="rv-card-title">Your data</h2>
-<p class="rv-card-subtitle">A zip of CSV files: everything revrook holds except user accounts, typed names and kept files.</p>
+<p class="rv-card-subtitle">A zip of CSV files: the clients by name, their evidence, facts, reports, exceptions, export history and schedules (with the names given to them), and the audit trail. Two names a person types are included: client names and schedule names. Left out: user accounts, password hashes and API tokens, who made each audit entry, the pseudonym keys of the clients, the other text people typed in the pages (notes, reviewer names, exception owners, reasons and compensating controls, report notes), the kept files, the business settings and the import profiles.</p>
 <p class="rv-card-text">For a full backup that can be restored, copy the database and the evidence folder as described in the operations guide, docs/operations.md, section Backup.</p>
 <form id="export-form" method="post" action="/system/export">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -92,7 +92,7 @@
 
 <section class="rv-card rv-danger-card" id="delete-client" aria-labelledby="delete-title">
 <h2 id="delete-title" class="rv-card-title">Delete a client</h2>
-<p class="rv-card-subtitle">Deleting a client removes its evidence, facts, reports, exports, kept files and its pseudonym key for good. Only the audit entry and the hash chain remain. This cannot be undone.</p>
+<p class="rv-card-subtitle">Deleting a client removes its evidence, facts, reports, exports, kept files and its pseudonym key for good. Its audit entries and its hash chain remain. This cannot be undone.</p>
 {% if clients %}
 <ul id="clients" class="rv-delete-list">
 {% for client in clients %}

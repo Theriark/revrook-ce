@@ -14,10 +14,12 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from fractions import Fraction
 
+from app.checks.identity import SELF_EXPLAINED
 from app.checks.library import Library
 from app.checks.model import NaReview, Status
 from app.exceptions import ExceptionEntry, is_overdue
 from app.reports.status import (
+    AUTOMATIC_EXPORT,
     COUNTED_LABELS,
     NEEDS_ATTENTION,
     NOT_APPLICABLE,
@@ -110,10 +112,20 @@ class ControlRow:
     assurance: str
     na_note: str | None
     sources: tuple[str, ...]
+    # Why a control is Not checked although its export was read, when the check
+    # said so itself in a sentence kept with the snapshot (`SELF_EXPLAINED`):
+    # nothing in the exports decides it, so it waits for none. None otherwise.
+    undecided_reason: str | None = None
 
     @property
     def counted(self) -> bool:
         return self.label != NOT_APPLICABLE
+
+    @property
+    def read_undecided(self) -> bool:
+        """Not checked although its export was read, for a cause the check named
+        itself: the export does not hold what decides it. It waits for no export."""
+        return self.undecided_reason is not None
 
     @property
     def read_from(self) -> tuple[str, ...]:
@@ -250,6 +262,15 @@ def _rows(
         dated = has_dated_evidence(item, snapshot.as_of)
         expires, state = _evidence_state(item, snapshot.as_of, dated)
         review = context.na_reviews.get(item.control_id)
+        seen = context.observed.get(item.control_id)
+        undecided = (
+            seen
+            if item.status == "unknown"
+            and dated
+            and state != EVIDENCE_EXPIRED
+            and seen in SELF_EXPLAINED
+            else None
+        )
         note = None
         if label == NOT_APPLICABLE and review is not None:
             note = f"{review.reason} ({review.reviewer})"
@@ -266,12 +287,24 @@ def _rows(
                 evidence_at=item.evidence_at if dated else None,
                 expires_at=expires,
                 evidence_state=state,
-                assurance=assurance_of(item) if dated else "No evidence",
+                assurance=_assurance(item, dated, undecided),
                 na_note=note,
                 sources=sources[item.control_id],
+                undecided_reason=undecided,
             )
         )
     return tuple(rows)
+
+
+def _assurance(item: ControlInput, dated: bool, undecided: str | None) -> str:
+    """The evidence type of a row. An unknown result is stored without a quality, so
+    a control read from an export that does not decide it is named by that export:
+    every sentence of `SELF_EXPLAINED` is said of an automatic export."""
+    if not dated:
+        return "No evidence"
+    if undecided is not None:
+        return AUTOMATIC_EXPORT
+    return assurance_of(item)
 
 
 def _counts(rows: tuple[ControlRow, ...]) -> tuple[tuple[StatusLabel, int], ...]:

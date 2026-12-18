@@ -5,6 +5,7 @@ list and are unknown by `automatic_unavailable`; PC-ACC-08 is a manual artefact.
 """
 
 from app.checks.model import (
+    ABSENT,
     EMPTY_POPULATION,
     NO_PERMANENT_ASSIGNMENT,
     Outcome,
@@ -79,17 +80,41 @@ def _covers_everyone(row: Row) -> bool:
     return row.get("all_users") is True and row.get("all_apps") is True
 
 
+# An empty Conditional Access list says nothing about security defaults: the
+# export does not hold that setting. Only a reading of it (the summary key
+# `security_defaults`, True or False) may decide on it; an earlier import's
+# `tenant_state` of "security-defaults" came from an empty list and is not one.
+NO_DEFAULTS_READING = (
+    "The Conditional Access export has no policy and does not show whether "
+    "security defaults are on: that setting is not in the export."
+)
+# A detail that says itself why the control is not checked: the generic words of
+# its reason would add a cause that is not the one.
+SELF_EXPLAINED = frozenset({NO_DEFAULTS_READING})
+
+
+def _security_defaults(row_summary: Row) -> bool | None:
+    """The tenant's security-defaults setting as read, or None when not read."""
+    value = row_summary.get("security_defaults")
+    return value if isinstance(value, bool) else None
+
+
 def acc_03(ctx: Context) -> Outcome:
     """MFA enforced by policy: security defaults, or a Conditional Access policy."""
     source = ctx.source(POLICIES)
     if source is None:
         return no_source(POLICIES)
     at = source.captured_at
-    if source.summary.get("tenant_state") == "security-defaults":
+    defaults = _security_defaults(source.summary)
+    if defaults is True:
         return decided("pass", "Security defaults are on.", at)
     policies = source.rows("policy")
     if not policies:
-        return absent("The export has no policies and does not say security defaults.")
+        if defaults is False:
+            return decided(
+                "fail", "Security defaults are off and no policy exists.", at
+            )
+        return unknown(ABSENT, NO_DEFAULTS_READING, at)
     limit = ctx.control.whole("max_exclusions")
 
     def enforced(row: Row) -> bool:
@@ -120,11 +145,16 @@ def acc_04(ctx: Context) -> Outcome:
     if source is None:
         return no_source(POLICIES)
     at = source.captured_at
-    if source.summary.get("tenant_state") == "security-defaults":
+    defaults = _security_defaults(source.summary)
+    if defaults is True:
         return decided("pass", "Security defaults are on.", at)
     policies = source.rows("policy")
     if not policies:
-        return absent("The export has no policies and does not say security defaults.")
+        if defaults is False:
+            return decided(
+                "fail", "Security defaults are off and no policy exists.", at
+            )
+        return unknown(ABSENT, NO_DEFAULTS_READING, at)
     blocking = [
         row
         for row in policies

@@ -57,9 +57,32 @@ def policy(**kw: Any) -> dict[str, Any]:
     return {**row, **kw}
 
 
-def policies(rows: Sequence[Any], tenant: str | None = "conditional-access") -> Any:
-    summary = {} if tenant is None else {"tenant_state": tenant}
+def policies(
+    rows: Sequence[Any],
+    tenant: str | None = "conditional-access",
+    defaults: bool | None = None,
+) -> Any:
+    summary: dict[str, Any] = {} if tenant is None else {"tenant_state": tenant}
+    if defaults is not None:
+        summary["security_defaults"] = defaults
     return ev({POLICIES: src({"policy": list(rows)}, summary)})
+
+
+# An empty Conditional Access list is not evidence of security defaults; only a
+# reading of the setting is (a future export may carry one). An earlier import
+# wrote the tenant state "security-defaults" for an empty list: still unknown.
+def defaults_vectors() -> list[Vector]:
+    return [
+        vec("security-defaults-read-on", policies([], "no-policies", True), "pass"),
+        vec("security-defaults-read-off", policies([], "no-policies", False), "fail"),
+        vec("empty-list-is-not-defaults", policies([], "no-policies"), "unknown", LOS),
+        vec(
+            "empty-list-of-an-earlier-import",
+            policies([], "security-defaults"),
+            "unknown",
+            LOS,
+        ),
+    ]
 
 
 def entra(*rows: Any) -> dict[str, Any]:
@@ -91,7 +114,7 @@ def acc_02(control: Mapping[str, Any]) -> list[Vector]:
 def acc_03(control: Mapping[str, Any]) -> list[Vector]:
     admins_only = policies([policy(all_users=False, targets_roles=True)])
     return [
-        vec("security-defaults", policies([], "security-defaults"), "pass"),
+        *defaults_vectors(),
         vec("enforced-policy", policies([policy()]), "pass"),
         vec("exclusions-at-the-limit", policies([policy(exclusions=2)]), "pass"),
         vec("exclusions-over-the-limit", policies([policy(exclusions=3)]), "fail"),
@@ -110,7 +133,7 @@ def acc_04(control: Mapping[str, Any]) -> list[Vector]:
     report_only = policies([policy(**block, state="report-only")])
     disabled = policies([policy(**block, state="disabled")])
     return [
-        vec("security-defaults", policies([], "security-defaults"), "pass"),
+        *defaults_vectors(),
         vec("blocking-for-all-users", policies([policy(**block)]), "pass"),
         vec("blocking-some-users", some_users, "partial"),
         vec("report-only-block", report_only, "partial"),

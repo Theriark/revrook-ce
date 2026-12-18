@@ -548,7 +548,7 @@ async def control_page(
             finding=draft.findings.get(control_id, Finding()),
             exceptions=notes,
             suggestion=suggested_sentence(row),
-            reason=reason_text(result.reason),
+            reason=reason_text(result.reason, result.detail),
             coverage=coverage_text(
                 result, control.id in count_rules(library_of(request))
             ),

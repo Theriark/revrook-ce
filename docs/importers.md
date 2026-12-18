@@ -274,8 +274,10 @@ and `conditions`. Policy names are never read. Facts: `ca.policy` (state, whethe
 covers all users and all applications, whether it requires MFA or blocks, whether it
 targets roles, the number of exclusions, whether it covers legacy clients, the
 modified time). Summary: `policies`, `enabled`, `report_only`, `disabled`,
-`tenant_state`. An empty list is not a failure: `tenant_state` is
-`security-defaults`.
+`tenant_state` and `security_defaults`. An empty list is not a failure, and it is not
+evidence of security defaults either: `tenant_state` is `no-policies` and
+`security_defaults` is empty, because the export does not hold that setting. With no
+policy, PC-ACC-03 and PC-ACC-04 are then Not checked.
 
 ### `directory-roles` (prefix `roles`)
 
