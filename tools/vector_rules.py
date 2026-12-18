@@ -440,8 +440,11 @@ def leavers(*rows: Any) -> dict[str, Any]:
     return one("leavers-csv", "leaver", *rows)
 
 
-def leaver(name: str, days: Mapping[str, int], enabled: bool | None) -> dict[str, Any]:
-    return {"user": name, "leave_date": ago(**days), "account_enabled": enabled}
+def leaver(
+    name: str, days: Mapping[str, int] | None, enabled: bool | None
+) -> dict[str, Any]:
+    date = None if days is None else ago(**days)
+    return {"user": name, "leave_date": date, "account_enabled": enabled}
 
 
 def gov_04(control: Mapping[str, Any]) -> list[Vector]:
@@ -464,6 +467,10 @@ def gov_04(control: Mapping[str, Any]) -> list[Vector]:
     ahead = leavers(future, leaver("p2", gone, False))
     unclear = leavers(leaver("p1", gone, None), leaver("p2", gone, False))
     unreported = leavers(leaver("p1", gone, None))
+    # No row gives a leave date: nobody can be found overdue, and that is no pass.
+    undated = leavers(leaver("p1", None, True), leaver("p2", None, False))
+    # One row without a date beside dated ones: the dated rows decide, as before.
+    partly_dated = leavers(leaver("p1", None, True), leaver("p2", gone, True))
     return [
         vec("all-leavers-disabled", leavers(*three_off), "pass", None, 0, 3),
         vec("nobody-is-past-the-grace-period-yet", on_time, "pass", None, 0, 0),
@@ -471,6 +478,8 @@ def gov_04(control: Mapping[str, Any]) -> list[Vector]:
         vec("one-still-enabled", one_on, hit, None, 1, 3),
         vec("two-still-enabled", two_on, count_status(rule, 2), None, 2, 3),
         vec("a-future-leave-date-is-ignored", ahead, "pass", None, 0, 1),
+        vec("no-leave-date-in-any-row", undated, "unknown", LOS),
+        vec("a-row-without-a-date-beside-dated-ones", partly_dated, hit, None, 1, 1),
         vec("account-state-unknown", unclear, "unknown", UNRESOLVED),
         vec("unknown-account-state-not-reported", unreported, "unknown", LOS),
         vec("empty-no-leaver", leavers(), "unknown", LOS),

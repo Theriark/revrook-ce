@@ -133,6 +133,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Fixed
 
+- Leaver offboarding (PC-GOV-04) no longer passes when no leaver row gives a leave date: nobody can then be found past the grace period, so the control is Not checked, with a reason that says so. Rows with dates are counted as before.
 - An empty Conditional Access export is no longer read as security defaults: the export does not hold that setting, so with no policy PC-ACC-03 (MFA enforced) and PC-ACC-04 (legacy sign-in blocked) are Not checked, with a reason that names the missing evidence, instead of Protected. Evidence imported earlier is read the same way. A reading of the security-defaults setting can be added later without changing the rules.
 - System: Your data names what the export leaves out, and that the client names are in it; deleting a client keeps all its audit entries and its hash chain, as the page now says. The comment of the Checkmk export script gives the real mapping of the update service state.
 - **What moves the score** on Home charges lost points to the status the pages show: a control whose evidence expired is shown Not checked, so its points count as Not checked, not Not protected. The score itself does not change.

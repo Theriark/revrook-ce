@@ -15,6 +15,7 @@ from app.checks.support import (
     flag_of,
     no_source,
     oldest,
+    parse_time,
     share_of_known,
     share_outcome,
     text_of,
@@ -29,6 +30,10 @@ INVENTORY = "device-inventory"
 ENTRA = "entra-registration"
 TRAINING = "training-csv"
 LEAVERS = "leavers-csv"
+NO_LEAVE_DATES = (
+    "The leavers list gives no leave date, so no leaver can be found past the "
+    "grace period."
+)
 
 
 def log_01(ctx: Context) -> Outcome:
@@ -193,6 +198,10 @@ def gov_04(ctx: Context) -> Outcome:
     rows = leavers.rows("leaver")
     if all(flag_of(row.get("account_enabled")) is None for row in rows):
         return absent("The leavers list does not say if the accounts are still on.")
+    # Without a leave date no leaver can be found past the grace period, so a
+    # count of none overdue would be a pass on no evidence.
+    if all(parse_time(row.get("leave_date")) is None for row in rows):
+        return absent(NO_LEAVE_DATES)
     grace = ctx.control.whole("grace_days")
     overdue = [row for row in rows if within(at, row.get("leave_date"), grace) is False]
     flags = [flag_of(row.get("account_enabled")) for row in overdue]
