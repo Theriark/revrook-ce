@@ -30,8 +30,10 @@ report made today would show them, with the evidence behind each status.
 
 ![The checklist on a phone at 390 px](../images/checklist-390.png)
 
-A status is never shown by colour alone. **Not checked** means nothing was verified:
-there is no dated evidence for the control ([controls](../controls.md)).
+A status is never shown by colour alone. **Not checked** means the control has no
+dated evidence, its rule could not tell a result from the evidence, or its evidence
+is past its maximum age (the row then says "Evidence expired"; import a newer export
+to check it again) ([controls](../controls.md)).
 
 ## Search, filter and order the checklist
 
@@ -88,10 +90,13 @@ The page of a control:
    ([5. Exceptions](05-exceptions.md)).
 4. **Your notes**: the four lines the report prints for this control, **What we did**,
    **What we recommend**, **What we need from you** and **By when**, with a suggested
-   wording above them. The report prints them with the control among its top
-   findings, or under **Notes on other controls** for any other control (what is
-   recommended, by when, also goes to the roadmap). Notes are saved as you type (the card says "Saving" while a
-   note is posted); **Save notes** posts them without script.
+   wording above them. The report prints all four with the control among its top
+   findings. **What we recommend** of a Not protected or Needs attention control goes
+   to the roadmap with its **By when**. The other notes of a control outside the top
+   findings go under **Notes on other controls**; a control the roadmap carries is
+   listed there only when it has **What we did** or **What we need from you**. Notes
+   are saved as you type (the card says "Saving" while a note is posted); **Save
+   notes** posts them without script.
 
 To change a status, drop newer exports on **Import evidence** (the line at the foot
 of the page links to it, opened on this client; [3. Import evidence](03-import-evidence.md)):

@@ -77,8 +77,9 @@ and an upload without a size is refused (411); the name of an uploaded file is n
 kept, files are stored under the SHA-256 of their content in a folder per client, and
 a storage key that is not exactly that layout is refused; a file that is not text
 (NUL bytes), has no known header or has too many rows is refused with a message, not an
-error; a personal identifier in a file is replaced before anything is stored; a raw
-file is kept only when `RAW_RETENTION_DAYS` is above zero.
+error; a personal identifier read from a file is replaced before the facts are stored;
+the file itself is stored as uploaded, identifiers included, when it is kept: a manual
+artefact always, a raw file only when `RAW_RETENTION_DAYS` is above zero.
 
 **Result:** sound. No finding. The cap of other request bodies is item 10.
 
@@ -131,7 +132,8 @@ as a SHA-256 hash and its first 12 characters, and a password only as an Argon2i
 the audit trail holds the 12-character prefix of a token and nothing more; no file of the repository holds a token, a private key or a
 cloud key that looks real, or a company mailbox in any text file (an invented address
 uses a reserved name such as `example.test`); `HEARTBEAT_URL` is never logged; the metrics token is
-compared in constant time and the path answers 404 without it.
+compared in constant time; the path answers 404 while `METRICS_TOKEN` is not set, and 401
+to a request without the right token when it is.
 
 **Result:** sound after documentation. Recorded as Low: `scripts/restore_check.sh`
 hands the database URL to the container as an environment argument, visible in the
@@ -150,11 +152,12 @@ and `tests/test_settings.py`, `tests/test_crypto.py`.
 
 **Checked:** each client has its own random 32-byte key, stored encrypted with
 `FERNET_KEY`; user and device identifiers are replaced by a keyed hash of that key
-before anything is stored, so the same person has different pseudonyms at two clients;
+before the facts are stored, so the same person has different pseudonyms at two clients
+(a file that is kept is stored as uploaded, see item 3);
 a stored value that still looks like an email address refuses the upload; deleting the
 client deletes the key and with it the ability to reverse a pseudonym; the data export
 leaves out accounts, tokens and typed text, except the names of clients and of
-schedules.
+schedules and the 12-character prefix of each token issued, which its audit event holds.
 
 **Result:** sound. No finding. The limit stays as stated in `docs/security.md`: a name
 typed into a note by a person is free text and is not pseudonymised.
@@ -166,7 +169,8 @@ typed into a note by a person is free text and is not pseudonymised.
 ## 8. Retention
 
 **Checked:** a raw file is never written with the default `RAW_RETENTION_DAYS=0`; a kept
-file is removed exactly when its retention date has passed, as an audited event;
+raw file is removed by the first nightly `retention-purge` run (03:30 UTC) after its
+retention date has passed, as an audited event;
 snapshots and exports older than `PACK_RETENTION_MONTHS` go; deleting a client removes
 its rows, its files, its draft notes and its key, and leaves the audit entry and the hash
 chain record, which hold ids, hashes and counts only.
@@ -181,8 +185,9 @@ and `tests/test_evidence_store.py`, `tests/test_evidence_deletion.py`,
 
 **Checked:** the API allows 120 requests a minute per token and answers 429 with
 `Retry-After`; the sign-in lockout (five failures, five minutes) and the parallel
-sign-in limit (four checks at once, then 429 with `Retry-After: 5`) hold; a snapshot request is
-queued once however often it is sent.
+sign-in limit (four checks at once, then 429 with `Retry-After: 5`) hold; while a
+snapshot request of a client is still waiting for the worker, asking again returns it
+and queues nothing new.
 
 **Result:** sound. Recorded as Low: the API limit and the parallel sign-in limit live in the memory
 of one process, so with several web processes each applies its own; revrook CE runs one.
@@ -201,8 +206,8 @@ screens):
 | What | Limit |
 | --- | --- |
 | An evidence upload | 20 MB by default (`IMPORT_MAX_BYTES`), all the files of one import together, refused before it is read |
-| Rows of one imported file | 200,000 |
-| Any other request body | 1 MB (413; any Transfer-Encoding, with or without a Content-Length, is 411) |
+| Rows of one imported file | 200,000 by default (`IMPORT_MAX_ROWS`) |
+| Any other request body | 1 MB (413; on a POST, PUT, PATCH or DELETE any Transfer-Encoding, with or without a Content-Length, is 411) |
 | An id in an address or a body | 1 to 9223372036854775807; else 404 in the address of a page and 422 in an API address, a body or a query value; a value the database still refuses is 422 |
 | A report period | at most 401 days, counting the first and the last day, not in the future (422) |
 | The data export | 256 MB of CSV text before compression, streamed (413) |
@@ -220,7 +225,8 @@ the error). A report period longer than 401 days, counting the first and the las
 day, is refused with 422 and is now tested over HTTP. Medium, fixed (SR-5): a request that carried
 `Transfer-Encoding: chunked` next to a small `Content-Length` passed the size check,
 because the HTTP parser (h11) frames the body by Transfer-Encoding and uvicorn hands
-both headers on; any Transfer-Encoding is now refused with 411, and the test sends the
+both headers on; any Transfer-Encoding on a POST, PUT, PATCH or DELETE is now refused
+with 411, and the test sends the
 request through a real uvicorn socket.
 
 **Test:** `tests/test_security_review.py::test_the_resource_limits_are_the_documented_numbers`,
@@ -287,7 +293,9 @@ request through a real uvicorn socket.
 - **SR-14.** A byte order mark is a real part of how the importers read files, and the
   tests that write one need it. `tests/test_operations_followup.py` allows it in those
   three files only, and refuses it and a listed set of hidden and reordering characters
-  in every other source file outside `vendor/`.
+  in every other file that `tests/repo_files.py` lists: the files with a suffix of its
+  `SOURCE_SUFFIXES` and a few named files such as the `Dockerfile`, outside `vendor/`,
+  `build/` and the cache folders. A `.js` file is not on that list and is not checked.
 
 ## Not covered
 

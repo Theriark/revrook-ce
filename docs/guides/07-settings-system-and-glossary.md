@@ -75,8 +75,12 @@ link can open the glossary at that term.
 
 An address that answers nothing or an id that was deleted or is not a number (404), a
 method a page does not take (405), a form sent with a missing or out-of-date security
-token (403), a file that is too large (413) or a value a page cannot use (422) shows
-the problem page with the status code, the message and two ways back (**Home** and **Back to the clients**). The API, the probes and the
-static files keep their JSON answers.
+token (403), a file that is too large (413) or a value of the wrong form for a page
+(422) shows the problem page with the status code, the message and two ways back
+(**Home** and **Back to the clients**). A form that checks what was typed, such as
+Settings, the public DNS check card and the first-run form, comes back itself with
+the message and status 422 instead. The API, the probes and the static files keep
+their JSON answers, and so does a theme or rail value the switch does not offer or a
+number too large for the database (both 422).
 
 ![The problem page for a missing client at 1440 px](../images/not-found-1440.png)

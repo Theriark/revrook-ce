@@ -9,7 +9,10 @@ MSP enters for a client, and stores the result as evidence. It feeds the control
 
 Only DNS questions, and only these names: the entered domain, `_dmarc.<domain>`,
 `<selector>._domainkey.<domain>`, and the `include:` and `redirect=` targets that the
-domain's own SPF record publishes (they are needed to count the lookups). No client
+domain's own SPF record publishes (they are needed to count the lookups). With
+`DNS_RESOLVER` an `https://` URL, each question goes over HTTPS to that server, and
+the system resolver is also asked for the server's own name when the URL gives a host
+name. No client
 name, pseudonym, file or score is ever in a question. One run asks at most 400
 questions, for at most 20 domains, 10 extra selectors and 10 extra mail providers.
 
@@ -71,7 +74,7 @@ The columns stored for a domain are those documented in `app/checks/email.py`.
 | --- | --- | --- |
 | No SPF record | `spf_records` 0 | fail |
 | Two or more `v=spf1` records | `spf_records` 2 or more | fail |
-| SPF ends `?all` or has no `all` | `spf_ending` neutral | partial |
+| SPF ends `?all`, or has neither `all` nor `redirect=` | `spf_ending` neutral | partial |
 | SPF ends `~all` or `-all`, provider included | `spf_ending` softfail or fail | pass |
 | SPF ends `~all` or `-all`, provider not included | `spf_provider` false | fail |
 | SPF ends `+all` | `spf_ending` pass | fail |
@@ -80,6 +83,13 @@ The columns stored for a domain are those documented in `app/checks/email.py`.
 | DMARC `p=none` without `rua` | `dmarc_policy` none | fail |
 | DMARC `p=quarantine` or `reject`, `pct` 100, with `rua` | | pass |
 | DMARC `p=quarantine` or `reject`, `pct` below 100 or no `rua` | | partial |
+
+A record with `redirect=` and no `all` ends as the record it redirects to does. The
+provider is Microsoft 365: an `include:` or `redirect=` target that is
+`spf.protection.outlook.com` or a name under it. The API takes other providers in
+`providers`; the browser form sends none, so from the browser a domain that sends
+through another provider (`include:_spf.google.com -all`) has `spf_provider` false
+and fails.
 
 The table gives the state of one domain, which is not always the result of the control.
 PC-EML-01 counts only the domains that pass: one domain whose SPF is neutral (state
@@ -105,7 +115,9 @@ therefore reported as over the limit. A term is counted every time a receiver wo
 evaluate it, so an include that appears twice, or in two included records, counts
 twice (the record behind its name is asked for once); a record that includes itself, or
 two records that include each other, end the walk. If a lookup failed before the whole record was
-followed, the count and the provider are stored as unknown and never guessed.
+followed, `spf_lookups` holds the lookups counted so far, and `spf_over_limit` and
+`spf_provider` are stored as unknown (the provider is true when it was already
+found); neither is guessed.
 
 ### A lookup that fails is unknown, never a fail
 

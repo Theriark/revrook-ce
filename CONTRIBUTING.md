@@ -8,7 +8,7 @@ By submitting a contribution you agree that it is licensed under the [MIT licenc
 
 ## Branches and pull requests
 
-- Never commit directly to `development`, `stage`, `production` or `main`.
+- Never commit directly to `development`, `stage` or `main`; open a pull request. The one exception is the release flow, where a maintainer fast-forwards `stage` to a release candidate and merges `stage` into `main` ([docs/ci-cd.md](docs/ci-cd.md#the-three-workflows)).
 - Work on a feature branch named `feat/revrook-ce-<topic>` and open a draft pull request into `development` (or into another feature branch when stacked).
 - Commit messages, branch names and pull request titles are public: describe the change in plain words and never use an internal ticket key. Name the branch by its topic, for example `feat/revrook-ce-import-page`.
 - Keep one pull request to one reviewable change.
@@ -21,7 +21,7 @@ The merge gate runs ruff, mypy, pytest with PostgreSQL 16, alembic migration che
 
 ## Documentation
 
-The pages are in `docs/` and indexed in the [README](README.md). `tests/test_docs.py` checks that every link between pages works, that [docs/configuration.md](docs/configuration.md) matches `app/settings.py` and that the README keeps its statements, so a change to a setting or a page comes with its test run. Add a line to the [CHANGELOG](CHANGELOG.md) under Unreleased for a change that a user would notice.
+The pages are in `docs/` and indexed in the [README](README.md). `tests/test_docs.py` checks that every link in the pages at the top of the repository and in `docs/` works (not the links in `docs/guides/` or `docs/images/README.md`), that [docs/configuration.md](docs/configuration.md) matches `app/settings.py` and that the README keeps its statements, so a change to a setting or a page comes with its test run. Add a line to the [CHANGELOG](CHANGELOG.md) under Unreleased for a change that a user would notice.
 
 A mapping row to an outside framework is marked verified only by a person who has read its source and added a line to the register in [docs/mapping-verification.md](docs/mapping-verification.md); `python -m app.cli verify-mappings` checks that the two agree.
 

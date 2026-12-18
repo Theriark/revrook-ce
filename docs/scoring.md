@@ -41,8 +41,9 @@ uncalibrated design choices:
 The pre-registered thresholds of the scoring design are 0.90 for
 both. The clients are twelve synthetic sets of evidence drawn from a fixed seed
 (20261018); every result comes from the real check engine, run on a stored vector, or
-for the eight manual-only controls on a manual item drawn by the harness, and
-each client has its own overall level and its own level per domain so that the weights
+for the eight manual-only controls on a manual item drawn by the harness (a
+manual-only control drawn `unknown` or `fail` scores 0 without the engine), and each
+client has its own overall level and its own level per domain so that the weights
 have something to disagree about. The score is the raw one of the scoring design
 (weight x r x q, no freshness, no gate cap).
 

@@ -29,8 +29,9 @@ export script** in the head of **Supported exports** on Import evidence points t
   come from Security & Compliance PowerShell; leave them out with `-SkipAlerts` when
   that is not available.
 
-Nothing in the tenant is changed. The script signs in with your own account in the
-browser window PowerShell opens; no password, token or secret is written anywhere.
+The script only reads: it changes no setting of the tenant. It signs in with your own
+account in the browser window PowerShell opens, and it writes no password, token or
+secret.
 
 ## Run it, in four steps
 
@@ -73,7 +74,7 @@ browser window PowerShell opens; no password, token or secret is written anywher
 | `intune-devices.json` | Graph `deviceManagement/managedDevices` | the managed devices, with their compliance, encryption and operating system; the fields are selected, so no serial number, IMEI or phone number is written |
 | `conditional-access.json` | Graph `identity/conditionalAccess/policies` | the Conditional Access policies and their state |
 | `directory-roles.json` | Graph `directoryRoles` with their members | the directory roles and who holds them |
-| `exchange-export.csv` | Exchange Online, and Security & Compliance for the alerts | DKIM signing per domain, the Defender for Office 365 policies (anti-phishing, Safe Links, Safe Attachments) when the tenant has them, the outbound spam policy with its automatic forwarding setting, the mailboxes by their directory id with external forwarding and whether the account is enabled, the audit configuration and the protection alerts |
+| `exchange-export.csv` | Exchange Online, and Security & Compliance for the alerts | DKIM signing per domain, the Defender for Office 365 policies (anti-phishing, Safe Links, Safe Attachments) when the tenant has them, the outbound spam policy with its automatic forwarding setting, the mailboxes by their directory id with whether they forward mail (any forwarding address, inside or outside the organisation, is written as external forwarding) and whether the account is enabled, the audit configuration and the protection alerts |
 
 A source the tenant has no licence for is skipped with a warning and the others are
 still written: the registration report and the Conditional Access policies need Entra
@@ -87,10 +88,12 @@ its `@odata.context` and stores it, so the control reads that the tenant has non
 
 The script reads the tenant and writes the files on your machine only; revrook never
 connects to Microsoft 365 itself. The files hold identifiers of users, devices and
-mailboxes, which revrook stores as the client's pseudonyms, never as the original
-values; the Intune export leaves serial numbers, IMEIs and phone numbers out before
-the file is written. Keep the folder where your own policy keeps client exports, and
-delete it once imported: revrook keeps what it needs under the retention of the
-installation ([operations](../operations.md)).
+mailboxes. The facts revrook reads from them hold the client's pseudonyms, not the
+original values; a file kept while `RAW_RETENTION_DAYS` is above 0 is stored as
+uploaded, with the identifiers in clear, until that many days have passed
+([configuration](../configuration.md)). The Intune export leaves serial numbers, IMEIs
+and phone numbers out before the file is written. Keep the folder where your own
+policy keeps client exports, and delete it once imported: revrook keeps what it needs
+under the retention of the installation ([operations](../operations.md)).
 
 Next: [11. The public DNS check](11-public-dns-check.md).

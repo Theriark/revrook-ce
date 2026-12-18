@@ -425,7 +425,9 @@ identifiers; the syslog target is reduced to whether one is set.
 #### The source of a rule: `any`, `restricted` or unknown
 
 The source of a firewall rule is read word by word (a comma, a semicolon or a
-space separates words):
+space separates words). The spaces around a dash are removed first, so
+`0.0.0.0 - 255.255.255.255` is one range, and `0.0.0.0/0 - LAN` is one word that is
+unknown, not `any`:
 
 - `any` as soon as one word reaches the whole internet: `any`, `*`, `all`,
   `anywhere`, `internet`, or an address block with no fixed bits in any spelling

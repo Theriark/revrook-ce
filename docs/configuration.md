@@ -2,7 +2,9 @@
 
 revrook reads its settings once, from environment variables, when a role starts. A
 value that is not valid stops the start with a message that names every variable at
-fault and never prints a value. Two variables are checked later. `DNS_RESOLVER` stops
+fault and never prints a value. `EVIDENCE_DIR`, `METRICS_TOKEN`, `SMTP_HOST`,
+`SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` are taken as written and not checked at
+start. Two variables are checked later. `DNS_RESOLVER` stops
 the start with a traceback instead (see
 [Reading a start error](#reading-a-start-error)). A `HEARTBEAT_URL` that is not an
 `http://` or `https://` address does not stop the start: the worker logs a warning

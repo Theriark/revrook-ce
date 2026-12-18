@@ -1,6 +1,6 @@
 # 9. The top bar, the filters in use and bulk actions
 
-Three tools for working across clients: the top bar of every signed-in page, the chips
+Three tools for working across clients: the top bar of the signed-in pages, the chips
 that show and remove the filters of the clients list, and the bulk actions that make a
 report for, download or delete several clients at once. The top bar and the filter
 chips work without script; the bulk actions need it. The script also adds the **/**
@@ -9,7 +9,9 @@ is in the [design system](../design-system.md#the-shell).
 
 ## The top bar
 
-Every signed-in page opens with the top bar, above the page header.
+Every signed-in page opens with the top bar, above the page header. The one exception
+is the report file that **Preview** opens, which is the file as the client receives it
+([6. Reports and exports](06-reports-and-exports.md#the-rendered-report)).
 
 ![The top bar on Home at 1440 px, light theme](../images/home-1440.png)
 

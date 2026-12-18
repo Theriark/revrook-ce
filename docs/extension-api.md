@@ -74,7 +74,10 @@ on the order in which plugins load (they load sorted by entry point name).
 
 ## The CE image
 
-The image holds the application, its migrations and its data files only, and no plugin.
-`tests/test_extension_api.py` checks that the Dockerfile copies nothing else, that no
-file it copies holds a name that belongs to a later edition, and that the package
-declares the entry point group empty.
+The image holds the application, its migrations and its data files, the Python
+packages of `requirements.txt`, the two pinned three.js files, and the Debian packages
+of the PDF printer (`chromium-headless-shell` and `fonts-dejavu-core`); it holds no
+plugin. `tests/test_extension_api.py` checks that the Dockerfile copies nothing else from
+the repository (it does not read a `COPY --from=` line), that no Python, HTML, CSS,
+JSON, YAML, INI or Mako file it copies outside a `vendor` folder holds a name that
+belongs to a later edition, and that the package declares the entry point group empty.

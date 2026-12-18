@@ -22,8 +22,10 @@ evidence** on the evidence page of a client, which opens the page on that client
 
 1. **Client and files.** Choose the **Client**. Leave **When the files were exported
    (UTC)** at now, or set it to the time the tool made the exports: it is used for a
-   CSV file without an `exported_at` column, while a Microsoft Graph file keeps the
-   time it says it was made. Drop the exports on the area, or choose them: CSV or JSON,
+   file that gives no time of its own, such as a CSV file without an `exported_at`
+   column or a Microsoft Graph file without the top-level `capturedAt` the export
+   script writes. A Secure Score file without it keeps the time of its reading. Drop
+   the exports on the area, or choose them: CSV or JSON,
    up to 20 files and 20 MB in all. The names of the chosen files appear inside the
    area.
 2. **Import the files.** Nobody picks a source: each file is matched to the source
@@ -46,7 +48,9 @@ The links above the table open the evidence page or the checklist of the client.
 Every control that reads a source takes its status from the newest export of that
 source (for devices, backups and the network, the newest export of each tool, see
 [12. Export the cloud accounts with scripts](12-cloud-exports.md#import-the-files));
-the others keep their status until their own export is imported. Home and the client
+the others keep their status until their own export is imported, the public DNS check
+runs again (for the mail controls it feeds), or their evidence passes its maximum age,
+which turns the control Not checked. Home and the client
 overview are scored on today's evidence, so they change at once. The score on the
 clients list comes from the newest report, so make a report to carry the change there
 ([6. Reports and exports](06-reports-and-exports.md)).
@@ -70,7 +74,7 @@ wins over name matching. Another client with the same tool needs its own mapping
 1. **Client, source and file.** Choose the client, the source the file comes from
    (for example **Leavers list**) and drop the vendor export on the import
    area or choose it. CSV only, at most 20 MB. Press **Read the file**. The preview only
-   reads the file; nothing is stored until step 5.
+   reads the file; step 4 stores the profile, and the evidence is stored in step 5.
 2. **Map the columns.** For each column of the source, choose the column of your file
    that holds it. Columns found by their name are chosen already; a column marked
    required must be in the file. **Update the preview** re-reads the file with the new
@@ -120,16 +124,18 @@ Open the client and its tab **Evidence and imports**.
 
 ## Check the hash chains
 
-Every client has a chain of evidence records; each record stores the hash of the one
-before it, so a record changed or removed afterwards breaks the chain at that point.
+A client's chain of evidence records starts when its first evidence is stored, so a
+client without evidence has no chain yet. Each record stores the hash of the one
+before it, so a record changed afterwards breaks the chain at that record, and a
+record removed from the middle breaks it at the record after it.
 
 1. Open **Evidence integrity** in the Evidence group.
 2. Press **Check all chains** (or **Check again** once a check has run).
 3. The verdict says how many chains are intact or broken, with the records and the
-   time of the check; the table shows every client's chain, its result, its records and
-   the hash of its latest record. The chains of deleted clients stay, by design, so the
-   deletion itself can be proved; while they are intact they are folded into one line
-   under the table, which opens to list them.
+   time of the check; the table shows the chain of every client that has one, its
+   result, its records and the hash of its latest record. The chains of deleted
+   clients stay, by design, so the deletion itself can be proved; while they are
+   intact they are folded into one line under the table, which opens to list them.
 
 ![Evidence integrity after a check at 1440 px: the twelve clients listed, all 54 chains intact with 420 records, and under the table the folded line of the 42 clients deleted on the installation pictured](../images/evidence-integrity-1440.png)
 

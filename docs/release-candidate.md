@@ -4,9 +4,10 @@
 > `Promote - Stage` and `Release` ([ci-cd.md](ci-cd.md)). `Promote - Stage` tags each
 > candidate `v27.0.0-rc.N` and deploys it to Stage; once Stage has been checked, a
 > maintainer runs `Release`, which releases the candidate Stage runs as `v27.0.0`,
-> without rebuilding it. No workflow moves a branch: `stage` and `main` are moved
-> outside the workflows. The updates below are the history of the earlier candidates
-> and name the workflows of their time.
+> without rebuilding it. No workflow moves `stage` or `main`: they are moved outside
+> the workflows (the `lock` job of `CI` pushes only to the branch it is dispatched on).
+> The updates below are the history of the earlier candidates and name the workflows
+> of their time.
 
 What the release workflows do and how the first release is made. The updates below
 are dated history: each records what was read on its day.
@@ -115,7 +116,7 @@ since the first reading:
 
 | # | Check | State | Where to see it |
 | --- | --- | --- | --- |
-| 1 | A new user follows the quick start and exports a demo quarterly review in under ten minutes | Run by the compose smoke test on every change, which fails at ten minutes; the log of the run prints the seconds | [quick-start.md](quick-start.md), `scripts/e2e/quick_start.sh` |
+| 1 | A new user follows the quick start and exports a demo quarterly review in under ten minutes | Run by the compose smoke test (check 9 of `CI`: on a pull request labelled `ci-go`, on a merge into `development` and on a `ci` dispatch) through `tests/e2e/run.sh`; it fails at ten minutes, and the log of the run prints the seconds | [quick-start.md](quick-start.md), `scripts/e2e/quick_start.sh` |
 | 2 | No open high or medium security finding | The findings table of the review lists every finding; every finding of Medium severity is fixed and the accepted ones are Low or Info | [security-review.md](security-review.md) |
 | 3 | The extension API is documented and frozen | Documented as version 1, with contract tests for every extension point | [extension-api.md](extension-api.md), `tests/test_extension_api.py` |
 | 4 | The same image digest runs on Development and on Stage | `Promote - Stage` deploys the digest Development runs to Stage without a rebuild and tags it as the candidate; `Release` releases that digest | [ci-cd.md](ci-cd.md) |
@@ -156,8 +157,9 @@ candidate.
 1. The documentation, the guides and their pictures describe the application that
    Development runs.
 2. The version is `27.0.0` in `pyproject.toml` and `app/__init__.py`, and the
-   Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`, dated by
-   the last change it holds.
+   Unreleased section of the [CHANGELOG](../CHANGELOG.md) became `[27.0.0]`, dated
+   2026-12-11, the day it was made; changes made after that day up to the release are
+   in the same entry.
 3. A maintainer dispatches `Promote - Stage`, which tags the candidate and deploys it
    to Stage; `stage` is fast-forwarded to the candidate tag outside the workflow, and
    Stage is checked by hand.

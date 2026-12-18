@@ -78,7 +78,7 @@ run, which outside services are set, the data export and the deletion of a clien
 
 When no worker has reported for more than 90 seconds, every page opened with GET shows
 a banner ("The background worker has not reported for more than N minutes"); the
-problem pages do not. The banner is
+problem pages and the report preview do not. The banner is
 therefore visible within 2 minutes of the worker stopping and always within 3
 minutes. Before the first worker has ever reported the
 pages stay quiet and `/system` says so.
@@ -87,8 +87,10 @@ pages stay quiet and `/system` says so.
 
 An evidence item has reminder thresholds at 30 days, 7 days and 0 days (the day it
 goes stale) before `expires_at`. Only the newest item of each source of each client
-that is not archived counts, and for a source fed by several tools the newest export of
-each tool: a refreshed export stops the reminders of the old one. A threshold counts only
+that is not archived counts. For a source fed by several tools (`device-inventory`,
+`backup-export`, `network-export`) the newest automatic export of each tool counts
+instead, while it is at most 35 days older than the newest export of that source. A
+refreshed export stops the reminders of the old one. A threshold counts only
 when it is below half the life of the item, so an automatic export that is stale after
 35 days is reminded at 7 days and on the day, not at 30.
 
@@ -106,7 +108,8 @@ revision of a manual artefact or an attestation moves its expiry later), the row
 for the old expiry are dropped and its thresholds are reminded again for the new expiry.
 A correction that keeps the same expiry is not a renewal: nothing is cleared and
 nothing is mailed twice. One run sends one message to one address, with client names,
-source codes, assurance levels and dates only.
+source codes, assurance levels, dates and the number of days to or since each date
+only.
 
 To turn reminders on:
 
@@ -127,7 +130,8 @@ in the one `retention.run` event of the run:
   zero); their hashes stay in the hash chain (`evidence.raw_purged`);
 - snapshots and exported reports older than `PACK_RETENTION_MONTHS` (default 25), and
   the kept copy of an export unless another row still uses the file (`snapshot.purged`,
-  `export.purged`);
+  `export.purged`); one run removes at most 500 snapshots and 500 exports, and the rest
+  wait for the next runs;
 - the folder of a client that no longer exists (`files.leftover_removed`);
 - one-time schedules that ran more than 7 days ago (counted, not logged one by one).
 
@@ -141,10 +145,12 @@ and only then. The hash chain and the audit trail are never removed, not even th
 clients, evidence items and revisions, facts, snapshots and control results, exceptions,
 export history, schedules, the audit trail and the hash chain, with `manifest.csv` (the
 rows of each file) and `README.txt`. It leaves out what could name a person: user
-accounts, password hashes, API tokens, the user behind an audit event, the pseudonym key
-of a client, texts typed by people (reviewer names, notes, exception owner and reason)
-and the kept files. A text cell that starts with `=`, `+`, `-`, `@`, a tab or a
-carriage return gets a leading apostrophe so a spreadsheet does not run it. Each export is an audit event (`data.exported`).
+accounts, password hashes, API tokens (the audit trail keeps the 12-character prefix
+of each token issued, in its `api_token.created` event), the user behind an audit
+event, the pseudonym key of a client, texts typed by people (reviewer names, notes,
+exception owner and reason) and the kept files. A text cell that starts with `=`, `+`,
+`-`, `@`, a tab or a carriage return gets a leading apostrophe so a spreadsheet does not
+run it. Each export is an audit event (`data.exported`).
 
 The export is for reading and moving data, not for restoring: use the backup below for
 that.
@@ -177,9 +183,10 @@ MB here is 1,048,576 bytes, as on the screens.
 | A password | 12 to 256 characters | refused |
 
 A request body is refused before it is read. A server frames a chunked body by its
-`Transfer-Encoding` header and ignores the declared length, so any request that carries
-that header is answered with 411 (a client that has a body to send declares its size
-instead), and a `Content-Length` that is not a number is answered with 400. A reverse
+`Transfer-Encoding` header and ignores the declared length, so any POST, PUT, PATCH or
+DELETE request that carries that header is answered with 411 (a client that has a body
+to send declares its size instead), and a `Content-Length` that is not a number is
+answered with 400. Other methods are passed on without these checks. A reverse
 proxy has to forward a request with its `Content-Length`; one that streams a chunked
 request through gets the 411.
 
@@ -226,10 +233,10 @@ it is never logged.
 
 A backup is two things taken together: the database and the evidence folder. The
 database holds every row and the hash chain; the folder holds the kept files (the
-exports of reports and the raw files, if you keep them). Both are needed, and the
-encryption key (`FERNET_KEY`) and `SECRET_KEY` of the installation must be kept
-somewhere else, because the pseudonym keys in the dump are encrypted with `FERNET_KEY`
-and are useless without it.
+exports of reports, every manual artefact, and the raw files if you keep them). Both
+are needed, and the encryption key (`FERNET_KEY`) and `SECRET_KEY` of the installation
+must be kept somewhere else, because the pseudonym keys in the dump are encrypted with
+`FERNET_KEY` and are useless without it.
 
 ```bash
 mkdir -p backup

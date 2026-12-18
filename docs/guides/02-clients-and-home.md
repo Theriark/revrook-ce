@@ -4,15 +4,17 @@
 
 Signed in, you land on **Home**. Every time it loads, it works out each client from
 that client's newest evidence as it stands today, so an import changes it at once. Only
-the score chart, the sparklines and the change the stat cards show since the last
-reports (today's counts against the last stored report of each client) read the stored
-reports.
+the score chart, the sparklines, the change the stat cards show since the last reports
+(today's counts against the last stored report of each client) and the last line of
+each client card under **What moves the score** (today's score against the client's
+last stored report, for example "Down 0.2 since 2026-11-27") read the stored reports.
 
 ![Home at 1440 px, light theme](../images/home-1440.png)
 
-Every signed-in page opens with the top bar: the breadcrumb of the page on the left;
-**Search clients** (the **/** key reaches it from anywhere outside a field), the theme
-switch and the account menu on the right
+Every signed-in page opens with the top bar, except the report file that **Preview**
+opens: the breadcrumb of the page on the left; **Search clients** (the **/** key
+reaches it from anywhere outside a field; the clients list has its own search
+instead), the theme switch and the account menu on the right
 ([9. The top bar, the filters in use and bulk actions](09-top-bar-filters-and-bulk-actions.md#the-top-bar)).
 Under it the title of the page, one line on what it is for and its one primary action
 (on Home, **Add a client**); on a client page the tabs of the client follow.
@@ -33,17 +35,20 @@ From top to bottom:
    urgent are listed; the line under them names the clients of the remaining controls
    with their counts, and each name opens that client's checklist.
 3. **Score over time** from the stored reports of the last 7, 30 or 90 days, beside
-   Needs work from 1280 px. **Show the numbers** opens the table behind the chart.
+   Needs work from 1280 px. Up to six clients are drawn, the ones with the newest
+   reports, as the card says. **Show the numbers** opens the table behind the chart.
    Point at a mark, or reach it with Tab and the arrow keys, for its exact values; a
    mark opens that report. The name of each client stands at the end of its line, tied
    to it by a short leader when names are moved apart so they do not overlap.
 4. **What moves the score**: a dark panel with the gauge of the mean score of every
    client with evidence (in the quiet colour, and called a lower bound, when it counts
    a client whose evidence is too thin) beside the stage of the client street, one
-   office per client as tall as its score, which opens with **Show the 3D view** and is
-   drawn only once you press it ([8. Scenes, the folded rail and the Evidence
-   Explorer](08-scenes-rail-and-explorer.md)); then the score drivers described
-   below. **How the score works** opens the mean of every client and the colour key.
+   office per client, its building picked by its score in five steps (below 25, 25 to
+   50, 50 to 75, 75 to 90, 90 and over), which opens with **Show the 3D view** and is
+   drawn only once you press it in this browser ([8. Scenes, the folded rail and the
+   Evidence Explorer](08-scenes-rail-and-explorer.md));
+   then the score drivers described below. **How the score works** opens the mean of
+   the clients with evidence and the colour key.
    The pictures of this guide show the 3D view switched on.
 5. **Controls by domain** as one bar per domain, beside **Recent changes** from 1280 px:
    the newest entries of the audit trail that changed a client, its evidence, its
@@ -98,8 +103,8 @@ A line joins two stored reports or more of the same client; nothing is drawn tha
 not stored. When a range holds few reports, the chart says so instead of drawing an
 empty plot:
 
-- Each client keeps its own mark shape (circle, square, diamond and so on) and dash,
-  and the legend counts the reports of each client in the range.
+- Each client drawn (up to six) keeps its own mark shape (circle, square, diamond and
+  so on) and dash, and the legend counts the reports of each client in the range.
 - A client with one report in the range is one larger mark in a dashed ring, and a note
   above the drawing names it ("... have one report in the last 90 days, so they are
   drawn as ringed marks without a line"). With one report per client the note says
@@ -112,10 +117,12 @@ empty plot:
 
 ## Clients: the list
 
-Open **Clients** in the Work group. Every client shows the posture of its last report,
-the controls at that report as pills with counts, the newest evidence with its age, and
-under **Go to** the links **Checklist**, **Evidence** and **Reports**; the name of the
-client opens its overview.
+Open **Clients** in the Work group. A client with a report shows the posture of its
+last report and the controls at that report as pills with counts; a client without one
+shows **No report yet** and "Make a report to see the controls by status". Every row
+has the newest evidence with its age (or **No evidence yet**) and, under **Go to**, the
+links **Checklist**, **Evidence** and **Reports**; the name of the client opens its
+overview.
 
 ![The clients list at 1440 px](../images/clients-1440.png)
 
@@ -175,7 +182,8 @@ strip that scrolls sideways, with a chevron at its edge while more tabs lie beyo
   how many have never been imported, with a link to the evidence page, which lists
   every source with its age. A new client, whose sources have never been imported,
   reads "N sources have never been imported" and is not told it needs a fresh export.
-- **Recent changes** is the audit trail of this client, beside **Coverage by domain**
-  (pictured: on this client it names only `revrook-admin`).
+- **Recent changes** holds up to the ten newest entries of the audit trail of this client,
+  beside **Coverage by domain** (pictured: on this client it names only
+  `revrook-admin`).
 
 Next: [3. Import evidence](03-import-evidence.md).
