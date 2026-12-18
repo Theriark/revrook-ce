@@ -276,7 +276,7 @@ These are visible in the product and in the documentation; none is hidden by a l
 2. **No importer for `PC-END-03` and `PC-END-05`.** They need the threat list and the
    installed software of a device, which no Community Edition importer reads; both are
    Not checked until an importer exists ([controls.md](controls.md#known-limits-of-the-library),
-   [importers.md](importers.md#fields-no-ce-importer-reads)).
+   [importers.md](importers.md#fields-no-file-importer-reads)).
 3. **No PDF export.** Both reports are one HTML file with a print stylesheet; print it to
    PDF from the browser. Closed on 2026-11-14: the
    application prints the PDF itself (**Download PDF**,

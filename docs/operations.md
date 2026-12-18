@@ -52,8 +52,10 @@ The worker creates two schedules when it starts and does not change them afterwa
 `expiry-reminders` at 06:00 and `retention-purge` at 03:30 UTC every day. They can be
 switched off or changed in the database; `GET /api/v1/schedules` lists them. A
 `dns-check` schedule (`dns-check-client-<id>`, every Monday at 05:00 UTC) is created
-or updated by the evidence page of a client when its DNS check is run with the weekly
-box ticked, and switched off when it is run without it ([dns-check](dns-check.md)).
+by the evidence page of a client when its DNS check is run with the weekly box ticked,
+and switched off when it is run without it. When the client already has a `dns-check`
+schedule, that one is switched on or off instead and keeps its own name and times
+([dns-check](dns-check.md)).
 
 ```text
 POST   /api/v1/schedules                           add a schedule (kind, cron, client_id, domains...)
@@ -74,8 +76,9 @@ under the lock of the client, so two requests at once queue one snapshot.
 `/system` shows whether a worker is reporting, the schedules with their last and next
 run, which outside services are set, the data export and the deletion of a client.
 
-When no worker has reported for more than 90 seconds every page shows a banner
-("The background worker has not reported for more than N minutes"). The banner is
+When no worker has reported for more than 90 seconds, every page opened with GET shows
+a banner ("The background worker has not reported for more than N minutes"); the
+problem pages do not. The banner is
 therefore visible within 2 minutes of the worker stopping and always within 3
 minutes. Before the first worker has ever reported the
 pages stay quiet and `/system` says so.
@@ -84,7 +87,8 @@ pages stay quiet and `/system` says so.
 
 An evidence item has reminder thresholds at 30 days, 7 days and 0 days (the day it
 goes stale) before `expires_at`. Only the newest item of each source of each client
-counts: a refreshed export stops the reminders of the old one. A threshold counts only
+that is not archived counts, and for a source fed by several tools the newest export of
+each tool: a refreshed export stops the reminders of the old one. A threshold counts only
 when it is below half the life of the item, so an automatic export that is stale after
 35 days is reminded at 7 days and on the day, not at 30.
 
@@ -102,7 +106,7 @@ revision of a manual artefact or an attestation moves its expiry later), the row
 for the old expiry are dropped and its thresholds are reminded again for the new expiry.
 A correction that keeps the same expiry is not a renewal: nothing is cleared and
 nothing is mailed twice. One run sends one message to one address, with client names,
-source names and dates only.
+source codes, assurance levels and dates only.
 
 To turn reminders on:
 
@@ -127,8 +131,8 @@ in the one `retention.run` event of the run:
 - the folder of a client that no longer exists (`files.leftover_removed`);
 - one-time schedules that ran more than 7 days ago (counted, not logged one by one).
 
-Evidence items, facts, the hash chain and the audit trail are never purged here: they go
-with their client, and only then. A run that removed something also writes one
+Evidence items and facts are never purged here: they go when their client is deleted,
+and only then. The hash chain and the audit trail are never removed, not even then. A run that removed something also writes one
 `retention.run` event with the counts.
 
 ## Export and deleting a client
@@ -179,8 +183,9 @@ instead), and a `Content-Length` that is not a number is answered with 400. A re
 proxy has to forward a request with its `Content-Length`; one that streams a chunked
 request through gets the 411.
 
-Notes typed in the report builder are saved on every change, so the end of a session
-(it lasts 12 hours) loses nothing that was typed before it ended. A save made after the
+Notes typed in the report builder are saved one second after typing stops and when the
+field is left, so the end of a session (it lasts 12 hours) loses at most what was typed
+in the second before it ended. A save made after the
 session ended is refused with 403 and a message that asks for a reload; sign in again
 and the earlier notes are there.
 
@@ -193,8 +198,8 @@ evidence, facts, reports, exports, kept files and pseudonym key go; the audit en
 **Metrics.** Set `METRICS_TOKEN` to turn on `GET /metrics` (Prometheus text format,
 `Authorization: Bearer <token>`); without the token the path answers 404. Use a long
 random value (at least 32 random characters, for example `openssl rand -hex 32`): the
-path has no rate limit, so the length of the token is its only protection. Only totals
-are exported, never a client name or identifier:
+path has no rate limit, so the length of the token is its only protection. Counts, the
+version and the state of the worker are exported, never a client name or identifier:
 
 | Metric | Type | Meaning |
 | --- | --- | --- |
@@ -232,9 +237,10 @@ docker compose exec -T db pg_dump -U revrook -d revrook -Fc > backup/revrook.dum
 docker compose cp web:/data/evidence/. backup/evidence
 ```
 
-`pg_dump` reads a consistent snapshot while the application runs; the evidence folder
-only ever gains files (a purge or the deletion of a client removes some), so copy it right after the dump and the
-restore check below tells you if something is missing. Keep the two together, with the
+`pg_dump` reads a consistent snapshot while the application runs. The evidence folder
+is not part of that snapshot: an import adds files to it, and a purge or the deletion
+of a client removes some. Copy it right after the dump, so the two differ as little as
+possible, and the restore check below tells you if something is missing. Keep the two together, with the
 date in the folder name, and copy them off the machine.
 
 ## Restore
@@ -254,10 +260,11 @@ docker compose run --rm web verify-chain
 docker compose up -d
 ```
 
-`verify-chain` reads every client's hash chain and prints one line per client:
-`intact` with the number of records and the head hash, or `BROKEN` with the record where
-it stopped (exit code 1). Do not put the restored installation into use until it says
-`intact` for every client. The web role brings the schema up to date when it starts, so
+`verify-chain` reads the hash chain of every client that has one, deleted clients
+included, and prints one line per chain: `intact` with the number of records and the
+head hash, or `BROKEN` with the record where it stopped (exit code 1). Do not put the
+restored installation into use until every chain says `intact` and the last line reads
+`N of N chains intact`. The web role brings the schema up to date when it starts, so
 a dump from an older version restores into a newer one.
 
 ## Checking that a backup restores
@@ -278,8 +285,8 @@ copy equals the folder, and (5) runs `verify-chain` against the restored databas
 requires the same chains, record counts and head hashes as the live database. It needs
 `docker` and `sha256sum`, a running stack (the same one `tests/e2e/run.sh` uses), and
 takes about half a minute. It never writes to the live database; it reads it only
-through the dump, the row counts (`SELECT count(*)`, before and after the dump) and
-`verify-chain`.
+through the dump, the list of its tables, the row counts (`SELECT count(*)`, before and
+after the dump) and `verify-chain`.
 
 The script gives the database URL, password included, to the web container as an
 environment argument of `docker exec -e DATABASE_URL=...` (it runs `verify-chain` twice

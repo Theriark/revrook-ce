@@ -2,9 +2,11 @@
 
 revrook reads its settings once, from environment variables, when a role starts. A
 value that is not valid stops the start with a message that names every variable at
-fault and never prints a value. `DNS_RESOLVER` is checked later and stops the start with
-a traceback instead, which does not print its value either (see
-[Reading a start error](#reading-a-start-error)). `tests/test_docs.py` fails when this
+fault and never prints a value. Two variables are checked later. `DNS_RESOLVER` stops
+the start with a traceback instead (see
+[Reading a start error](#reading-a-start-error)). A `HEARTBEAT_URL` that is not an
+`http://` or `https://` address does not stop the start: the worker logs a warning
+without the value and sends no heartbeat. `tests/test_docs.py` fails when this
 page and `app/settings.py` disagree about a variable or a default.
 
 Anything about people (the business name on the reports, the address that gets the
@@ -47,14 +49,15 @@ failed sign-ins) are listed in [operations.md](operations.md#limits).
   installation only: **never set them on a real installation.** With `DEV_SEED=1` the
   web process makes synthetic example data unless `DEV_SEED_DATA=0`
   (`app/devseed.py`). It makes no sign-in account: the installation keeps the one
-  administrator its first-run page creates, and at start the seed deactivates any
-  account an earlier release of the seed made, keeping its history.
+  administrator its first-run page creates. At start the seed deactivates each account
+  an earlier release of the seed made and keeps its history, but never the last active
+  account.
   `DEV_SEED_ACCOUNTS` and `DEV_SEED_PASSWORD_<NAME>` are no longer read. The guard of
   the seed is the address: it runs when the host
   of `BASE_URL` is a localhost address (compose sets `BASE_URL` to
   `http://localhost:8080` unless you change it), or exactly the host named in
-  `DEV_SEED_HOST` (a bare host name such as `dev.example.test`: no scheme, port, path or
-  wildcard). With `DEV_SEED_HOST` unset, only localhost is seeded; any other address is
+  `DEV_SEED_HOST` (a full host name with at least one dot, such as `dev.example.test`:
+  no scheme, port, path or wildcard). With `DEV_SEED_HOST` unset, only localhost is seeded; any other address is
   refused with a `dev seed: refused` log line and the application starts as usual.
   `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value because no host is
   written in this repository; set it on the application that runs the seed, to the
@@ -110,8 +113,16 @@ variable is never in the line.
 
 The exception is `DNS_RESOLVER`. Its text is checked later, when the web role builds the
 application and when the worker builds its jobs, and not when the settings are read. A
-value that is neither an IP address nor an `https://` address therefore stops either
-role at its start with a Python traceback that ends in
-a `ValueError` (`DNS_RESOLVER must be an IP address or an https:// URL`, or a line about
-the DNS-over-HTTPS URL), not with the line above and not with exit code 2. The error
-text names the variable and does not repeat the value.
+value it cannot use therefore stops either role at its start with a Python traceback
+that ends in a `ValueError`, not with the line above and not with exit code 2:
+
+- a value that is neither an IP address nor an `https://` address: `DNS_RESOLVER must
+  be an IP address or an https:// URL`;
+- an `https://` value with no host: `the DNS-over-HTTPS URL must start with https://`;
+- an `https://` value with a user name, a password, a query or a fragment: `the
+  DNS-over-HTTPS URL must be a plain address`.
+
+Only the first names the variable. None of the three repeats the value, but an
+`https://` value whose port is not a number in range, or whose brackets do not close,
+ends instead in the error of Python's URL parser, and a port that is not a number is
+quoted in it (`Port could not be cast to integer value as 'abc'`).

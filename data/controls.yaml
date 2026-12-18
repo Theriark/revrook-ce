@@ -20,10 +20,11 @@
 #                 control has one number it is stored as the automatic age and
 #                 the manual age is left empty (null): no manual age is set.
 #   fields        the fields the rule reads; the key of `field_map` or `unavailable`.
-#   rule          `text` is the report's rule. `kind` share, count or manual says
-#                 the rule is a plain threshold, and `pass`/`partial` then hold the
+#   rule          `text` is the report's rule. `kind` share or count says the
+#                 rule is a plain threshold, and `pass`/`partial` then hold the
 #                 exact numbers (a share is a decimal text, a count a whole number).
-#                 `kind: state` rules are written out in `text` only.
+#                 `kind: manual` and `kind: state` rules are written out in `text`
+#                 only.
 #   automatic_unavailable  the automatic measure cannot be computed from what the
 #                 importers produce (a licence tier, a permission outside the
 #                 verified list, or no importer): the engine gives the control

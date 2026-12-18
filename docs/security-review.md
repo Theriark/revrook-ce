@@ -26,7 +26,8 @@ finding of High or Medium severity is open.**
 Argon2id (12 to 256 characters) and an unknown user costs the same hash check; five
 failed sign-ins lock the account for five minutes, even for the right password; the
 session is a signed, HttpOnly, SameSite=Lax cookie (Secure over https) that lasts 12
-hours; an API token is random, stored only as a SHA-256 hash and limited per token,
+hours; an API token is random, stored as a SHA-256 hash and its first 12 characters,
+and limited per token,
 and cannot be revoked yet (no page, route or command of 27.0.0 revokes one); every route under `/api/v1` needs a valid token, and the session
 cookie is not accepted there; a burst of parallel sign-ins cannot use up the database
 connections.
@@ -90,8 +91,10 @@ file is kept only when `RAW_RETENTION_DAYS` is above zero.
 
 **Checked:** a text cell of the data export that starts with `=`, `+`, `-`, `@`, a tab
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
-export holds no free text typed by a person except the name of each client, which it
-needs to be read; text kept in a fact has the same
+export holds no free text typed by a person except two kinds of name: the name of each
+client, which it needs to be read, and the name of each schedule, which an API caller
+may set to up to 100 characters with no control characters; those cells get the leading apostrophe
+too; text kept in a fact has the same
 protection; a number is never changed.
 
 **Result:** sound. No finding.
@@ -105,10 +108,12 @@ protection; a number is never changed.
 **Checked:** every page is rendered with Jinja2 autoescape; no template uses `|safe` or
 turns escaping off, and trusted markup is built in exactly two places (the charts and the
 report style sheet); the content security policy is `default-src 'self'` with no inline
-script or style, and the report preview forbids everything but its own style; a client
+script or style, and the report preview allows only its own inline style and fonts and images from
+`data:` addresses; a client
 name, a note, an owner or an exception text that holds `<script>` or an attribute breaker
 comes out escaped on every page and in the report preview; texts that can reach a report
-refuse bidirectional controls and zero-width characters.
+refuse bidirectional controls and zero-width characters, except the zero-width joiner
+and non-joiner that some scripts need.
 
 **Result:** sound. No finding.
 
@@ -121,9 +126,9 @@ and `tests/test_reports.py`, `tests/test_web_pages_followup.py`.
 
 **Checked:** `SECRET_KEY`, `FERNET_KEY`, `DATABASE_URL`, the mail password and the
 metrics token stay out of the representation of the settings, and a bad environment is
-reported by variable name without repeating a value; an API token and a password exist
-only as hashes in the database, and the audit trail holds the 12-character prefix of a
-token and nothing more; no file of the repository holds a token, a private key or a
+reported by variable name without repeating a value; an API token exists in the database only
+as a SHA-256 hash and its first 12 characters, and a password only as an Argon2id hash;
+the audit trail holds the 12-character prefix of a token and nothing more; no file of the repository holds a token, a private key or a
 cloud key that looks real, or a company mailbox in any text file (an invented address
 uses a reserved name such as `example.test`); `HEARTBEAT_URL` is never logged; the metrics token is
 compared in constant time and the path answers 404 without it.
@@ -148,7 +153,8 @@ and `tests/test_settings.py`, `tests/test_crypto.py`.
 before anything is stored, so the same person has different pseudonyms at two clients;
 a stored value that still looks like an email address refuses the upload; deleting the
 client deletes the key and with it the ability to reverse a pseudonym; the data export
-leaves out accounts, tokens and typed text.
+leaves out accounts, tokens and typed text, except the names of clients and of
+schedules.
 
 **Result:** sound. No finding. The limit stays as stated in `docs/security.md`: a name
 typed into a note by a person is free text and is not pseudonymised.
@@ -205,7 +211,7 @@ screens):
 | A password | at most 256 characters |
 
 **Result:** sound after fixes. Medium, fixed: only evidence uploads were capped, so any
-other POST body could be as large as the sender liked (now 1 MB for every POST, PUT,
+other POST body could be as large as the sender liked (now 1 MB for every other POST, PUT,
 PATCH and DELETE); the data export was built whole in memory (now streamed through a
 64 KiB buffer into a temporary file and capped at 256 MB). Low, fixed: an API id
 past 2^63 - 1 reached the database and gave a 500 (now bounded in the route, with a
@@ -280,8 +286,8 @@ request through a real uvicorn socket.
   streaming writer on a worker thread would remove both and is not needed at this size.
 - **SR-14.** A byte order mark is a real part of how the importers read files, and the
   tests that write one need it. `tests/test_operations_followup.py` allows it in those
-  three files only and refuses it, and every hidden or reordering character, anywhere
-  else.
+  three files only, and refuses it and a listed set of hidden and reordering characters
+  in every other source file outside `vendor/`.
 
 ## Not covered
 
