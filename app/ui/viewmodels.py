@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlencode
 
+from app.checks.identity import SELF_EXPLAINED
 from app.checks.library import Library
 from app.checks.model import ControlResult
 from app.evidence.assurance import Assurance
@@ -143,9 +144,10 @@ def previous_labels(earlier: SnapshotInput | None) -> dict[str, StatusLabel]:
     return labels
 
 
-def reason_text(reason: str | None) -> str:
-    """The words for the reason a control is unknown; empty when there is none."""
-    if reason is None:
+def reason_text(reason: str | None, detail: str = "") -> str:
+    """The words for the reason a control is unknown; empty when there is none, or
+    when the detail of the result already says the cause (its own words win)."""
+    if reason is None or detail in SELF_EXPLAINED:
         return ""
     return REASON_TEXT.get(reason, reason)
 

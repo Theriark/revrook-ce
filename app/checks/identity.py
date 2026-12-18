@@ -5,6 +5,7 @@ list and are unknown by `automatic_unavailable`; PC-ACC-08 is a manual artefact.
 """
 
 from app.checks.model import (
+    ABSENT,
     EMPTY_POPULATION,
     NO_PERMANENT_ASSIGNMENT,
     Outcome,
@@ -87,6 +88,9 @@ NO_DEFAULTS_READING = (
     "The Conditional Access export has no policy and does not show whether "
     "security defaults are on: that setting is not in the export."
 )
+# A detail that says itself why the control is not checked: the generic words of
+# its reason would add a cause that is not the one.
+SELF_EXPLAINED = frozenset({NO_DEFAULTS_READING})
 
 
 def _security_defaults(row_summary: Row) -> bool | None:
@@ -110,7 +114,7 @@ def acc_03(ctx: Context) -> Outcome:
             return decided(
                 "fail", "Security defaults are off and no policy exists.", at
             )
-        return absent(NO_DEFAULTS_READING)
+        return unknown(ABSENT, NO_DEFAULTS_READING, at)
     limit = ctx.control.whole("max_exclusions")
 
     def enforced(row: Row) -> bool:
@@ -150,7 +154,7 @@ def acc_04(ctx: Context) -> Outcome:
             return decided(
                 "fail", "Security defaults are off and no policy exists.", at
             )
-        return absent(NO_DEFAULTS_READING)
+        return unknown(ABSENT, NO_DEFAULTS_READING, at)
     blocking = [
         row
         for row in policies

@@ -116,6 +116,16 @@ class ControlRow:
         return self.label != NOT_APPLICABLE
 
     @property
+    def read_undecided(self) -> bool:
+        """Not checked although its evidence was read and still counts: the export
+        holds nothing that decides it. It waits for no export."""
+        return (
+            self.status == "unknown"
+            and self.evidence_at is not None
+            and self.evidence_state != EVIDENCE_EXPIRED
+        )
+
+    @property
     def read_from(self) -> tuple[str, ...]:
         """What the control is read from, as every report and page names it: its
         exports, or NO_EXPORT for a control no export of this edition fills."""
