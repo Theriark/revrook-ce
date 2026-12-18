@@ -82,7 +82,9 @@ ID P1 or P2, the devices need Intune. Its controls stay Not checked.
 
 A tenant with nothing to report in one of them (no Conditional Access policy, for
 example) still gets its file, with an empty `value`; Import evidence recognises it by
-its `@odata.context` and stores it, so the control reads that the tenant has none.
+its `@odata.context` and stores it. An empty Conditional Access file is not read as
+security defaults: the export does not hold that setting, so with no policy the two
+controls it decides, MFA enforced and legacy sign-in blocked, stay Not checked.
 
 ## Privacy
 

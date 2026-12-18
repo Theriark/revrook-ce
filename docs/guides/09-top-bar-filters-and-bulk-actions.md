@@ -87,7 +87,7 @@ rows were downloaded.
 ### Delete the chosen clients
 
 Deleting a client cannot be undone: it loses its evidence, facts, reports, exports,
-kept files and pseudonym key, and only the audit entry and the hash chain remain. As on
+kept files and pseudonym key, and its audit entries and its hash chain remain. As on
 the System page, you type the name of every client you delete.
 
 1. Choose at most ten clients and press **Delete**.
