@@ -1300,7 +1300,7 @@ controls:
       kind: count
       pass: {at_most: 0}
       partial: {at_most: 1}
-      text: "user_id and leave_date joined to accountEnabled; leavers still enabled over 3 days after leaving: pass 0; partial 1; fail 2 or more."
+      text: "user_id and leave_date joined to accountEnabled; leavers still enabled over 3 days after leaving: pass 0; partial 1; fail 2 or more. With no leave date in any row nobody can be found overdue, so the control is not checked."
     params: {grace_days: 3}
     manual_alternative: true
     mappings:
