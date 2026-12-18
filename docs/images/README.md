@@ -4,8 +4,7 @@ The pictures the [guides](../guides/README.md) and the [README](../../README.md)
 Every one is a live capture of the Development site of revrook CE, with the synthetic
 example data of that installation only. The two sign-in pictures were taken signed
 out; every other picture was taken signed in as the first-run administrator of that
-installation, named `revrook-admin` in the pictures, the name the site showed for that
-account then (it now shows the account's username in that place).
+installation (username `revrook-admin`).
 No picture is a mock-up or was edited, and none holds a credential, a real person or a
 real customer.
 
@@ -186,7 +185,7 @@ a hardware GPU and reached the site over its public address.
 | Evidence | the System page showed `revrook 27.0.0.dev0, build 0f705cace6f1, role all` during the session of 2026-11-13 (`system-1440.png` now shows the build of 2026-12-15, see above) |
 | Version shown | `27.0.0.dev0` on the System page, with the build commit beside it |
 | Browser | Playwright for Python driving the installed Chrome 157, headless, CSS-pixel scale |
-| Account | the first-run administrator, named `revrook-admin` in the pictures, signed in with a session cookie made on the Development server; no password typed |
+| Account | the first-run administrator (username `revrook-admin`), signed in with a session cookie made on the Development server; no password typed |
 
 `MANIFEST.json` in this folder is the capture manifest (schema 4): for every picture its
 file name, SHA-256, size in bytes and pixels, the page, the window it was taken in
@@ -267,8 +266,8 @@ At 19:20 UTC the same picture was taken once more, on the Development deployment
 ends above it, because on the seeded installation its entries can name a sign-in account
 the development seed made before it stopped making accounts, kept as history. Settings is pictured in a window that ends above **Users and mappings**, which
 lists the one administrator. **Recent changes** of the client overview is pictured: on Kestrel
-Print Ltd (synthetic) its ten entries were all made by the administrator, named
-`revrook-admin` in the pictures. Before every capture the text of the frame was read
+Print Ltd (synthetic) its ten entries were all made by the administrator (username
+`revrook-admin`). Before every capture the text of the frame was read
 for an e-mail address and an issue-tracker key: no key was found, and the one address
 is `reminders@example.test` in the reminder field of Settings, a reserved test domain.
 The **Export history** of Kestrel Print Ltd (synthetic) stays out too: one of its rows

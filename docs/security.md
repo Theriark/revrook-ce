@@ -121,8 +121,9 @@ An importer reads a file the MSP exported from a tool. The file is untrusted.
   is free text and is not pseudonymised: a name typed there is stored as typed.
 - Dropped: `imei`, `phoneNumber` and `activationLockBypassCode` are never read.
   Serial numbers and policy names are not read either, nor are device names, except
-  in a generic device inventory: its `hostname` column ("Computer name", "Device
-  name") is read as a device identifier and replaced by a pseudonym.
+  where a generic CSV source takes one as its device identifier (the `hostname` of a
+  device inventory, the `device_id` of a network export, the `system_or_device` of a
+  backup export), and then it becomes a pseudonym.
 - Spreadsheet formulas: text kept in a fact that starts with `=`, `+`, `-` or `@`
   gets a leading apostrophe, so exporting the facts to a spreadsheet cannot run it.
 - Row errors: a row that cannot be read is counted, the first 50 reasons are kept
@@ -149,9 +150,10 @@ stopped after it, at most one at a time, by a signed-in person only.
 
 - Sign-out replaces the session cookie with a signed-out one but cannot revoke a
   stolen signed cookie before it expires (there is no server-side session table).
-- Sign-in attempts for unknown usernames are not counted or limited by rate (only
-  the limit of four sign-ins checked at once applies to them), and the lockout is
-  per account, not per address.
+- Sign-in attempts for unknown usernames are recorded as `login.failed` audit events,
+  but they count toward no lockout and are not limited by rate (only the limit of four
+  sign-ins checked at once applies to them), and the lockout is per account, not per
+  address.
 - The in-memory API rate limit is per process.
 - Internal server errors (500) are produced outside the middleware stack and do
   not carry the security headers.

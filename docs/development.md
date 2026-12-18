@@ -35,7 +35,7 @@ mypy app
 The tests need a PostgreSQL 16 database of their own. A database test that uses
 the `db_engine` fixture empties the data tables first (`TRUNCATE ... CASCADE` in
 `tests/conftest.py`; the append-only `audit_event` and `evidence_log` are kept), and
-the migration test takes the last migration down and up again, so never point
+the migration test takes the schema down to the base and up again, so never point
 `DATABASE_URL` at the database of a stack whose data you keep. With the compose
 database, make a separate test database in it:
 

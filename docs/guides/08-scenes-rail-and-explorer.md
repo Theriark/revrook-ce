@@ -3,8 +3,8 @@
 Three pages carry a scene drawn in the browser: the client street on **Home**, the
 domain keep on the overview of a client, and the **Evidence Explorer** (the client
 ring, or the evidence wall of one client). Each scene draws facts the page already
-shows, except the width of an office on the street (the client's number of people or
-devices), which only the detail line of the scene names. The cards, the bars and the
+shows, except the width of an office (the client's number of people or devices): the
+detail line of the street names it; the Evidence Explorer does not. The cards, the bars and the
 tables under a scene stay the record, and a scene adds nothing to a report. The scenes
 start hidden: a page opens on its cards and bars, with the button **Show the 3D view**
 above the stage, and nothing is drawn (and no scene library loaded) until it is

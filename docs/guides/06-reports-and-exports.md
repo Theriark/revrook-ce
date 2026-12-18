@@ -67,8 +67,9 @@ card then says that older ones are left out. A point opens that report.
   business and the logo in Settings, the open exceptions of the client and the date it
   is generated. A preview or an export made later of the same report therefore shows an
   exception recorded after the snapshot, and the band counts it. The same snapshot
-  with the same details, notes, business name, logo, exceptions and date gives the
-  same bytes. The export history keeps each exported file exactly as it was sent for
+  with the same details, notes, business name, logo, exceptions, date and preparer
+  gives the same bytes (when **Prepared by** was never saved, the preparer is whoever
+  makes the file). The export history keeps each exported file exactly as it was sent for
   `PACK_RETENTION_MONTHS` after the export (25 by default), then deletes it.
 
 ## The rendered report
@@ -89,8 +90,9 @@ the controls by status as one bar above their table), the coverage by domain, an
 from and its date, **what was checked** (what the check found when the report was
 made) and, when you wrote no recommendation for it, the **usual next step** of that
 control; what you write under **What we recommend** takes its place. Notes you wrote
-for a control outside the top findings follow under **Notes on other controls**,
-except a recommendation and date the roadmap already prints. **What could not
+for a control outside the top findings follow under **Notes on other controls**; a
+control the roadmap carries is listed there only when it has **What we did** or
+**What we need from you**. **What could not
 be checked** lists the kinds of evidence the unchecked controls wait for. The roadmap
 and the plan for next quarter are printed only when you wrote them.
 

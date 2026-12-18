@@ -94,9 +94,8 @@ artefact always, a raw file only when `RAW_RETENTION_DAYS` is above zero.
 or a carriage return gets a leading apostrophe, so a spreadsheet does not run it; the
 export holds no free text typed by a person except two kinds of name: the name of each
 client, which it needs to be read, and the name of each schedule, which an API caller
-may set to up to 100 characters with no control characters; those cells get the leading apostrophe
-too; text kept in a fact has the same
-protection; a number is never changed.
+may set to up to 100 characters with no control characters; the same rule covers those
+cells; text kept in a fact has the same protection; a number is never changed.
 
 **Result:** sound. No finding.
 
@@ -169,8 +168,8 @@ typed into a note by a person is free text and is not pseudonymised.
 ## 8. Retention
 
 **Checked:** a raw file is never written with the default `RAW_RETENTION_DAYS=0`; a kept
-raw file is removed by the first nightly `retention-purge` run (03:30 UTC) after its
-retention date has passed, as an audited event;
+raw file is removed by the next `retention-purge` run (daily at 03:30 UTC by default)
+after its retention date has passed, at most 50,000 files a run, as an audited event;
 snapshots and exports older than `PACK_RETENTION_MONTHS` go; deleting a client removes
 its rows, its files, its draft notes and its key, and leaves the audit entry and the hash
 chain record, which hold ids, hashes and counts only.

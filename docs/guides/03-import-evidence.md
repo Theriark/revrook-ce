@@ -24,7 +24,8 @@ evidence** on the evidence page of a client, which opens the page on that client
    (UTC)** at now, or set it to the time the tool made the exports: it is used for a
    file that gives no time of its own, such as a CSV file without an `exported_at`
    column or a Microsoft Graph file without the top-level `capturedAt` the export
-   script writes. A Secure Score file without it keeps the time of its reading. Drop
+   script writes. A Secure Score file always keeps the time of its newest reading; its
+   `capturedAt` is not read. Drop
    the exports on the area, or choose them: CSV or JSON,
    up to 20 files and 20 MB in all. The names of the chosen files appear inside the
    area.
@@ -125,7 +126,8 @@ Open the client and its tab **Evidence and imports**.
 ## Check the hash chains
 
 A client's chain of evidence records starts when its first evidence is stored, so a
-client without evidence has no chain yet. Each record stores the hash of the one
+client without evidence has no chain yet; deleting such a client gives it a chain of
+one record, the deletion. Each record stores the hash of the one
 before it, so a record changed afterwards breaks the chain at that record, and a
 record removed from the middle breaks it at the record after it.
 

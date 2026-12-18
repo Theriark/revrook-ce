@@ -51,11 +51,13 @@ Open **System** in the Administration group.
 - **Reminders and outside services**: one tile each for the mail relay, the reminder
   address, the outside heartbeat and the metrics endpoint, saying whether it is set.
 - **Your data**: **Download all data as CSV files** is one zip of CSV files: the clients
-  by name, their evidence, facts, reports, exceptions, export history and schedules,
-  and the audit trail. It leaves out user accounts, password hashes and API tokens, who
-  made each audit entry, the pseudonym keys of the clients, the text people typed
-  (notes, reviewer names, exception owners, reasons and compensating controls, report
-  notes), the kept files, the business settings and the import profiles. For a full
+  by name, their evidence, facts, reports, exceptions, export history and schedules
+  (with the names given to them), and the audit trail. Two names a person types are
+  included: client names and schedule names. It leaves out user accounts, password
+  hashes and API tokens, who made each audit entry, the pseudonym keys of the clients,
+  the other text people typed in the pages (notes, reviewer names, exception owners,
+  reasons and compensating controls, report notes), the kept files, the business
+  settings and the import profiles. For a full
   backup that restores, copy the database and the evidence folder instead
   ([operations](../operations.md#backup)). **Check the evidence hash chains** opens the
   integrity page ([3. Import evidence](03-import-evidence.md#check-the-hash-chains)).

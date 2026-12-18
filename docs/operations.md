@@ -78,7 +78,7 @@ run, which outside services are set, the data export and the deletion of a clien
 
 When no worker has reported for more than 90 seconds, every page opened with GET shows
 a banner ("The background worker has not reported for more than N minutes"); the
-problem pages and the report preview do not. The banner is
+problem page for an address no page answers, and the report preview, do not. The banner is
 therefore visible within 2 minutes of the worker stopping and always within 3
 minutes. Before the first worker has ever reported the
 pages stay quiet and `/system` says so.
@@ -192,7 +192,7 @@ request through gets the 411.
 
 Notes typed in the report builder are saved one second after typing stops and when the
 field is left, so the end of a session (it lasts 12 hours) loses at most what was typed
-in the second before it ended. A save made after the
+since the last pause of a second (or since the field was left). A save made after the
 session ended is refused with 403 and a message that asks for a reload; sign in again
 and the earlier notes are there.
 

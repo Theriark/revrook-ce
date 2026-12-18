@@ -182,8 +182,8 @@ strip that scrolls sideways, with a chevron at its edge while more tabs lie beyo
   how many have never been imported, with a link to the evidence page, which lists
   every source with its age. A new client, whose sources have never been imported,
   reads "N sources have never been imported" and is not told it needs a fresh export.
-- **Recent changes** holds up to the ten newest entries of the audit trail of this client,
-  beside **Coverage by domain** (pictured: on this client it names only
+- **Recent changes** holds up to the ten newest entries of the audit trail that changed
+  this client, its evidence, its exceptions or its reports, beside **Coverage by domain** (pictured: on this client it names only
   `revrook-admin`).
 
 Next: [3. Import evidence](03-import-evidence.md).

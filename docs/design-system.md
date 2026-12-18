@@ -44,12 +44,12 @@ Colours. The five brand colours keep their values in both themes: no theme block
 redefines them. Inside some parts a rule points one at another token: stone, gray and
 white in the rail, and the gray on the sign-in panel and in the head of the report
 sheet (`revamp.css`, see the table). Rules draw with a role (what the colour is for)
-or a derived token, so the dark theme redefines the roles and nothing else. A palette
-colour is drawn as text or a surface in a few places only: the accent face of a
-primary button, the one rule that keeps the brand accent in both themes; white for
-the words of the skip link and stone for the words of the sign-in panel
-(`revrook.css`); and charcoal for the ground of a scene stage (`scenes.css`,
-`evidence-explorer.css`). `tests/test_brand_contrast.py` checks every pair of
+or a derived token, so the dark theme redefines the roles and nothing else. Charcoal
+and the accent are never text, and white and charcoal never a surface, except the
+accent face of a primary button (the one rule that keeps the brand accent in both
+themes) and the charcoal ground of a scene stage (`scenes.css`,
+`evidence-explorer.css`); white and stone are text on dark or accent grounds (button
+faces, the skip link, the sign-in panel, tooltips). `tests/test_brand_contrast.py` checks every pair of
 `revrook.css` in both themes, `tests/test_theme.py` the recorded values and the switch.
 
 | Token | Light | Dark | Role |
@@ -64,7 +64,7 @@ the words of the skip link and stone for the words of the sign-in panel
 | `--rv-surface` | white | `#1e2028` | The page and every surface that carries status text |
 | `--rv-canvas` | `#f4f3ef` | `#272a34` | Table headers, code, the import area and toolbars |
 | `--rv-line` | `#e4e2db` | `#3a3e4b` | Borders and dividers |
-| `--rv-line-strong` | stone | `#4d5261` | Decoration: dashed borders, the underline of a link, the track of the busy indicator; never a graphic that carries meaning, and the boundary of one control only, the removable filter chip of the clients list, whose words name it (`filter-chips.css`; 2.09 to 1 on the dark surface) |
+| `--rv-line-strong` | stone | `#4d5261` | Decoration: dashed borders, the underline of a link, the track of the busy indicator, the ticks of the gauge, the axis of the exception horizon, the track of the report dial and the thumb of a scrollbar; never a graphic that carries meaning, and the boundary of one control only, the removable filter chip of the clients list, whose words name it (`filter-chips.css`; 2.09 to 1 on the dark surface) |
 | `--rv-mark-edge` | `rgba(255, 254, 245, 0.7)` | same | The thin edge round the rook mark of the brand lockup (no tile): the cream of the approved logo files, so the black head stays apart from a dark rail or the sign-in panel |
 | `--rv-rail` | charcoal | `#15161c` | The sign-in panel; the rail rules of `revrook.css` draw on it, and in the rail of the app shell it is set to `--rv-rail-ground` |
 | `--rv-charcoal-deep` | `#22242d` | `#0e0f13` | The pill of the current page in the rail rules of `revrook.css`; in the rail it is set to `--rv-rail-current` |
@@ -112,8 +112,9 @@ in the accent; gray is never text on the surface or the canvas, and the one rule
 that names it for text, the "rook" of the wordmark on the rail and on the sign-in
 panel, draws in a link colour, since both grounds set the token to one; the link
 colour is never text on ink; the status colours and secondary text are text on the
-surface only; a status is never shown by colour alone; the dark block redefines roles
-only, and the block for the system theme holds the same values. The other stylesheets
+surface only; the dark block redefines roles only, and the block for the system theme
+holds the same values. A status is never shown by colour alone: that is a design rule
+every page follows, and this test does not check it. The other stylesheets
 are not read by it: there a few rules set a text colour alone (the breadcrumb of the
 top bar, the head of the sources table, the keep), the status words of a pill sit on
 their tints (`tests/test_revamp.py` checks those pairs), and secondary text also sits
@@ -147,8 +148,9 @@ tables and ledgers (`--rv-radius-card`). Three elevations: a card (`.rv-card`) h
 none; `--rv-shadow-1` lifts small raised parts such as the pill of the current page in
 the rail, and the score-driver cards of Home and their summary (`drivers.css`);
 `--rv-shadow-ledger` the ledger of Home and the verdict ledger of a page; and
-`--rv-shadow-2` a dialog, the control drawer, the report sheet and the card that
-stands over a scene (`scenes.css`).
+`--rv-shadow-2` what floats over the page: dialogs, the control drawer, menus and
+tooltips, the bulk bar and its result, the report sheet and the card that stands over a
+scene (`scenes.css`).
 
 Motion. Three speeds have a token each. Feedback: hover, focus and a pressed
 control, 150 ms ease-out (`--rv-motion`). Arrival: something that enters or changes

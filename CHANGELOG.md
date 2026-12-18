@@ -6,8 +6,6 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ## [Unreleased]
 
-- The search field of the checklist names every field it reads in a placeholder that fits a phone screen ("Name, id, domain or owner").
-
 ## [27.0.0] - 2026-12-11
 
 ### Added
@@ -78,6 +76,7 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 
 ### Changed
 
+- The search field of the checklist names every field it reads in a placeholder that fits a phone screen ("Name, id, domain or owner").
 - The development seed no longer makes a second sign-in account, so a seeded installation has one account like any other: at the next start it deactivates the account an earlier seed made, keeping its history, and Settings no longer marks any account. `DEV_SEED_ACCOUNTS` and `DEV_SEED_PASSWORD_<NAME>` are no longer read. A test keeps company mailboxes out of every text file of the repository.
 - The published **container image** carries the standard OCI labels: title, description, vendor, licence (MIT), source repository, the full source commit and the version from `pyproject.toml`, set when CI builds the one image that Stage runs and the release publishes; `Promote - Stage` and `Release` refuse, before any write, an image whose version label is not the candidate or release version. The **package metadata** names Theriark as author, links the repository and its issues and lists its classifiers. The delivery workflows describe the Stage and release steps in plain words ([docs/ci-cd.md](docs/ci-cd.md)).
 - `deploy/dokploy.json` declares `DEV_SEED_HOST` with an empty value, so a Development application made again from the file carries the variable the Development seed needs; set it in Dokploy on that application to the host part of its `BASE_URL` ([configuration](docs/configuration.md)).
@@ -143,7 +142,8 @@ All notable changes to revrook CE are recorded in this file. The format follows 
 - The **quarterly review** says "1 more is listed in the appendix" when one expiring item is left out of its table, and writes a status in lower case inside a sentence ("42 are protected", "No control was found not protected or in need of attention"); the insurance pack does the same.
 - The comments of the stylesheets and the cloud export scripts, and the module descriptions, describe what the code does instead of how it was built; `.env.example` says a deployment must generate its own secrets.
 - **Recent changes** on Home and on a client's overview use the words of the screens ("Business name changed", "Report made", "Client deleted (client 49)"), and a report export now names its client on Home and appears on that client's overview (exports made before keep their line without the client).
-- A file over the size limit is refused with one message, in MB as Settings shows it, wherever it is sent once its body has been read; a body that declares more than the limit is refused before it is read, with the problem page ("Too large") from a page and the JSON "The upload is larger than the limit." from the API; a client that does not exist is "There is no client with this id." on the Evidence Explorer too; the README of the data export names all six characters that make a cell start with an apostrophe, and a refused export names the operations guide.
+- A file over the size limit is refused with one message, in MB as Settings shows it, wherever it is sent once its body has been read; a body that declares more than the limit is refused before it is read, with the problem page ("Too large") from a page, a short inline message for a form
+that sends itself in the background (the profile editor), and the JSON "The upload is larger than the limit." from the API; a client that does not exist is "There is no client with this id." on the Evidence Explorer too; the README of the data export names all six characters that make a cell start with an apostrophe, and a refused export names the operations guide.
 - A form sent from a page that was out of date (open in a tab across a sign-in, for example) shows the problem page with a plain sentence, "This page was out of date. Go back, reload the page and try again.", and the ways back, instead of a line of raw JSON. The API keeps its JSON answer.
 - The **public DNS check** and the **report period** show what is wrong on their own page, the evidence page or the report builder, with what was typed kept, instead of opening the problem page; the DNS check words its refusals as sentences ("“not” is not a valid domain name, such as example.com."). An empty **exception** form flags the owner, the reason and the review date at once. A report that does not exist is "There is no such report for this client.", and a client address that is not a number (`/clients/abc`) is a 404, "There is no client with this id.", as for a client that does not exist.
 - **Who can sign in** under Settings, Users and mappings, no longer lists a deactivated account: it cannot sign in, so it is left out.

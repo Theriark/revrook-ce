@@ -21,7 +21,7 @@ The merge gate runs ruff, mypy, pytest with PostgreSQL 16, alembic migration che
 
 ## Documentation
 
-The pages are in `docs/` and indexed in the [README](README.md). `tests/test_docs.py` checks that every link in the pages at the top of the repository and in `docs/` works (not the links in `docs/guides/` or `docs/images/README.md`), that [docs/configuration.md](docs/configuration.md) matches `app/settings.py` and that the README keeps its statements, so a change to a setting or a page comes with its test run. Add a line to the [CHANGELOG](CHANGELOG.md) under Unreleased for a change that a user would notice.
+The pages are in `docs/` and indexed in the [README](README.md). `tests/test_docs.py` checks that every link between the pages at the top of the repository and in `docs/` works (not the links in `docs/guides/` or `docs/images/README.md`), that [docs/configuration.md](docs/configuration.md) matches `app/settings.py` and that the README keeps its statements, so a change to a setting or a page comes with its test run. Add a line to the [CHANGELOG](CHANGELOG.md) under Unreleased for a change that a user would notice.
 
 A mapping row to an outside framework is marked verified only by a person who has read its source and added a line to the register in [docs/mapping-verification.md](docs/mapping-verification.md); `python -m app.cli verify-mappings` checks that the two agree.
 

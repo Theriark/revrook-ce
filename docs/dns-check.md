@@ -116,8 +116,9 @@ evaluate it, so an include that appears twice, or in two included records, count
 twice (the record behind its name is asked for once); a record that includes itself, or
 two records that include each other, end the walk. If a lookup failed before the whole record was
 followed, `spf_lookups` holds the lookups counted so far, and `spf_over_limit` and
-`spf_provider` are stored as unknown (the provider is true when it was already
-found); neither is guessed.
+`spf_provider` are stored as unknown, except that `spf_over_limit` is true when the
+lookups counted already pass ten and `spf_provider` is true when the provider was
+already found; neither is guessed.
 
 ### A lookup that fails is unknown, never a fail
 

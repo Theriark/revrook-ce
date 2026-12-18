@@ -4,7 +4,7 @@ revrook reads its settings once, from environment variables, when a role starts.
 value that is not valid stops the start with a message that names every variable at
 fault and never prints a value. `EVIDENCE_DIR`, `METRICS_TOKEN`, `SMTP_HOST`,
 `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` are taken as written and not checked at
-start. Two variables are checked later. `DNS_RESOLVER` stops
+start. Of the variables in `app/settings.py`, two are checked later. `DNS_RESOLVER` stops
 the start with a traceback instead (see
 [Reading a start error](#reading-a-start-error)). A `HEARTBEAT_URL` that is not an
 `http://` or `https://` address does not stop the start: the worker logs a warning
@@ -125,6 +125,8 @@ that ends in a `ValueError`, not with the line above and not with exit code 2:
   DNS-over-HTTPS URL must be a plain address`.
 
 Only the first names the variable. None of the three repeats the value, but an
-`https://` value whose port is not a number in range, or whose brackets do not close,
-ends instead in the error of Python's URL parser, and a port that is not a number is
-quoted in it (`Port could not be cast to integer value as 'abc'`).
+`https://` value whose port is not a number in range, whose brackets do not close, or
+whose brackets hold a name that is not an IP address ends instead in the error of
+Python's URL parser, and a port that is not a number or a bracketed name is quoted in
+it (`Port could not be cast to integer value as 'abc'`, `'name' does not appear to be
+an IPv4 or IPv6 address`).

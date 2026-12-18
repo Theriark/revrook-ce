@@ -176,9 +176,9 @@ stylesheets, as `tests/test_brand_contrast.py` does for the application.
 
 `export_report` runs the completeness check, renders the HTML, stores the bytes in the
 evidence store under their SHA-256 and writes one `report_export` row (hash, size,
-file name, key, user). The database refuses to change the file columns of that row
-afterwards (migration 0004); it only lets the links to the snapshot and to the user be
-cleared when that snapshot or user is deleted.
+file name, key, user). The database refuses any change to that row afterwards except
+clearing its link to the snapshot or the user, which the foreign keys do when that
+snapshot or user is deleted (migration 0004).
 `read_export` checks the stored copy against the hash every time, so a copy altered on disk
 is reported and never sent. Deleting a client deletes its exports and their files, and
 the retention purge deletes an export and its kept copy (unless another row still uses

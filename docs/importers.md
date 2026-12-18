@@ -59,15 +59,16 @@ no time zone it is read as UTC, stored as UTC, and the summary of the file sets
 
 ### Dates and the capture time: how an age is measured
 
-A date in a row is never compared with the day the file is read; only the capture
-time a file gives is, and a capture time in the future refuses the upload. Every age (how
+A date in a row is never compared with the day the file is read; only a capture time
+is (the file's or the upload's): one more than five minutes in the future, or before
+the year 2000, refuses the upload. Every age (how
 old a patch, a backup, a sign-in or an export is) is measured from the capture time
 of the evidence item the date came from, so re-reading or re-importing a file never
 makes its evidence younger or older:
 
 - the capture time is the time the file or its tool gives (`capture_time_source` is
-  `file`); a CSV carries none, so the time given with the upload is used and the
-  summary says `upload`;
+  `file`); a CSV without `exported_at` carries none, so the time given with the upload
+  is used and the summary says `upload`;
 - a date with no time zone is read as UTC (`timezone_assumed_utc`), and a date
   without a time, such as `2026-10-01`, is midnight UTC, so an age taken from it can
   be up to 24 hours older than the real event;
@@ -255,8 +256,8 @@ The Intune export job as CSV, or Graph `deviceManagement/managedDevices` as JSON
 | `encrypted` | IsEncrypted (INFERRED; also Encrypted) | `isEncrypted` | no |
 
 The contract has no column for `DeviceName`, serial numbers, `imei`, `phoneNumber` or
-`activationLockBypassCode`, so they are not read unless a column mapping saved through
-the API points one of them at a column of the contract. The summary says `sensitive_fields_dropped` when the file had `imei`,
+`activationLockBypassCode`, so they are not read unless a saved column mapping points
+one of them at a column of the contract. The summary says `sensitive_fields_dropped` when the file had `imei`,
 `phoneNumber` or `activationLockBypassCode` (a CSV column or a field of a JSON record);
 a device name or a serial number does not set it.
 The device id and the user are identifiers (pseudonyms). Facts: `intune.device`
@@ -319,8 +320,9 @@ line. Without the column the capture time is the upload's (`capture_time_source`
 `upload`).
 Personal identifiers (a user, a device, a mailbox, a mail domain, a network name)
 are named as identifiers and become pseudonyms; serial numbers and client names
-have no column in any contract, so they are not read unless a column mapping saved
-through the API points one at a column, and the summary says `unread_columns_present`
+have no column in any contract, so they are not read unless a saved column mapping
+points one at a column (the profile editor does not offer a column named Serial,
+Serial number or Client name), and the summary says `unread_columns_present`
 when the file had such a column. Words from a fixed list are stored as one of the listed words (`other`
 for any other word); free text is cut to 100 characters, never starts like a
 spreadsheet formula, and a text that looks like an email address rejects the row.
@@ -527,8 +529,9 @@ listed so that the gap is explicit and so that the test can tell a known gap fro
 orphan. What the control gets depends on the word in the **Reason** column:
 
 - `licence_or_scope`: the field needs a licence tier or a permission outside the
-  verified list. A control that has nothing else to read is `unknown` with that reason,
-  never a guess; PC-END-01, PC-END-02 and PC-BCK-01 leave the field out and are
+  verified list. A control marked `automatic_unavailable` is `unknown` with
+  `licence_or_scope` even when it reads another field too (PC-ACC-07, PC-BCK-02), never
+  a guess; PC-END-01, PC-END-02 and PC-BCK-01 are not marked, leave the field out and are
   measured on the fields an importer carries.
 - `dnscheck`: the field comes from the public DNS check (source `dns-check`, see
   [the public DNS check](#the-public-dns-check)). Until a client has a DNS check with a
@@ -536,7 +539,8 @@ orphan. What the control gets depends on the word in the **Reason** column:
   are measured on its result like any imported field (PC-EML-02 also needs the Exchange
   export).
 - `shipped_list`: the field would be compared with a table we ship, but no importer
-  carries it, so its control stays `unknown`.
+  carries it, so its control (PC-END-05) stays `unknown`, with the reason
+  `licence_or_scope`.
 
 | Field | Reason | Why |
 | --- | --- | --- |
