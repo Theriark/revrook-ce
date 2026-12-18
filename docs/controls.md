@@ -88,12 +88,13 @@ order:
 3. An automatic control that CE cannot measure is `unknown` with the reason
    `licence_or_scope`. Otherwise its rule reads the facts. How a rule treats a blank
    or missing value depends on the rule: some leave the value out, some read it as not
-   satisfied, some leave the whole row out, and some give `unknown` (with
-   `unresolved_values`, `lookup_failed` or `licence_or_scope`). An export that holds no
-   row of the kind a rule reads usually gives Not checked (`unknown`, with
-   `licence_or_scope`, `empty_population` or `no_permanent_assignment`), but it can give
-   a fail. The text of each control and its test vectors (`tests/vectors/<id>.json`)
-   show exactly what it does with blank values, an empty export and each threshold.
+   satisfied, some read it as a default value, some leave the whole row out, and some
+   give `unknown` (with `unresolved_values`, `lookup_failed` or `licence_or_scope`). An
+   export that holds no row of the kind a rule reads usually gives Not checked
+   (`unknown`, with `licence_or_scope`, `empty_population`, `no_permanent_assignment`
+   or `lookup_failed`), but it can give a fail or a pass. The text of each control and its
+   test vectors (`tests/vectors/<id>.json`) show what it does in the cases they cover
+   (blank values, an empty export, each threshold).
 4. When the automatic result is `unknown` and the engine is given a manual artefact
    or an attestation for the control, that judgement is used, at the quality of the
    manual evidence. In 27.0.0 the application gives it none, so the result stays
