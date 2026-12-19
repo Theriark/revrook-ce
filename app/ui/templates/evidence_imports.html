@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% import "_status.html" as s %}
+{% import "_icons.html" as i %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+{% include "_client_nav.html" %}
+<div class="rv-section-head rv-evidence-head">
+<div><h2 id="evidence-title">Evidence and imports</h2><p class="rv-section-note">Past its stale date an export counts for less; at twice that age, for nothing.</p></div>
+<a class="rv-head-link" href="/experiments/evidence-explorer?client_id={{ client_id }}">Open in Evidence Explorer</a>
+</div>
+
+<section class="rv-verdict" id="evidence-status" aria-labelledby="evidence-status-title">
+<h3 id="evidence-status-title" class="rv-sr-only">Where the evidence stands</h3>
+<div class="rv-verdict-status">{{ s.status(facts.label) }}</div>
+<dl class="rv-facts rv-verdict-facts">
+<div><dt>Sources</dt><dd>{{ facts.sources }}</dd></div>
+<div><dt>Current</dt><dd>{{ facts.current }}</dd></div>
+<div><dt>To refresh</dt><dd>{{ facts.to_refresh }}</dd></div>
+<div><dt>Not imported yet</dt><dd>{{ facts.not_imported }}</dd></div>
+<div><dt>Items imported</dt><dd>{{ facts.items }}</dd></div>
+</dl>
+</section>
+
+<section id="refresh" aria-labelledby="refresh-title">
+<div class="rv-section-head">
+<div><h3 id="refresh-title">Refresh these exports</h3><p class="rv-section-note">Oldest first, then the sources not imported yet. Drop fresh files on <a href="/imports?client_id={{ client_id }}">Import evidence</a> or run the DNS check.</p></div>
+</div>
+{% if refresh %}
+<div class="rv-refresh">
+<ol id="refresh-list">
+{% for row in refresh %}
+<li><strong>{{ row.name }}</strong> {{ s.status(row.state) }}{% if row.captured_at %} <span class="rv-refresh-when">newest export {{ s.day(row.captured_at) }}</span>{% endif %}<span class="rv-refresh-how">{{ row.refresh }}</span></li>
+{% endfor %}
+</ol>
+</div>
+{% else %}
+<p id="refresh-list" class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>Every export is current. Nothing to refresh.</span></p>
+{% endif %}
+</section>
+
+<section id="dns-check" class="rv-card rv-dns-check" aria-labelledby="dns-check-title">
+<div class="rv-section-head">
+<div><h3 id="dns-check-title">Public DNS check</h3><p class="rv-section-note">Reads public SPF, DKIM and DMARC records for PC-EML-01 to 03. Only DNS queries leave revrook.</p></div>
+</div>
+{% if done_message %}<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>{{ done_message }}</span></p>{% endif %}
+{% include "_errors.html" %}
+<form method="post" action="/clients/{{ client_id }}/dns-check">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="rv-field-row">
+<div class="rv-field">
+<label for="dns-domains">Mail domains</label>
+<input id="dns-domains" name="domains" type="text" required maxlength="4000" value="{{ dns.domains }}" placeholder="example.com, example.co.uk" aria-describedby="dns-domains-help">
+<small id="dns-domains-help" class="rv-help">Up to 20, separated by commas or spaces.</small>
+</div>
+<div class="rv-field">
+<label for="dns-selectors">Extra DKIM selectors (optional)</label>
+<input id="dns-selectors" name="selectors" type="text" maxlength="4000" value="{{ dns.selectors }}" aria-describedby="dns-selectors-help">
+<small id="dns-selectors-help" class="rv-help">selector1 and selector2 of Microsoft 365 are always checked.</small>
+</div>
+</div>
+<label class="rv-check"><input type="checkbox" name="weekly"{% if dns.weekly %} checked{% endif %}> Run it again every Monday, so the evidence stays current</label>
+<div class="rv-actions">
+<button type="submit">Run the DNS check</button>
+</div>
+</form>
+</section>
+
+<section id="sources-section" aria-labelledby="sources-title">
+<div class="rv-section-head">
+<div><h3 id="sources-title">Sources</h3><p class="rv-section-note">Every source a control reads: newest export, age, stale date.</p></div>
+</div>
+<div class="rv-table-scroll rv-sources-scroll" role="region" aria-label="Sources table" tabindex="0">
+<table id="sources" class="rv-table-cards rv-sources">
+<caption>The newest export of every source</caption>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">State</th>
+<th scope="col">Newest export</th>
+<th scope="col">Stale after</th>
+<th scope="col">Age</th>
+<th scope="col" class="rv-numeric">Exports kept</th>
+</tr>
+</thead>
+<tbody>
+{% for row in sources %}
+<tr id="source-{{ row.code }}" tabindex="-1">
+<th scope="row"><span class="rv-source-name">{{ i.source_mark(row.code) }}<span>{{ row.name }}</span></span></th>
+<td data-label="State">{{ s.status(row.state) }}</td>
+<td data-label="Newest export" class="rv-date">{{ s.day(row.captured_at) }}</td>
+<td data-label="Stale after" class="rv-date">{{ s.day(row.expires_at) }}</td>
+{#- The age bar of the source, matched by its code: the words say it, the bar
+    (one scale for every source, the stale date as its mark) shows it. -#}
+{% set bar = ages[row.code] %}
+<td data-label="Age" class="rv-age-cell"><span class="rv-age-words">{{ bar.words }}</span><svg class="rv-bar rv-age-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="rv-age-track" x="0" y="0" width="100" height="10"/>{% if bar.imported %}<rect class="rv-seg-{{ bar.state.key }}" x="0" y="0" width="{{ bar.width }}" height="10"/>{% if bar.mark %}<rect class="rv-age-mark" x="{{ bar.mark }}" y="0" width="0.6" height="10"/>{% endif %}{% endif %}</svg></td>
+<td data-label="Exports kept" class="rv-numeric">{{ row.exports }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if ages %}
+<ul class="rv-legend">
+{% for state in ages.values()|map(attribute="state")|unique %}
+<li><svg class="rv-swatch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="rv-seg-{{ state.key }}" width="12" height="12" rx="3"/></svg> {{ s.status(state) }}</li>
+{% endfor %}
+<li><svg class="rv-swatch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="rv-age-mark" x="5" width="2" height="12"/></svg> Goes stale</li>
+</ul>
+{% endif %}
+</section>
+
+<section id="items-section" aria-labelledby="items-title">
+<div class="rv-section-head">
+<div><h3 id="items-title">Everything imported</h3><p class="rv-section-note">Newest first. A revision is a later import of the same export.</p></div>
+</div>
+{% if items %}
+<details class="rv-items-fold" id="items-fold">
+<summary>Everything imported ({{ items|length }} item{% if items|length != 1 %}s{% endif %})</summary>
+<table id="items" class="rv-table-cards rv-items">
+<caption>Every evidence item of this client, newest first</caption>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">Type</th>
+<th scope="col">Captured</th>
+<th scope="col">State</th>
+<th scope="col" class="rv-numeric">Revisions</th>
+<th scope="col" class="rv-numeric">Size</th>
+</tr>
+</thead>
+<tbody>
+{% for view, state, name in items %}
+<tr>
+<th scope="row">{{ name }}<span class="rv-cell-note">Item {{ view.item_id }}</span></th>
+<td data-label="Type">{{ view.assurance.label }}</td>
+<td data-label="Captured" class="rv-date">{{ s.day(view.captured_at) }}</td>
+<td data-label="State">{{ s.status(state) }}</td>
+<td data-label="Revisions" class="rv-numeric">{{ view.revisions }}</td>
+<td data-label="Size" class="rv-numeric">{{ "{:,}".format(view.size_bytes) }} bytes</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{#- On a phone the list shows its newest twelve items; this link (the table as the
+    target, no script) shows every one. Hidden from 768px, where every row shows. -#}
+{% if items|length > 12 %}<p class="rv-table-more"><a href="#items">Show all {{ items|length }} items</a></p>{% endif %}
+</details>
+{% else %}
+<div class="rv-empty" id="items-empty">
+{{ i.icon("inbox", "xl") }}
+<p class="rv-empty-title">Nothing imported yet</p>
+<p class="rv-empty-text">Export the files from the tools this client uses and drop them all on Import evidence. Every control that reads a source takes its status from it.</p>
+<a role="button" href="/imports?client_id={{ client_id }}">Import evidence</a>
+</div>
+{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,208 @@
+{% import "_icons.html" as i %}
+{% include "_errors.html" %}
+{% if saved %}
+<p id="rv-saved-profile" class="rv-status-protected" role="status" tabindex="-1" data-announce data-profile-id="{{ saved.id }}"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>Profile {{ saved.name }} saved (profile {{ saved.id }}). Import the file with it in step 5.</span></p>
+{% endif %}
+{% if imported %}
+<section class="rv-card rv-import-result" id="rv-import-result" aria-labelledby="import-result-title">
+<h2 id="import-result-title" class="rv-card-title">Imported</h2>
+<p id="rv-imported" class="rv-status-protected" role="status" tabindex="-1" data-announce data-item-id="{{ imported.item_id }}"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>Imported with profile {{ imported.profile_id }} as evidence item {{ imported.item_id }}: {{ imported.facts }} facts stored.</span></p>
+<dl class="rv-facts rv-import-facts">
+<div><dt>Evidence item</dt><dd>{{ imported.item_id }}</dd></div>
+<div><dt>Profile</dt><dd>{{ imported.profile_id }}</dd></div>
+<div><dt>Facts stored</dt><dd>{{ imported.facts }}</dd></div>
+</dl>
+{% if imported.summary %}
+<div class="rv-table-scroll" role="region" aria-label="What the import counted" tabindex="0">
+<table id="rv-import-summary">
+<caption>What the import counted</caption>
+<thead>
+<tr>
+<th scope="col">Count or flag</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+{% for key, value in imported.summary %}
+<tr>
+<th scope="row">{{ key }}</th>
+<td>{{ value }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+<h3 class="rv-card-title" id="import-reach-title">What this export changes</h3>
+<p class="rv-import-reach" id="rv-import-reach">{% if imported.controls %}This export is read by {{ imported.controls|length }} of the {{ imported.control_total }} controls. The other controls keep the status they had: each one takes its status from the export of its own source, and stays "Not checked" until that export is imported too.{% else %}No control of the library reads this export, so the checklist does not change.{% endif %}</p>
+{% if imported.controls %}
+<ul class="rv-import-controls" aria-labelledby="import-reach-title">
+{% for control_id, control_title in imported.controls %}
+<li>{% if client_id %}<a href="/clients/{{ client_id }}/controls/{{ control_id }}">{{ control_title }}</a>{% else %}{{ control_title }}{% endif %} <span class="rv-text-secondary">{{ control_id }}</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if client_id %}<p class="rv-import-next">The item counts for this client from now on: see the <a href="/clients/{{ client_id }}/checklist">checklist</a> for the new status of these controls, or the <a href="/clients/{{ client_id }}/evidence">evidence of this client</a>. Home and the client overview score this client on today's evidence, so they show the change at once; the score on the clients list comes from the newest report, so make a report to carry the change there.</p>{% endif %}
+</section>
+{% endif %}
+{% if preview %}
+<fieldset class="rv-step">
+<legend><span class="rv-step-number">2</span>Map the columns</legend>
+<p class="rv-step-lead">For each column of the source, choose the column of your file that holds it. Columns found by their name are chosen already. A column marked required must be in the file.</p>
+{% if preview.hidden_headers %}
+<p class="rv-step-note">{{ preview.hidden_headers }} column{% if preview.hidden_headers != 1 %}s{% endif %} of the file {% if preview.hidden_headers == 1 %}is{% else %}are{% endif %} not offered: columns revrook never reads (serial numbers, client names), names longer than 100 characters, not printable or like an email address, and repeated names.</p>
+{% endif %}
+<div class="rv-mapping">
+{% for choice in preview.choices %}
+<div class="rv-field">
+<label for="map-{{ choice.key }}">{{ choice.label }}{% if choice.required %} (required){% endif %}</label>
+<select id="map-{{ choice.key }}" name="map-{{ choice.key }}">
+<option value="">Not in the file</option>
+{% for header in preview.offered %}
+<option value="{{ header }}"{% if header == choice.header %} selected{% endif %}>{{ header }}</option>
+{% endfor %}
+</select>
+</div>
+{% endfor %}
+</div>
+<div class="rv-actions">
+<button type="submit" class="rv-button-quiet" formaction="/imports/profile-editor/preview" hx-post="/imports/profile-editor/preview" hx-indicator="#rv-busy-preview">Update the preview</button>
+<span id="rv-busy-preview" class="rv-editor-busy" aria-hidden="true"><span class="rv-busy"></span> Reading the file again</span>
+</div>
+</fieldset>
+{% if preview.missing %}
+<div id="rv-missing" class="rv-errors" role="alert">
+<p class="rv-errors-title"><span class="rv-status-icon" aria-hidden="true">!</span> Required columns are missing</p>
+<ul>
+{% for label in preview.missing %}
+<li>{{ label }}</li>
+{% endfor %}
+</ul>
+<p>The import would refuse this file. Choose a file column for each of them, or use another file.</p>
+</div>
+{% elif preview.problem %}
+<div id="rv-problem" class="rv-errors" role="alert">
+<p class="rv-errors-title"><span class="rv-status-icon" aria-hidden="true">!</span> The import would refuse this file</p>
+<p>{{ preview.problem }}</p>
+</div>
+{% endif %}
+<section class="rv-step" aria-labelledby="step-3-title">
+<h2 id="step-3-title" class="rv-step-title"><span class="rv-step-number">3</span>The first rows as revrook reads them</h2>
+{% if not preview.shown or (preview.problem and not preview.rows) %}
+<div class="rv-empty rv-empty-small" id="rv-preview-waiting">
+{{ i.icon("info", "lg") }}
+<p class="rv-empty-title">No rows to show yet</p>
+<p class="rv-empty-text">{% if not preview.shown %}Choose a file column for the columns of the source in step 2, then update the preview.{% else %}The file would be refused as it is (see above). Fix the mapping or the file, then update the preview.{% endif %}</p>
+</div>
+{% else %}
+<p class="rv-step-lead">{{ preview.rows|length }} row{% if preview.rows|length != 1 %}s{% endif %} shown, {{ preview.rejected }} of them rejected.{% if preview.more_rows %} The file has more rows; only the first 20 are shown.{% endif %} A user, a device, a mailbox or another identifier is shown as this client's pseudonym, the way it is stored.</p>
+{% if preview.assumed_utc %}
+<p id="rv-utc-note" class="rv-status-needs-attention" role="status"><span class="rv-status-icon" aria-hidden="true">?</span> <span>Some times have no time zone. They are read as UTC, and the import marks the file as UTC assumed.</span></p>
+{% endif %}
+{% if preview.rows %}
+<div class="rv-table-scroll" role="region" aria-label="Preview of the first rows" tabindex="0">
+<table id="rv-preview">
+<caption>Preview of the first rows</caption>
+<thead>
+<tr>
+<th scope="col">Row</th>
+<th scope="col">Result</th>
+{% for choice in preview.shown %}
+<th scope="col">{{ choice.label }}</th>
+{% endfor %}
+</tr>
+</thead>
+<tbody>
+{% for row in preview.rows %}
+<tr>
+<th scope="row">{{ row.number }}</th>
+<td>
+{% if row.reason %}
+<span class="rv-status-not-protected"><span class="rv-status-icon" aria-hidden="true">!</span> Rejected: {{ row.reason }}</span>
+{% else %}
+<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Read</span>
+{% endif %}
+</td>
+{% for cell in row.cells %}
+<td>
+{% if cell.state == "pseudonym" %}
+<span class="rv-pseudonym">{{ cell.text }}</span>
+{% elif cell.state == "value" %}
+{{ cell.text }}
+{% elif cell.state == "unreadable" %}
+<span class="rv-status-needs-attention"><span class="rv-status-icon" aria-hidden="true">!</span> Cannot be read</span>
+{% elif cell.state == "not-read" %}
+<span class="rv-text-secondary">Not read for this record</span>
+{% else %}
+<span class="rv-text-secondary">Empty</span>
+{% endif %}
+{% if cell.assumed_utc %}
+<span class="rv-status-needs-attention rv-utc-flag"><span class="rv-status-icon" aria-hidden="true">?</span> UTC assumed</span>
+{% endif %}
+</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="rv-empty rv-empty-small" id="rv-preview-empty">
+{{ i.icon("info", "lg") }}
+<p class="rv-empty-title">The file has no data rows</p>
+<p class="rv-empty-text">Only the header line was read. Export the file again with its rows, then read it here.</p>
+</div>
+{% endif %}
+{% endif %}
+</section>
+<fieldset class="rv-step">
+<legend><span class="rv-step-number">4</span>Save the profile</legend>
+<p class="rv-step-lead">A profile keeps this mapping for the next export of the same tool.</p>
+<div class="rv-field rv-field-narrow">
+<label for="name">Profile name</label>
+<input id="name" name="name" type="text" maxlength="100" value="{{ name }}" aria-describedby="name-help">
+<small id="name-help" class="rv-help">For example the tool and the client, so the next person finds it.</small>
+</div>
+<div class="rv-actions">
+<button type="submit" formaction="/imports/profile-editor/save" hx-post="/imports/profile-editor/save" hx-indicator="#rv-busy-save">Save the profile</button>
+<span id="rv-busy-save" class="rv-editor-busy" aria-hidden="true"><span class="rv-busy"></span> Saving the profile</span>
+</div>
+</fieldset>
+<fieldset class="rv-step">
+<legend><span class="rv-step-number">5</span>Import the file with a saved profile</legend>
+{% if profiles %}
+<p class="rv-step-lead">The import stores the file as evidence of this client, dated the time the export was taken.</p>
+<div class="rv-field-row">
+<div class="rv-field">
+<label for="profile_id">Saved profile</label>
+<select id="profile_id" name="profile_id">
+{% for id, profile_name in profiles %}
+<option value="{{ id }}"{% if id == profile_id %} selected{% endif %}>{{ profile_name }} (profile {{ id }})</option>
+{% endfor %}
+</select>
+</div>
+<div class="rv-field">
+<label for="captured_at">When the export was taken (UTC)</label>
+<input id="captured_at" name="captured_at" type="datetime-local" value="{{ captured_at }}" aria-describedby="captured_at-help">
+<small id="captured_at-help" class="rv-help">The time the tool made the export, not the time of this import.</small>
+</div>
+</div>
+<div class="rv-actions">
+<button type="submit" formaction="/imports/profile-editor/import" hx-post="/imports/profile-editor/import" hx-indicator="#rv-busy-import">Import the file</button>
+<span id="rv-busy-import" class="rv-editor-busy" aria-hidden="true"><span class="rv-busy"></span> Importing the file</span>
+</div>
+{% else %}
+<div class="rv-empty rv-empty-small" id="rv-no-profile">
+{{ i.icon("mapping", "lg") }}
+<p class="rv-empty-title">No saved profile for this client and source yet</p>
+<p class="rv-empty-text">Save the mapping in step 4. It appears here, and the file can be imported with it.</p>
+</div>
+{% endif %}
+</fieldset>
+{% elif not imported %}
+<div class="rv-empty rv-empty-small" id="rv-editor-hint">
+{{ i.icon("mapping", "lg") }}
+<p class="rv-empty-title">The columns appear here</p>
+<p class="rv-empty-text">Choose a client, a source and a file, then read the file to map its columns.</p>
+</div>
+{% endif %}

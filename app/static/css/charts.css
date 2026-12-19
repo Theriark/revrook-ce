@@ -1,0 +1,358 @@
+/*
+ * revrook chart stylesheet (docs/design-system.md, Charts), loaded after
+ * revrook.css and revrook-layout.css. Every chart is still the server's SVG
+ * and its table; these rules draw what app/static/js/charts.js adds on top (the
+ * tooltip, the pressed range, the series toggles, the focus of a mark) and the
+ * chart that is new (the age of each export). Role
+ * tokens of revrook.css only, so both themes are served by the same rules, and
+ * every rule that sets a text colour also sets its background, as there
+ * (tests/test_charts.py checks each pair in both themes). A status is never
+ * told by colour alone: the words sit in the tooltip, the title of the mark and
+ * the table. Motion is 120 to 180ms on a person's action only, and the
+ * prefers-reduced-motion rule of revrook.css turns it off.
+ */
+/* The tooltip: one element the script moves beside the mark under the pointer
+   or the keyboard; rail-dark in both themes, white words, the first line bold.
+   Fixed to the view, so a hidden tooltip near the right edge never widens the
+   page (an absolute one did, at 768 px) */
+.rv-tip {
+  position: fixed;
+  z-index: 30;
+  max-width: 18rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: var(--rv-shadow-2);
+  font-size: var(--rv-fs-sm);
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--rv-white);
+  background-color: var(--rv-rail);
+  transition: opacity 120ms ease-out;
+}
+
+.rv-tip.is-shown {
+  opacity: 1;
+}
+
+.rv-tip-line {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-white);
+  background-color: var(--rv-rail);
+}
+
+.rv-tip-line:first-child {
+  font-weight: 600;
+}
+
+/* The range of a chart: a row of real submit buttons drawn as chips; the
+   pressed one is the range drawn. Pico gives a button the width of its form
+   and the accent face: both are taken back here */
+.rv-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.rv-range-label {
+  margin-right: 4px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+main .rv-range button.rv-range-choice {
+  width: auto;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--rv-gray);
+  border-radius: 999px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+  transition: background-color var(--rv-motion), color var(--rv-motion),
+    border-color var(--rv-motion);
+}
+
+main .rv-range button.rv-range-choice:hover,
+main .rv-range button.rv-range-choice[aria-pressed="true"] {
+  border-color: var(--rv-ink);
+  color: var(--rv-white);
+  background-color: var(--rv-ink);
+}
+
+/* While the script fetches another range the card body says so (aria-busy) and
+   the drawing fades; the body that arrives rises into place once, 180ms, and
+   not at all under prefers-reduced-motion (the rule at the top of the file) */
+[aria-busy="true"] > .rv-chart,
+[aria-busy="true"] > .rv-chart-legend {
+  opacity: 0.5;
+  transition: opacity 120ms ease-out;
+}
+
+.rv-chart-enter {
+  animation: rv-chart-in 180ms ease-out;
+}
+
+@keyframes rv-chart-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A mark on a score chart is a link: its shape (one per line, _chart.html,
+   marker) grows under the pointer and under keyboard focus, where it also takes
+   the focus ring as a stroke, since an outline does not follow an element inside
+   an SVG. The growth is a scale about the centre of the shape, so a square or a
+   triangle grows like a circle */
+.rv-chart a.rv-mark {
+  cursor: pointer;
+  outline: none;
+}
+
+.rv-chart a.rv-mark .rv-mark-shape {
+  fill: var(--rv-text);
+  stroke: var(--rv-surface);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease-out, stroke-width 120ms ease-out;
+}
+
+.rv-chart a.rv-mark:hover .rv-mark-shape,
+.rv-chart a.rv-mark:focus .rv-mark-shape {
+  transform: scale(1.5);
+}
+
+.rv-chart a.rv-mark:focus-visible .rv-mark-shape {
+  stroke: var(--rv-focus);
+  stroke-width: 3;
+}
+
+/* The ring of a single report takes the focus colour with its mark */
+.rv-chart a.rv-mark:focus-visible circle {
+  stroke: var(--rv-focus);
+}
+
+/* A client with one report in the range: its mark stands alone, larger, in a
+   ring, so it reads as a single report on purpose and not as a line that failed
+   to draw. The ring is also a larger target for a pointer or a finger */
+.rv-chart a.rv-mark .rv-mark-halo {
+  fill: var(--rv-surface);
+  fill-opacity: 0;
+  stroke: var(--rv-text-secondary);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2.5;
+}
+
+/* What a sparse range means (one report per client, or a client switched off
+   in the legend): a short note with the info icon, above or under the drawing */
+.rv-chart-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--rv-primary);
+  border-radius: 8px;
+  font-size: var(--rv-fs-sm);
+  line-height: 1.45;
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-chart-note .rv-icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-canvas);
+}
+
+.rv-chart-legend + .rv-chart-note {
+  margin: 8px 0 0;
+}
+
+/* The number of reports beside each client of the legend */
+.rv-chart-count {
+  font-size: var(--rv-fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* A line the person switched off in the legend stays off in both drawings and
+   in the table */
+.rv-chart-line[hidden],
+.rv-chart-data tr[hidden] {
+  display: none;
+}
+
+/* With the script, the legend shows at every width (the wide drawing names its
+   lines at their ends; the legend is then the row of series toggles) and each
+   client is a real button: pressed, the line is drawn; not pressed, it is off */
+html[data-charts="ready"] .rv-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+main .rv-chart-legend button.rv-series {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+  transition: background-color var(--rv-motion), border-color var(--rv-motion);
+}
+
+main .rv-chart-legend button.rv-series:hover {
+  border-color: var(--rv-gray);
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+main .rv-chart-legend button.rv-series[aria-pressed="false"] {
+  text-decoration: line-through;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+main .rv-chart-legend button.rv-series[aria-pressed="false"] .rv-chart-key line {
+  stroke: var(--rv-text-secondary);
+}
+
+main .rv-chart-legend button.rv-series[aria-pressed="false"] .rv-chart-key .rv-mark-shape {
+  fill: var(--rv-text-secondary);
+}
+
+/* A segment of a stacked bar is a link too: the segments beside the one under
+   the pointer or the keyboard step back, and the focused one takes the ring as
+   a stroke that keeps its width whatever the stretch of the bar */
+.rv-bar a.rv-seg-link,
+.rv-mix-bar a.rv-seg-link {
+  cursor: pointer;
+  outline: none;
+}
+
+.rv-bar a.rv-seg-link rect,
+.rv-mix-bar a.rv-seg-link rect {
+  transition: opacity 120ms ease-out;
+}
+
+.rv-bar:hover a.rv-seg-link:not(:hover) rect,
+.rv-bar:focus-within a.rv-seg-link:not(:focus) rect,
+.rv-mix-bar:hover a.rv-seg-link:not(:hover) rect,
+.rv-mix-bar:focus-within a.rv-seg-link:not(:focus) rect {
+  opacity: 0.55;
+}
+
+.rv-bar a.rv-seg-link:focus-visible rect,
+.rv-mix-bar a.rv-seg-link:focus-visible rect {
+  stroke: var(--rv-focus);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A row of the numbers a segment leads to is focused by the script when it
+   arrives */
+.rv-chart-data tr:focus,
+.rv-sources tr:focus {
+  outline: 3px solid var(--rv-focus);
+  outline-offset: -3px;
+}
+
+/* The sparkline of a stat card is one tab stop: the marks on it show the week
+   and the value under the pointer, and the arrow keys walk them; the active
+   mark is drawn, the others are only there to be pointed at */
+.rv-spark[tabindex] {
+  cursor: default;
+}
+
+.rv-spark-mark {
+  fill: transparent;
+  stroke: none;
+}
+
+.rv-spark-mark.is-active {
+  fill: var(--rv-score);
+}
+
+/* The age of each export, a column of the sources table: the words, then one
+   bar per source on a shared scale, the state colour of the export as its fill,
+   the stale date as a mark in the secondary text colour, which reaches 3 to 1
+   in both themes. The bar only shows what the words say (aria-hidden) */
+.rv-age-words {
+  display: block;
+  font-size: var(--rv-fs-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-age-cell .rv-age-bar {
+  display: block;
+  width: 100%;
+  min-width: 96px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.rv-age-track {
+  fill: var(--rv-line);
+}
+
+.rv-age-mark {
+  fill: var(--rv-text-secondary);
+}
+
+/* The chip that names a narrowing of the checklist (a domain, a status, both)
+   and takes it away: the cross says what the click does */
+main a.rv-chip-narrowed {
+  gap: 8px;
+}
+
+.rv-chip-remove {
+  font-size: var(--rv-fs-xs);
+  line-height: 1;
+}
+
+/* The score history card of the report builder sits between the steps and the
+   list of reports, as wide as the page */
+.rv-history {
+  margin: 24px 0 32px;
+}
+
+.rv-history .rv-empty-small {
+  padding: 24px 16px;
+}
+
+/* The card is as wide as the page, and a drawing stretched past its 640 units
+   grows its 12px axis text with it (20px at 1440): it stops at its own width */
+.rv-history .rv-chart-wide {
+  max-width: 640px;
+}

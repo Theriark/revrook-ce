@@ -1,0 +1,93 @@
+{% import "_icons.html" as i -%}
+{% import "_brand.html" as b -%}
+<!doctype html>
+<html lang="en" data-theme="{{ theme|default('system') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="{{ color_scheme|default('light dark') }}">
+<meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "(403|404|409|413|422|500)", "swap": true, "error": false}, {"code": "[45]..", "swap": false, "error": true}]}'>
+<title>{{ title }} - revrook</title>
+{#- The stylesheets and scripts carry the digest of their files as the `v` query, so a
+    cache in front of the installation never serves an old stylesheet with a new page. -#}
+<link rel="stylesheet" href="/static/vendor/inter/inter.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/vendor/pico/pico.min.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/css/revrook.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/css/revrook-layout.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/css/charts.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/css/scenes.css?v={{ asset_version }}">
+<link rel="stylesheet" href="/static/css/revamp.css?v={{ asset_version }}">
+{% if "favicon-32x32.png" in brand_files %}
+<link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32x32.png">
+{% endif %}
+{% if "favicon-180x180.png" in brand_files %}
+<link rel="apple-touch-icon" sizes="180x180" href="/static/brand/favicon-180x180.png">
+{% endif %}
+{#- Not deferred, on purpose: a script in the head makes the parser wait for the
+    stylesheets above before it reaches <body>, the moment a browser decides whether
+    the page change is animated (revamp.css, @view-transition). -#}
+<script src="/static/js/page-change.js?v={{ asset_version }}"></script>
+<script src="/static/vendor/htmx/htmx.min.js?v={{ asset_version }}" defer></script>
+<script src="/static/js/revrook.js?v={{ asset_version }}" defer></script>
+<script src="/static/js/charts.js?v={{ asset_version }}" defer></script>
+<script type="module" src="/static/js/scenes.js?v={{ asset_version }}"></script>
+{% block head %}{% endblock %}
+</head>
+{#- Signed in: the rail (brand and navigation) and the page column, which opens with
+    the top bar (breadcrumb, search, theme and account, _topbar.html); from 1024px the
+    rail folds to its icons when `rail` is compact (_rail.html).
+    Signed out: the rook panel on the left and the form on the right. The brand is
+    the lockup of _brand.html in all three places: the rook mark (no tile) and the
+    wordmark, drawn for the surface it sits on in either theme. -#}
+{% if user is defined %}
+<body class="rv-app" data-rail="{{ rail|default('expanded') }}">
+<a class="rv-skip-link" href="#main">Skip to content</a>
+<header class="rv-header" id="rail">
+<a class="rv-brand" href="/" aria-label="revrook">
+{{ b.lockup(brand_files) }}
+<span class="rv-edition">Community Edition</span>
+</a>
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+</header>
+<div class="rv-main">
+{% include "_topbar.html" %}
+{% else %}
+<body class="rv-signed-out">
+<a class="rv-skip-link" href="#main">Skip to content</a>
+<div class="rv-auth-layout">
+<aside class="rv-auth-panel" aria-label="About revrook">
+{{ b.lockup(brand_files, "stack") }}
+<p class="rv-auth-tagline">See where every client stands, with the evidence to show for it.</p>
+<ul class="rv-auth-points">
+<li>{{ i.icon("check", "md") }}<span>One plain-language security checklist for each client</span></li>
+<li>{{ i.icon("check", "md") }}<span>Evidence kept in a hash chain you can verify at any time</span></li>
+<li>{{ i.icon("check", "md") }}<span>The quarterly review and the insurance pack from the same facts</span></li>
+</ul>
+</aside>
+<div class="rv-auth-side">
+<header class="rv-header">
+<a class="rv-brand" href="/" aria-label="revrook">
+{{ b.lockup(brand_files) }}
+</a>
+<div class="rv-header-tools">
+<span class="rv-edition">Community Edition</span>
+{% include "_theme.html" %}
+</div>
+</header>
+{% endif %}
+{% if request is defined and request.state.worker_stale %}
+<div class="rv-banner" id="worker-banner">
+<p class="rv-status-needs-attention" role="alert"><span class="rv-status-icon" aria-hidden="true">&#9650;</span> <span>The background worker has not reported for more than {{ request.state.worker_minutes }} minute{% if request.state.worker_minutes != 1 %}s{% endif %}. Scheduled checks, reminders and clean-up are paused. See <a href="/system">System</a>.</span></p>
+</div>
+{% endif %}
+<main id="main" class="rv-content">
+{% block content %}{% endblock %}
+</main>
+{% if user is defined %}
+</div>
+{% else %}
+</div>
+</div>
+{% endif %}
+</body>
+</html>

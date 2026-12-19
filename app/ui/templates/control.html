@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+{% include "_client_nav.html" %}
+<div class="rv-control-head">
+<p class="rv-control-kicker"><a href="/clients/{{ client_id }}/checklist">Back to the checklist</a></p>
+<h2 class="rv-control-title">{{ control.title }}</h2>
+<ul class="rv-control-meta" aria-label="About this control">
+<li>{{ control.id }}</li>
+<li>{{ row.domain_name }}</li>
+{% if control.gate %}<li>Gate control</li>{% endif %}
+<li>Weight {{ control.weight }}</li>
+</ul>
+</div>
+{% include "_control_body.html" %}
+{% endblock %}

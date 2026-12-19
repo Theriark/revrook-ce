@@ -1,0 +1,2608 @@
+/*
+ * The revamp of the interface (docs/design-system.md, The keep).
+ * Loaded after every other stylesheet of the shell, so it restyles the same markup
+ * without touching revrook.css. Tokens only: no colour literal outside the token
+ * blocks, no image, nothing external.
+ *
+ * The rail is the quiet ground (stone in the light theme, the darkest surface in
+ * the dark one), and the page title, its purpose and its one primary action stand
+ * on the page itself. The keep colour (--rv-keep) is dark in both themes, so inside a
+ * .rv-keep surface the roles take their dark values (the same values the dark
+ * theme of revrook.css uses, which reach 4.5 to 1 on it); every rule there keeps
+ * reading var(--rv-text) on var(--rv-surface).
+ * On Home the keep panel holds the portfolio gauge and the client street side by side,
+ * between the two rows of the dashboard.
+ */
+
+:root {
+  /* The keep band: the brand charcoal in the light theme */
+  --rv-keep: #2d2f3a;
+  --rv-keep-raised: #32343e;
+  /* The rail in the light theme: stone, a white pill for the page in use */
+  --rv-rail-ground: #f1efe9;
+  --rv-rail-ink: #2d2f3a;
+  --rv-rail-quiet: #5a5e6b;
+  --rv-rail-hover: #e4e2db;
+  --rv-rail-current: #ffffff;
+  --rv-rail-strong: #1f2029;
+  --rv-rail-line: #dcd9d1;
+  /* Status chips: a soft fill of each status, the status colour for the words */
+  --rv-tint-protected: #e7f2eb;
+  --rv-tint-needs-attention: #faf0da;
+  --rv-tint-not-protected: #fbe8e6;
+  --rv-tint-not-checked: #ececef;
+  --rv-radius-card: 14px;
+  --rv-shadow-ledger: 0 1px 0 rgba(45, 47, 58, 0.04), 0 10px 24px -12px rgba(45, 47, 58, 0.28);
+}
+
+:root[data-theme="dark"] {
+  --rv-keep: #111218;
+  --rv-keep-raised: #1b1c24;
+  --rv-rail-ground: #181920;
+  --rv-rail-ink: #d9d6cf;
+  --rv-rail-quiet: #a9a69e;
+  --rv-rail-hover: #262833;
+  --rv-rail-current: #2d3040;
+  --rv-rail-strong: #ffffff;
+  --rv-rail-line: #2a2d38;
+  --rv-tint-protected: #1b3225;
+  --rv-tint-needs-attention: #382c12;
+  --rv-tint-not-protected: #3c2123;
+  --rv-tint-not-checked: #2a2d38;
+  --rv-shadow-ledger: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --rv-keep: #111218;
+    --rv-keep-raised: #1b1c24;
+      --rv-rail-ground: #181920;
+    --rv-rail-ink: #d9d6cf;
+    --rv-rail-quiet: #a9a69e;
+    --rv-rail-hover: #262833;
+    --rv-rail-current: #2d3040;
+    --rv-rail-strong: #ffffff;
+    --rv-rail-line: #2a2d38;
+    --rv-tint-protected: #1b3225;
+    --rv-tint-needs-attention: #382c12;
+    --rv-tint-not-protected: #3c2123;
+    --rv-tint-not-checked: #2a2d38;
+    --rv-shadow-ledger: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* ---------- The rail ---------- */
+
+/* Every rule of the rail in revrook.css draws with the rail tokens (stone words,
+   white for the page in use, charcoal-soft for a hover, charcoal-deep for the
+   current pill). Here they are given the rail's own values, so the same rules draw
+   a stone rail in the light theme and the darkest surface in the dark one. */
+.rv-app .rv-header {
+  --rv-rail: var(--rv-rail-ground);
+  --rv-stone: var(--rv-rail-ink);
+  --rv-stone-dim: var(--rv-rail-quiet);
+  --rv-white: var(--rv-rail-strong);
+  --rv-gray: var(--rv-link);
+  --rv-charcoal-soft: var(--rv-rail-hover);
+  --rv-charcoal-deep: var(--rv-rail-current);
+  border-right: 1px solid var(--rv-rail-line);
+  border-bottom: 1px solid var(--rv-rail-line);
+}
+
+/* The sign-in panel stays charcoal in both themes. Like the rail, its "rook"
+   takes the link colour of its ground, here the one of the dark surfaces
+   (#8b97f2, 4.9:1 on charcoal; the gray was 4.09:1) */
+.rv-auth-panel {
+  --rv-gray: #8b97f2;
+}
+
+/* The ring of a focused control in the rail is the page's own focus colour */
+.rv-app .rv-header :is(a, button, input, select, summary):focus-visible {
+  outline-color: var(--rv-focus);
+}
+
+.rv-app .rv-header .rv-nav-link[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--rv-primary), var(--rv-shadow-1);
+}
+
+.rv-app .rv-header .rv-nav-group-label {
+  font-size: var(--rv-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rv-app .rv-header .rv-avatar {
+  color: var(--rv-white);
+  background-color: var(--rv-rail-current);
+  box-shadow: inset 0 0 0 1px var(--rv-rail-line);
+}
+
+@media (min-width: 1024px) {
+  .rv-app .rv-header {
+    border-bottom: 0;
+  }
+}
+
+/* The top bar sits on the page, a hairline under it */
+.rv-topbar {
+  border-bottom: 1px solid var(--rv-line);
+}
+
+/* ---------- The keep: the dark panel of the scenes ---------- */
+
+/* Inside the keep panel the roles take their dark values (as in the dark theme of
+   revrook.css), so every rule that reads text on surface draws on the charcoal */
+.rv-keep {
+  --rv-surface: var(--rv-keep);
+  --rv-canvas: var(--rv-keep-raised);
+  --rv-text: #e6e7ec;
+  --rv-text-secondary: #aab0bd;
+  --rv-line: #3a3e4b;
+  --rv-line-strong: #4d5261;
+  --rv-ink: #5563dc;
+  --rv-link: #8b97f2;
+  --rv-primary: #8b97f2;
+  --rv-score: #e6e7ec;
+  --rv-accent-deep: #aeb7f6;
+  --rv-accent-tint: #2b3050;
+  --rv-focus: #ffffff;
+  --rv-status-protected: #4fbf7a;
+  --rv-status-needs-attention: #e0a93c;
+  --rv-status-not-protected: #ff8a80;
+  --rv-status-not-checked: #aab0bd;
+  --rv-tint-protected: #1b3225;
+  --rv-tint-needs-attention: #382c12;
+  --rv-tint-not-protected: #3c2123;
+  --rv-tint-not-checked: #2a2d38;
+  --pico-color: var(--rv-text);
+  --pico-h1-color: var(--rv-text);
+  --pico-h2-color: var(--rv-text);
+  --pico-muted-color: var(--rv-text-secondary);
+  --pico-primary: var(--rv-link);
+  --pico-primary-underline: var(--rv-link);
+  --pico-primary-hover: var(--rv-text);
+  --pico-form-element-background-color: var(--rv-keep-raised);
+  --pico-form-element-color: var(--rv-text);
+  color: var(--rv-text);
+}
+
+/* The page header: the title on the page itself, no band and no
+   battlement; the content column clips nothing past the window */
+.rv-main {
+  overflow-x: clip;
+}
+
+.rv-content > .rv-page-header {
+  margin: 0 0 24px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+/* 28px at every width: the 40px step is for a figure (a score, a
+   count), so a page name no longer outweighs what the page shows */
+.rv-content > .rv-page-header h1 {
+  font-size: var(--rv-fs-xl);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.rv-content > .rv-page-header .rv-page-purpose {
+  max-width: 42rem;
+  margin-top: 8px;
+  font-size: var(--rv-fs-md);
+}
+
+/* A client: the tabs sit under the title on a hairline */
+.rv-content > .rv-page-header.rv-client-header {
+  margin-bottom: 12px;
+}
+
+.rv-content > .rv-tabs-strip {
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--rv-line);
+}
+
+.rv-content > .rv-tabs-strip > nav {
+  border-bottom: 0;
+}
+
+.rv-content > .rv-tabs-strip .rv-nav-link {
+  padding: 12px 14px 14px;
+  text-decoration: none;
+  border-bottom-width: 3px;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-content > .rv-tabs-strip .rv-nav-link:hover {
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-content > .rv-tabs-strip .rv-nav-link[aria-current="page"] {
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- Cards, sections and the ledger ---------- */
+
+.rv-card {
+  border-radius: var(--rv-radius-card);
+  box-shadow: none;
+}
+
+.rv-card-title {
+  font-size: var(--rv-fs-md);
+  letter-spacing: -0.005em;
+}
+
+.rv-section-head h2 {
+  font-size: var(--rv-fs-lg);
+  letter-spacing: -0.01em;
+}
+
+/* The stat cards are a ledger: one strip of columns with hairlines between them,
+   the number large and in tabular figures */
+.rv-stat-grid {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-radius-card);
+  background-color: var(--rv-surface);
+  box-shadow: var(--rv-shadow-ledger);
+}
+
+.rv-stat-grid > .rv-card.rv-stat {
+  margin: 0;
+  padding: 20px 24px 18px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--rv-line);
+}
+
+@media (min-width: 600px) {
+  .rv-stat-grid > .rv-card.rv-stat:nth-child(odd) {
+    box-shadow: inset -1px 0 0 var(--rv-line), inset 0 -1px 0 var(--rv-line);
+  }
+}
+
+@media (min-width: 1280px) {
+  .rv-stat-grid > .rv-card.rv-stat,
+  .rv-stat-grid > .rv-card.rv-stat:nth-child(odd) {
+    box-shadow: inset -1px 0 0 var(--rv-line);
+  }
+
+  .rv-stat-grid > .rv-card.rv-stat:last-child {
+    box-shadow: none;
+  }
+}
+
+main .rv-stat .rv-stat-value,
+main .rv-stat .rv-stat-value:hover {
+  font-size: var(--rv-fs-2xl);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Status chips: a soft fill, the words in the status colour ---------- */
+
+span.rv-status-protected {
+  border-color: transparent;
+  background-color: var(--rv-tint-protected);
+}
+
+span.rv-status-needs-attention {
+  border-color: transparent;
+  background-color: var(--rv-tint-needs-attention);
+}
+
+span.rv-status-not-protected {
+  border-color: transparent;
+  background-color: var(--rv-tint-not-protected);
+}
+
+span.rv-status-not-checked,
+span.rv-status-not-applicable {
+  border-color: transparent;
+  background-color: var(--rv-tint-not-checked);
+}
+
+/* ---------- Tables: a stone head, a hover on the row ---------- */
+
+.rv-table-scroll {
+  border-radius: var(--rv-radius-card);
+}
+
+.rv-table-scroll thead th {
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-canvas);
+}
+
+@media (hover: hover) {
+  .rv-table-scroll tbody tr:hover > :is(td, th) {
+    background-color: var(--rv-canvas);
+  }
+}
+
+/* ---------- Home: the gauge and the rookery in the keep ---------- */
+
+/* The keep panel of Home: a charcoal card with the gauge of every
+   client on the left and the client street on the right */
+.rv-keep-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 0 0 20px;
+  padding: 24px 20px 20px;
+  border-radius: var(--rv-radius-card);
+  background-color: var(--rv-keep);
+}
+
+@media (min-width: 1024px) {
+  .rv-keep-panel {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px;
+  }
+}
+
+/* The scene draws its ground in the colour of the band it stands in (scenes.js
+   reads --rv-scene-ground from the stage) */
+.rv-keep-panel .rv-scene {
+  --rv-scene-ground: var(--rv-keep);
+  margin: 0;
+}
+
+.rv-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .rv-gauge {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+}
+
+.rv-gauge-ring {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+
+.rv-gauge-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rv-gauge-track {
+  fill: none;
+  stroke: var(--rv-line);
+  stroke-width: 7;
+}
+
+.rv-gauge-arc {
+  fill: none;
+  stroke: var(--rv-score);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* A mean that counts a lower bound is drawn in the quiet colour (its words say
+   why); the arc keeps its length */
+.rv-gauge-arc-thin {
+  stroke: var(--rv-text-secondary);
+}
+
+/* The merlons of the mark round the ring: one tick a tenth of the score */
+.rv-gauge-ticks {
+  fill: none;
+  stroke: var(--rv-line-strong);
+  stroke-width: 3;
+}
+
+.rv-gauge-value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.rv-gauge-number {
+  font-size: var(--rv-fs-2xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-gauge-of {
+  margin-top: 4px;
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-gauge-words {
+  max-width: 22rem;
+}
+
+.rv-gauge-title {
+  margin: 0 0 4px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-gauge-line {
+  margin: 0;
+  font-size: var(--rv-fs-md);
+  line-height: 1.5;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-gauge-line strong {
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* The stage in the keep: no frame of its own, the ground is the band */
+.rv-keep-panel .rv-scene-stage {
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--rv-keep);
+}
+
+/* Home in two columns from 1280px: what needs attention beside the trend, the
+   domains beside the recent changes */
+.rv-dash-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .rv-dash-row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  /* The trend drawing is 640 units wide: it takes the wider column */
+  .rv-dash-row-trend {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .rv-dash-row > .rv-card {
+    margin-top: 32px;
+  }
+}
+
+/* ---------- The checklist in domains ---------- */
+
+/* In library order every domain is a row group with a header row: its name and
+   how many controls it holds */
+.rv-checklist .rv-group-row th {
+  padding: 20px 12px 8px;
+  border-bottom: 2px solid var(--rv-line-strong);
+  font-size: var(--rv-fs-md);
+  font-weight: 700;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-group-count {
+  margin-left: 8px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 500;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- A control: the sources by name, the library rule folded ---------- */
+
+.rv-read-from {
+  margin: 12px 0 8px;
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-read-from-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--rv-fs-xs);
+  font-weight: 600;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-rule-more {
+  margin: 0;
+  font-size: var(--rv-fs-sm);
+}
+
+.rv-rule-more summary {
+  font-weight: 600;
+  color: var(--rv-link);
+  background-color: var(--rv-surface);
+}
+
+.rv-rule-more .rv-rule {
+  margin: 8px 0 0;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- Phone cards: two columns, long lists folded ---------- */
+
+/* The link that shows every row of a long list on a phone; from 768px every row
+   shows and the link is not needed */
+.rv-table-more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* A card puts its short cells side by side, two to a line; its heading and
+     the long cells (why a control needs a look, what a source feeds, what a
+     control reads) keep the full width */
+  main .rv-table-cards tbody tr,
+  main .rv-checklist tbody tr[data-control] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  main .rv-table-cards tbody tr > th,
+  main .rv-checklist tbody tr[data-control] > th,
+  main .rv-checklist tbody tr[data-control] > td:last-child,
+  main .rv-explorer-table td:is([data-label="Feeds"], [data-label="Reads"]) {
+    grid-column: 1 / -1;
+  }
+
+  /* The scene button of an explorer row is shown by the script only */
+  main .rv-explorer-table td[data-label="Scene"]:has(> button[hidden]) {
+    display: none;
+  }
+
+  /* A domain header of the checklist is a heading between the cards */
+  main .rv-checklist tbody tr.rv-group-row {
+    margin: 24px 0 8px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  main .rv-checklist tbody tr.rv-group-row th {
+    padding: 0 0 6px;
+  }
+
+  /* The imported items and the controls of the explorer: the first twelve, and
+     every one once the link has made the table the target */
+  main :is(#items, #explorer-controls) tbody tr:nth-child(n + 13) {
+    display: none;
+  }
+
+  main :is(#items, #explorer-controls):target tbody tr:nth-child(n + 13) {
+    display: grid;
+  }
+
+  .rv-table-more {
+    display: block;
+    margin: 0 0 24px;
+  }
+
+  :is(#items, #explorer-controls):target + .rv-table-more {
+    display: none;
+  }
+}
+
+/* ---------- The numbers under a chart ----------
+   A review found the band "Insufficient evidence" cut in the table under the
+   score chart. At 390px the cell was 61px wide: overflow-wrap: anywhere on every
+   scrolling cell (revrook.css) lets a word count as one letter wide, so the
+   table squeezed into the card instead of scrolling, and "Insufficient", "Critical"
+   and the dates broke a few letters a line. Here a word and a date stay whole and
+   the table scrolls inside its card. */
+.rv-chart-data .rv-table-scroll td {
+  overflow-wrap: break-word;
+}
+
+.rv-chart-data td a {
+  white-space: nowrap;
+}
+
+/* ---------- Problem pages ---------- */
+
+.rv-content > .rv-problem {
+  max-width: none;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rv-content > .rv-problem .rv-problem-code {
+  font-size: var(--rv-fs-2xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--rv-link);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- The keep panel without a scene ----------
+   The stage stands beside the gauge only when the browser draws it. Without
+   WebGL 2, with nothing to draw (scenes.js marks the stage unavailable) or
+   without script (the stage stays hidden), the second column of the panel was
+   left empty: 860px of charcoal at 1440px. The panel is then one column and the
+   gauge lies on its side, the ring beside its words. */
+.rv-keep-panel:has(> .rv-scene[data-scene-state="unavailable"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rv-keep-panel:has(> .rv-scene[data-scene-state="unavailable"]) .rv-gauge {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+@media (scripting: none) {
+  .rv-keep-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rv-keep-panel .rv-gauge {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+  }
+}
+
+/* ---------- The verdict of a page as a ledger ----------
+   Exceptions, preview and export, System and evidence integrity open with a
+   verdict: the status and its facts. It stands as the ledger of Home does: one
+   strip on the surface, the status in the first column, each fact a column with
+   a hairline before it. */
+.rv-verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--rv-radius-card);
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+  box-shadow: var(--rv-shadow-ledger);
+}
+
+.rv-verdict .rv-verdict-status {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--rv-line);
+}
+
+.rv-verdict .rv-verdict-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.rv-verdict .rv-verdict-facts > div {
+  padding: 14px 16px;
+  box-shadow: inset 0 -1px 0 var(--rv-line);
+}
+
+.rv-verdict .rv-verdict-facts > div:nth-child(odd) {
+  box-shadow: inset -1px 0 0 var(--rv-line), inset 0 -1px 0 var(--rv-line);
+}
+
+.rv-verdict .rv-verdict-facts dt {
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-verdict .rv-verdict-facts dd {
+  margin-top: 4px;
+  font-size: var(--rv-fs-md);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+@media (min-width: 1024px) {
+  .rv-verdict {
+    grid-template-columns: minmax(14rem, auto) minmax(0, 1fr);
+  }
+
+  .rv-verdict .rv-verdict-status {
+    padding: 20px 24px;
+    border-right: 1px solid var(--rv-line);
+    border-bottom: 0;
+  }
+
+  .rv-verdict .rv-verdict-facts {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .rv-verdict .rv-verdict-facts > div,
+  .rv-verdict .rv-verdict-facts > div:nth-child(odd) {
+    padding: 16px 24px;
+    box-shadow: inset -1px 0 0 var(--rv-line);
+  }
+
+  .rv-verdict .rv-verdict-facts > div:last-child {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Exceptions: the review horizon ----------
+   The signature of the register: the coming year as one line, today at its left
+   end, every open exception a merlon standing at its review date, and those past
+   their date stacked before today. The drawing is for the eye; its words above
+   it and the register below carry the same dates. */
+.rv-horizon {
+  margin: 0 0 24px;
+  padding: 20px 24px 12px;
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-radius-card);
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-horizon-title {
+  margin: 0 0 4px;
+  font-size: var(--rv-fs-md);
+  font-weight: 600;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+.rv-horizon-words {
+  max-width: 44rem;
+  margin: 0 0 12px;
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-horizon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+}
+
+.rv-horizon-axis,
+.rv-horizon-tick {
+  stroke: var(--rv-line-strong);
+  stroke-width: 1;
+}
+
+.rv-horizon-today {
+  stroke: var(--rv-text);
+  stroke-width: 2;
+}
+
+.rv-horizon-month,
+.rv-horizon-label {
+  font-size: 11px;
+  fill: var(--rv-text-secondary);
+}
+
+.rv-horizon-label {
+  font-weight: 600;
+  fill: var(--rv-text);
+}
+
+.rv-horizon-mark {
+  fill: var(--rv-status-protected);
+}
+
+.rv-horizon-mark.rv-horizon-soon {
+  fill: var(--rv-primary);
+}
+
+.rv-horizon-mark.rv-horizon-overdue {
+  fill: var(--rv-status-needs-attention);
+}
+
+/* A row of the register past its review date carries the mark of the horizon at
+   its edge; its State cell says Overdue in words */
+#exceptions tbody tr:has(td .rv-status-needs-attention) > th {
+  box-shadow: inset 3px 0 0 var(--rv-status-needs-attention);
+}
+
+.rv-exceptions .rv-review-when {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* The form to add one: the control across the top, the owner and the date
+   beside each other, the reason beside what the client does instead; the
+   fields stop at a reading width instead of running across the page */
+@media (min-width: 1024px) {
+  #exception-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    max-width: 60rem;
+  }
+
+  #exception-form > :is(input[type="hidden"], .rv-field:first-of-type, .rv-field-row, .rv-actions) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Reports: the builder as a stair ----------
+   Three steps joined by one rail at the left of their numbers: the steps are a
+   sequence. From 1280px the steps take the wide column and the reports made
+   before stand beside them, the score over time across the foot. */
+.rv-builder-steps {
+  position: relative;
+  min-width: 0;
+}
+
+.rv-builder-steps > section.rv-step {
+  position: relative;
+}
+
+.rv-builder-steps > section.rv-step + section.rv-step::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 37px;
+  width: 2px;
+  height: 18px;
+  background-color: var(--rv-line-strong);
+}
+
+.rv-builder-steps .rv-step-title .rv-step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  line-height: 28px;
+}
+
+.rv-builder-side {
+  min-width: 0;
+}
+
+.rv-builder-side .rv-section-head h3 {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  fieldset.rv-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  fieldset.rv-topics > legend {
+    grid-column: 1 / -1;
+  }
+
+  fieldset.rv-topics .rv-topic {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--rv-line);
+  }
+
+  fieldset.rv-topics .rv-topic:nth-of-type(-n + 2) {
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rv-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 0 24px;
+    align-items: start;
+  }
+}
+
+/* ---------- Preview and export: paper in the keep ----------
+   The sheet is what the client receives, a white page, so it stays paper in
+   both themes; it stands on a charcoal card (.rv-sheet-band). Inside it the roles, and the Pico colours that read them, take
+   their light values. */
+.rv-sheet-band {
+  padding: 24px 24px 32px;
+  border: 0;
+  border-radius: var(--rv-radius-card);
+  background-color: var(--rv-keep);
+}
+
+.rv-sheet-band .rv-sheet {
+  color-scheme: light;
+  --rv-cover-ground: #2d2f3a;
+  --rv-cover-ink: #ffffff;
+  --rv-cover-line: #5a5e6b;
+  --rv-surface: #ffffff;
+  --rv-canvas: #f4f3ef;
+  --rv-text: #2d2f3a;
+  --rv-text-secondary: #5a5e6b;
+  --rv-line: #e4e2db;
+  --rv-line-strong: #d9d6cf;
+  --rv-gray: #8a8f98;
+  --rv-link: #4c5bd4;
+  --rv-primary: #4c5bd4;
+  --rv-score: #2d2f3a;
+  --rv-focus: #2d2f3a;
+  --rv-status-protected: #1b6e3c;
+  --rv-status-needs-attention: #8a5a00;
+  --rv-status-not-protected: #b3261e;
+  --rv-status-not-checked: #5a5e6b;
+  --rv-tint-protected: #e7f2eb;
+  --rv-tint-needs-attention: #faf0da;
+  --rv-tint-not-protected: #fbe8e6;
+  --rv-tint-not-checked: #ececef;
+  --pico-color: var(--rv-text);
+  --pico-h1-color: var(--rv-text);
+  --pico-h2-color: var(--rv-text);
+  --pico-h3-color: var(--rv-text);
+  --pico-h4-color: var(--rv-text);
+  --pico-h5-color: var(--rv-text);
+  --pico-h6-color: var(--rv-text);
+  --pico-muted-color: var(--rv-text-secondary);
+  --pico-muted-border-color: var(--rv-line);
+  --pico-table-border-color: var(--rv-line);
+  --pico-background-color: var(--rv-surface);
+  --pico-primary: var(--rv-link);
+  --pico-primary-underline: var(--rv-link);
+  --pico-primary-hover: var(--rv-text);
+  --pico-secondary: var(--rv-text-secondary);
+  --pico-contrast: var(--rv-text);
+  --pico-code-color: var(--rv-text);
+  --pico-code-background-color: var(--rv-canvas);
+  --pico-card-background-color: var(--rv-surface);
+  --pico-card-sectioning-background-color: var(--rv-canvas);
+  --pico-form-element-background-color: var(--rv-surface);
+  --pico-form-element-color: var(--rv-text);
+  --pico-form-element-border-color: var(--rv-text-secondary);
+  --pico-blockquote-border-color: var(--rv-line);
+  border: 0;
+  border-radius: 4px;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- Export history: each file sealed ----------
+   Under the whole hash its first eight characters stand as the seal of the row,
+   large enough to compare by eye with the copy a client holds */
+.rv-exports-ledger {
+  margin-bottom: 24px;
+}
+
+.rv-seal {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--rv-line-strong);
+  border-radius: 6px;
+  font-family: var(--pico-font-family-monospace);
+  font-size: var(--rv-fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-exports .rv-digest {
+  display: block;
+  max-width: 22rem;
+  padding: 0;
+  font-size: var(--rv-fs-xs);
+  line-height: 1.5;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- Settings: the cover beside the form ---------- */
+@media (min-width: 1024px) {
+  .rv-settings-business {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+#settings-form .rv-field {
+  max-width: 34rem;
+}
+
+.rv-cover-figure {
+  margin: 0;
+}
+
+/* The cover line: how the name reads on the first page of every report, a strip
+   of paper in both themes */
+.rv-cover {
+  margin: 0;
+  padding: 20px 22px 18px;
+  border-radius: 4px;
+  color-scheme: light;
+  --rv-paper: #ffffff;
+  --rv-paper-ink: #2d2f3a;
+  --rv-paper-quiet: #5a5e6b;
+  --rv-paper-rule: #4c5bd4;
+  color: var(--rv-paper-ink);
+  background-color: var(--rv-paper);
+  box-shadow: var(--rv-shadow-2);
+}
+
+.rv-cover-head {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rv-paper-quiet);
+  font-size: var(--rv-fs-xs);
+  color: var(--rv-paper-quiet);
+  background-color: var(--rv-paper);
+}
+
+.rv-cover-name {
+  margin: 0;
+  font-size: var(--rv-fs-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--rv-paper-ink);
+  background-color: var(--rv-paper);
+}
+
+.rv-cover-name.rv-cover-empty {
+  font-size: var(--rv-fs-lg);
+  font-weight: 600;
+  color: var(--rv-paper-quiet);
+  background-color: var(--rv-paper);
+}
+
+.rv-cover-sub {
+  margin: 4px 0 14px;
+  font-size: var(--rv-fs-md);
+  color: var(--rv-paper-ink);
+  background-color: var(--rv-paper);
+}
+
+.rv-cover-rule {
+  height: 3px;
+  background-color: var(--rv-paper-rule);
+}
+
+.rv-cover-note {
+  margin: 10px 0 0;
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* The weights as courses of a wall: one bar per domain, as long as its share
+   of the largest weight, beside the number */
+.rv-weights .rv-course {
+  display: block;
+  width: 100%;
+  min-width: 6rem;
+  height: 8px;
+}
+
+.rv-course rect {
+  fill: var(--rv-primary);
+}
+
+.rv-course .rv-course-track {
+  fill: var(--rv-canvas);
+}
+
+.rv-weights td.rv-course-cell {
+  width: 45%;
+  vertical-align: middle;
+}
+
+/* ---------- System: the services as tiles ---------- */
+@media (min-width: 768px) {
+  .rv-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .rv-services li,
+  .rv-services li:first-child,
+  .rv-services li:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid var(--rv-line);
+    border-radius: 10px;
+  }
+}
+
+/* The clients that can be deleted: a grid of quiet buttons, each opening its
+   own confirmation under it */
+@media (min-width: 768px) {
+  .rv-delete-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 8px 12px;
+    align-items: start;
+  }
+
+  .rv-delete-list li {
+    margin: 0;
+  }
+}
+
+.rv-delete-list details.rv-confirm > summary {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* ---------- Glossary: chapters and an index ----------
+   The terms in four chapters, a heavier rule before each; from 1024px the index
+   of every term stands at the left and stays in view, and the term it opens is
+   marked at its edge */
+.rv-glossary-layout {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .rv-glossary-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rv-glossary-index {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.rv-glossary-index {
+  padding: 16px 18px;
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-radius-card);
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-glossary-index-title {
+  margin: 0 0 8px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-glossary-index ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 9rem;
+  column-gap: 16px;
+}
+
+.rv-glossary-index li {
+  margin: 0;
+  padding: 3px 0;
+  list-style: none;
+  font-size: var(--rv-fs-sm);
+  break-inside: avoid;
+}
+
+.rv-glossary-index a {
+  color: var(--rv-link);
+  background-color: var(--rv-canvas);
+}
+
+@media (min-width: 1024px) {
+  .rv-glossary-index ol {
+    columns: 1;
+  }
+}
+
+.rv-glossary-index .rv-glossary-chapter {
+  margin: 12px 0 2px;
+  font-size: var(--rv-fs-xs);
+  font-weight: 600;
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-glossary > div {
+  scroll-margin-top: 16px;
+}
+
+.rv-glossary > div:target {
+  box-shadow: inset 3px 0 0 var(--rv-primary);
+}
+
+.rv-glossary dd {
+  max-width: 44rem;
+}
+
+.rv-glossary > div.rv-glossary-chapter-start:not(:first-child) {
+  border-top: 2px solid var(--rv-line-strong);
+}
+
+/* ---------- The shell: one top bar, the account menu ----------
+   One bar over the page: the breadcrumb on the left; the search, the theme switch
+   and the account menu on the right. The account (picture, name, Account,
+   Settings, Sign out) left the rail for the menu at the right of the bar. */
+.rv-topbar-inner {
+  min-height: 56px;
+  padding-block: 8px;
+}
+
+.rv-topbar-tools {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  /* on the clients list the bar has no search, and the buttons stay at the right */
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rv-topbar-tools .rv-topbar-search {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 768px) {
+  .rv-topbar-tools {
+    flex: 0 1 auto;
+  }
+
+  .rv-topbar-tools .rv-topbar-search {
+    flex: 0 1 16rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rv-topbar-tools .rv-topbar-search {
+    flex-basis: 20rem;
+  }
+}
+
+/* An icon button: a square target of 40px, quiet until pointed at. The rule
+   names both states, so it weighs the same in each: with :not(:hover) alone the
+   square was lost under the pointer, where button[type="submit"] { width: auto }
+   won and the button shrank to its icon */
+.rv-icon-button,
+.rv-icon-button:not(:hover),
+.rv-icon-button:hover {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--rv-text-secondary);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.rv-icon-button:hover {
+  border-color: var(--rv-line);
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-icon-button:focus-visible {
+  outline: 2px solid var(--rv-focus);
+  outline-offset: 2px;
+}
+
+/* The theme switch shows what a press gives: the sun in the dark theme, the moon
+   in the light one (the system decides under "system") */
+.rv-theme-toggle {
+  margin: 0;
+}
+
+.rv-theme-to-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .rv-theme-to-light {
+  display: contents;
+}
+
+:root[data-theme="dark"] .rv-theme-to-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .rv-theme-to-light {
+    display: contents;
+  }
+
+  :root[data-theme="system"] .rv-theme-to-dark {
+    display: none;
+  }
+}
+
+/* A person: the picture in a circle, or the first letter of the name */
+.rv-app .rv-avatar,
+.rv-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: var(--rv-fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rv-accent-deep);
+  background-color: var(--rv-accent-tint);
+  box-shadow: inset 0 0 0 1px var(--rv-line);
+}
+
+.rv-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rv-app .rv-avatar-md,
+.rv-avatar-md {
+  width: 40px;
+  height: 40px;
+  font-size: var(--rv-fs-md);
+}
+
+.rv-app .rv-avatar-lg,
+.rv-avatar-lg {
+  width: 72px;
+  height: 72px;
+  font-size: var(--rv-fs-xl);
+}
+
+/* The account menu: a details element, so it opens without script */
+.rv-account {
+  position: relative;
+  flex: none;
+  margin: 0;
+}
+
+.rv-account > summary.rv-account-button,
+.rv-account[open] > summary.rv-account-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  /* Pico gives an open summary a bottom margin: the bar grew by 16px and the
+     page moved down when the menu opened */
+  margin: 0;
+  padding: 0 6px 0 4px;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  list-style: none;
+  font-size: var(--rv-fs-sm);
+  font-weight: 600;
+  color: var(--rv-text);
+  cursor: pointer;
+}
+
+.rv-account > summary.rv-account-button::-webkit-details-marker,
+.rv-account > summary.rv-account-button::after {
+  display: none;
+}
+
+.rv-account > summary.rv-account-button:hover,
+.rv-account[open] > summary.rv-account-button {
+  border-color: var(--rv-line);
+  background-color: var(--rv-canvas);
+}
+
+.rv-account > summary.rv-account-button:focus-visible {
+  outline: 2px solid var(--rv-focus);
+  outline-offset: 2px;
+}
+
+.rv-account-button > .rv-icon {
+  color: var(--rv-text-secondary);
+}
+
+.rv-account[open] .rv-account-button > .rv-icon {
+  transform: rotate(180deg);
+}
+
+.rv-account-name {
+  display: none;
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .rv-account-name {
+    display: inline;
+  }
+}
+
+.rv-account-panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 16rem;
+  padding: 8px;
+  border: 1px solid var(--rv-line);
+  border-radius: 12px;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+  box-shadow: var(--rv-shadow-2);
+}
+
+.rv-account-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 12px;
+  border-bottom: 1px solid var(--rv-line);
+}
+
+.rv-account-who p {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--rv-fs-sm);
+  line-height: 1.35;
+}
+
+.rv-account-who p strong,
+.rv-account-who p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-account-who p span {
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-account-links,
+.rv-account-links:first-of-type {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-account-links li {
+  margin: 0;
+  list-style: none;
+}
+
+.rv-account-links a,
+.rv-account-signout button,
+.rv-account-signout button:not(:hover) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  font-size: var(--rv-fs-sm);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  color: var(--rv-text);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.rv-account-links a:hover,
+.rv-account-signout button:hover {
+  color: var(--rv-text);
+  background-color: var(--rv-canvas);
+}
+
+.rv-account-links a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.rv-account-links .rv-icon,
+.rv-account-signout .rv-icon {
+  color: var(--rv-text-secondary);
+}
+
+.rv-account-signout {
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--rv-line);
+}
+
+/* ---------- The Account page ---------- */
+.rv-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .rv-account-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rv-account-grid > #profile {
+    grid-row: span 2;
+  }
+}
+
+.rv-account-card {
+  margin: 0;
+}
+
+.rv-account-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rv-account-identity p {
+  margin: 0;
+}
+
+.rv-account-shown {
+  font-size: var(--rv-fs-lg);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rv-account-form {
+  margin: 0 0 20px;
+}
+
+.rv-account-form .rv-field {
+  margin-bottom: 12px;
+}
+
+.rv-account-theme fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.rv-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--rv-line);
+  border-radius: 999px;
+  font-size: var(--rv-fs-sm);
+  cursor: pointer;
+}
+
+.rv-choice:has(input:checked) {
+  border-color: var(--rv-primary);
+  background-color: var(--rv-accent-tint);
+}
+
+.rv-choice input {
+  margin: 0;
+}
+
+.rv-account-done {
+  margin-bottom: 16px;
+}
+
+/* ---------- Home: the two cards of the first row share their top and bottom ---------- */
+@media (min-width: 1280px) {
+  .rv-dash-row.rv-dash-row-trend {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+  }
+
+  .rv-dash-row.rv-dash-row-trend > .rv-card {
+    margin-top: 0;
+  }
+}
+
+.rv-dash-row-trend {
+  margin-bottom: 32px;
+}
+
+.rv-dash-row-trend > .rv-card {
+  margin-bottom: 16px;
+}
+
+/* Inside the card the list is the card's own rows: no second border */
+.rv-card > .rv-attention {
+  margin: 8px -24px 0;
+  border: 0;
+  border-top: 1px solid var(--rv-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rv-card > .rv-attention .rv-attention-row {
+  padding-inline: 24px;
+}
+
+.rv-card .rv-attention-more {
+  margin: 12px 0 0;
+  font-size: var(--rv-fs-sm);
+}
+
+/* ---------- Import evidence: the supported exports as one compact list ---------- */
+.rv-import-supported .rv-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.rv-import-supported .rv-card-title {
+  margin: 0;
+}
+
+.rv-import-sources {
+  gap: 4px 16px;
+}
+
+.rv-import-sources > li {
+  align-items: center;
+  min-height: 36px;
+}
+
+.rv-import-sources .rv-source-format {
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px solid var(--rv-line);
+  border-radius: 999px;
+  font-size: var(--rv-fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+.rv-import-supported .rv-import-foot {
+  margin: 12px 0 0;
+  font-size: var(--rv-fs-sm);
+  color: var(--rv-text-secondary);
+  background-color: var(--rv-surface);
+}
+
+/* ---------- Wide windows, folded rules and the checklist on a phone ---------- */
+
+/* The page column on a wide window: the content stops at 1200px, so beyond 1448px
+   of window it stood at the left with a void at its right. From there the content
+   and the top bar stand in the middle of the column (the column clips what lies
+   past them) */
+@media (min-width: 1449px) {
+  .rv-app .rv-content,
+  .rv-app .rv-topbar-inner {
+    margin-inline: auto;
+  }
+
+}
+
+/* A folded rule shows that it opens: Pico draws the marker of a summary as an
+   image, which the content security policy blocks, so the library rule of a
+   control had no sign that it opens. A triangle of borders points right, and
+   down once the rule is open */
+.rv-rule-more summary {
+  display: list-item;
+  list-style: none;
+  cursor: pointer;
+}
+
+.rv-rule-more summary::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 8px;
+  border-style: solid;
+  border-width: 5px 0 5px 7px;
+  border-color: transparent transparent transparent currentColor;
+  vertical-align: 1px;
+}
+
+.rv-rule-more[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* The checklist on a phone: each control was a card of a name and three lines of
+   two labelled facts (266px), so 51 controls made a page of 15753px at 390px. The
+   facts now run as short lines, the label beside its value, the status chip
+   without one; why a control needs a look follows on one line */
+@media (max-width: 767px) {
+  main .rv-checklist tbody tr[data-control] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: 8px;
+    padding: 4px 0 8px;
+  }
+
+  main .rv-checklist tbody tr[data-control] > th {
+    flex: 1 1 100%;
+    padding-bottom: 6px;
+  }
+
+  main .rv-checklist tbody tr[data-control] > td {
+    flex: 0 1 auto;
+    padding: 2px 0 2px 16px;
+  }
+
+  main .rv-checklist tbody tr[data-control] > td:last-child {
+    flex: 1 1 100%;
+    padding-right: 16px;
+  }
+
+  main .rv-checklist tbody tr[data-control] > td[data-label]::before {
+    display: inline;
+    margin: 0 6px 0 0;
+  }
+
+  main .rv-checklist tbody tr[data-control] > td[data-label="Status"]::before {
+    content: none;
+  }
+
+  main .rv-checklist tbody tr[data-control] > td.rv-coverage {
+    white-space: nowrap;
+  }
+
+  main .rv-checklist tbody tr[data-control] .rv-flags,
+  main .rv-checklist tbody tr[data-control] .rv-flags li {
+    display: inline;
+  }
+
+  main .rv-checklist tbody tr[data-control] .rv-flags li {
+    margin: 0 8px 0 0;
+  }
+}
+
+/* ---------- The glossary index, phone cards, the horizon and long values ---------- */
+
+/* The glossary index is a nav, and Pico lays every nav out as one row (flex,
+   space between) with inline list items, padded links and a negative margin on
+   the first and last list; the chapters stood side by side. It is a column */
+.rv-glossary-index {
+  display: block;
+}
+
+.rv-glossary-index :is(ol, ol:first-of-type, ol:last-of-type) {
+  margin: 0;
+}
+
+.rv-glossary-index li {
+  display: block;
+}
+
+.rv-glossary-index li a {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--rv-link);
+  background-color: var(--rv-canvas);
+}
+
+/* A card on a phone gives its action the whole width: in the second column the
+   buttons of the exceptions and of the reports made before ran past the card */
+@media (max-width: 767px) {
+  main .rv-table-cards tbody tr > td.rv-row-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The review horizon on a phone: drawn 308px wide, its month names were 5px
+   high. Every second month is named, at 26 units (12.5px at 390px; 20 units
+   read 9.6px), set 8 units lower so the letters clear the ticks; the word Today
+   gives way (the line stays, and the sentence above names it) */
+@media (max-width: 599px) {
+  .rv-horizon-month {
+    font-size: 26px;
+    transform: translateY(8px);
+  }
+
+  .rv-horizon-month:nth-of-type(even),
+  .rv-horizon-label {
+    display: none;
+  }
+}
+
+/* The review horizon on a wide window: held to 96px high, the drawing stopped
+   short of the right of its card. From 1280px its words stand at the left and
+   the drawing takes the rest of the card */
+@media (min-width: 1280px) {
+  .rv-horizon {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 0 24px;
+    align-items: center;
+  }
+
+  .rv-horizon-title,
+  .rv-horizon-words {
+    grid-column: 1;
+  }
+
+  .rv-horizon svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* A long value keeps its words whole: an address or a date breaks only where it
+   must, and a line of a few words breaks between them, evenly */
+.rv-verdict .rv-verdict-facts dd,
+.rv-posture-facts dd {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .rv-verdict .rv-verdict-facts {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .rv-verdict .rv-verdict-facts > div {
+    flex: 1 1 9rem;
+  }
+}
+
+/* The reports made before beside the builder: in a column 400px wide three
+   cells broke each date at its hyphens. There each report is a row of two lines,
+   the period whole, then its pack date and its button */
+@media (min-width: 1280px) {
+  .rv-builder-side .rv-snapshots thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .rv-builder-side .rv-snapshots tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rv-line);
+  }
+
+  .rv-builder-side .rv-snapshots tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .rv-builder-side .rv-snapshots tbody th {
+    grid-column: 1 / -1;
+    white-space: nowrap;
+  }
+
+  .rv-builder-side .rv-snapshots td[data-label]::before {
+    content: attr(data-label) " ";
+    font-size: var(--rv-fs-sm);
+    color: var(--rv-text-secondary);
+    background-color: var(--rv-surface);
+  }
+}
+
+.rv-exports td[data-label="Size"] {
+  white-space: nowrap;
+}
+
+/* A domain whose name takes two lines keeps its weight and its bar on its middle */
+.rv-weights :is(th, td) {
+  vertical-align: middle;
+}
+
+/* ---------- The months at the ends of the horizon, and verdict facts ---------- */
+
+/* A month named at an end of the horizon was cut at the edge of the drawing:
+   January when today is one of the last days of December, or the January a year
+   ahead on the first day of the year. The drawing lets it show over the padding
+   of its card */
+.rv-horizon svg {
+  overflow: visible;
+}
+
+/* A fact of a verdict never grows wider than its column for a long word or
+   address: it may shrink, and the value breaks inside it */
+.rv-verdict .rv-verdict-facts > div {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-keep-panel,
+  .rv-gauge-arc {
+    transition: none;
+  }
+}
+
+/* ---------- The horizon on a phone ---------- */
+
+/* On a phone the January of the horizon is named without its year: "Jan 2027",
+   26 units wide each side of its tick, ran 11px past the left of the drawing
+   when today is December 29 to 31. The year is a tspan of the name; the sentence
+   above and the register carry every date */
+@media (max-width: 599px) {
+  .rv-horizon-year {
+    display: none;
+  }
+}
+
+/* ---------- The folded rail, the control drawer and table cells ---------- */
+
+/* With the rail folded at 1440px the page column is 1368px and the content
+   stops at 1200px, so 168px stood empty at its right. The content is centred
+   only beyond 1448px (above), the width at which that void appears beside the
+   open rail of 248px; beside the folded rail of 72px it appears beyond 1272px.
+   From there, while the rail is folded, the content and the top bar stand in the
+   middle of the column, as they do beyond 1448px */
+@media (min-width: 1273px) {
+  body[data-rail="compact"] .rv-content,
+  body[data-rail="compact"] .rv-topbar-inner {
+    margin-inline: auto;
+  }
+
+}
+
+/* The control drawer is a sheet of 38rem, and from 1024px the verdict in it
+   kept the two columns of a page: the status took 14rem and the four facts the
+   333px left, two to a row of 167px, where "11 of 11 (100%)" and "Automatic
+   export" broke into two lines (measured at 1440px). In the drawer the verdict
+   keeps the stacked form of a narrow page at every width: the status on its own
+   row, then the facts two to a row of half the sheet, each wide enough for its
+   value on one line */
+@media (min-width: 1024px) {
+  .rv-drawer .rv-verdict {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rv-drawer .rv-verdict .rv-verdict-status {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rv-line);
+  }
+
+  .rv-drawer .rv-verdict .rv-verdict-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rv-drawer .rv-verdict .rv-verdict-facts > div,
+  .rv-drawer .rv-verdict .rv-verdict-facts > div:last-child {
+    padding: 14px 16px;
+    box-shadow: inset 0 -1px 0 var(--rv-line);
+  }
+
+  .rv-drawer .rv-verdict .rv-verdict-facts > div:nth-child(odd) {
+    box-shadow: inset -1px 0 0 var(--rv-line), inset 0 -1px 0 var(--rv-line);
+  }
+}
+
+/* From 768px to 1079px the checklist lets the coverage wrap (revrook-layout.css),
+   and the date of the evidence shares its class, so at 768px its column
+   would be 82px and a date would break at its hyphens. A date is never broken: the
+   column takes the 96px it needs and the prose columns give it (measured at
+   768px: the table still fits the 704px of the page) */
+@media (min-width: 768px) and (max-width: 1079px) {
+  main .rv-checklist td[data-label="Evidence dated"] {
+    white-space: nowrap;
+  }
+}
+
+/* In a scrolling table every cell may break anywhere (revrook.css), so the
+   Owner of an exception, a column with no minimum of its own, was 83px wide at
+   1440px and "Office manager" read "Office manage/r". A name breaks between its
+   words only, so the column is at least as wide as the longest word of an owner */
+main .rv-exceptions td[data-label="Owner"] {
+  overflow-wrap: break-word;
+}
+
+/* ---------- The main navigation below 1024px ---------- */
+
+/* Below 1024px the main navigation wraps onto more rows instead of
+   scrolling sideways. At 768px its eight links needed 1178px in 767px, and
+   Settings, System and Glossary sat out of view with the cut falling between two
+   links, so the fade at the edge had nothing to dim and gave no cue; at 390px
+   the strip cut "Import evid..." (so phones wrap too). The lists
+   flow inline, so a group can share a row with the next one; the links, their
+   order and the tab order are unchanged. The template's spaces between the items
+   take no room (font-size 0 here; every link sets its own size) */
+@media (max-width: 1023px) {
+  .rv-app .rv-header .rv-nav {
+    display: block;
+    padding-bottom: 0;
+    overflow-x: visible;
+    font-size: 0;
+  }
+
+  .rv-app .rv-header .rv-nav-list {
+    display: inline;
+  }
+
+  .rv-app .rv-header .rv-nav li {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    vertical-align: top;
+  }
+
+  .rv-app .rv-nav-strip::after,
+  .rv-app .rv-header .rv-nav::after {
+    display: none;
+  }
+}
+
+/* The client tabs from 600px: they wrap rather than scroll. At 768px all six
+   were in view, yet the strip scrolled by the 48px kept after the last tab for
+   the fade */
+@media (min-width: 600px) {
+  .rv-tabs-strip > nav {
+    overflow-x: visible;
+  }
+
+  .rv-tabs-strip > nav > ul {
+    flex-wrap: wrap;
+  }
+
+  .rv-tabs-strip::after,
+  .rv-tabs-strip > nav > ul::after {
+    display: none;
+  }
+}
+
+/* Below 600px the client tabs still scroll sideways; besides the fade, a
+   chevron at the right edge says that more tabs follow. It takes no pointer and
+   goes with the fade once the last tab is in view (revrook.js, data-scroll-end).
+   The main navigation wraps instead (above): its links drop their icons and
+   take less padding, so the seven fit in two or three rows at 390px */
+@media (max-width: 599px) {
+  .rv-tabs-strip::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: 14px;
+    width: 8px;
+    height: 8px;
+    margin-top: -6px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    transform: rotate(45deg);
+    pointer-events: none;
+    color: var(--rv-text-secondary);
+  }
+
+  .rv-tabs-strip[data-scroll-end="true"]::before {
+    display: none;
+  }
+
+  .rv-app .rv-header .rv-nav-link {
+    padding: 8px 10px;
+  }
+
+  .rv-app .rv-header .rv-nav-link .rv-icon {
+    display: none;
+  }
+}
+
+/* ---------- Type and motion foundation ---------- */
+
+/* Motion (docs/design-system.md, Motion). Feedback keeps --rv-motion. An arrival
+   takes the longer curve that starts fast and settles, and the one drawn moment of
+   a page is its score arc. Under prefers-reduced-motion the rule of revrook.css
+   cuts every animation and transition, and the page change below is not asked for */
+:root {
+  --rv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --rv-motion-enter: 320ms var(--rv-ease-out);
+  --rv-motion-focal: 720ms var(--rv-ease-out);
+}
+
+/* A page change cross-fades the page column. The rail and the top bar are the same
+   parts on both pages, so each is its own group and stays where it is; a browser
+   without view transitions changes page as before. A browser reads this rule when
+   it meets <body>, so base.html holds the parser until the stylesheets are in
+   (js/page-change.js) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.rv-app > .rv-header {
+  view-transition-name: rv-rail;
+}
+
+.rv-topbar {
+  view-transition-name: rv-topbar;
+}
+
+/* A view-transition-name makes the top bar a stacking context of its own, so the
+   account menu inside it (z-index 60) only rises within the bar: the page after
+   it, whose cards and client tabs have names of their own, drew over the open menu
+   and took the clicks on Settings, Glossary and Sign out. The bar itself is lifted
+   above the page (whose highest layer is the sticky rail, 10), and stays under the
+   skip link (20) and a chart's tip (30); the control drawer is a dialog in the top
+   layer and stays above all of them */
+.rv-app .rv-topbar {
+  position: relative;
+  z-index: 15;
+}
+
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--rv-ease-out);
+}
+
+::view-transition-old(root) {
+  animation-duration: 120ms;
+}
+
+/* The score arc of a page (the gauge of Home, the large ring of a client) draws
+   from nothing to its value once; the rings of a table row do not */
+@keyframes rv-arc-in {
+  from {
+    stroke-dasharray: 0 400;
+  }
+}
+
+.rv-gauge-arc,
+.rv-ring-large .rv-ring-arc {
+  animation: rv-arc-in var(--rv-motion-focal) both;
+}
+
+/* A list arrives as a list: the stat cards of Home and the rows of a
+   needs-attention list rise into place one after the other, the last of them a
+   quarter of a second after the first. They are in place from the start when
+   motion is reduced (the delay alone would hide a row until its turn) */
+@keyframes rv-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.rv-stat-grid > .rv-stat,
+.rv-attention-row {
+  animation: rv-arrive var(--rv-motion-enter) both;
+}
+
+.rv-stat-grid > .rv-stat:nth-child(2),
+.rv-attention-row:nth-child(2) {
+  animation-delay: 35ms;
+}
+
+.rv-stat-grid > .rv-stat:nth-child(3),
+.rv-attention-row:nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.rv-stat-grid > .rv-stat:nth-child(4),
+.rv-attention-row:nth-child(4) {
+  animation-delay: 105ms;
+}
+
+.rv-attention-row:nth-child(5) {
+  animation-delay: 140ms;
+}
+
+.rv-attention-row:nth-child(6) {
+  animation-delay: 175ms;
+}
+
+.rv-attention-row:nth-child(7) {
+  animation-delay: 210ms;
+}
+
+.rv-attention-row:nth-child(n + 8) {
+  animation-delay: 245ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-stat-grid > .rv-stat,
+  .rv-attention-row,
+  .rv-gauge-arc,
+  .rv-ring-large .rv-ring-arc,
+  .rv-mix-bar,
+  .rv-domain .rv-bar {
+    animation: none;
+  }
+}
+
+/* Inter: figures of one width wherever numbers stand under each other, headings
+   that break into lines of like length, and the parts a browser draws itself in
+   the colours of the page */
+main table {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+html {
+  scrollbar-color: var(--rv-line-strong) transparent;
+}
+
+input,
+textarea {
+  caret-color: var(--rv-primary);
+}
+
+::selection {
+  color: var(--rv-text);
+  background-color: var(--rv-accent-tint);
+}
+
+/* ---------- The client overview and the checklist ---------- */
+
+/* The side column of the overview: the freshness line and the recent changes, one
+   under the other beside the domains */
+.rv-overview-side {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rv-overview-side > .rv-card {
+  margin: 0;
+}
+
+.rv-overview-side > #recent-changes {
+  flex: 1;
+}
+
+.rv-overview-side .rv-timeline {
+  margin-top: 16px;
+}
+
+/* A bar of controls by status grows from its left end when the page opens, the
+   domains one after the other. The clip is gone once it has run, so the focus
+   ring of a segment is never cut */
+@keyframes rv-bar-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.rv-mix-bar,
+.rv-domain .rv-bar {
+  animation: rv-bar-in var(--rv-motion-focal) backwards;
+}
+
+.rv-domain:nth-child(2) .rv-bar {
+  animation-delay: 40ms;
+}
+
+.rv-domain:nth-child(3) .rv-bar {
+  animation-delay: 80ms;
+}
+
+.rv-domain:nth-child(4) .rv-bar {
+  animation-delay: 120ms;
+}
+
+.rv-domain:nth-child(5) .rv-bar {
+  animation-delay: 160ms;
+}
+
+.rv-domain:nth-child(6) .rv-bar {
+  animation-delay: 200ms;
+}
+
+.rv-domain:nth-child(7) .rv-bar {
+  animation-delay: 240ms;
+}
+
+.rv-domain:nth-child(n + 8) .rv-bar {
+  animation-delay: 280ms;
+}
+
+/* Over a page change the parts of a client that both pages share keep their
+   place: the name with its actions, the tabs, and every row of the checklist,
+   named after its control. Narrowing or sorting the checklist is a page change,
+   so a row that stays slides to its new place, one that leaves fades out and one
+   that comes fades in. A browser that cannot read a name from an attribute drops
+   the last rule and cross-fades the table with the page. With reduced motion a
+   page change is not animated at all and the bars are whole from the start (the
+   block above) */
+.rv-content > .rv-client-header {
+  view-transition-name: rv-client-header;
+}
+
+.rv-content > .rv-tabs-strip {
+  view-transition-name: rv-client-tabs;
+}
+
+.rv-checklist tr[data-control] {
+  view-transition-name: attr(data-control type(<custom-ident>), none);
+}
+
+/* ---------- Every other page ---------- */
+
+/* Nothing shifts between two pages. A page too short to scroll had no scrollbar,
+   so its content stood 7px to the right of the content of a long page; the room
+   of the scrollbar is kept on every page. A client with actions beside its name
+   was 5px taller than one without, so the tabs moved down and up from one page of
+   a client to the next; the name keeps the height of a button */
+html {
+  scrollbar-gutter: stable;
+}
+
+.rv-content > .rv-client-header {
+  min-height: 38px;
+}
+
+/* The clients list keeps its rows over a page change, as the checklist does: a
+   sort, a search, a band or a page of the list moves the rows that stay. The name
+   comes from data-part (client-12): the id alone cannot be a name, it starts with
+   a digit */
+.rv-clients tr[data-part] {
+  view-transition-name: attr(data-part type(<custom-ident>), none);
+}
+
+/* The control drawer arrives on the arrival curve (it opened in 150ms, the time
+   of a hover); the rule of revrook-layout.css keeps its name and its keyframes */
+dialog.rv-drawer[open] {
+  animation-duration: 320ms;
+  animation-timing-function: var(--rv-ease-out);
+}
+
+/* Signed out, from 1024px: the panel is half the window and its words stood at
+   its left edge with the rest empty. They are one column of 24rem in the middle
+   of the panel, still read from the left */
+@media (min-width: 1024px) {
+  .rv-auth-panel {
+    padding-inline: max(40px, calc(50% - 12rem));
+  }
+}
+
+/* ---------- The logo of the business ---------- */
+
+/* Settings: the logo has a form of its own under the name and the address, set off
+   by a rule; its picture stands on the cover preview above the name */
+.rv-settings-logo {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-settings-logo .rv-card-title {
+  margin-bottom: 12px;
+}
+
+/* The words of the field are as wide as the field of the name above them */
+.rv-settings-logo .rv-field {
+  max-width: 34rem;
+}
+
+.rv-settings-logo .rv-inline-form {
+  margin-top: 12px;
+}
+
+.rv-cover-logo {
+  display: block;
+  max-width: 160px;
+  max-height: 44px;
+  margin: 0 0 10px;
+}
+
+/* ---------- The sheet of Preview and export ---------- */
+
+/* The sheet is drawn as the report is. Its head is the dark head of the cover: the
+   roles take the colours of the cover inside it (named on the paper, with its
+   other fixed values), so the name, the client and the period read white on
+   charcoal; a violet rule closes it, as on the file */
+.rv-sheet-band .rv-sheet .rv-sheet-cover {
+  --rv-surface: var(--rv-cover-ground);
+  --rv-text: var(--rv-cover-ink);
+  --rv-text-secondary: var(--rv-cover-ink);
+  --rv-gray: var(--rv-cover-line);
+  --rv-plate: var(--rv-cover-ink);
+  margin: -32px -36px 24px;
+  padding: 28px 36px 22px;
+  border-bottom: 3px solid var(--rv-primary);
+  /* a faint line round the head: in the light theme the band behind the sheet is
+     the same charcoal, and the edge of the sheet would be lost */
+  box-shadow: inset 0 0 0 1px var(--rv-gray);
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* The logo stands on a white plate, so a dark mark is seen on the dark head */
+.rv-sheet-logo {
+  display: block;
+  max-width: 180px;
+  max-height: 48px;
+  margin: 0 0 16px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background-color: var(--rv-plate);
+}
+
+.rv-sheet-cover .rv-sheet-head {
+  margin-bottom: 20px;
+}
+
+.rv-sheet-cover .rv-sheet-subtitle {
+  margin-bottom: 4px;
+}
+
+.rv-sheet-period {
+  margin: 0;
+  font-size: var(--rv-fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* The score as the dial of the cover, beside who prepared the report and when */
+.rv-sheet-top {
+  display: grid;
+  gap: 16px 28px;
+  align-items: start;
+}
+
+@media (min-width: 600px) {
+  .rv-sheet-top {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rv-sheet-top .rv-sheet-facts > div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+}
+
+.rv-sheet-score {
+  text-align: center;
+}
+
+.rv-sheet-score .dial {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.rv-sheet .dial-track,
+.rv-sheet .dial-value {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.rv-sheet .dial-track {
+  stroke: var(--rv-line-strong);
+}
+
+.rv-sheet .dial-value {
+  stroke: var(--rv-primary);
+}
+
+.rv-sheet .dial-number {
+  font-size: var(--rv-fs-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: var(--rv-text);
+}
+
+/* the smallest size of the scale; the drawing is 120 units wide, shown at 150px */
+.rv-sheet .dial-caption {
+  font-size: var(--rv-fs-xs);
+  fill: var(--rv-text-secondary);
+}
+
+.rv-sheet-rating {
+  margin: 2px 0 0;
+  font-size: var(--rv-fs-md);
+  font-weight: 650;
+  color: var(--rv-text);
+  background-color: var(--rv-surface);
+}
+
+/* The controls by status as one bar, above their counts */
+.rv-sheet .mix {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 14px 0 0;
+}
+
+.rv-sheet .mix-protected {
+  fill: var(--rv-status-protected);
+}
+
+.rv-sheet .mix-needs-attention {
+  fill: var(--rv-status-needs-attention);
+}
+
+.rv-sheet .mix-not-protected {
+  fill: var(--rv-status-not-protected);
+}
+
+.rv-sheet .mix-not-checked {
+  fill: var(--rv-gray);
+}
+
+@media (max-width: 599px) {
+  .rv-sheet-band .rv-sheet .rv-sheet-cover {
+    margin: -20px -18px 20px;
+    padding: 20px 18px 18px;
+  }
+}
+
+/* ---------- The sources table of a client's evidence page ---------- */
+
+/* It stands in a scroll region like the other wide tables, so a column can never
+   be cut off, and keeps the look it had outside one */
+.rv-sources-scroll thead th {
+  color: var(--rv-text);
+}
+
+.rv-sources-scroll td {
+  max-width: none;
+  overflow-wrap: break-word;
+}
+
+/* Between the cards (below 768px) and the wide page it was a few tens of pixels
+   wider than its card: less air in a cell and a shorter age bar let it fit */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .rv-sources :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .rv-sources .rv-age-cell .rv-age-bar {
+    min-width: 64px;
+  }
+}

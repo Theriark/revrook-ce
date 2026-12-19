@@ -1,0 +1,132 @@
+{#- The score chart (app/ui/dashboard.py, trend_chart): one line per client from the
+    stored reports, drawn on the server and made interactive by charts.js. Every
+    stored report is a mark, a real link to that report, with the exact values in
+    its title and in data-tip (the tooltip); the marks of a chart are one tab stop
+    with roving focus (data-roving), so the arrow keys walk the trail of reports
+    and Enter opens one. The drawing carries role="group", not img, because it
+    holds links. Used by _trend_chart.html (Home) and _history_chart.html (one
+    client). `title_id` names the heading of the card; `prefix` the ids of the
+    descriptions. Each line has its own mark shape as well as its own dash, so the
+    clients are told apart where no line is drawn: a client with one report in
+    the range and none before it has a mark alone, larger and ringed, never a
+    made-up line. A line that enters from the report before the range
+    (`continues_from`) is a drawn line: its mark is not ringed. -#}
+{% import "_icons.html" as i %}
+{% macro score_chart(chart, title_id, prefix, words) -%}
+<svg class="rv-chart rv-chart-{{ chart.kind }}" viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="group" aria-labelledby="{{ title_id }} {{ prefix }}-desc{% if chart.kind != "wide" %}-{{ chart.kind }}{% endif %}" data-roving>
+<desc id="{{ prefix }}-desc{% if chart.kind != "wide" %}-{{ chart.kind }}{% endif %}">{{ words }} Each point is a stored report: the arrow keys move between the points and Enter opens the report. The numbers are in the table that follows.</desc>
+<g class="rv-chart-grid">
+{% for y, label in chart.y_ticks %}
+<line x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ y }}" y2="{{ y }}"/>
+<text x="{{ chart.left - 8 }}" y="{{ y }}" text-anchor="end" dominant-baseline="middle">{{ label }}</text>
+{% endfor %}
+</g>
+<g class="rv-chart-axis">
+{% for x, label, anchor in chart.x_ticks %}
+<text x="{{ x }}" y="{{ chart.bottom + 18 }}" text-anchor="{{ anchor }}">{{ label }}</text>
+{% endfor %}
+</g>
+{% for line in chart.lines %}
+{% set shape = loop.index0 %}
+{% set solo = not line.points %}
+<g class="rv-chart-line" data-series="{{ line.client_id }}">
+{% if line.points %}<polyline points="{{ line.points }}"{% if line.dash %} stroke-dasharray="{{ line.dash }}"{% endif %}/>{% endif %}
+{#- A label pushed away from the end of its line by the labels around it is tied
+    to it by a short leader, drawn under the marks. -#}
+{% if chart.labelled and line.leader %}{% set x1, y1, x2, y2 = line.leader %}<line class="rv-chart-leader" x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"/>{% endif %}
+{% for mark in line.marks %}<a class="rv-mark" href="/{{ mark.path }}" data-tip="{{ mark.tip }}"><title>{{ mark.tip }}</title>{% if solo %}<circle class="rv-mark-halo" cx="{{ mark.x }}" cy="{{ mark.y }}" r="8"/>{% endif %}{{ marker(shape, mark.x, mark.y, 5 if solo else 3.5) }}</a>{% endfor %}
+{#- A label too long for its two lines ends in "...": its title carries
+    the whole name, so pointing at the label shows it, as the legend and the table
+    under the chart do. -#}
+{% if chart.labelled %}{% set shown = line.label or [line.short_name] %}<text x="{{ chart.right + 10 }}" y="{{ line.label_y }}" dominant-baseline="middle">{% if shown|join(" ") != line.name %}<title>{{ line.name }}</title>{% endif %}{% for words in shown %}<tspan x="{{ chart.right + 10 }}"{% if not loop.first %} dy="14"{% endif %}>{{ words }}</tspan>{% endfor %}</text>{% endif %}
+</g>
+{% endfor %}
+</svg>
+{%- endmacro %}
+
+{#- The mark of the line drawn `shape`-th: a circle, a square, a diamond, a
+    triangle up, a triangle down or a cross, centred on (x, y) with a radius of
+    about `r`. The legend of _trend_chart.html draws the same shape beside the
+    name, so a client is found by its shape as well as by its dash, and never by
+    colour alone. -#}
+{% macro marker(shape, x, y, r) -%}
+{%- set cx = x|float -%}{%- set cy = y|float -%}{%- set kind = shape % 6 -%}
+{%- if kind == 0 -%}
+<circle class="rv-mark-shape" cx="{{ "%.1f"|format(cx) }}" cy="{{ "%.1f"|format(cy) }}" r="{{ r }}"/>
+{%- else -%}
+{%- if kind == 1 -%}{%- set at = [(-0.9, -0.9), (0.9, -0.9), (0.9, 0.9), (-0.9, 0.9)] -%}
+{%- elif kind == 2 -%}{%- set at = [(0, -1.25), (1.25, 0), (0, 1.25), (-1.25, 0)] -%}
+{%- elif kind == 3 -%}{%- set at = [(0, -1.3), (1.2, 0.9), (-1.2, 0.9)] -%}
+{%- elif kind == 4 -%}{%- set at = [(0, 1.3), (1.2, -0.9), (-1.2, -0.9)] -%}
+{%- else -%}{%- set at = [(-0.4, -1.2), (0.4, -1.2), (0.4, -0.4), (1.2, -0.4), (1.2, 0.4), (0.4, 0.4), (0.4, 1.2), (-0.4, 1.2), (-0.4, 0.4), (-1.2, 0.4), (-1.2, -0.4), (-0.4, -0.4)] -%}
+{%- endif -%}
+<polygon class="rv-mark-shape" points="{% for dx, dy in at %}{{ "%.1f"|format(cx + dx * r) }},{{ "%.1f"|format(cy + dy * r) }}{% if not loop.last %} {% endif %}{% endfor %}"/>
+{%- endif -%}
+{%- endmacro %}
+
+{#- What a sparse range means, in words above the drawing. A line needs two
+    reports of the same client: a client with one report in the range is one mark
+    and no line, and the note says so instead of leaving the reader to wonder
+    where the lines went (found on 24 October: the lines seen at 90 days were gone
+    at 30 and 7, where each client had only its report of 23 October). A line
+    that enters from the report before the range (`continues_from`)
+    starts at the left edge without a mark there, and the note names that report
+    and its date. `scope` names the range ("in the last 30 days"), `before` the
+    time before it ("before the last 30 days"); `wider` invites a longer range, or
+    is empty. Nothing is said when every line joins reports of the range. -#}
+{% macro sparse_note(chart, scope, before, wider) -%}
+{%- set ns = namespace(single=[], drawn=0, enters=[]) -%}
+{%- for line in chart.lines -%}
+{%- if line.points -%}{%- set ns.drawn = ns.drawn + 1 -%}{%- else -%}{%- set ns.single = ns.single + [line.name] -%}{%- endif -%}
+{%- if line.continues_from -%}{%- set ns.enters = ns.enters + [line] -%}{%- endif -%}
+{%- endfor -%}
+{%- if ns.single or ns.enters -%}
+<p class="rv-chart-note"{% if ns.single %} data-sparse="{{ "some" if ns.drawn else "all" }}"{% endif %}{% if ns.enters %} data-enters="{{ ns.enters|length }}"{% endif %}>{{ i.icon("info", "sm") }}<span>
+{%- if ns.single and ns.drawn -%}
+{{ ns.single|join(", ") }} {{ "has" if ns.single|length == 1 else "have" }} one report {{ scope }}, so {{ "it is drawn as a ringed mark" if ns.single|length == 1 else "they are drawn as ringed marks" }} without a line.
+{%- elif ns.single and chart.lines|length == 1 -%}
+One report {{ scope }}, so there is no line yet: a line joins two reports or more. The ringed mark is that report.
+{%- elif ns.single -%}
+One report per client {{ scope }}, so there is no line yet: a line joins two reports or more of the same client. Each ringed mark is one report.
+{%- endif -%}
+{%- if ns.enters -%}{% if ns.single %} {% endif -%}
+{%- if ns.enters|length == 1 -%}
+The line of {{ ns.enters[0].name }} starts at the left edge: it comes from the report of {{ ns.enters[0].continues_from }}, {{ before }}, which has no mark here.
+{%- else -%}
+Lines that start at the left edge come from each client's report {{ before }}, which has no mark here: {% for line in ns.enters %}{{ line.name }} {{ line.continues_from }}{% if not loop.last %}, {% endif %}{% endfor %}.
+{%- endif -%}
+{%- endif -%}
+{%- if wider and (ns.enters or not ns.drawn) %} {{ wider }}{% endif -%}
+</span></p>
+{%- endif -%}
+{%- endmacro %}
+
+{#- The numbers behind a score chart: every report of every line, each a link. -#}
+{% macro score_table(chart, caption) -%}
+<details class="rv-chart-data">
+<summary>Show the numbers</summary>
+<div class="rv-table-scroll">
+<table class="rv-table-cards rv-trend-table">
+<caption>{{ caption }}</caption>
+<thead><tr><th scope="col">Client</th><th scope="col">Report date</th><th scope="col">Score</th><th scope="col">Band</th></tr></thead>
+<tbody>
+{% for line in chart.lines %}{% for mark in line.marks %}
+<tr data-series="{{ line.client_id }}"><th scope="row">{{ line.name }}</th><td data-label="Report date"><a href="/{{ mark.path }}">{{ mark.day }}</a></td><td data-label="Score" class="rv-numeric">{{ mark.score }}</td><td data-label="Band">{{ mark.band }}</td></tr>
+{% endfor %}{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{%- endmacro %}
+
+{#- The range of a chart: real submit buttons of a GET form, so the page draws the
+    chosen range without script; with script charts.js asks data-fragment for the
+    card body and swaps it into data-target in place. The pressed one is the range
+    drawn. `action` is the page that holds the chart without its leading slash
+    (the template writes the slash, so the address is visibly same-origin). -#}
+{% macro range_form(action, fragment, target, name, choices, chosen, label) -%}
+<form class="rv-range" method="get" action="/{{ action }}" data-fragment="{{ fragment }}" data-target="{{ target }}" aria-label="{{ label }}">
+<span class="rv-range-label">Show</span>
+{% for value, words in choices %}<button type="submit" class="rv-range-choice" name="{{ name }}" value="{{ value }}" aria-pressed="{{ 'true' if value == chosen else 'false' }}">{{ words }}</button>{% endfor %}
+</form>
+{%- endmacro %}

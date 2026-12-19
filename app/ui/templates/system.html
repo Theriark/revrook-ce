@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% import "_status.html" as s %}
+{% import "_icons.html" as i %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+<div class="rv-page-header">
+<div><h1>System</h1><p class="rv-page-purpose">Worker, connections, data export and client deletion. revrook {{ version }}{% if revision %}, build {{ revision }}{% endif %}, role {{ role }}.</p></div>
+</div>
+{% if deleted %}
+<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>The client was deleted, with its evidence, reports and files. Its audit entries and its hash chain remain.</span></p>
+{% endif %}
+{% include "_errors.html" %}
+
+<section class="rv-verdict" id="worker" aria-labelledby="worker-title">
+<h2 id="worker-title" class="rv-sr-only">Worker</h2>
+<div id="worker-status" class="rv-verdict-status">{{ s.status(worker_label) }}</div>
+<dl class="rv-facts rv-verdict-facts">
+<div><dt>Newest heartbeat</dt><dd>{% if worker.last_beat %}<time datetime="{{ worker.last_beat.isoformat() }}">{{ worker.last_beat.strftime("%Y-%m-%d %H:%M:%S") }} UTC</time>, {{ age }} ago{% else %}None yet{% endif %}</dd></div>
+<div><dt>Banner after</dt><dd>{{ stale_seconds }} seconds without a report</dd></div>
+<div><dt>Schedules</dt><dd>{{ schedules|length }}</dd></div>
+<div><dt>Role of this process</dt><dd>{{ role }}</dd></div>
+</dl>
+</section>
+<p class="rv-section-note rv-worker-note">Runs schedules, expiry reminders and retention clean-up. After {{ stale_seconds }} silent seconds, every page shows a banner.</p>
+
+<section id="schedules-section" aria-labelledby="schedules-title">
+<div class="rv-section-head">
+<div><h2 id="schedules-title">Schedules</h2><p class="rv-section-note">What the worker runs, all times UTC.</p></div>
+</div>
+{% if schedules %}
+<table id="schedules" class="rv-table-cards rv-schedules">
+<caption>Every schedule, with its last and next run</caption>
+<thead>
+<tr>
+<th scope="col">Name</th>
+<th scope="col">Kind</th>
+<th scope="col">Client</th>
+<th scope="col">When</th>
+<th scope="col">On</th>
+<th scope="col">Last run</th>
+<th scope="col">Next run</th>
+</tr>
+</thead>
+<tbody>
+{% for line in schedules %}
+<tr>
+<th scope="row">{{ line.title }}</th>
+<td data-label="Kind">{{ line.kind_text }}</td>
+<td data-label="Client">{{ line.client_name or "All" }}</td>
+<td data-label="When">{% if line.when_is_expression %}<code>{{ line.when_text }}</code>{% else %}{{ line.when_text }}{% endif %}</td>
+<td data-label="On">{% if line.enabled %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Yes</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> No</span>{% endif %}</td>
+<td data-label="Last run" class="rv-date">{% if line.last_run_at %}{{ line.last_run_at.strftime("%Y-%m-%d %H:%M") }}{% else %}Never{% endif %}</td>
+<td data-label="Next run" class="rv-date">{% if not line.enabled %}None, switched off{% elif line.next_run_at %}{{ line.next_run_at.strftime("%Y-%m-%d %H:%M") }}{% else %}None{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<div class="rv-empty" id="schedules-empty">
+{{ i.icon("system", "xl") }}
+<p class="rv-empty-title">There are no schedules yet</p>
+<p class="rv-empty-text">The worker adds the daily reminder and clean-up schedules when it starts. Start the worker, then come back to this page.</p>
+</div>
+{% endif %}
+</section>
+
+<div class="rv-two rv-system-grid">
+<section class="rv-card" id="services" aria-labelledby="services-title">
+<h2 id="services-title" class="rv-card-title">Reminders and outside services</h2>
+<p class="rv-card-subtitle">Installation settings, except the reminder address.</p>
+<ul class="rv-services">
+<li>{% if mail_relay %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Set</span><span>A mail relay is set (SMTP_HOST).</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> Not set</span><span>No mail relay is set, so no reminder is sent (SMTP_HOST and SMTP_FROM).</span>{% endif %}</li>
+<li>{% if reminder_set %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Set</span><span>A reminder address is set in <a href="/settings">Settings</a>.</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> Not set</span><span>No reminder address is set in <a href="/settings">Settings</a>.</span>{% endif %}</li>
+<li>{% if heartbeat_url %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> Set</span><span>The worker sends a heartbeat to HEARTBEAT_URL once a minute.</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> Not set</span><span>No outside heartbeat is set (HEARTBEAT_URL).</span>{% endif %}</li>
+<li>{% if metrics %}<span class="rv-status-protected"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> On</span><span>Metrics are on at /metrics, behind the token of METRICS_TOKEN.</span>{% else %}<span class="rv-status-not-checked"><span class="rv-status-icon" aria-hidden="true">&#8211;</span> Off</span><span>Metrics are off (METRICS_TOKEN is not set).</span>{% endif %}</li>
+</ul>
+</section>
+
+<section class="rv-card" id="your-data" aria-labelledby="your-data-title">
+<h2 id="your-data-title" class="rv-card-title">Your data</h2>
+<p class="rv-card-subtitle">A zip of CSV files: the clients by name, their evidence, facts, reports, exceptions, export history and schedules (with the names given to them), and the audit trail. Two names a person types are included: client names and schedule names. Left out: user accounts, password hashes and API tokens, who made each audit entry, the pseudonym keys of the clients, the other text people typed in the pages (notes, reviewer names, exception owners, reasons and compensating controls, report notes), the kept files, the business settings and the import profiles.</p>
+<p class="rv-card-text">For a full backup that can be restored, copy the database and the evidence folder as described in the operations guide, docs/operations.md, section Backup.</p>
+<form id="export-form" method="post" action="/system/export">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="rv-actions">
+<button type="submit">Download all data as CSV files</button>
+<a role="button" class="rv-button-quiet" href="/evidence/integrity">Check the evidence hash chains</a>
+</div>
+</form>
+</section>
+</div>
+
+<section class="rv-card rv-danger-card" id="delete-client" aria-labelledby="delete-title">
+<h2 id="delete-title" class="rv-card-title">Delete a client</h2>
+<p class="rv-card-subtitle">Deleting a client removes its evidence, facts, reports, exports, kept files and its pseudonym key for good. Its audit entries and its hash chain remain. This cannot be undone.</p>
+{% if clients %}
+<ul id="clients" class="rv-delete-list">
+{% for client in clients %}
+<li>
+{#- The script (revrook.js) keeps the button off until the name is typed as the
+    client is called and shows Cancel, as the bulk dialog of the clients list does.
+    A name that does not match comes back here with this form open (back=system). -#}
+{%- set refused = client.id == refused_id %}
+<details class="rv-confirm"{% if refused %} open{% endif %}>
+<summary>Delete {{ client.name }}</summary>
+<div class="rv-confirm-body">
+<form method="post" action="/system/clients/{{ client.id }}/delete">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input type="hidden" name="back" value="system">
+<div class="rv-field">
+<label for="confirm-{{ client.id }}">To delete {{ client.name }}, type its name</label>
+<input id="confirm-{{ client.id }}" name="confirm" type="text" maxlength="200" required autocomplete="off" data-confirm-name="{{ client.name }}"{% if refused %} aria-invalid="true" aria-describedby="confirm-{{ client.id }}-error"{% endif %}>
+{% if refused %}<small id="confirm-{{ client.id }}-error" class="rv-field-error">{{ refused_message }}</small>{% endif %}
+</div>
+<div class="rv-actions">
+<button type="submit" class="rv-button-danger">Delete {{ client.name }} for good</button>
+<button type="button" class="rv-button-quiet" data-confirm-cancel hidden>Cancel</button>
+</div>
+</form>
+</div>
+</details>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="rv-card-text">There are no clients.</p>
+{% endif %}
+</section>
+{% endblock %}

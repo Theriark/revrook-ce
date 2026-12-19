@@ -1,0 +1,1242 @@
+{
+  "schemaVersion": 4,
+  "schemaNote": "Schema 4 (introduced with pull request #63 and kept by every recapture since): one capture set, whose pictures come from several Development deployments, each recorded per picture under candidate (see candidate.later and candidate.latest); fields common to every picture are given once at the top. Schema 3 and earlier, with several capture identities, are history (see history).",
+  "product": "revrook-ce",
+  "repository": "Theriark/revrook-ce",
+  "documentationRevision": "the 62 pictures as docs/images/README.md lists them: 4 of 2026-12-17 on b1c4afc, 2 of 2026-12-15 on 00ae7f3, 44 of 2026-12-15 on 7ff2a8e, 7 on 9bfbb24, 2 on ec65799, 1 on 15d10a9 and 2 on 0f705ca. History: the set of 2026-11-13 and 2026-11-14 was first recorded on a documentation branch from development at fd6e0f95f75868d7e38b3261241a61e59377279c (the merge of pull request #144)",
+  "candidate": {
+    "source": "development 0f705ca, the Development deployment",
+    "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
+    "baseCommit": "0f705cace6f1d91c950693a2f1d67552904a2744",
+    "workingTreeChanges": [],
+    "rcSource": "the source of the release candidate is the merge commit of this pull request into development; it changes documentation only (the pictures, this manifest and the texts that describe them), so the application it builds is the one pictured",
+    "imageDigest": "sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94",
+    "image": "ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94",
+    "deployedAt": "2026-11-13, between the push of the commit at 22:08 UTC and the capture at 22:40 UTC",
+    "target": "the Development site",
+    "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 0f705cace6f1, role all, during the session of 2026-11-13 (system-1440.png now shows build 7ff2a8ecedcf, taken again on 2026-12-15 at 19:38, see recapture20261215); the running service was read as image digest sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94 for the Stage promotion of the same commit (v27.0.0-rc.10)",
+    "browserCheck": "none claimed: these are documentation pictures of the Development site; taking them does not test the product",
+    "allPicturesOnThisCandidate": false,
+    "later": [
+      {
+        "source": "development ec65799, the Development deployment",
+        "commit": "ec65799cc7a5927e8352eef0d864f15d76c7a51e",
+        "target": "the Development site",
+        "evidence": "see recapture20261207",
+        "pictures": [
+          "client-overview-390-keep-dark.png",
+          "client-overview-390-keep.png"
+        ]
+      },
+      {
+        "source": "development 15d10a9, the Development deployment",
+        "commit": "15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec",
+        "target": "the Development site",
+        "evidence": "see recapture20261207b",
+        "pictures": [
+          "evidence-1440-dns-check-done.png"
+        ]
+      },
+      {
+        "source": "development 9bfbb24, the Development deployment",
+        "commit": "9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0, build 9bfbb246a63f, role all, throughout the session; system-1440.png pictured it at 17:51:35, among the 23 pictures taken again after the six renames, and was taken again on 2026-12-15 on 7ff2a8e; see recapture20261211b; imports-390.png and clients-390-selected.png were taken again on 2026-12-17, see recapture20261217",
+        "pictures": [
+          "client-overview-1440-keep-chosen-dark.png",
+          "client-overview-768-keep-dark.png",
+          "client-overview-768-keep.png",
+          "evidence-1440-dns-check.png",
+          "glossary-1440.png",
+          "home-390.png",
+          "not-found-1440.png"
+        ]
+      },
+      {
+        "source": "development 7ff2a8e, the Development deployment",
+        "commit": "7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0, build 7ff2a8ecedcf, role all, during the session (pictured in system-1440.png); see recapture20261215; checklist-1440.png, control-drawer-1440.png and home-1440-rook-chosen-dark.png were taken again later, see recapture20261215b and recapture20261217",
+        "pictures": [
+          "checklist-1440-tools.png",
+          "checklist-768-tools.png",
+          "client-overview-1440-rail-folded-dark.png",
+          "client-overview-1440.png",
+          "clients-1440-delete-dialog.png",
+          "clients-1440-filtered.png",
+          "clients-1440-report-dialog.png",
+          "clients-1440-selected.png",
+          "clients-1440.png",
+          "clients-390.png",
+          "clients-768.png",
+          "control-1440.png",
+          "evidence-1440.png",
+          "evidence-explorer-1440-dark.png",
+          "evidence-explorer-1440.png",
+          "evidence-explorer-390.png",
+          "evidence-explorer-768.png",
+          "evidence-integrity-1440.png",
+          "exceptions-1440.png",
+          "export-history-1440.png",
+          "home-1440-dark.png",
+          "home-1440-drivers-dark.png",
+          "home-1440-drivers.png",
+          "home-1440-rail-folded-dark.png",
+          "home-1440-scenes-hidden-dark.png",
+          "home-1440-score-over-time.png",
+          "home-1440.png",
+          "home-390-rookery-dark.png",
+          "home-390-rookery.png",
+          "home-768-dark.png",
+          "home-768.png",
+          "imports-1440-files-chosen.png",
+          "imports-1440-result.png",
+          "imports-1440.png",
+          "profile-editor-1440.png",
+          "profile-editor-preview-1440.png",
+          "report-builder-1440.png",
+          "report-preview-1440.png",
+          "report-preview-file-1440.png",
+          "report-preview-file-390-table.png",
+          "report-preview-file-390.png",
+          "report-preview-file-full-1440.png",
+          "settings-1440.png",
+          "system-1440.png"
+        ]
+      },
+      {
+        "source": "development 00ae7f3, the Development deployment",
+        "commit": "00ae7f3dd78894707c594591dff7fd45d8fff36d",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0, build 00ae7f3dd788, role all, before the pictures were taken; see recapture20261215b",
+        "pictures": [
+          "checklist-1440.png",
+          "checklist-390.png"
+        ]
+      }
+    ],
+    "latest": {
+      "source": "development b1c4afc, the Development deployment",
+      "commit": "b1c4afc6ac0393cfde766c0d9f0875494c443e4d",
+      "target": "the Development site",
+      "evidence": "the System page of the site showed revrook 27.0.0, build b1c4afc6ac03, role all, before the pictures were taken; see recapture20261217",
+      "pictures": [
+        "clients-390-selected.png",
+        "control-drawer-1440.png",
+        "home-1440-rook-chosen-dark.png",
+        "imports-390.png"
+      ]
+    },
+    "note": "candidate is the set of 2026-11-13 (2 pictures still current); later lists the Development deployments of every later picture, oldest first, and latest the newest of them"
+  },
+  "releaseCandidate": "not set by this documentation: the Promote - Stage workflow mints the candidate tag (v27.<minor>.<patch>-rc.<n>) and Release the release tag v27.0.0. History: v27.0.0-rc.1 to v27.0.0-rc.21 name the candidates so far; rc.10 was application commit 0f705cac, with the pictures of 2026-11-13",
+  "applicationVersionShown": "27.0.0, build 7ff2a8ecedcf on the System page as pictured on 2026-12-15 at 19:38 (system-1440.png), the build of the 44 pictures of 2026-12-15 19:22 to 19:44 still current (recapture20261215); build b1c4afc6ac03 for the four pictures of 2026-12-17 (recapture20261217); build 00ae7f3dd788 for checklist-1440.png and checklist-390.png (recapture20261215b); build 9bfbb246a63f for the seven pictures of 2026-12-11 17:16 to 17:26 still current (recapture20261211b); build ec65799cc7a5 (27.0.0) for the two pictures of 2026-12-07 16:41 still current; build 15d10a933a4b for evidence-1440-dns-check-done.png; 27.0.0.dev0, build 0f705cace6f1 for the two pictures of 2026-11-13 still current",
+  "environment": "Development: the Development deployment of revrook CE (web and worker in one process, role all) with the installation's own PostgreSQL and its synthetic example data; reached over its public address",
+  "role": "administrator: the first-run administrator of the Development installation (user id 1), username revrook-admin. The two sign-in pictures were taken without a session. For the set of 2026-11-13 and the pictures of 2026-11-14 it was signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py, so no password was typed; for the pictures of 2026-12-07 it signed in on the sign-in page (recapture20261207, recapture20261207b and recapture20261207c). No frame shows a password",
+  "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
+  "timezone": "Europe/Lisbon, UTC+00:00 in November and December, so the capture times equal UTC",
+  "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures; five pictures on 2026-11-14 04:16:19 to 04:16:29 (see candidate.later); report-preview-1440.png on 2026-11-14 16:17:21 (replaced at 19:20); report-preview-1440.png once more on 2026-11-14 19:20:30 (see candidate.later); profile-editor-preview-1440.png on 2026-11-28 at 05:58:42 (see candidate.later); 41 pictures on 2026-12-07 16:30:57 to 16:45:50 (system-1440.png last, at 16:45:50), two of them still current (see recapture20261207); evidence-1440-dns-check-done.png once more on 2026-12-07 at 19:13:17 (see recapture20261207b); evidence-1440.png, evidence-explorer-768.png and system-1440.png on 2026-12-07 at 22:33 to 22:34 (see recapture20261207c); report-builder-1440.png, evidence-integrity-1440.png, clients-1440-filtered.png and report-preview-file-full-1440.png on 2026-12-11 at 16:06:55 to 16:07:08, evidence-integrity-1440.png once more at 16:33:53 after two clients were renamed (see recapture20261211); 53 pictures on 2026-12-11 at 17:16:06 to 17:27:08, 23 of them once more at 17:49:28 to 17:55:14 (see recapture20261211b); eight pictures on 2026-12-11 at 19:45:42 to 19:46:44 (see recapture20261211c); 47 pictures on 2026-12-15 at 19:22:35 to 19:44:28 (see recapture20261215); checklist-1440.png and checklist-390.png on 2026-12-15 at 22:31:45 to 22:31:53 (see recapture20261215b); four pictures on 2026-12-17 at 12:44:28 to 12:45:32 (see recapture20261217)",
+  "data": "synthetic example data of the Development installation only: the four clients of the development seed (Ashby Dental, Kestrel Print, Holm Builders and Mill Bakery Ltd (synthetic), ids 20 to 23) and eight example clients (ids 30 to 37: Harbourside Dental, Fernhill Joinery, Kestrel Accounting, Meadowbank Lettings, Riverside Architects, Larchwood Veterinary, Well protected example and Example with gaps, each followed by (synthetic)), whose evidence comes from synthetic export packs; the eight were given these neutral names on 2026-12-11, and only their names changed. The business name is Brightwater IT Services and the reminder address reminders@example.test (a reserved test domain); Ashby Dental has one open exception and one kept export. Deleted example clients: 26 before 2026-11-13 and one more before the session of 2026-12-07 (27 in all then), and 42 when evidence-integrity-1440.png was taken on 2026-12-15 (54 chains, 420 records); the hash chains of deleted clients remain by design. The files imported on the import page are invented (two leavers at seed.example.invalid and a Conditional Access and an Intune export written by the Development seed builders of app/devdata.py for the tidy profile at 22:40:16, so that they are new revisions, and a help-desk CSV that matches no source); the profile editor read the same two leavers under a vendor's own column names; the DNS check was run for example.com, a reserved documentation domain",
+  "privacy": {
+    "checked": "before every capture the visible text of the frame was read for an e-mail address and for ticket-style identifiers (a project key, a hyphen and a number; control ids such as PC-ACC-01 aside): no identifier was found in any frame (SHA-256 is the only other match), and the one address found is reminders@example.test in the reminder field of Settings, a reserved test domain; after the run the pictures were opened and judged. The account named in the top bar, in Recent changes of the client overview and as Prepared by in the pictures is revrook-admin, the name the site showed for the administrator when they were taken; the site now shows its username there",
+    "excluded": [
+      {
+        "what": "Recent changes on Home",
+        "why": "Home is pictured with a window that ends above the section, because on this shared installation its entries can name a sign-in account the development seed made before it stopped making accounts; that account can no longer sign in and its history is kept"
+      }
+    ],
+    "included": "Recent changes of the client overview is now pictured (it stands beside Coverage by domain since pull request #130): on Kestrel Print Ltd (synthetic) its ten entries were all made by the administrator (username revrook-admin): seven Evidence imported, one Exception added, one Exception closed and one Report made"
+  },
+  "stateChanges": [
+    "Prepared by of Ashby Dental Ltd (synthetic) was written as revrook-admin on its report builder, and two reports were made (17 and 18); report 18, the newer, for the period 2026-07-01 to 2026-09-30, is the one pictured",
+    "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Kestrel Print Ltd (synthetic) and Ashby Dental Ltd (synthetic) at about 22:39, so that their evidence is current (Kestrel Print 18.8 Critical, Ashby Dental 72.3 Good) and their Recent changes name revrook-admin",
+    "a first run of the capture script at 22:33:14 to 22:37:08 was discarded (the client overview was cut above the keep and the seed evidence was stale); it made the same changes as the run kept: one import of the three files, one DNS check, one check of the chains",
+    "on the import page, three synthetic files written again at 22:40:16 were imported for Ashby Dental Ltd (synthetic) at 22:43:58: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (10 facts), each a new revision of a source already imported; helpdesk-tickets.csv was refused as not recognised and nothing of it was stored",
+    "the public DNS check of Kestrel Print Ltd (synthetic) was run for example.com at 22:44:08 with the weekly box unticked; it stored one more dns-check item and did not change the weekly schedule of that client, which stays off",
+    "Check all chains on the integrity page at 22:44:12 (reads only; it records the time of the check)",
+    "the profile editor read leavers-synthetic.csv for Ashby Dental Ltd (synthetic) and its columns were mapped with Update the preview (a preview: no profile was saved and nothing was imported)",
+    "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+    "the control drawer of PC-ACC-01 was opened (reads only)",
+    "preferences: the theme was switched with the toggle of the top bar (Dark for the dark pictures, then Light; it is stored on the revrook-admin row and in a cookie) and put back to Dark, as it was, at 22:49; the rail folded and opened again with its button (a cookie), and the 3D view shown with Show the 3D view (rv-scenes in the capture profile's storage); on the signed-out sign-in page Light was pressed (a cookie only)",
+    "2026-11-14: two reports of Kestrel Print Ltd (synthetic) were made as revrook-admin for the period 2026-07-01 to 2026-09-30: report 19 earlier that day and report 20 on the Development deployment of 56e697d; report 20 is the one the four pictures of the rendered review show",
+    "2026-11-14: a made-up logo was uploaded on Settings and removed again in the same session; Settings holds no logo, as before",
+    "2026-11-14: the theme of revrook-admin was switched to Light for the picture of Settings and put back to Dark afterwards",
+    "2026-11-14 16:17: the theme of revrook-admin was switched to Light for the picture of Preview and export and put back to Dark afterwards; a new session of that account was made on the Development server, because a session lasts twelve hours; nothing else was changed",
+    "2026-11-14 19:20: the theme of revrook-admin was switched to Light for the picture of Preview and export and put back to Dark afterwards; earlier that evening a picture was set on that account and removed again; nothing else was changed"
+  ],
+  "notCaptured": [
+    {
+      "flow": "First-run page /setup",
+      "reason": "the Development installation already has its accounts; /setup sends to the sign-in page once an account exists"
+    },
+    {
+      "flow": "Recent changes on Home",
+      "reason": "kept out of the frame (see privacy.excluded); described in words in guide 2"
+    },
+    {
+      "flow": "Users and mappings in Settings",
+      "reason": "Settings is pictured with a window that ends above the weights card; Users and mappings lists the one administrator and is described in words in guide 7"
+    },
+    {
+      "flow": "The run of export-m365.ps1",
+      "reason": "it runs on the MSP's own machine against a Microsoft 365 tenant; the documentation set has no tenant, so guide 10 describes the run from the script and pictures the import of the files it writes"
+    },
+    {
+      "flow": "The DNS check with the weekly box ticked",
+      "reason": "not asked for: it would turn on a weekly schedule; guide 11 describes the message of the weekly run"
+    },
+    {
+      "flow": "A new export",
+      "reason": "none was made for the pictures: the export history shows the file kept from 2026-10-24"
+    },
+    {
+      "flow": "Rendered cyber insurance evidence pack",
+      "reason": "it opens the same way from its own Preview; described in docs/reports.md"
+    },
+    {
+      "flow": "The account menu opened",
+      "reason": "none of the 62 file names is a picture of it; the closed menu is in the top bar of every signed-in picture: the initial and the name at 1440 px, the initial only at 768 px"
+    },
+    {
+      "flow": "A browser without WebGL 2 or without script",
+      "reason": "the scenes are then not drawn and the page is the cards, the bars and the tables, as it is before Show the 3D view is pressed (pictured on Home)"
+    },
+    {
+      "flow": "Dark theme for the pages whose flow is pictured in the light theme only (clients, checklist, evidence, imports, reports, settings, system, glossary)",
+      "reason": "the dark theme is pictured on Home, the client overview and the Evidence Explorer; the other pages use the same tokens"
+    },
+    {
+      "flow": "The search of the top bar while typing, and the / key",
+      "reason": "the result is the filtered clients list, which is pictured; the key itself has no picture"
+    },
+    {
+      "flow": "The note in a stage when the browser refuses a WebGL context",
+      "reason": "the capture browser draws the scenes; the note is described in guide 8 and in the design system"
+    },
+    {
+      "flow": "Motion",
+      "reason": "a still picture cannot show the page change, the arriving lists or the drawn arcs; each picture is the page at rest, after its entrance"
+    }
+  ],
+  "unchanged": [
+    {
+      "area": "Brand assets (app/static/brand)",
+      "reason": "copies of the approved assets; not changed"
+    }
+  ],
+  "knownLimits": [
+    "the scenes were drawn by a hardware GPU in headless Chrome on one computer; no SwiftShader, phone or touch screen this time",
+    "the Development installation is shared example data and changes as checks go on: the pictures show its twelve clients as they were on 2026-12-15 (46 pictures) or on 2026-12-17 (4 pictures) and, for the others, as they were on the day each was taken (2026-12-11, 2026-12-07 or 2026-11-13), so a later visit shows other numbers",
+    "home-1440-scenes-hidden-dark.png shows the stage closed on purpose (guide 8 explains Show the 3D view with it); every other picture of a page with a scene shows the 3D view",
+    "the Evidence Explorer turns by itself (Turn by itself on), so the angle of each of its pictures is the one of that moment",
+    "report-preview-file-full-1440.png is 15333 px tall; it was judged by its structure and by the text of the page, not at full legibility in one view",
+    "the date and time fields are drawn by Chrome in the US form (mm/dd/yyyy, 12-hour) whatever the page locale, as in the earlier sets",
+    "the four pictures of the rendered review show the report of Kestrel Print Ltd (synthetic), a client with open findings; the pictures of the report builder, of Preview and export and of the export history before and after them show Ashby Dental Ltd (synthetic), as on 2026-11-13"
+  ],
+  "history": {
+    "note": "Earlier capture sets are history and are not shown as the current interface. Each picture keeps the sha256 of the picture it replaced under replaces, and that picture is kept byte for byte in git at the commit the new picture was taken on (see replacesNote): 7ff2a8e for the 47 of recapture20261215, 9744992 for checklist-390.png, 9bfbb24 for the nine of recapture20261211b still current, ec65799 for the two of recapture20261207 still current, 15d10a9 for evidence-1440-dns-check-done.png and 0f705ca for the two of 2026-11-13 still current (git show <commit>:docs/images/<file>).",
+    "previousManifest": "docs/images/MANIFEST.json schema 4 at 0f705cace6f1d91c950693a2f1d67552904a2744: all 62 pictures captured on 2026-11-12 22:22-22:35 UTC on a local build of 544b166 plus the Evidence Explorer table fix (pull request #115; see recapture20261112Night)",
+    "recapture20261112Morning": {
+      "date": "2026-11-12",
+      "reason": "pull request #98 shortened Home (Needs attention and Score over time under the stat cards, How the score works folded), replaced Clients by band with band chips and removed the repeated status and the empty Owner column from the checklist; the 26 pictures of Home, the clients list and the checklist no longer showed the interface",
+      "candidate": {
+        "commit": "38da74b76d0daeef035921cbfa3f5f784d0b3224",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:96fcfb92a4e1298a1848b5a9cafa1c6cc85f4a4992bf2b0a62d653c8cf27ea13",
+        "evidence": "the Development deployment of that digest; the System page showed build 38da74b76d0d during the session"
+      },
+      "browser": "Playwright driving Chrome, with SwiftShader software WebGL 2, CSS-pixel scale",
+      "role": "the same administrator account, signed in by the browser service from its secret names (no password in any frame or log)",
+      "captureWindow": "2026-11-12T08:40:12+00:00 to 2026-11-12T08:43:53+00:00 (UTC)",
+      "pictures": [
+        "home-1440-scenes-hidden-dark.png",
+        "home-1440-dark.png",
+        "home-1440-drivers-dark.png",
+        "home-1440-rook-chosen-dark.png",
+        "home-1440-rail-folded-dark.png",
+        "home-768-dark.png",
+        "home-390-rookery-dark.png",
+        "home-390-rookery.png",
+        "home-390.png",
+        "clients-390.png",
+        "clients-390-selected.png",
+        "checklist-390.png",
+        "checklist-768-tools.png",
+        "clients-768.png",
+        "home-768.png",
+        "home-1440.png",
+        "home-1440-drivers.png",
+        "home-1440-score-over-time.png",
+        "clients-1440.png",
+        "clients-1440-selected.png",
+        "clients-1440-report-dialog.png",
+        "clients-1440-delete-dialog.png",
+        "clients-1440-filtered.png",
+        "checklist-1440.png",
+        "checklist-1440-tools.png",
+        "control-drawer-1440.png"
+      ],
+      "stateChanges": [
+        "browser preferences only: the 3D view switched on (rv-scenes), the theme Dark for the dark pictures then Light (the account ends on Light), the rail folded and opened again",
+        "three clients chosen on the clients list; the Make reports and Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted"
+      ],
+      "note": "every other picture is the one of 2026-11-11 on 99aaf21b; a recaptured picture carries candidate and replaces (the sha256 of the 2026-11-11 picture of the same name)"
+    },
+    "recapture20261112Evening": {
+      "date": "2026-11-12",
+      "reason": "pull requests #100 to #108 changed almost every page (a top bar with breadcrumb, search, theme toggle and an account menu; no footer and shorter copy; the Age column of the evidence page; a rail of 8 links with the Glossary in the account menu; the company card on Home's street; the Evidence Explorer opening on a ring of all companies; Kenney City Kit models in both 3D scenes), so all 62 pictures were captured again",
+      "candidate": {
+        "commit": "6ee1bba09be2c2a705a9347fa136ea9ff7c63d97",
+        "image": null,
+        "evidence": "a local build of the commit; the System page showed build 6ee1bba09be2 during the session"
+      },
+      "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
+      "role": "administrator: local-admin (user id 1), the one account of the local database, signed in with a session cookie (revrook_session) minted on the same computer with SessionCodec.encode of app/security.py and the local-only SECRET_KEY; no password was typed anywhere and none is in any frame",
+      "captureWindow": "2026-11-12 18:40:33 to 18:48:25 Europe/Lisbon (UTC+00:00, so the same as UTC), in several runs of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures",
+      "pictures": [
+        "home-1440-scenes-hidden-dark.png",
+        "home-1440-dark.png",
+        "home-1440-drivers-dark.png",
+        "home-1440-rook-chosen-dark.png",
+        "home-1440-rail-folded-dark.png",
+        "client-overview-1440-rail-folded-dark.png",
+        "client-overview-1440-keep-chosen-dark.png",
+        "evidence-explorer-1440-dark.png",
+        "home-768-dark.png",
+        "client-overview-768-keep-dark.png",
+        "client-overview-390-keep-dark.png",
+        "home-390-rookery-dark.png",
+        "home-390-rookery.png",
+        "home-390.png",
+        "clients-390.png",
+        "clients-390-selected.png",
+        "checklist-390.png",
+        "client-overview-390-keep.png",
+        "evidence-explorer-390.png",
+        "report-preview-file-390.png",
+        "report-preview-file-390-table.png",
+        "imports-390.png",
+        "checklist-768-tools.png",
+        "clients-768.png",
+        "home-768.png",
+        "client-overview-768-keep.png",
+        "evidence-explorer-768.png",
+        "evidence-explorer-1440.png",
+        "home-1440.png",
+        "home-1440-drivers.png",
+        "home-1440-score-over-time.png",
+        "clients-1440.png",
+        "clients-1440-selected.png",
+        "clients-1440-report-dialog.png",
+        "clients-1440-delete-dialog.png",
+        "clients-1440-filtered.png",
+        "client-overview-1440.png",
+        "checklist-1440.png",
+        "checklist-1440-tools.png",
+        "control-drawer-1440.png",
+        "control-1440.png",
+        "exceptions-1440.png",
+        "report-builder-1440.png",
+        "report-preview-1440.png",
+        "report-preview-file-1440.png",
+        "report-preview-file-full-1440.png",
+        "export-history-1440.png",
+        "settings-1440.png",
+        "system-1440.png",
+        "glossary-1440.png",
+        "not-found-1440.png",
+        "profile-editor-1440.png",
+        "profile-editor-preview-1440.png",
+        "imports-1440.png",
+        "imports-1440-files-chosen.png",
+        "imports-1440-result.png",
+        "evidence-1440.png",
+        "evidence-1440-dns-check.png",
+        "evidence-1440-dns-check-done.png",
+        "evidence-integrity-1440.png",
+        "sign-in-1440.png",
+        "sign-in-390.png"
+      ],
+      "stateChanges": [
+        "on the import page, three synthetic files were imported for Ashby Dental Ltd (synthetic) at 18:47:58: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (9 facts), each a new revision of a source the seed had already imported; the fourth file, helpdesk-tickets.csv, was refused as not recognised and nothing of it was stored",
+        "the public DNS check of Kestrel Print Ltd (synthetic) was run once for example.com with the weekly box unticked; it stored one more dns-check item (the client had one from the seed) and created no schedule",
+        "Check all chains on the integrity page (reads only; it records the time of the check)",
+        "the profile editor read leavers-synthetic.csv for Ashby Dental Ltd (synthetic) and its columns were mapped with Update the preview (a preview: no profile was saved and nothing was imported)",
+        "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+        "the control drawer of PC-ACC-01 was opened (reads only)",
+        "preferences: the theme was switched with the toggle of the top bar (Dark for the dark pictures, then Light; it is stored on the local-admin row and in a cookie, and ends on Light), the rail folded and opened again with its button (a cookie), and the 3D view shown with Show the 3D view (rv-scenes in the capture profile's storage); on the signed-out sign-in page Light was pressed (a cookie only)"
+      ],
+      "note": "every picture carries candidate and replaces (the sha256 of the picture of the same name at 6ee1bba0); where the earlier state no longer exists the nearest true state was taken and shows says so"
+    },
+    "recapture20261112Night": {
+      "date": "2026-11-12",
+      "reason": "pull request #110 changed several screens after the set of 6ee1bba (one No report yet chip; Newest evidence in calendar days; the Home company card inside the stage, 24rem wide; the Explorer ring filling its stage at 768 px; no gap above the DNS card heading; full-width table bottom borders; an icon gap in button links; one report wording and no stray separator in the report header; the rook of the sign-in wordmark in the link colour; a 14 px phone checklist placeholder; Show in scene on one line), and the release candidate records the documentation manifest, so all 62 pictures were captured again on the build being promoted; the recapture found the tables of the Evidence Explorer cut at the window edge at 768 px, which this pull request fixes (each table in a region that scrolls sideways), and the four Evidence Explorer pictures were taken again on that fix",
+      "candidate": {
+        "source": "development 544b166 plus the Evidence Explorer table fix of this pull request (the code in this working tree), local build",
+        "commit": null,
+        "baseCommit": "544b16606e7475b8b10db186c8ff38db78800eb7",
+        "workingTreeChanges": [
+          "app/ui/templates/evidence_explorer.html",
+          "app/static/css/evidence-explorer.css"
+        ],
+        "image": null,
+        "evidence": "a local build of the working tree; the System page showed build 544b16606e74 (HEAD) during the session",
+        "rcSource": "the source of the release candidate is the merge commit of this pull request into development, which holds 544b166 and this fix; no commit held the fix when the pictures were taken"
+      },
+      "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
+      "role": "administrator: local-admin (user id 1), the one account of the local database, signed in with a session cookie (revrook_session) minted on the same computer with SessionCodec.encode of app/security.py and the local-only SECRET_KEY; no password was typed anywhere and none is in any frame",
+      "captureWindow": "2026-11-12 22:22:43 to 22:34:12 Europe/Lisbon (UTC+00:00, so the same as UTC), in three runs of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures",
+      "pictures": [
+        "home-1440-scenes-hidden-dark.png",
+        "home-1440-dark.png",
+        "home-1440-drivers-dark.png",
+        "home-1440-rook-chosen-dark.png",
+        "home-1440-rail-folded-dark.png",
+        "client-overview-1440-rail-folded-dark.png",
+        "client-overview-1440-keep-chosen-dark.png",
+        "evidence-explorer-1440-dark.png",
+        "home-768-dark.png",
+        "client-overview-768-keep-dark.png",
+        "client-overview-390-keep-dark.png",
+        "home-390-rookery-dark.png",
+        "home-390-rookery.png",
+        "home-390.png",
+        "clients-390.png",
+        "clients-390-selected.png",
+        "checklist-390.png",
+        "client-overview-390-keep.png",
+        "evidence-explorer-390.png",
+        "report-preview-file-390.png",
+        "report-preview-file-390-table.png",
+        "imports-390.png",
+        "checklist-768-tools.png",
+        "clients-768.png",
+        "home-768.png",
+        "client-overview-768-keep.png",
+        "evidence-explorer-768.png",
+        "evidence-explorer-1440.png",
+        "home-1440.png",
+        "home-1440-drivers.png",
+        "home-1440-score-over-time.png",
+        "clients-1440.png",
+        "clients-1440-selected.png",
+        "clients-1440-report-dialog.png",
+        "clients-1440-delete-dialog.png",
+        "clients-1440-filtered.png",
+        "client-overview-1440.png",
+        "checklist-1440.png",
+        "checklist-1440-tools.png",
+        "control-drawer-1440.png",
+        "control-1440.png",
+        "exceptions-1440.png",
+        "report-builder-1440.png",
+        "report-preview-1440.png",
+        "report-preview-file-1440.png",
+        "report-preview-file-full-1440.png",
+        "export-history-1440.png",
+        "settings-1440.png",
+        "system-1440.png",
+        "glossary-1440.png",
+        "not-found-1440.png",
+        "profile-editor-1440.png",
+        "profile-editor-preview-1440.png",
+        "imports-1440.png",
+        "imports-1440-files-chosen.png",
+        "imports-1440-result.png",
+        "evidence-1440.png",
+        "evidence-1440-dns-check.png",
+        "evidence-1440-dns-check-done.png",
+        "evidence-integrity-1440.png",
+        "sign-in-1440.png",
+        "sign-in-390.png"
+      ],
+      "stateChanges": [
+        "on the import page, the four files of the earlier set were sent again for Ashby Dental Ltd (synthetic) at 22:25:59: all four were refused (three as already uploaded on 2026-11-12, helpdesk-tickets.csv as not recognised) and nothing was stored; that picture was discarded",
+        "the three synthetic files were then written again with the Development seed builders of app/devdata.py (captured 2026-11-12T22:28:23Z) and imported for Ashby Dental Ltd (synthetic) at 22:28:44: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (9 facts), each a new revision of a source already imported; helpdesk-tickets.csv was refused as not recognised and nothing of it was stored; Everything imported went from 41 to 44 items",
+        "the public DNS check of Kestrel Print Ltd (synthetic) was run once more for example.com at 22:26:08 with the weekly box unticked; it stored one more dns-check item and created no schedule",
+        "Check all chains on the integrity page, twice (22:26:12 and 22:28:50; reads only; it records the time of the check)",
+        "the profile editor read leavers-synthetic.csv for Ashby Dental Ltd (synthetic) and its columns were mapped with Update the preview (a preview: no profile was saved and nothing was imported)",
+        "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+        "the control drawer of PC-ACC-01 was opened (reads only)",
+        "preferences: the theme was switched with the toggle of the top bar (Dark for the dark pictures, then Light; it is stored on the local-admin row and in a cookie, and ends on Light), the rail folded and opened again with its button (a cookie), and the 3D view shown with Show the 3D view (rv-scenes in the capture profile's storage); on the signed-out sign-in page Light was pressed (a cookie only)"
+      ],
+      "note": "every picture carries candidate and replaces (the sha256 of the picture of the same name at 544b1660, captured on 6ee1bba); where the earlier state no longer exists the nearest true state was taken and shows says so",
+      "unchangedBytes": {
+        "pictures": [
+          "home-390.png",
+          "report-preview-file-390.png",
+          "checklist-768-tools.png",
+          "control-1440.png",
+          "exceptions-1440.png",
+          "report-preview-file-1440.png",
+          "export-history-1440.png",
+          "settings-1440.png",
+          "glossary-1440.png",
+          "not-found-1440.png",
+          "profile-editor-1440.png"
+        ],
+        "note": "11 of the 62 captures came out byte for byte the same as the pictures they replace (sha256 equals replaces): their screens did not change with pull request #110 and the browser draws them the same way; they were captured again on this build all the same"
+      }
+    }
+  },
+  "replacedOrRemovedAtBase": {
+    "replaced": [
+      "checklist-1440-tools.png",
+      "checklist-1440.png",
+      "checklist-390.png",
+      "checklist-768-tools.png",
+      "client-overview-1440-keep-chosen-dark.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440.png",
+      "client-overview-390-keep-dark.png",
+      "client-overview-390-keep.png",
+      "client-overview-768-keep-dark.png",
+      "client-overview-768-keep.png",
+      "clients-1440-delete-dialog.png",
+      "clients-1440-filtered.png",
+      "clients-1440-report-dialog.png",
+      "clients-1440-selected.png",
+      "clients-1440.png",
+      "clients-390-selected.png",
+      "clients-390.png",
+      "clients-768.png",
+      "control-1440.png",
+      "control-drawer-1440.png",
+      "evidence-1440-dns-check-done.png",
+      "evidence-1440-dns-check.png",
+      "evidence-1440.png",
+      "evidence-explorer-1440-dark.png",
+      "evidence-explorer-1440.png",
+      "evidence-explorer-390.png",
+      "evidence-explorer-768.png",
+      "evidence-integrity-1440.png",
+      "exceptions-1440.png",
+      "export-history-1440.png",
+      "glossary-1440.png",
+      "home-1440-dark.png",
+      "home-1440-drivers-dark.png",
+      "home-1440-drivers.png",
+      "home-1440-rail-folded-dark.png",
+      "home-1440-rook-chosen-dark.png",
+      "home-1440-scenes-hidden-dark.png",
+      "home-1440-score-over-time.png",
+      "home-1440.png",
+      "home-390-rookery-dark.png",
+      "home-390-rookery.png",
+      "home-390.png",
+      "home-768-dark.png",
+      "home-768.png",
+      "imports-1440-files-chosen.png",
+      "imports-1440-result.png",
+      "imports-1440.png",
+      "imports-390.png",
+      "not-found-1440.png",
+      "profile-editor-1440.png",
+      "profile-editor-preview-1440.png",
+      "report-builder-1440.png",
+      "report-preview-1440.png",
+      "report-preview-file-1440.png",
+      "report-preview-file-390-table.png",
+      "report-preview-file-390.png",
+      "report-preview-file-full-1440.png",
+      "settings-1440.png",
+      "sign-in-1440.png",
+      "sign-in-390.png",
+      "system-1440.png"
+    ],
+    "removed": [],
+    "added": []
+  },
+  "frameCodes": {
+    "W": "browser window from the top of the page, at the size in window",
+    "P": "whole page: a window as tall as the page",
+    "C": "window from the top that ends above a section kept out (privacy)",
+    "S": "window scrolled so that the section shown starts at its top",
+    "F": "full-page capture of the browser"
+  },
+  "perPictureDetail": "capture is the file name the capture script wrote (each picture was written straight into docs/images, with no separate browser capture); shows says what the frame holds; usedBy lists every Markdown file of the repository that links the picture",
+  "replacesNote": "replaces is the sha256 of the picture of the same name in git at the commit the new picture was taken on: for the four pictures of 2026-12-17 on b1c4afc (recapture20261217), at b1c4afc6ac0393cfde766c0d9f0875494c443e4d; for the two pictures of 2026-12-15 on 00ae7f3 (recapture20261215b), at 00ae7f3dd78894707c594591dff7fd45d8fff36d; for the 44 pictures of 2026-12-15 19:22 to 19:44 still current (recapture20261215), at 7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb; for the seven pictures of 2026-12-11 17:16 to 17:26 still current (recapture20261211b), at 9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326; for the two pictures of 2026-12-07 still current (recapture20261207), at ec65799cc7a5927e8352eef0d864f15d76c7a51e; for evidence-1440-dns-check-done.png (recapture20261207b), at 15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec; for the two pictures of 2026-11-13 still current, at 0f705cace6f1d91c950693a2f1d67552904a2744 (the set captured on 544b166).",
+  "recapture": {
+    "date": "2026-11-13",
+    "reason": "pull requests #127 to #135 revamped the interface in place after the set of 544b166: Inter, shipped with the installation, as the typeface of every page and of the exported reports; the 28 px page title; motion (a page change that keeps the rail and the top bar still, lists and arcs that arrive); the attention list read as text; the clients table fitted to the wider typeface; on the client overview, How fresh is the evidence and Recent changes in a column beside Coverage by domain; one page frame, so nothing shifts between two pages. All 62 pictures were therefore captured again, this time on the Development site with the 3D view shown, so that they show the product as it is deployed, with its scenes",
+    "candidate": {
+      "source": "development 0f705ca, the Development deployment",
+      "commit": "0f705cace6f1d91c950693a2f1d67552904a2744",
+      "baseCommit": "0f705cace6f1d91c950693a2f1d67552904a2744",
+      "workingTreeChanges": [],
+      "image": "ghcr.io/theriark/revrook-ce@sha256:22d402c93e9a387817d291d69ba539b8089de91a2c83531fac04ca2d8c33ef94",
+      "evidence": "the System page of the Development site showed build 0f705cace6f1 during the session",
+      "rcSource": "the source of the release candidate is the merge commit of this pull request into development; it changes documentation only (the pictures, this manifest and the texts that describe them), so the application it builds is the one pictured"
+    },
+    "browser": "Playwright for Python 1.65.1 driving the installed Google Chrome 157.0.8103.78 (channel chrome), headless, CSS-pixel scale (deviceScaleFactor 1), locale en-GB; WebGL drawn by a hardware GPU (not SwiftShader)",
+    "role": "administrator: revrook-admin (user id 1), the first-run administrator of the Development installation, signed in with a session cookie (revrook_session) made on the Development server with SessionCodec.encode of app/security.py; no password was typed anywhere and none is in any frame",
+    "captureWindow": "2026-11-13 22:40:23 to 22:44:20 Europe/Lisbon (UTC+00:00, so the same as UTC), in one run of one capture script on one persistent browser profile (so rv-scenes, the theme and the rail carried over as in one browser), plus a context without a session for the two sign-in pictures",
+    "pictures": [
+      "home-1440-scenes-hidden-dark.png",
+      "home-1440-dark.png",
+      "home-1440-drivers-dark.png",
+      "home-1440-rook-chosen-dark.png",
+      "home-1440-rail-folded-dark.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440-keep-chosen-dark.png",
+      "evidence-explorer-1440-dark.png",
+      "home-768-dark.png",
+      "client-overview-768-keep-dark.png",
+      "client-overview-390-keep-dark.png",
+      "home-390-rookery-dark.png",
+      "home-390-rookery.png",
+      "home-390.png",
+      "clients-390.png",
+      "clients-390-selected.png",
+      "checklist-390.png",
+      "client-overview-390-keep.png",
+      "evidence-explorer-390.png",
+      "report-preview-file-390.png",
+      "report-preview-file-390-table.png",
+      "imports-390.png",
+      "checklist-768-tools.png",
+      "clients-768.png",
+      "home-768.png",
+      "client-overview-768-keep.png",
+      "evidence-explorer-768.png",
+      "evidence-explorer-1440.png",
+      "home-1440.png",
+      "home-1440-drivers.png",
+      "home-1440-score-over-time.png",
+      "clients-1440.png",
+      "clients-1440-selected.png",
+      "clients-1440-report-dialog.png",
+      "clients-1440-delete-dialog.png",
+      "clients-1440-filtered.png",
+      "client-overview-1440.png",
+      "checklist-1440.png",
+      "checklist-1440-tools.png",
+      "control-drawer-1440.png",
+      "control-1440.png",
+      "exceptions-1440.png",
+      "report-builder-1440.png",
+      "report-preview-1440.png",
+      "report-preview-file-1440.png",
+      "report-preview-file-full-1440.png",
+      "export-history-1440.png",
+      "settings-1440.png",
+      "system-1440.png",
+      "glossary-1440.png",
+      "not-found-1440.png",
+      "profile-editor-1440.png",
+      "profile-editor-preview-1440.png",
+      "imports-1440.png",
+      "imports-1440-files-chosen.png",
+      "imports-1440-result.png",
+      "evidence-1440.png",
+      "evidence-1440-dns-check.png",
+      "evidence-1440-dns-check-done.png",
+      "evidence-integrity-1440.png",
+      "sign-in-1440.png",
+      "sign-in-390.png"
+    ],
+    "stateChanges": [
+      "Prepared by of Ashby Dental Ltd (synthetic) was written as revrook-admin on its report builder, and two reports were made (17 and 18); report 18, the newer, for the period 2026-07-01 to 2026-09-30, is the one pictured",
+      "the eleven synthetic exports of the gaps profile and of the tidy profile, written by the Development seed builders of app/devdata.py with a capture time of an hour before, were imported for Kestrel Print Ltd (synthetic) and Ashby Dental Ltd (synthetic) at about 22:39, so that their evidence is current (Kestrel Print 18.8 Critical, Ashby Dental 72.3 Good) and their Recent changes name revrook-admin",
+      "a first run of the capture script at 22:33:14 to 22:37:08 was discarded (the client overview was cut above the keep and the seed evidence was stale); it made the same changes as the run kept: one import of the three files, one DNS check, one check of the chains",
+      "on the import page, three synthetic files written again at 22:40:16 were imported for Ashby Dental Ltd (synthetic) at 22:43:58: a leavers list (3 facts), a Conditional Access export (4 facts) and an Intune export (10 facts), each a new revision of a source already imported; helpdesk-tickets.csv was refused as not recognised and nothing of it was stored",
+      "the public DNS check of Kestrel Print Ltd (synthetic) was run for example.com at 22:44:08 with the weekly box unticked; it stored one more dns-check item and did not change the weekly schedule of that client, which stays off",
+      "Check all chains on the integrity page at 22:44:12 (reads only; it records the time of the check)",
+      "the profile editor read leavers-synthetic.csv for Ashby Dental Ltd (synthetic) and its columns were mapped with Update the preview (a preview: no profile was saved and nothing was imported)",
+      "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+      "the control drawer of PC-ACC-01 was opened (reads only)",
+      "preferences: the theme was switched with the toggle of the top bar (Dark for the dark pictures, then Light; it is stored on the revrook-admin row and in a cookie) and put back to Dark, as it was, at 22:49; the rail folded and opened again with its button (a cookie), and the 3D view shown with Show the 3D view (rv-scenes in the capture profile's storage); on the signed-out sign-in page Light was pressed (a cookie only)"
+    ],
+    "reframed": {
+      "pictures": [
+        "client-overview-1440-rail-folded-dark.png",
+        "client-overview-1440.png"
+      ],
+      "note": "frame C (a window that ends above Recent changes) became frame P (the whole page): since pull request #130 Recent changes stands beside Coverage by domain, so a window that ends above it would cut the domain keep off"
+    },
+    "note": "every picture carries candidate and replaces (the sha256 of the picture of the same name at 0f705cac, captured on 544b166); where the earlier state no longer exists the nearest true state was taken and shows says so",
+    "unchangedBytes": {
+      "pictures": [],
+      "note": "0 of the 62 captures came out byte for byte the same as the pictures they replace"
+    },
+    "partial20261114": {
+      "date": "2026-11-14",
+      "reason": "pull requests #137 to #139 gave the reports the look of a document (a cover with a dark head and the score dial, a status bar, findings that say what was checked and the usual next step, What could not be checked, a mark for each domain) and Settings a block for the logo of the business, so the pictures of the rendered review and of Settings showed an earlier look",
+      "candidate": {
+        "source": "development 56e697d, the Development deployment",
+        "commit": "56e697d499efc101c1013079f32b0594c5fc97e4",
+        "imageDigest": "sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:a883ae686ad2ccdbc59b2d6455338ea103b1a8fdc4b9e9a5f03dca2a337d7671",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0.dev0, build 56e697d499ef, before the pictures were taken",
+        "pictures": [
+          "report-preview-file-1440.png",
+          "report-preview-file-390-table.png",
+          "report-preview-file-390.png",
+          "report-preview-file-full-1440.png",
+          "settings-1440.png"
+        ]
+      },
+      "captureWindow": "2026-11-14 04:16:19 to 04:16:29 Europe/Lisbon (UTC+00:00)",
+      "pictures": [
+        "report-preview-file-1440.png",
+        "report-preview-file-390-table.png",
+        "report-preview-file-390.png",
+        "report-preview-file-full-1440.png",
+        "settings-1440.png"
+      ],
+      "unchanged": "the other 57 pictures are those of 2026-11-13, byte for byte",
+      "note": "each of the five carries candidate and replaces (the sha256 of the picture of 2026-11-13); browser, role and privacy check are those of the set"
+    },
+    "partial20261114b": {
+      "date": "2026-11-14",
+      "reason": "pull request #141 draws the paper sheet of the page Preview and export as the report now is (the dark head, the score dial, the status bar) and adds how to get a PDF, so its picture showed an earlier look",
+      "candidate": {
+        "source": "development af35cfa, the Development deployment",
+        "commit": "af35cfa59234ffafd435deaeecc0058fb2ab18de",
+        "imageDigest": "sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:51ec1759636f6c8d7c3f8c6716a98c497804ce91813fe27e7223c3efdb0d3783",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0.dev0, build af35cfa59234, after the picture was taken",
+        "pictures": [
+          "report-preview-1440.png"
+        ]
+      },
+      "captureWindow": "2026-11-14 16:17:21 Europe/Lisbon (UTC+00:00)",
+      "pictures": [
+        "report-preview-1440.png"
+      ],
+      "unchanged": "the other 61 pictures are as they were at the base, byte for byte"
+    },
+    "partial20261114c": {
+      "date": "2026-11-14",
+      "reason": "pull request #144 adds Download PDF to the card of the reports and takes away the sentence on printing the preview, so the picture of 16:17 showed a card that is no longer there",
+      "candidate": {
+        "source": "development fd6e0f9, the Development deployment",
+        "commit": "fd6e0f95f75868d7e38b3261241a61e59377279c",
+        "imageDigest": "sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
+        "image": "ghcr.io/theriark/revrook-ce@sha256:2c7d242030463a28fb2cdafd4b2d4c96a2e12ec791e544b575a869bda4c45c72",
+        "target": "the Development site",
+        "evidence": "the System page of the site showed revrook 27.0.0.dev0, build fd6e0f95f758, before the picture was taken",
+        "pictures": [
+          "report-preview-1440.png"
+        ]
+      },
+      "captureWindow": "2026-11-14 19:20:30 Europe/Lisbon (UTC+00:00)",
+      "pictures": [
+        "report-preview-1440.png"
+      ],
+      "unchanged": "the other 61 pictures are as they were at the base, byte for byte"
+    }
+  },
+  "screenshots": [
+    {"file": "home-1440-scenes-hidden-dark.png", "sha256": "174492429019a255d201a4398282ef7e64707f364ae18ac68363f8071d24e8ff", "bytes": 218612, "px": "1440x900", "page": "/", "window": "1440x900", "theme": "dark", "rail": "open", "frame": "S", "capturedAt": "2026-12-15T19:42:28+00:00", "capture": "home-1440-scenes-hidden-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "057488cbc260f91af0840126f07aef04d89693ddeebf580db203147885054852", "shows": "scrolled to What moves the score: the stage closed, Show the 3D view beside the lead line (the one picture of a scene with the 3D view hidden: guide 8 explains the button with it)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440-dark.png", "sha256": "0769948dc351484e001f9a78ef69ffd9d4c71963df6ac8c7a99254346c2d34b9", "bytes": 382896, "px": "1440x1100", "page": "/", "window": "1440x1100", "theme": "dark", "rail": "open", "frame": "S", "capturedAt": "2026-12-15T19:41:25+00:00", "capture": "home-1440-dark.png", "usedBy": ["README.md", "docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "7becccbf564600570a893594f6ba373643da7982ecd08f13b96538558db1f320", "shows": "scrolled to What moves the score: the 3D view shown, the client street of twelve offices (every client has too little evidence for a score, so the offices stand in scaffolding); the gauge reads 23.7 of 100, a lower bound, the mean of 12 clients", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440-drivers-dark.png", "sha256": "0fab61e844836f10f8fbf05469a7e9d11b3d02eb30031512d092980e942e3d6f", "bytes": 287856, "px": "1440x1000", "page": "/", "window": "1440x1000", "theme": "dark", "rail": "open", "frame": "S", "capturedAt": "2026-12-15T19:42:04+00:00", "capture": "home-1440-drivers-dark.png", "usedBy": ["README.md", "docs/guides/02-clients-and-home.md"], "replaces": "b83db3e11443c599ec395a759d81656791c44cf67ed607a8e547b9d53abdab1a", "shows": "scrolled to How the score works, opened: the mean of every client, the colour key and the client bars", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440-rook-chosen-dark.png", "sha256": "8505bd67b57a40bb4908a464d75c1f798d333122efca3277dc51df7f10d72572", "bytes": 318531, "px": "1440x1100", "page": "/", "window": "1440x1100", "theme": "dark", "rail": "open", "frame": "S", "capturedAt": "2026-12-17T12:45:32+00:00", "capture": "home-1440-rook-chosen-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "93f7af9bf36524d25e1100fc1f4987241df74c6a84ce6b9e709540e838033caa", "shows": "scrolled to What moves the score: stage focused, Right pressed twice chose the second office of the street, Example with gaps (synthetic); its company card open inside the stage at its top (insufficient evidence, lower bound 10.4, the first three controls of Needs work), the rest of the card (327 px of content in 246 px) reached by scrolling it inside the stage, and the detail line names it (19 controls need work)", "candidate": "development b1c4afc, the Development deployment"},
+    {"file": "home-1440-rail-folded-dark.png", "sha256": "d052b0ca2ed108d6ba07ca2b58c6511e0f43911b264475b70091fd319a93d2ba", "bytes": 286536, "px": "1440x900", "page": "/", "window": "1440x900", "theme": "dark", "rail": "folded", "frame": "S", "capturedAt": "2026-12-15T19:42:54+00:00", "capture": "home-1440-rail-folded-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "df45bde9c34239bf204597d951cd23624f7f203117f67b3e64133662589e5cad", "shows": "scrolled to What moves the score: the rail folded to its icons, the 3D view shown", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "client-overview-1440-rail-folded-dark.png", "sha256": "32c62d181dae17a8f4a1579a2ea28d5261bcc16af5438f7f6f45c0bed6c94ae1", "bytes": 476224, "px": "1440x2931", "page": "/clients/21", "window": "1440x2931", "theme": "dark", "rail": "folded", "frame": "P", "capturedAt": "2026-12-15T19:43:25+00:00", "capture": "client-overview-1440-rail-folded-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "8aced8b6ccfe49effe0e00823611b9897acaa82722249bba4147f2dc0fc159e6", "shows": "Kestrel Print Ltd (synthetic), whole page; the rail folded; Review what changed or needs a look and Prepare a report, Needs work, the domain keep shown, with How fresh is the evidence and Recent changes (revrook-admin only) beside Coverage by domain", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "client-overview-1440-keep-chosen-dark.png", "sha256": "a9edc1ec1eb31251ed8dc7b5cb9d48fe8bf51a3cec4e62917e030be9adb5fcd5", "bytes": 203169, "px": "1440x900", "page": "/clients/21", "window": "1440x900", "theme": "dark", "rail": "open", "frame": "S", "capturedAt": "2026-12-11T17:26:23+00:00", "capture": "client-overview-1440-keep-chosen-dark.png", "usedBy": ["README.md", "docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "204fc87083b533e053b4f809934779804cdd5c1c31118c5b38f506086487a5cb", "shows": "scrolled to Coverage by domain; stage focused, Right chose Identity and MFA (the detail line: 1 of 8 controls protected, weight 22, score 26.5); How fresh is the evidence and Recent changes (revrook-admin only) beside it", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "evidence-explorer-1440-dark.png", "sha256": "d6df65523867e1f25a39ee5a0a24f419f8b9d5fff2b6b30acdd821c7dc5b14a7", "bytes": 314332, "px": "1440x1440", "page": "/experiments/evidence-explorer?client_id=21", "window": "1440x1440", "theme": "dark", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:43:48+00:00", "capture": "evidence-explorer-1440-dark.png", "usedBy": ["docs/evidence-explorer-preview.md", "docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "2c5f6aef6f2e11981a93781ba4999ee13679cff2445de809689d0b6456d9737f", "shows": "the evidence wall of Kestrel Print Ltd (synthetic), chosen with ?client_id=21 (without it the page opens on the client ring); the facts (11 sources, 8 current exports, 3 to refresh, 0 not imported yet, 43 links), the 3D view shown, Turn by itself on", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-768-dark.png", "sha256": "0d32f0b23938b0b028ddfb49c6725827658f2fd36903c4e27a2b7723f93680f5", "bytes": 317520, "px": "768x1500", "page": "/", "window": "768x1500", "theme": "dark", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:44:08+00:00", "capture": "home-768-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "1d3ec87f6a15c1ad7f6859868c771363ec72b37f3e3c66addc8990eaf92e16a3", "shows": "tablet view, scrolled to What moves the score: the gauge above the stage, the 3D view shown", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "client-overview-768-keep-dark.png", "sha256": "7e1117cd9ef70c8ca63af5ce7d63cc874ca3182c00735824b099d1d9fb1e68f5", "bytes": 160414, "px": "768x1480", "page": "/clients/21", "window": "768x1480", "theme": "dark", "rail": "-", "frame": "S", "capturedAt": "2026-12-11T17:26:56+00:00", "capture": "client-overview-768-keep-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "f1a400b2a9afde95df08fbeb323f1ff4a33188b50ac7bb1dafcd7ee9bc548cc3", "shows": "tablet view, scrolled to Coverage by domain, keep shown", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "client-overview-390-keep-dark.png", "sha256": "911d285445a98ce672a76948083ec1bc87412eede18a531f9f8834221a80464f", "bytes": 128207, "px": "390x1620", "page": "/clients/21", "window": "390x1620", "theme": "dark", "rail": "-", "frame": "S", "capturedAt": "2026-12-07T16:41:26+00:00", "capture": "client-overview-390-keep-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "38f96a5ddb9f6b06df3ab52ed35e31ca6eb0ec19349ca381a86729a1f313827f", "shows": "phone view, scrolled to Coverage by domain, keep shown", "candidate": "development ec65799, the Development deployment"},
+    {"file": "home-390-rookery-dark.png", "sha256": "d0a3c5b1462b1c4a2e0a81b1ba6f5ebae9706b7d9703e043e0c9d608026d7783", "bytes": 174591, "px": "390x1440", "page": "/", "window": "390x1440", "theme": "dark", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:44:28+00:00", "capture": "home-390-rookery-dark.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "c86bee89cddbe6fe2dfb96f1d10e25fe2bb2685b0fec233e9fd5df4aa03205e9", "shows": "phone view, scrolled to What moves the score: the gauge and the street shown", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-390-rookery.png", "sha256": "01d8ff7da9335638db0787678c6aa00505b5959b0a5aa4f47b070d208467ad9a", "bytes": 171533, "px": "390x1440", "page": "/", "window": "390x1440", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:40:12+00:00", "capture": "home-390-rookery.png", "usedBy": ["README.md", "docs/guides/02-clients-and-home.md"], "replaces": "5c2671a39522be0ccaa6ad45efc0386746de86bc035f94d9a842c92a8304f94b", "shows": "phone view, scrolled to What moves the score: the gauge and the street shown", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-390.png", "sha256": "7b0f57aff84cfe534cafd309f5d23a779c11b8c7fa6477823f67ef6e311b6f16", "bytes": 53411, "px": "390x844", "page": "/", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-11T17:22:55+00:00", "capture": "home-390.png", "usedBy": ["README.md", "docs/guides/02-clients-and-home.md"], "replaces": "8c51730a9a81a6557587f4ebf0107eea2b9297b3d30196ccc08c40d76d4d9a87", "shows": "phone view from the top: the navigation in three rows, the top bar (breadcrumb, search, theme, account) and the first stat cards", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "clients-390.png", "sha256": "886a5b34d00c31ac7bbbce07e7d5be748d7177969bd9b006a71b76778a619722", "bytes": 341151, "px": "390x5073", "page": "/clients", "window": "390x844", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-15T19:39:54+00:00", "capture": "clients-390.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "b240efb1420dc36d7533b178cbafd89f0816e1a5228355fbb1941834714c1294", "shows": "phone view, full page: the twelve clients of the Development installation, from Ashby Dental Ltd (synthetic) to Well protected example (synthetic)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-390-selected.png", "sha256": "77f9c5f8ca37fabafc47a07e42a990af6013dce62449553bc92afd57b2aa7123", "bytes": 64601, "px": "390x844", "page": "/clients", "window": "390x844", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-17T12:44:56+00:00", "capture": "clients-390-selected.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "fb352ca43b2443eecffaeee1a40705f2ea05adda3c0a934ae45374dd8b172d25", "shows": "phone view, scrolled to Select every client: three clients chosen (Holm Builders Ltd, Kestrel Print Ltd and Mill Bakery Ltd, further down the list), the first two cards (Ashby Dental Ltd and Example with gaps) not chosen, the bulk bar at the foot with its four buttons", "candidate": "development b1c4afc, the Development deployment"},
+    {"file": "checklist-390.png", "sha256": "e6f557ae75473af90b4ef4cf7610718137e0b0e975c94bcb807ca487f1970b58", "bytes": 57259, "px": "390x844", "page": "/clients/21/checklist", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T22:31:53+00:00", "capture": "checklist-390.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "e43fbeb2b74a008fb20b02c8f6c7e99ade1129aa36f182c914d3fa7ac410b368", "shows": "phone view from the top: the checklist of Kestrel Print Ltd (synthetic), the search placeholder Name, id, domain or owner whole in its field, and the chips All controls and What changed or needs a look", "candidate": "development 00ae7f3, the Development deployment"},
+    {"file": "client-overview-390-keep.png", "sha256": "bae21afcbc61827e653c495abfe7c95a0c5f38133639dfd324457225b70c17ba", "bytes": 125845, "px": "390x1620", "page": "/clients/21", "window": "390x1620", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-07T16:37:47+00:00", "capture": "client-overview-390-keep.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "ebe04c91e6be9e76717313a195003e32d627618a1345b081a4f39044e8104c51", "shows": "phone view, scrolled to Coverage by domain, keep shown", "candidate": "development ec65799, the Development deployment"},
+    {"file": "evidence-explorer-390.png", "sha256": "8fa1f26421688d3c75fbda843bd4ae817ea25e7c1a24ff52b47ad9bda4d6a747", "bytes": 107331, "px": "390x1000", "page": "/experiments/evidence-explorer?client_id=21", "window": "390x1000", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:40:33+00:00", "capture": "evidence-explorer-390.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "3885759a7db5eb411ab3efffb3483df4138f6fdbe6d6bdb5f6fad868fa459e8a", "shows": "phone view, scrolled to the card of the evidence wall of Kestrel Print Ltd (synthetic) (?client_id=21), the 3D view shown, Turn by itself on", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-preview-file-390.png", "sha256": "4865220cb7e1fe108dc6d648f3f0c50ca5677d8bcbca68f0b8428cb1872dede2", "bytes": 63718, "px": "390x844", "page": "/clients/21/reports/20/preview/qbr", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:40:49+00:00", "capture": "report-preview-file-390.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "126865019071e8d26d15becfe468986b4ea69aa59915299f2fba3629b3a4fd61", "shows": "the rendered quarterly review of Kestrel Print Ltd (synthetic) on a phone, from the top: the head of the cover and the score dial", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-preview-file-390-table.png", "sha256": "3f8d5b9b52cac88ef23d8d2591147177506198258ec3e581df642c26e642b47f", "bytes": 69407, "px": "390x844", "page": "/clients/21/reports/20/preview/qbr", "window": "390x844", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-15T19:41:02+00:00", "capture": "report-preview-file-390-table.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "c77f5700390a41d663b887046801c4cd6e541ab0f2fcaba3823bf7c848c52212", "shows": "the rendered review on a phone, scrolled to the Controls by status table under the status bar (3 Protected, 9 need attention, 21 not protected, 18 not checked) and the foot of that sheet: the final disclaimer and Generated with revrook; Control coverage by domain begins under it", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "imports-390.png", "sha256": "409a7a776e34dac1bc62df0f1afdde6f056fe47ad63a91bffcfd640726e7e2d7", "bytes": 63078, "px": "390x844", "page": "/imports", "window": "390x844", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-17T12:44:38+00:00", "capture": "imports-390.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "2d2332648b925f82affed0c73627e1c047e8dea8f41234d94f3ee5edb53dbcd3", "shows": "Import evidence on a phone, from the top (the Client list opens on Ashby Dental Ltd (synthetic), the first of the list)", "candidate": "development b1c4afc, the Development deployment"},
+    {"file": "checklist-768-tools.png", "sha256": "69c736928ece967edc32242b9ddb8d895bffb06987cd865924f7ccb802348b99", "bytes": 108733, "px": "768x1024", "page": "/clients/21/checklist?q=backup&status=not-protected&sort=evidence", "window": "768x1024", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:38:58+00:00", "capture": "checklist-768-tools.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "afe2843d9a153fa2e7c441cae5b332b2d6148da6c2bdf1cb3e0ca62ff2edffa7", "shows": "tablet view, the search, Status and Order tools in use", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-768.png", "sha256": "3f6129ff891987e16827eaba93352395a03c3c7668a451cffe152f55ff77e486", "bytes": 334116, "px": "768x2942", "page": "/clients", "window": "768x1024", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-15T19:38:47+00:00", "capture": "clients-768.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "78b7f351d62eccaceeffa1061091902138a931a0df2de59472b3355da99713f6", "shows": "tablet view, full page: the twelve clients", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-768.png", "sha256": "4898a5ee3cc41cb7623966b4e40592f8901a3e410e8f36ba74aa40767d9db75a", "bytes": 190891, "px": "768x1500", "page": "/", "window": "768x1500", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:39:16+00:00", "capture": "home-768.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "c008631d091a4b1f18967fe5ed47ac58fd4d00b677445cb1589d4d61d54cccf0", "shows": "tablet view, top of Home: the navigation on two rows and the stat cards two to a row (12 clients; Exports to refresh with expired, stale and not-imported-yet counted apart)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "client-overview-768-keep.png", "sha256": "8dba7f095dd8fce8ca5d916ef23b33efda93b9980839891ef978551397717625", "bytes": 158859, "px": "768x1480", "page": "/clients/21", "window": "768x1480", "theme": "light", "rail": "-", "frame": "S", "capturedAt": "2026-12-11T17:22:16+00:00", "capture": "client-overview-768-keep.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "7ed84c770e6debe2a2775f5a2cd9043051dac13a74c71e175b9598eb79f3a376", "shows": "tablet view, scrolled to Coverage by domain, keep shown", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "evidence-explorer-768.png", "sha256": "8634969b958d19406c5311c1a0abeeba2ab0fcd54b4e402e568fdc5a85060b0b", "bytes": 374090, "px": "768x1500", "page": "/experiments/evidence-explorer", "window": "768x1500", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:39:41+00:00", "capture": "evidence-explorer-768.png", "usedBy": ["docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "791d429bc6673ef90d990fddc2f357cd4633dba1b5b6d56038913788c2d43a31", "shows": "tablet view, the page as it opens: the client ring of every client and every control in its stage, the 3D view shown, Turn by itself on, taken at a frame where no two names are drawn within 2 px (3.81 px the closest, measured in the page just before the capture)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "evidence-explorer-1440.png", "sha256": "aab6116fcca9172b278f47a1b7def5852299fe684e6fda77ff6abe3145fd12a2", "bytes": 575170, "px": "1440x1440", "page": "/experiments/evidence-explorer", "window": "1440x1440", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:36:44+00:00", "capture": "evidence-explorer-1440.png", "usedBy": ["README.md", "docs/guides/08-scenes-rail-and-explorer.md"], "replaces": "335ea8d71047d0553bbc27982da2573d5bc60638d9acc0c45dbdac734f142cf7", "shows": "the page as it opens: the client ring (the twelve clients as offices on the inner ring, the 51 controls as tiles on the outer ring by domain), the 3D view shown, Turn by itself on, taken at a frame where no two names are drawn within 2 px (2.81 px the closest, measured in the page just before the capture)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440.png", "sha256": "74aeb488c669d85cc42e803c366e54341ffa3246accd934ade77dbff1a85b39c", "bytes": 819240, "px": "1440x2929", "page": "/", "window": "1440x2929", "theme": "light", "rail": "open", "frame": "C", "capturedAt": "2026-12-15T19:35:29+00:00", "capture": "home-1440.png", "usedBy": ["docs/guides/02-clients-and-home.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "b5b9a6e552332f2187fe7c3d64391a44f1127152faf2f46b17918d6d79f80b3d", "shows": "window ends 10 px above Recent changes: the top bar, the stat cards (12 clients; Exports to refresh with expired, stale and not-imported-yet counted apart), Needs work (gate controls first, then Not protected before Needs attention, then by weight) and Score over time, then What moves the score with the 3D view shown and the score drivers of the twelve clients", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440-drivers.png", "sha256": "8fb1485ea7025ca80407c25965b27892a0f8777b51adbbc817e97fd122a942c2", "bytes": 283715, "px": "1440x1000", "page": "/", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-15T19:35:47+00:00", "capture": "home-1440-drivers.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "3d33086d56257e01747c166b7268598efaa633f051778500bce2a3460868b427", "shows": "scrolled to How the score works, opened: the mean of every client, the colour key and the client bars", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "home-1440-score-over-time.png", "sha256": "dc521d02706925cf2f8340d0cb9dbbbaf84da2cc1700f713edb3d7e6a007cf4f", "bytes": 213692, "px": "1440x700", "page": "/", "window": "1440x700", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-15T19:36:10+00:00", "capture": "home-1440-score-over-time.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "484f33895b7d72b0609e6376f25ae37b0025ca7104ef8f95c78b4d0237bc2008", "shows": "scrolled to Needs work (the five most urgent of 105) and Score over time (90 days: 11 reports of 3 clients)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-1440.png", "sha256": "95f46ec883ec34c660eb7944ab0d52a86c07c3620cb06031b3987026b245633c", "bytes": 307364, "px": "1440x1547", "page": "/clients", "window": "1440x1547", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:34:02+00:00", "capture": "clients-1440.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "72a8f05e1d6901caf346034809539f4e71e1fe36508c95feaba77ac7e400b9b5", "shows": "whole page: the twelve clients (the four clients of the development seed and eight example clients such as Harbourside Dental (synthetic) and Example with gaps (synthetic)), Newest evidence in calendar days", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-1440-selected.png", "sha256": "1614aba7fec4923c4a4ce3b2cdfe98aad4604ebb4e161a50f4712d6e39902ecb", "bytes": 230707, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:18+00:00", "capture": "clients-1440-selected.png", "usedBy": ["README.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "03e0eb3e27bf1c5a88ad4288e99f8c0a0f680ea8031d8db0b64c447f76786169", "shows": "three clients chosen (Mill Bakery, Kestrel Print, Holm Builders), the bulk bar at the foot with Make reports, Download as CSV, Delete and Clear the selection", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-1440-report-dialog.png", "sha256": "cb954e5c3fa40ec15837f2fece8ab4860133bcac4e623326faf6a88f3ffcd772", "bytes": 220679, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:25+00:00", "capture": "clients-1440-report-dialog.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "05b3a96970c7436186b73c30470cce40f4c2d0400ab88fcd2a3059457a1738ea", "shows": "the Make reports dialog of the bulk actions, three clients chosen (closed with Cancel)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-1440-delete-dialog.png", "sha256": "a8d6813ffceadb5df5406c9a1019b37d05803029684d8fe5c497187c6ea16191", "bytes": 221022, "px": "1440x1000", "page": "/clients", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:36+00:00", "capture": "clients-1440-delete-dialog.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "33b234273cfcc34dd790739943376a887478d8b906b570a701de755a7f953e56", "shows": "the Delete dialog of the bulk actions, three clients chosen (closed with Cancel, nothing typed or deleted)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "clients-1440-filtered.png", "sha256": "e73e3848d19a2f91119ff3b9aa82f0c2ae2ac47d728188861d9103160e1ae0df", "bytes": 127206, "px": "1440x1000", "page": "/clients?q=Kestrel&show=needs-work", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:34:57+00:00", "capture": "clients-1440-filtered.png", "usedBy": ["docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "e3050f72af1f77409c84cacf9c85c9862c498830b02a776f134ad48dab75e72e", "shows": "the filters in use as chips (search Kestrel, Needs work)", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "client-overview-1440.png", "sha256": "2ca07f99d7af7e4f166397e06b06116f48b94a4abb5fba68b281435f1aee4e21", "bytes": 494932, "px": "1440x2945", "page": "/clients/21", "window": "1440x2945", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:32:11+00:00", "capture": "client-overview-1440.png", "usedBy": ["docs/guides/02-clients-and-home.md"], "replaces": "8c8ca56581de80ca929b44835cbdcc8480ea6b2228712338742e734407562362", "shows": "Kestrel Print Ltd (synthetic), whole page: Review what changed or needs a look, Insufficient evidence (lower bound 12.6), Needs work, the keep shown, How fresh is the evidence and Recent changes (revrook-admin only) beside Coverage by domain", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "checklist-1440.png", "sha256": "b6afaf060649800438d0e395503514461234a7e75ccd2aaeec95c2a8e7d9c940", "bytes": 180512, "px": "1440x1000", "page": "/clients/21/checklist", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T22:31:45+00:00", "capture": "checklist-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "1305d5cd629e0024fe47235a63bc6f89b9b4a596a11ccf91bae18813ea83b15c", "shows": "the checklist of Kestrel Print Ltd (synthetic) from the top: the search field with its placeholder Name, id, domain or owner, the chips All controls and What changed or needs a look, and the column of that name", "candidate": "development 00ae7f3, the Development deployment"},
+    {"file": "checklist-1440-tools.png", "sha256": "01a942dda5d0efa065fa9f8bf09f9213345e06124c6c79a486e2484848d51340", "bytes": 120581, "px": "1440x1000", "page": "/clients/21/checklist?q=backup&status=not-protected&sort=evidence", "window": "1440x1000", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:32:34+00:00", "capture": "checklist-1440-tools.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "3416b3f1f66ce78315f7b4fc55804f65809b78d89250d263d87f3e991b29b8de", "shows": "the search, Status and Order tools in use", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "control-drawer-1440.png", "sha256": "59d87357bcebd7d6f61b8d356831eda75c2133458525cd1b115ed7b059619dd4", "bytes": 206296, "px": "1440x900", "page": "/clients/21/checklist", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-17T12:44:28+00:00", "capture": "control-drawer-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md"], "replaces": "f915655edfd7ac717f4fbd05f4de6f80d0fa36f39008c11ab8624e830377f1d2", "shows": "the control drawer of PC-ACC-01 opened from the checklist of Kestrel Print Ltd (synthetic); behind it the checklist with its search placeholder Name, id, domain or owner", "candidate": "development b1c4afc, the Development deployment"},
+    {"file": "control-1440.png", "sha256": "4c6dbd7273ccf38f1fe0b767a0228d3efa983aa8c426a29f38db1c16111d4d9c", "bytes": 195899, "px": "1440x1334", "page": "/clients/21/controls/PC-ACC-01", "window": "1440x1334", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:33:20+00:00", "capture": "control-1440.png", "usedBy": ["docs/guides/04-checklist-and-control-notes.md", "docs/guides/09-top-bar-filters-and-bulk-actions.md"], "replaces": "518dfcc27ee61b88d1792d8fb221efd0924413b7da3759fd6b41a6b64a3122d4", "shows": "the page of a control (PC-ACC-01, 8 of 11 pass), whole page", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "exceptions-1440.png", "sha256": "f4b9253770db74a3325e983abb84baccc844b3ea45f6951ef120b431fbaff722", "bytes": 183659, "px": "1440x1379", "page": "/clients/20/exceptions", "window": "1440x1379", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:25+00:00", "capture": "exceptions-1440.png", "usedBy": ["docs/guides/05-exceptions.md"], "replaces": "caf7e6f338fc28ae77642a5acaab07719a11e386178b372c0753ac2a0e3878b4", "shows": "the exceptions register of Ashby Dental Ltd (synthetic), whole page: one open exception (PC-BCK-01, review date 2027-01-31), the reviews of the coming year and Add an exception", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-builder-1440.png", "sha256": "d7710d680fbd05e58cd21871e4997399fdedc31569c8bfd3589f054bc71f4a23", "bytes": 306102, "px": "1440x2425", "page": "/clients/20/reports", "window": "1440x2425", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:33+00:00", "capture": "report-builder-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "6e0a44038225f94e3fad6060b3b9d4d9d3c6a9061b8aa053b06f8094ba7a4679", "shows": "the report builder of Ashby Dental Ltd (synthetic), whole page; Prepared by reads revrook-admin; the help of Plan for next quarter names Remediation roadmap and next quarter; Reports made before reads All 5 reports of this client", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-preview-1440.png", "sha256": "068df20a1b53ce5c1c9ad11b16b9d6d1e8486ebed8fa3cda93b376c7eddda248", "bytes": 292220, "px": "1440x1576", "page": "/clients/20/reports/18", "window": "1440x1576", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:40+00:00", "capture": "report-preview-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "0d705ad4c16ce9d2d655f6a7a4ea22be43f643eb84b75b65a44a031c040d7cef", "shows": "the preview and export page of the newest report of Ashby Dental Ltd (synthetic) (report 18), whole page: Ready to export, and the paper sheet drawn as the file is: the dark head (Brightwater IT Services, the client, the period), the score dial (72.3 out of 100, Good) beside who prepared it and the data sources, the summary and the controls by status as one bar above their counts; the card of the reports offers Preview, Download PDF and the export for each of the two reports", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-preview-file-1440.png", "sha256": "721ff953da3a307aa938fb0282071e30d13f0709d6c70415f6eb587ce4e9ac37", "bytes": 98551, "px": "1440x900", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "W", "capturedAt": "2026-12-15T19:33:38+00:00", "capture": "report-preview-file-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "c4d940deec6adbff905de411630875dd876c776159d6014527fe8d4d28942931", "shows": "the cover of the rendered quarterly security review of Kestrel Print Ltd (synthetic), report 20: the charcoal head (Brightwater IT Services, the report, the client, the period) and under it the score dial (18.8 out of 100, Critical) beside who prepared it, the dates and the data sources", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "report-preview-file-full-1440.png", "sha256": "04b0dcfa802b892b16483f7bf33ac0406dbaa402ae290dd7f3f20410a5facad7", "bytes": 2119389, "px": "1440x15333", "page": "/clients/21/reports/20/preview/qbr", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-12-15T19:33:42+00:00", "capture": "report-preview-file-full-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "822cf7de3682d7ce11e7261cbfc3479b46aea0b51ffd51fc32eafa3adb17b33b", "shows": "the whole rendered quarterly security review of Kestrel Print Ltd (synthetic), report 20 (full-page capture), with no notes written for other controls: the final disclaimer and Generated with revrook at the foot of every sheet, and the Important notice at the end", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "export-history-1440.png", "sha256": "1f1f547c35bdf3552fa483bcb41a5d6065f82acdede346acfaa7857bfc64cec0", "bytes": 117606, "px": "1440x900", "page": "/clients/20/exports", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:30:26+00:00", "capture": "export-history-1440.png", "usedBy": ["docs/guides/06-reports-and-exports.md"], "replaces": "d20f0d37129f72f937a55cd18db77b2f9638cd707aca3ad63a4b649415a5555b", "shows": "the export history of Ashby Dental Ltd (synthetic): one kept file, the quarterly review exported on 2026-10-24 by revrook-admin", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "settings-1440.png", "sha256": "dfb1f31ff1829954486991f4233ee35c7b5e79108b0f2e5c2b22eb4ce9bb0b59", "bytes": 234821, "px": "1440x1342", "page": "/settings", "window": "1440x1342", "theme": "light", "rail": "open", "frame": "C", "capturedAt": "2026-12-15T19:38:12+00:00", "capture": "settings-1440.png", "usedBy": ["docs/guides/01-first-start.md", "docs/guides/07-settings-system-and-glossary.md"], "replaces": "f20e8d2a7623a62172e923d397532b89582cdc383bdc15861021a9f09bd172bc", "shows": "window ends 13 px above the weights card and Users and mappings: the business name (Brightwater IT Services) and the reminder address (reminders@example.test, a reserved test domain) beside the Cover of the quarterly security review as a report prints it, the block Your logo (no logo is saved on this installation), the final disclaimer in every report, retention and limits", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "system-1440.png", "sha256": "c5a0fd26fcce69c3b4d4fb226edfa3b98f2d5adff790c928f361a435a2c316f6", "bytes": 243857, "px": "1440x1486", "page": "/system", "window": "1440x1486", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:38:36+00:00", "capture": "system-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "03e4e369f974a9a63b379d2649768f07259a7360714c2d16fcd57e8a0fb03443", "shows": "the System page from the top, whole page: revrook 27.0.0, build 7ff2a8ecedcf, role all; the worker running, three schedules named in words (Public DNS check of Kestrel Print Ltd (synthetic), Mondays at 05:00 UTC, switched off with no next run; Expiry reminders and Retention clean-up every day), the connections, Your data and Delete a client with the twelve clients", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "glossary-1440.png", "sha256": "603a0af270ffb048518d70523e90874bc6e10a57974cc1ce7bbec6f6faeb9945", "bytes": 276025, "px": "1440x1434", "page": "/glossary", "window": "1440x1434", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-11T17:16:18+00:00", "capture": "glossary-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "81333ee3212939347e3ad806f65478b0dd715edbde5cb42b7904d2d952c0a6c0", "shows": "whole page (the glossary is reached from the account menu, not the rail): Needs work among the terms, QBR given as quarterly security review", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "not-found-1440.png", "sha256": "df48e7315e098ff9adc7a2033b9c5a239cbd6558aaa60f9047dd301e4782490c", "bytes": 57724, "px": "1440x900", "page": "/clients/999999", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-11T17:16:33+00:00", "capture": "not-found-1440.png", "usedBy": ["docs/guides/07-settings-system-and-glossary.md"], "replaces": "9cdf5449fd6e1a58d139931dc18a9d049f237bfbd9a39599fcdce958e6c82b99", "shows": "the problem page for a missing client (404)", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "profile-editor-1440.png", "sha256": "fa2cd2e87d5616c0ac43da2fad31248dd3fe96c264d926eb63ebbc782a675eb1", "bytes": 107820, "px": "1440x900", "page": "/imports/profile-editor?client_id=20", "window": "1440x900", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:46+00:00", "capture": "profile-editor-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "4ef80a98d000217c895ee5dacc226a2dc1ec02e835a8298840c04c650d42bd7c", "shows": "the profile editor opened on Ashby Dental Ltd (synthetic), whole page (it fits the window), the sources listed by their plain names", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "profile-editor-preview-1440.png", "sha256": "92fc55917406f67e4ceb138944fff50b7512495fce13b8c295d700932e77293a", "bytes": 224785, "px": "1440x1909", "page": "/imports/profile-editor?client_id=20", "window": "1440x1909", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:31:36+00:00", "capture": "profile-editor-preview-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "5523532a75a93e5a0debf6516b43450fd6634e8eace273cd439c14d1e992f257", "shows": "the profile editor after reading leavers-synthetic.csv (two invented leavers under a vendor's own column names) and mapping its three columns with Update the preview: 2 rows shown, pseudonyms, UTC assumed; no profile saved, nothing imported", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "imports-1440.png", "sha256": "4e6d9b856a5ae2f98bafb63370736dcd426f6418ede50269c7997848194061aa", "bytes": 152846, "px": "1440x962", "page": "/imports?client_id=20", "window": "1440x962", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:22:35+00:00", "capture": "imports-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "ba0901487e8651c566fa81d9f9f61b9b3eaf6d204cdcaec842e342dbaa561442", "shows": "Import evidence opened on Ashby Dental Ltd (synthetic), whole page, before any file is chosen", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "imports-1440-files-chosen.png", "sha256": "3fa7dcb333f2d8db5f204f5a427f7ebaccb52e8f496f5bd532e017a5d94ba831", "bytes": 158969, "px": "1440x979", "page": "/imports?client_id=20", "window": "1440x979", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:29:51+00:00", "capture": "imports-1440-files-chosen.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "7148407be88fb5df5367f19a4ee5c912080c8609ade5aa63400a0c3ce6361e48", "shows": "four synthetic files chosen (leavers.csv, conditional-access.json, intune-devices.json, helpdesk-tickets.csv) before Import the files, whole page", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "imports-1440-result.png", "sha256": "bfb269439153d4abd16a248b05a010fae308edfdad8a785c0e0725643894bf85", "bytes": 139165, "px": "1440x900", "page": "/imports", "window": "1440x900", "theme": "light", "rail": "open", "frame": "W", "capturedAt": "2026-12-15T19:30:04+00:00", "capture": "imports-1440-result.png", "usedBy": ["README.md", "docs/guides/03-import-evidence.md", "docs/guides/10-microsoft-365-export.md"], "replaces": "240068f98c09afa44f325f37633ca235e575cd3f7461c4ba5e21891928fc752b", "shows": "the result after Import the files: 3 of 4 files imported for Ashby Dental Ltd (synthetic) (leavers.csv 3 facts, conditional-access.json 4, intune-devices.json 10), helpdesk-tickets.csv refused as not recognised", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "evidence-1440.png", "sha256": "5d012b5b187edd4e07bca2183c83f327bf4f49d0cb6a0a9eb08de9d666e63a53", "bytes": 357897, "px": "1440x2047", "page": "/clients/20/evidence", "window": "1440x2047", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:30:18+00:00", "capture": "evidence-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "bb42f65772fdc8a525b12688fa07d5f1e058b22b8d5b66c8f012063c48eb5131", "shows": "Evidence and imports of Ashby Dental Ltd (synthetic), whole page: Open in Evidence Explorer, the tiles including Not imported yet, Items imported 67 as in Everything imported (67 items), the Public DNS check card and the Sources table with its Age column", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "evidence-1440-dns-check.png", "sha256": "e9b9686de60ab6461e6c54b168cd2d8d0afc9bd690717620af2618ee33451fa7", "bytes": 169643, "px": "1440x900", "page": "/clients/21/evidence", "window": "1440x900", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-11T17:18:43+00:00", "capture": "evidence-1440-dns-check.png", "usedBy": ["docs/guides/11-public-dns-check.md"], "replaces": "38e8f134e32c1e9eea042040d0cd40dc8bbafef0f3dda91a3f76d1c75e1bbf72", "shows": "scrolled to the Public DNS check card of Kestrel Print Ltd (synthetic), example.com typed in Mail domains, Extra DKIM selectors empty, the weekly box unticked, before Run the DNS check", "candidate": "development 9bfbb24, the Development deployment"},
+    {"file": "evidence-1440-dns-check-done.png", "sha256": "be984164815e2b9dec8b11f9cfd29feb2647493975861aa4bfb3a03da5a0ef64", "bytes": 165052, "px": "1440x900", "page": "/clients/21/evidence?done=dns", "window": "1440x900", "theme": "light", "rail": "open", "frame": "S", "capturedAt": "2026-12-07T19:13:17+00:00", "capture": "evidence-1440-dns-check-done.png", "usedBy": ["docs/guides/11-public-dns-check.md"], "replaces": "bfd86d6ca2bbeb4a0693f00d2079f7bd47c2c994fa547a6dbb94f286894a244f", "shows": "the Public DNS check card after Run the DNS check for example.com (not weekly, no extra selector): the done message over the client's saved weekly check (example.com, no extra selector, switched off), so Mail domains reads example.com and Extra DKIM selectors stays empty", "candidate": "development 15d10a9, the Development deployment"},
+    {"file": "evidence-integrity-1440.png", "sha256": "cbe85c9771a27f5e44ef207e5259318ef14715e70ce84c37d2a9009f3c2840b5", "bytes": 214703, "px": "1440x1240", "page": "/evidence/integrity", "window": "1440x1240", "theme": "light", "rail": "open", "frame": "P", "capturedAt": "2026-12-15T19:37:35+00:00", "capture": "evidence-integrity-1440.png", "usedBy": ["docs/guides/03-import-evidence.md"], "replaces": "a78ed983b1085bf42a48ee5cc9c108a0d60e2a194476865e14f5d6cd43352a54", "shows": "after Check all chains, whole page: all 54 chains intact, 420 records; the twelve clients listed and, under them, the intact chains of 42 deleted clients folded into one line", "candidate": "development 7ff2a8e, the Development deployment"},
+    {"file": "sign-in-1440.png", "sha256": "1321bdf6ff2bc537ce9568b3e56be6f1088006998054274e22ec4b66e7fcb277", "bytes": 69005, "px": "1440x900", "page": "/login", "window": "1440x900", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-11-13T22:44:16+00:00", "capture": "sign-in-1440.png", "usedBy": ["docs/guides/01-first-start.md"], "replaces": "a55b93e50202506c03fe7f1fd145b6fe623ade0b5fa502ba2ce7357dd381a25f", "shows": "the sign-in page in a browser context without a session (nobody signed out); Light pressed on its theme switch (theme cookie light); the rook of the wordmark in the link colour", "candidate": "development 0f705ca, the Development deployment"},
+    {"file": "sign-in-390.png", "sha256": "337af7dd4d12ba607fc8c0c1c065e3a6d1bc9c27a6b3a9fa9e78382382ecbaf4", "bytes": 35184, "px": "390x844", "page": "/login", "window": "390x844", "theme": "light", "rail": "-", "frame": "F", "capturedAt": "2026-11-13T22:44:20+00:00", "capture": "sign-in-390.png", "usedBy": ["docs/guides/01-first-start.md"], "replaces": "950f681223445c803956552aa11cd883d6b50a3a55b6d967d9ec0a127fbc7ff8", "shows": "the sign-in page on a phone, in the same context, full page", "candidate": "development 0f705ca, the Development deployment"}
+  ],
+  "recapture20261207": {
+    "date": "2026-12-07",
+    "reason": "the pictures no longer matched the interface or one another: guide 2 mixed two data sets (Home at 1440 and 768 px with 13 clients, the other Home pictures with 12), the client ring was pictured with names that overlap, the evidence wall without Turn by itself (taken with reduced motion), the company card of Home cut by the stage and the DNS card with selector1 and selector2 typed as extra selectors. Every picture of guides 2, 4, 8, 9 and 11 was therefore captured again in one session, so that each of those guides shows one data set; System was captured again in the same way, because its list of clients to delete named an example client deleted before the session",
+    "candidate": {
+      "source": "development ec65799, the Development deployment",
+      "commit": "ec65799cc7a5927e8352eef0d864f15d76c7a51e",
+      "evidence": "the System page of the Development site showed revrook 27.0.0, build ec65799cc7a5, role all (pictured in system-1440.png)"
+    },
+    "browser": "Chrome driven by Playwright, CSS-pixel scale, with motion allowed (prefers-reduced-motion not set) and the theme of the account left to the system, the light and dark themes chosen with the colour scheme of the browser",
+    "role": "administrator: revrook-admin, the first-run administrator of the Development installation, signed in on the sign-in page; no frame shows the sign-in page or a password",
+    "captureWindow": "2026-12-07 16:30:57 to 16:42:06 Europe/Lisbon (UTC+00:00, so the same as UTC), in one browser session, and system-1440.png at 16:45:50 in the same session",
+    "stateChanges": [
+      "an example client was deleted from System before the session, so the installation holds the twelve clients of the set (the four clients of the development seed and eight example clients); its audit entry and its hash chain remain",
+      "three clients were chosen on the clients list; the Make reports and the Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+      "the control drawer of PC-ACC-01 was opened (reads only)",
+      "Show the 3D view was pressed once, Hide the 3D view once for home-1440-scenes-hidden-dark.png and Show the 3D view again; the rail was folded for the two pictures with the rail folded and unfolded again",
+      "the public DNS check of Kestrel Print Ltd (synthetic) was run for example.com at 16:41:53 with the weekly box unticked and no extra selector, last in the session; it stored one more dns-check item and did not turn on a weekly schedule"
+    ],
+    "privacy": "before every capture the visible text was read: the one account named (top bar, Recent changes of the client overview) is revrook-admin; Home ends above its Recent changes as in the earlier sets; no address, credential or real customer is in a frame",
+    "data": "the evidence of the twelve clients was imported on 2026-11-13 (Kestrel Print also on 2026-11-27), so on 2026-12-07 most exports are expired and every client has too little evidence for a score; the pictures show that state as it is",
+    "pictures": [
+      "checklist-1440-tools.png",
+      "checklist-1440.png",
+      "checklist-390.png",
+      "checklist-768-tools.png",
+      "client-overview-1440-keep-chosen-dark.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440.png",
+      "client-overview-390-keep-dark.png",
+      "client-overview-390-keep.png",
+      "client-overview-768-keep-dark.png",
+      "client-overview-768-keep.png",
+      "clients-1440-delete-dialog.png",
+      "clients-1440-filtered.png",
+      "clients-1440-report-dialog.png",
+      "clients-1440-selected.png",
+      "clients-1440.png",
+      "clients-390-selected.png",
+      "clients-390.png",
+      "clients-768.png",
+      "control-1440.png",
+      "control-drawer-1440.png",
+      "evidence-1440-dns-check.png",
+      "evidence-explorer-1440-dark.png",
+      "evidence-explorer-1440.png",
+      "evidence-explorer-390.png",
+      "home-1440-dark.png",
+      "home-1440-drivers-dark.png",
+      "home-1440-drivers.png",
+      "home-1440-rail-folded-dark.png",
+      "home-1440-rook-chosen-dark.png",
+      "home-1440-scenes-hidden-dark.png",
+      "home-1440-score-over-time.png",
+      "home-1440.png",
+      "home-390-rookery-dark.png",
+      "home-390-rookery.png",
+      "home-390.png",
+      "home-768-dark.png",
+      "home-768.png"
+    ],
+    "unchanged": "the other pictures are as they were after this session, byte for byte; evidence-1440-dns-check-done.png, evidence-explorer-768.png and system-1440.png were taken again later the same day (recapture20261207b and recapture20261207c)"
+  },
+  "recapture20261207b": {
+    "date": "2026-12-07",
+    "reason": "The public DNS check no longer keeps selector1 and selector2 as extra selectors (pull request #161), and the card after a run shows the client's saved weekly check (its domains and extra selectors), never what a run without the weekly box asked; the picture of the card after the run was taken again to show it",
+    "candidate": {
+      "source": "development 15d10a9, the Development deployment",
+      "commit": "15d10a933a4bcb75e0d6597c63bc12b0fe0fbdec",
+      "evidence": "the System page of the Development site showed revrook 27.0.0, build 15d10a933a4b, role all, before the capture"
+    },
+    "browser": "Chrome driven by Playwright, CSS-pixel scale, light colour scheme",
+    "role": "administrator: revrook-admin, signed in on the sign-in page; no frame shows the sign-in page or a password",
+    "captureWindow": "2026-12-07 19:13:17 Europe/Lisbon (UTC+00:00, so the same as UTC)",
+    "stateChanges": [
+      "the public DNS check of Kestrel Print Ltd (synthetic) was run for example.com with the weekly box unticked and Extra DKIM selectors empty, twice (at 19:01 and at 19:13; the second is pictured); each stored one more dns-check item and neither changed the weekly check, which stays saved for example.com and switched off"
+    ],
+    "pictures": [
+      "evidence-1440-dns-check-done.png"
+    ],
+    "unchanged": "the other 61 pictures are as they were, byte for byte"
+  },
+  "recapture20261207c": {
+    "date": "2026-12-07",
+    "reason": "three pictures no longer matched 55c214d: evidence-1440.png showed Items imported 61 against Everything imported (58 items), which pull request #161 made equal; evidence-explorer-768.png showed two names touching, which pull requests #162 and #164 keep 2 px apart; system-1440.png showed the build of ec65799",
+    "candidate": {
+      "source": "development 55c214d, the Development deployment",
+      "commit": "55c214d7161ffbcad72dc0416e0b09c4c73ee63c",
+      "evidence": "the System page of the Development site showed revrook 27.0.0, build 55c214d7161f, role all (pictured in system-1440.png)"
+    },
+    "browser": "Chrome driven by Playwright, CSS-pixel scale, light colour scheme, motion allowed",
+    "role": "administrator: revrook-admin, signed in on the sign-in page; no frame shows the sign-in page or a password",
+    "captureWindow": "2026-12-07 22:33:33 to 22:34:34 Europe/Lisbon (UTC+00:00, so the same as UTC), in one browser session, after Settings was back to Brightwater IT Services, reminders@example.test and no logo",
+    "stateChanges": [
+      "none: the pages were only read; on the Evidence Explorer the label boxes were measured in the page before the capture of evidence-explorer-768.png"
+    ],
+    "pictures": [
+      "evidence-1440.png",
+      "evidence-explorer-768.png",
+      "system-1440.png"
+    ],
+    "unchanged": "the other 59 pictures are as they were, byte for byte"
+  },
+  "recapture20261211": {
+    "date": "2026-12-11",
+    "reason": "four pictures no longer matched the Development site: the report builder note, the evidence integrity counts, the newest evidence of the filtered clients list and the rendered review of Kestrel Print, whose control notes were cleared",
+    "commit": "7019f9c6fb1c12c086315eff37b5075f912687ae",
+    "build": "7019f9c6fb1c",
+    "window": "2026-12-11 16:06:55 to 16:07:08 UTC; evidence-integrity-1440.png once more at 16:33:53 UTC, after two Development clients were given neutral synthetic names",
+    "pictures": [
+      "clients-1440-filtered.png",
+      "evidence-integrity-1440.png",
+      "report-builder-1440.png",
+      "report-preview-file-full-1440.png"
+    ],
+    "session": "signed in on the sign-in page as revrook-admin, light theme, rail open"
+  },
+  "recapture20261211b": {
+    "date": "2026-12-11",
+    "reason": "pull request #172, merged into development as 9bfbb24, changed the words of most pages (Needs work and its order, Review what changed, the client ring, the schedules of System named in words, the cover heading of Settings, the plain source names of the profile editor, Open in Evidence Explorer, the glossary) and printed the final disclaimer at the foot of every page of a report; two Development clients had been given neutral synthetic names before it. Every picture whose text or names changed, and system-1440.png for the build, was taken again in one session, so that the set shows one build",
+    "commit": "9bfbb246a63f4ad5595cc8ca03ed7cc87d02a326",
+    "build": "9bfbb246a63f",
+    "window": "2026-12-11 17:16:06 to 17:27:08 UTC, in one browser session; 23 of the pictures once more at 17:49:28 to 17:55:14 UTC, after six Development clients were given neutral business-style names (see renamedClients)",
+    "pictures": [
+      "checklist-1440-tools.png",
+      "checklist-1440.png",
+      "checklist-768-tools.png",
+      "client-overview-1440-keep-chosen-dark.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440.png",
+      "client-overview-768-keep-dark.png",
+      "client-overview-768-keep.png",
+      "clients-1440-delete-dialog.png",
+      "clients-1440-report-dialog.png",
+      "clients-1440-selected.png",
+      "clients-1440.png",
+      "clients-390-selected.png",
+      "clients-390.png",
+      "clients-768.png",
+      "control-1440.png",
+      "control-drawer-1440.png",
+      "evidence-1440-dns-check.png",
+      "evidence-1440.png",
+      "evidence-explorer-1440-dark.png",
+      "evidence-explorer-1440.png",
+      "evidence-explorer-390.png",
+      "evidence-explorer-768.png",
+      "evidence-integrity-1440.png",
+      "exceptions-1440.png",
+      "export-history-1440.png",
+      "glossary-1440.png",
+      "home-1440-dark.png",
+      "home-1440-drivers-dark.png",
+      "home-1440-drivers.png",
+      "home-1440-rail-folded-dark.png",
+      "home-1440-rook-chosen-dark.png",
+      "home-1440-scenes-hidden-dark.png",
+      "home-1440-score-over-time.png",
+      "home-1440.png",
+      "home-390-rookery-dark.png",
+      "home-390-rookery.png",
+      "home-390.png",
+      "home-768-dark.png",
+      "home-768.png",
+      "imports-1440.png",
+      "imports-390.png",
+      "not-found-1440.png",
+      "profile-editor-1440.png",
+      "profile-editor-preview-1440.png",
+      "report-builder-1440.png",
+      "report-preview-1440.png",
+      "report-preview-file-1440.png",
+      "report-preview-file-390-table.png",
+      "report-preview-file-390.png",
+      "report-preview-file-full-1440.png",
+      "settings-1440.png",
+      "system-1440.png"
+    ],
+    "takenAgainUnchanged": {
+      "pictures": [
+        "checklist-390.png",
+        "client-overview-390-keep.png",
+        "client-overview-390-keep-dark.png",
+        "clients-1440-filtered.png"
+      ],
+      "note": "taken again in the same session; each file came out byte for byte the same as the current one, so its record is unchanged; checklist-390.png was taken again later that day, at 19:45 (recapture20261211c)"
+    },
+    "kept": [
+      {
+        "file": "evidence-1440-dns-check-done.png",
+        "reason": "the card and its message are unchanged since 15d10a9; taking it again would run the DNS check and store one more item"
+      },
+      {
+        "file": "imports-1440-files-chosen.png",
+        "reason": "the import page and its wording are unchanged since 0f705ca; taking it again would import files into Development"
+      },
+      {
+        "file": "imports-1440-result.png",
+        "reason": "the import page and its result wording are unchanged since 0f705ca; taking it again would import files into Development"
+      },
+      {
+        "file": "sign-in-1440.png",
+        "reason": "compared with the page on 9bfbb24: only the pressed theme button differs, which comes from the cookie of the capture browser; the page is otherwise the same"
+      },
+      {
+        "file": "sign-in-390.png",
+        "reason": "compared with the page on 9bfbb24: only the pressed theme button differs, which comes from the cookie of the capture browser; the page is otherwise the same"
+      }
+    ],
+    "explorerLabels": "the label boxes over the client ring were measured in the page just before and just after each capture: 2.81 and 3.81 px the closest at 1440 px, 2.81 and 4.81 px at 768 px",
+    "session": "signed in on the sign-in page as revrook-admin, rail open; the light pictures with the browser's colour scheme light and the dark ones with it dark (the theme stored with the account was not changed); the 3D view shown (rv-scenes on), hidden only for home-1440-scenes-hidden-dark.png",
+    "stateChanges": [
+      "Check all chains on the integrity page, twice (reads only; it records the time of the check)",
+      "the profile editor read leavers-synthetic.csv (two invented leavers) for Ashby Dental Ltd (synthetic) and mapped its columns with Update the preview; no profile was saved and nothing was imported",
+      "three clients were chosen on the clients list at 1440 and 390 px (twice, before and after the renames); the Make reports and Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+      "the control drawer of PC-ACC-01 was opened (reads only); on the DNS card of Kestrel Print example.com was typed and the check was not run",
+      "preferences of the capture browser only: the 3D view hidden once and shown again (rv-scenes), the rail folded and opened again with its button (a cookie)",
+      "the names of six Development clients (ids 30 to 35) were changed to neutral business-style names (see renamedClients)"
+    ],
+    "unchanged": "the other nine pictures are as they were, byte for byte (see takenAgainUnchanged and kept)",
+    "renamedClients": {
+      "when": "2026-12-11, about 17:48 UTC, by a one-off command in the Development application, removed afterwards; only the names changed",
+      "names": [
+        "Harbourside Dental (synthetic)",
+        "Fernhill Joinery (synthetic)",
+        "Kestrel Accounting (synthetic)",
+        "Meadowbank Lettings (synthetic)",
+        "Riverside Architects (synthetic)",
+        "Larchwood Veterinary (synthetic)"
+      ],
+      "picturesTakenAgain": [
+        "clients-1440-delete-dialog.png",
+        "clients-1440-report-dialog.png",
+        "clients-1440-selected.png",
+        "clients-1440.png",
+        "clients-390-selected.png",
+        "clients-390.png",
+        "clients-768.png",
+        "evidence-explorer-1440.png",
+        "evidence-explorer-768.png",
+        "evidence-integrity-1440.png",
+        "home-1440-dark.png",
+        "home-1440-drivers-dark.png",
+        "home-1440-drivers.png",
+        "home-1440-rail-folded-dark.png",
+        "home-1440-rook-chosen-dark.png",
+        "home-1440-scenes-hidden-dark.png",
+        "home-1440-score-over-time.png",
+        "home-1440.png",
+        "home-390-rookery-dark.png",
+        "home-390-rookery.png",
+        "home-768-dark.png",
+        "home-768.png",
+        "system-1440.png"
+      ],
+      "note": "every picture that showed one of the six clients was taken again after the change; their replaces still name the picture in git at 9bfbb24"
+    }
+  },
+  "recapture20261211c": {
+    "date": "2026-12-11",
+    "reason": "pull request #174, merged into development as 9744992, gave the checklist view and the overview action one name (What changed or needs a look; Review what changed or needs a look) and made the help of Plan for next quarter name the section of the review; the eight pictures that showed the earlier words were taken again",
+    "commit": "97449926f3f3acc8b23e4b1e690035ce51ba0fac",
+    "build": "97449926f3f3",
+    "window": "2026-12-11 19:45:42 to 19:46:44 UTC, in one browser session",
+    "pictures": [
+      "checklist-1440-tools.png",
+      "checklist-1440.png",
+      "checklist-390.png",
+      "checklist-768-tools.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440.png",
+      "control-drawer-1440.png",
+      "report-builder-1440.png"
+    ],
+    "session": "signed in on the sign-in page as revrook-admin; light pictures with the browser's colour scheme light, client-overview-1440-rail-folded-dark.png with it dark (the theme stored with the account was not changed); the 3D view shown (rv-scenes on)",
+    "stateChanges": [
+      "the control drawer of PC-ACC-01 was opened (reads only)",
+      "the rail folded and opened again with its button (a cookie); nothing else was changed"
+    ],
+    "unchanged": "the other 54 pictures are as they were, byte for byte"
+  },
+  "recapture20261215": {
+    "date": "2026-12-15",
+    "reason": "the four example clients of the development seed were renamed (Ashby Dental Ltd, Kestrel Print Ltd, Holm Builders Ltd and Mill Bakery Ltd, each followed by (synthetic); app/devseed.py keeps each client's history under its new name), the business name of the installation became Brightwater IT Services and Settings changed the words it used for the accounts of the seed: every picture that named one of them was taken again on the build that carries the change",
+    "commit": "7ff2a8ecedcf9f9d16f66a213068fddfb1a39adb",
+    "build": "7ff2a8ecedcf",
+    "window": "2026-12-15 19:22:35 to 19:44:28 UTC, in one browser session",
+    "pictures": [
+      "checklist-1440-tools.png",
+      "checklist-1440.png",
+      "checklist-768-tools.png",
+      "client-overview-1440-rail-folded-dark.png",
+      "client-overview-1440.png",
+      "clients-1440-delete-dialog.png",
+      "clients-1440-filtered.png",
+      "clients-1440-report-dialog.png",
+      "clients-1440-selected.png",
+      "clients-1440.png",
+      "clients-390.png",
+      "clients-768.png",
+      "control-1440.png",
+      "control-drawer-1440.png",
+      "evidence-1440.png",
+      "evidence-explorer-1440-dark.png",
+      "evidence-explorer-1440.png",
+      "evidence-explorer-390.png",
+      "evidence-explorer-768.png",
+      "evidence-integrity-1440.png",
+      "exceptions-1440.png",
+      "export-history-1440.png",
+      "home-1440-dark.png",
+      "home-1440-drivers-dark.png",
+      "home-1440-drivers.png",
+      "home-1440-rail-folded-dark.png",
+      "home-1440-rook-chosen-dark.png",
+      "home-1440-scenes-hidden-dark.png",
+      "home-1440-score-over-time.png",
+      "home-1440.png",
+      "home-390-rookery-dark.png",
+      "home-390-rookery.png",
+      "home-768-dark.png",
+      "home-768.png",
+      "imports-1440-files-chosen.png",
+      "imports-1440-result.png",
+      "imports-1440.png",
+      "profile-editor-1440.png",
+      "profile-editor-preview-1440.png",
+      "report-builder-1440.png",
+      "report-preview-1440.png",
+      "report-preview-file-1440.png",
+      "report-preview-file-390-table.png",
+      "report-preview-file-390.png",
+      "report-preview-file-full-1440.png",
+      "settings-1440.png",
+      "system-1440.png"
+    ],
+    "kept": [
+      {
+        "file": "checklist-390.png",
+        "reason": "the checklist search placeholder is cut at 390 px; the placeholder is shortened by the same pull request, and the picture was taken again on the deployment of that change (see recapture20261215b)"
+      },
+      {
+        "file": "imports-390.png",
+        "reason": "its frame names only Example with gaps (synthetic), a neutral synthetic name, as the first client of the Client list"
+      },
+      {
+        "file": "evidence-1440-dns-check.png",
+        "reason": "its frame names no client"
+      },
+      {
+        "file": "evidence-1440-dns-check-done.png",
+        "reason": "its frame names no client, and taking it again would run the DNS check"
+      },
+      {
+        "file": "sign-in-1440.png",
+        "reason": "the page names no client and no business"
+      },
+      {
+        "file": "sign-in-390.png",
+        "reason": "the page names no client and no business"
+      },
+      {
+        "file": "not-found-1440.png",
+        "reason": "the page names no client"
+      },
+      {
+        "file": "glossary-1440.png",
+        "reason": "the page names no client"
+      },
+      {
+        "file": "home-390.png",
+        "reason": "its frame (the stat cards from the top) names no client"
+      },
+      {
+        "file": "clients-390-selected.png",
+        "reason": "its frame (the select-all row and the bulk bar) names no client"
+      },
+      {
+        "file": "client-overview-1440-keep-chosen-dark.png",
+        "reason": "its frame (Coverage by domain) names no client"
+      },
+      {
+        "file": "client-overview-768-keep.png",
+        "reason": "its frame (Coverage by domain) names no client"
+      },
+      {
+        "file": "client-overview-768-keep-dark.png",
+        "reason": "its frame (Coverage by domain) names no client"
+      },
+      {
+        "file": "client-overview-390-keep.png",
+        "reason": "its frame (Coverage by domain) names no client"
+      },
+      {
+        "file": "client-overview-390-keep-dark.png",
+        "reason": "its frame (Coverage by domain) names no client"
+      }
+    ],
+    "explorerLabels": "the label boxes over the client ring were measured in the page just before each capture: 2.81 px the closest at 1440 px and 3.81 px at 768 px",
+    "session": "signed in on the sign-in page as revrook-admin, light pictures with the browser's colour scheme light and the dark ones with it dark (the theme stored with the account was not changed); the 3D view shown (rv-scenes on), hidden only for home-1440-scenes-hidden-dark.png; the rail folded for the two folded pictures and opened again",
+    "stateChanges": [
+      "the three recognised files of the import pictures (a leavers list, a Conditional Access export and an Intune export, each a new revision of a source already imported) and a help-desk CSV that matches no source were imported for Ashby Dental Ltd (synthetic); the first two attempts of the session were refused as duplicates or future-dated and only the last one is the result pictured (3 of 4 files imported)",
+      "Check all chains on the integrity page, twice (reads only; it records the time of the check)",
+      "the profile editor read leavers-synthetic.csv (two invented leavers under a vendor's own column names) and mapped its columns with Update the preview; no profile was saved and nothing was imported",
+      "three clients were chosen on the clients list at 1440 px; the Make reports and Delete dialogs opened and closed with Cancel; nothing was made, typed or deleted",
+      "the control drawer of PC-ACC-01 was opened (reads only)",
+      "preferences of the capture browser only: the 3D view hidden once and shown again (rv-scenes), the rail folded and opened again with its button (a cookie)"
+    ],
+    "unchanged": "the other 15 pictures were kept as they were, byte for byte (see kept); checklist-1440.png and checklist-390.png were taken again on 00ae7f3 (see recapture20261215b)"
+  },
+  "recapture20261215b": {
+    "date": "2026-12-15",
+    "reason": "the search placeholder of the checklist became Name, id, domain or owner, which fits its field at 390 px: the two pictures that show it were taken again on the build that carries the change",
+    "commit": "00ae7f3dd78894707c594591dff7fd45d8fff36d",
+    "build": "00ae7f3dd788",
+    "window": "2026-12-15 22:31:45 to 22:31:53 UTC, in one browser session",
+    "pictures": [
+      "checklist-1440.png",
+      "checklist-390.png"
+    ],
+    "evidence": "the System page of the site showed revrook 27.0.0, build 00ae7f3dd788, role all, before the pictures were taken",
+    "placeholder": "measured in the page: 201.8 px of placeholder text in 203 px of room at 390 px, and in 382 px at 1440 px",
+    "session": "signed in on the sign-in page as the first-run administrator (username revrook-admin), one tab, closed when done; the browser's colour scheme light; the 3D view on (rv-scenes on)",
+    "stateChanges": [
+      "none: the two pages were only read"
+    ],
+    "unchanged": "the other 60 pictures are as they were, byte for byte"
+  },
+  "recapture20261217": {
+    "date": "2026-12-17",
+    "reason": "four pictures no longer matched the site: imports-390.png and clients-390-selected.png were taken before the clients of the development seed were renamed, control-drawer-1440.png showed the earlier search placeholder behind the drawer, and home-1440-rook-chosen-dark.png showed a company card short enough not to scroll, while guide 8 explains the scrolling with it",
+    "commit": "b1c4afc6ac0393cfde766c0d9f0875494c443e4d",
+    "build": "b1c4afc6ac03",
+    "window": "2026-12-17 12:44:28 to 12:45:32 UTC, in one browser session",
+    "pictures": [
+      "clients-390-selected.png",
+      "control-drawer-1440.png",
+      "home-1440-rook-chosen-dark.png",
+      "imports-390.png"
+    ],
+    "evidence": "the System page of the site showed revrook 27.0.0, build b1c4afc6ac03, role all, before the pictures were taken",
+    "session": "signed in on the sign-in page as the first-run administrator (username revrook-admin), one tab, closed when done; the browser's colour scheme light, and dark for home-1440-rook-chosen-dark.png (the theme stored with the account was not changed); the 3D view on (rv-scenes on)",
+    "stateChanges": [
+      "three clients were chosen on the clients list at 390 px and the selection cleared with Clear the selection; nothing was made, typed or deleted",
+      "the control drawer of PC-ACC-01 was opened (reads only)"
+    ],
+    "unchanged": "the other 58 pictures are as they were, byte for byte"
+  }
+}

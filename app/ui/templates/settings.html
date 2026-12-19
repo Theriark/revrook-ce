@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+<div class="rv-page-header">
+<div><h1>Settings</h1><p class="rv-page-purpose">Your business name, logo and reminder address. Everything else here is read-only.</p></div>
+</div>
+{% if saved %}
+<p class="rv-status-protected" role="status"><span class="rv-status-icon" aria-hidden="true">&#10003;</span> <span>The settings were saved.</span></p>
+{% endif %}
+{% include "_errors.html" %}
+<section class="rv-card rv-settings-card" id="business" aria-labelledby="business-title">
+<h2 id="business-title" class="rv-card-title">Your business</h2>
+<p class="rv-card-subtitle">What a client sees on the cover of a report, and where revrook writes to you.</p>
+<div class="rv-settings-business">
+<form id="settings-form" method="post" action="/settings">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="rv-field">
+<label for="msp_name">The name of your business</label>
+<input id="msp_name" name="msp_name" type="text" maxlength="100" required value="{{ msp_name }}" aria-describedby="msp-help">
+<small id="msp-help" class="rv-help">Printed on the cover of every report. A report cannot be exported while it is empty.</small>
+</div>
+<div class="rv-field">
+<label for="reminder_email">Send the evidence expiry reminders to</label>
+<input id="reminder_email" name="reminder_email" type="email" maxlength="254" autocomplete="off" aria-describedby="reminder-help" value="{{ reminder_email }}">
+<small id="reminder-help" class="rv-help">An email address; empty means no reminders. {% if mail_relay %}A mail relay is set, so reminders can be sent.{% else %}No mail relay is set (SMTP_HOST and SMTP_FROM), so no reminder is sent yet.{% endif %}</small>
+</div>
+<div class="rv-actions">
+<button type="submit">Save</button>
+</div>
+</form>
+{#- The cover line: the name as it stands on the first page of every
+    report, on paper in both themes. -#}
+<figure class="rv-cover-figure" id="cover-preview" aria-labelledby="cover-caption">
+<div class="rv-cover">
+<p class="rv-cover-head">Cover of the quarterly security review</p>
+{% if has_logo %}<img class="rv-cover-logo" src="/settings/logo" alt="Your logo">
+{% endif %}<p class="rv-cover-name{% if not msp_name %} rv-cover-empty{% endif %}">{% if msp_name %}{{ msp_name }}{% else %}Your business name goes here{% endif %}</p>
+<p class="rv-cover-sub">Quarterly security review for a client</p>
+<div class="rv-cover-rule" aria-hidden="true"></div>
+</div>
+<figcaption class="rv-cover-note" id="cover-caption">{% if errors %}The name as typed. It is not saved until the form is.{% elif msp_name %}The saved name, as the cover of every report prints it.{% else %}No name is saved yet, so no report can be exported.{% endif %}</figcaption>
+</figure>
+</div>
+{#- The logo: a picture file of the business, printed above its name on the cover
+    of every report. A form of its own, because it sends a file. -#}
+<div class="rv-settings-logo" id="logo">
+<h3 class="rv-card-title" id="logo-title">Your logo</h3>
+<form method="post" action="/settings/logo" enctype="multipart/form-data" id="logo-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="rv-field">
+<label for="logo-file">{% if has_logo %}Replace the logo{% else %}Logo file{% endif %}</label>
+<input id="logo-file" name="logo" type="file" accept="image/png,image/jpeg,image/webp" required aria-describedby="logo-help">
+<small id="logo-help" class="rv-help">PNG, JPEG or WebP, up to {{ max_logo_kb }} KB. Printed above your business name on the cover of every report, on a white plate, so a dark logo is seen too. {% if has_logo %}A logo is saved.{% else %}No logo is saved: the cover prints the name alone.{% endif %}</small>
+</div>
+<div class="rv-actions">
+<button type="submit">Upload logo</button>
+</div>
+</form>
+{% if has_logo %}
+<form method="post" action="/settings/logo/remove" class="rv-inline-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button type="submit" class="rv-button-quiet">Remove logo</button>
+</form>
+{% endif %}
+</div>
+</section>
+
+<div class="rv-section-head">
+<div><h2 id="read-only-title">Fixed by the rules and the installation</h2><p class="rv-section-note">Read-only: set by the rules or the installation.</p></div>
+</div>
+<div class="rv-readonly">
+<section class="rv-card" id="disclaimer-card" aria-labelledby="disclaimer-title">
+<h3 id="disclaimer-title" class="rv-card-title">The disclaimer in every report</h3>
+<p id="disclaimer" class="rv-quote">{{ disclaimer }}</p>
+</section>
+
+<section class="rv-card" id="retention" aria-labelledby="retention-title">
+<h3 id="retention-title" class="rv-card-title">Retention and limits</h3>
+<dl class="rv-facts rv-retention">
+<div><dt>Raw files after import</dt><dd>{{ raw_retention_days }} days</dd></div>
+<div><dt>Reports and snapshots</dt><dd>{{ pack_retention_months }} months</dd></div>
+<div><dt>Largest import</dt><dd>{{ max_megabytes }} MB</dd></div>
+</dl>
+<p class="rv-help">Zero days means a raw file is deleted once it has been read.</p>
+</section>
+
+<section class="rv-card" id="weights-card" aria-labelledby="weights-title">
+<h3 id="weights-title" class="rv-card-title">Weights of the domains</h3>
+<p class="rv-card-subtitle">Domain weights under {{ ruleset }}, fixed by the rules.</p>
+{#- Each weight is also a course: a bar as long as its share of the
+    largest weight, drawn for the eye beside the number it repeats. -#}
+{%- set heaviest = domains|map(attribute="weight")|max %}
+<table id="weights" class="rv-weights">
+<caption>Weight of each domain in the score</caption>
+<thead><tr><th scope="col">Domain</th><th scope="col" class="rv-numeric">Weight</th><th scope="col"><span class="rv-sr-only">Weight as a bar</span></th></tr></thead>
+<tbody>
+{% for domain in domains %}
+<tr><th scope="row">{{ domain.name }}</th><td class="rv-numeric">{{ domain.weight }}</td><td class="rv-course-cell"><svg class="rv-course" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="rv-course-track" width="100" height="8" rx="2"/><rect width="{{ '%.1f'|format(domain.weight * 100 / heaviest) }}" height="8" rx="2"/></svg></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</section>
+
+<section class="rv-card" id="people" aria-labelledby="people-title">
+<h3 id="people-title" class="rv-card-title">Users and mappings</h3>
+<p class="rv-card-subtitle">Who can sign in. The Community Edition has one administrator.</p>
+<ul id="users" class="rv-users">
+{% for name in usernames %}
+<li><span class="rv-user-mark" aria-hidden="true">{{ name[:1]|upper }}</span>{{ name }}</li>
+{% endfor %}
+</ul>
+<h4 class="rv-card-heading">Mappings to other frameworks</h4>
+<p class="rv-card-text">A mapping to another framework is shown in a report only after a person has checked it against its source. None is shown until then.</p>
+</section>
+</div>
+{% endblock %}

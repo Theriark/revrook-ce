@@ -1,0 +1,25 @@
+{#- The header of every page of one client (the breadcrumb of the top bar is
+    the way back to the list): the name, the actions a page gives (`client_actions`: path without its leading slash, text,
+    primary) and the tabs. -#}
+<div class="rv-page-header rv-client-header">
+<div><h1>{{ client_name }}</h1></div>
+{% if client_actions is defined and client_actions %}
+<div class="rv-page-actions">
+{% for action in client_actions %}
+<a role="button"{% if not action.primary %} class="rv-button-quiet"{% endif %} href="/{{ action.path }}">{{ action.text }}</a>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+<div class="rv-tabs-strip">
+<nav class="rv-client-nav" aria-label="This client">
+<ul>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}"{% if section == "overview" %} aria-current="page"{% endif %}>Overview</a></li>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}/checklist"{% if section == "checklist" %} aria-current="page"{% endif %}>Checklist</a></li>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}/evidence"{% if section == "evidence" %} aria-current="page"{% endif %}>Evidence and imports</a></li>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}/exceptions"{% if section == "exceptions" %} aria-current="page"{% endif %}>Exceptions</a></li>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}/reports"{% if section == "reports" %} aria-current="page"{% endif %}>Reports</a></li>
+<li><a class="rv-nav-link" href="/clients/{{ client_id }}/exports"{% if section == "exports" %} aria-current="page"{% endif %}>Export history</a></li>
+</ul>
+</nav>
+</div>

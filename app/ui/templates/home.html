@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% import "_status.html" as s %}
+{% import "_icons.html" as i %}
+{% import "_scene.html" as sc %}
+{% import "_drivers.html" as d %}
+{% import "_company_card.html" as cc %}
+{#- The score drivers: their stylesheet is linked here, not in the
+    shell, with its own digest as the `v` query. -#}
+{% block head %}<link rel="stylesheet" href="/static/css/drivers.css?v={{ drivers_version }}">{% endblock %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+<div class="rv-page-header">
+<div><h1>Home</h1><p class="rv-page-purpose">Signed in as {{ user.username }}. What to fix first and where every client stands.</p></div>
+{% if clients or unread %}<div class="rv-page-actions"><a role="button" href="/clients">Add a client</a></div>{% endif %}
+</div>
+{% if unread %}
+<div class="rv-alert rv-alert-warning" role="alert" id="unread">
+<p class="rv-alert-title">{{ unread|length }} client{% if unread|length != 1 %}s{% endif %} could not be read today</p>
+<ul>
+{% for item in unread %}
+<li><a href="/clients/{{ item.client_id }}">{{ item.name }}</a>: {{ item.reason }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+{% if not clients and not unread %}
+<div class="rv-empty rv-home-empty" id="home-empty">
+{{ i.icon("clients", "xl") }}
+<p class="rv-empty-title">Add the first client to start</p>
+<p class="rv-empty-text">Home fills in as you work. Add a client, import an export from a tool you already use, and the checklist, the score and the reports follow from that evidence.</p>
+<ol class="rv-steps">
+<li><span class="rv-step-number" aria-hidden="true">1</span><span>Add a client</span></li>
+<li><span class="rv-step-number" aria-hidden="true">2</span><span>Import an export: devices, backups, network, training, leavers, mail or Microsoft 365</span></li>
+<li><span class="rv-step-number" aria-hidden="true">3</span><span>Review the checklist and make the first report</span></li>
+</ol>
+<ul class="rv-integrations" aria-label="The exports revrook reads">
+{% for code, word in (("entra-registration", "Microsoft 365"), ("device-inventory", "Devices"), ("backup-export", "Backups"), ("network-export", "Network"), ("training-csv", "Training"), ("leavers-csv", "Leavers"), ("exchange-export", "Mail"), ("dns-check", "Public DNS")) -%}
+<li>{{ i.source_mark(code) }}<span>{{ word }}</span></li>
+{% endfor -%}
+</ul>
+<a role="button" href="/clients">Add a client</a>
+</div>
+{% else %}
+<section id="stats" aria-labelledby="stats-title">
+<h2 id="stats-title" class="rv-sr-only">At a glance</h2>
+<div class="rv-grid rv-stat-grid">
+{% for stat in stats %}
+<div class="rv-card rv-stat" id="stat-{{ stat.key }}">
+{% if stat.anchor %}<a class="rv-stat-value" href="#{{ stat.anchor }}">{{ stat.value }}</a>{% else %}<a class="rv-stat-value" href="/{{ stat.path }}">{{ stat.value }}</a>{% endif %}
+<span class="rv-stat-label">{{ stat.label }}</span>
+<span class="rv-stat-note">{{ stat.note }}</span>
+{% if stat.change %}<span class="rv-stat-change">{{ stat.change }}</span>{% endif %}
+{% if stat.spark %}<svg class="rv-spark" viewBox="0 0 96 28" width="96" height="28" role="img" tabindex="0" aria-label="{{ stat.spark_label }}" data-spark><polyline points="{{ stat.spark }}"/>{% for mark in stat.marks %}<circle class="rv-spark-mark" cx="{{ mark.x }}" cy="{{ mark.y }}" r="4" data-tip="{{ mark.tip }}"/>{% endfor %}</svg>{% endif %}
+</div>
+{% endfor %}
+</div>
+</section>
+
+<div class="rv-dash-row rv-dash-row-trend">
+<section class="rv-card" id="needs-attention" aria-labelledby="attention-title">
+<h2 id="attention-title" class="rv-card-title">Needs work</h2>
+<p class="rv-card-subtitle">Gate controls first, then Not protected before Needs attention, then by weight. {{ attention_total }} across all clients.</p>
+{% if attention %}
+<ol class="rv-attention">
+{% for item in attention %}
+<li class="rv-attention-row">
+<span class="rv-attention-status">{{ s.status(item.label) }}</span>
+<span class="rv-attention-what"><a href="/{{ item.path }}" data-drawer>{{ item.control_id }} {{ item.title }}</a><span class="rv-attention-client">{{ item.client_name }}{% if item.gate %}, gate control{% endif %}{% if item.why %}, {{ item.why }}{% endif %}</span></span>
+<a class="rv-button-quiet rv-button-small" role="button" href="/{{ item.path }}" data-drawer aria-label="Open {{ item.control_id }} for {{ item.client_name }}">Open</a>
+</li>
+{% endfor %}
+</ol>
+{% if attention_total > attention|length %}
+<p class="rv-text-secondary rv-attention-more" id="attention-more">{{ attention_total - attention|length }} more on the checklists of {% for more in attention_more %}<a href="/{{ more.path }}">{{ more.name }}</a> ({{ more.count }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+{% else %}
+<div class="rv-empty" id="attention-empty">
+{{ i.icon("check", "xl") }}
+<p class="rv-empty-title">Nothing needs work</p>
+<p class="rv-empty-text">{% if with_evidence %}Every checked control is protected. Controls that were not checked are counted by domain below.{% else %}Import the first export: the controls it shows as not protected appear here, most urgent first.{% endif %}</p>
+</div>
+{% endif %}
+</section>
+<section class="rv-card" id="trend" aria-labelledby="trend-title">
+<h2 id="trend-title" class="rv-card-title">Score over time</h2>
+{#- The body of the card (_trend_chart.html) is what the chart script swaps when a
+    range is chosen; app/ui/fragments.py renders it alone for that. -#}
+<div id="trend-body">
+{% include "_trend_chart.html" %}
+</div>
+</section>
+</div>
+
+<section id="rookery" aria-labelledby="rookery-title">
+<div class="rv-section-head">
+<h2 id="rookery-title">What moves the score</h2>
+<p class="rv-section-note">Points out of 100 per client, and what costs the rest.</p>
+</div>
+{#- The keep panel: the gauge of every client with evidence beside the
+    client street, on the charcoal of the keep. The ring is drawn for the eye
+    only; its number and its words are the text beside it. -#}
+<div class="rv-keep rv-keep-panel" id="keep-panel">
+<div class="rv-gauge" id="portfolio-gauge">
+{% if portfolio %}
+{% set mean = portfolio.drivers %}
+{% set thin = clients|selectattr("evidence")|selectattr("drivers")|selectattr("insufficient")|list|length %}
+<div class="rv-gauge-ring">
+<svg viewBox="0 0 120 120" width="168" height="168" aria-hidden="true" focusable="false">
+<circle class="rv-gauge-track" cx="60" cy="60" r="48"/>
+<circle class="rv-gauge-arc{% if thin %} rv-gauge-arc-thin{% endif %}" cx="60" cy="60" r="48" stroke-dasharray="{{ '%.2f'|format((mean.earned|float) * 3.0159) }} 301.59" transform="rotate(-90 60 60)"/>
+{% for step in range(10) %}<line class="rv-gauge-ticks" x1="60" y1="2" x2="60" y2="7" transform="rotate({{ step * 36 }} 60 60)"/>{% endfor %}
+</svg>
+<p class="rv-gauge-value"><span class="rv-gauge-number">{{ mean.earned_text }}</span><span class="rv-gauge-of">of 100</span></p>
+</div>
+<div class="rv-gauge-words">
+<p class="rv-gauge-title">{% if portfolio.clients == 1 %}The client with evidence{% else %}Mean of {{ portfolio.clients }} clients with evidence{% endif %}</p>
+<p class="rv-gauge-line">{% if thin %}{{ thin }} {% if thin == 1 %}has{% else %}have{% endif %} evidence too thin for a score, so this is a lower bound.{% else %}Every counted score rests on enough evidence.{% endif %}{% if mean.biggest %} Most points go to <strong>{{ mean.biggest.driver.text|lower }}</strong>.{% endif %}</p>
+</div>
+{% else %}
+<div class="rv-gauge-words">
+<p class="rv-gauge-title">No score yet</p>
+<p class="rv-gauge-line">Import the first export of a client and its office rises here, its building picked by its score.</p>
+</div>
+{% endif %}
+</div>
+{{ sc.stage("rookery-scene", "rookery", "rookery-list", "The client street: one office per client, its building picked by its score. Left and Right choose a client, Enter opens it, the brackets turn the street, plus and minus move closer and away, Home resets the view. The bars below carry the same facts.", "Choose a building, or a card below, to see its details here.", "One office per client: its building picked by its score, as wide as its number of people or devices, its roof light the band. A building in scaffolding has too little evidence for a score, an empty lot has none; each red window is a control that needs work, up to 12.") }}
+</div>
+{% if portfolio %}
+{% set mean = portfolio.drivers %}
+{% set biggest = mean.biggest %}
+{# A client whose evidence is too thin has a lower bound for a score, so a mean
+   that counts one is a lower bound as well, and says so. #}
+{% set thin = clients|selectattr("evidence")|selectattr("drivers")|selectattr("insufficient")|list|length %}
+<details class="rv-drv-summary" id="drivers-summary">
+<summary>How the score works</summary>
+<p class="rv-drv-headline">{% if portfolio.clients == 1 %}The client with evidence scores <strong>{{ mean.earned_text }}</strong> of 100.{% if thin %} Its evidence is too thin for a score, so this is a lower bound.{% endif %}{% else %}Across the {{ portfolio.clients }} clients with evidence, the mean score is <strong>{{ mean.earned_text }}</strong> of 100.{% if thin %} {{ thin }} of them {% if thin == 1 %}has{% else %}have{% endif %} evidence too thin for a score, so the mean is a lower bound.{% endif %}{% endif %}{% if biggest %} The most points go to <strong>{{ biggest.driver.text|lower }}</strong>: {{ biggest.text }} {% if portfolio.clients == 1 %}points{% else %}points on average{% endif %}.{% else %} No points are lost.{% endif %}</p>
+{{ d.bar(mean, ("Every client with evidence" if portfolio.clients > 1 else "The client with evidence") ~ ": " ~ mean.label, "large") }}
+{{ d.legend(drivers) }}
+</details>
+{% else %}
+<div class="rv-empty rv-empty-small" id="drivers-empty">
+{{ i.icon("info", "lg") }}
+<p class="rv-empty-title">No score to split yet</p>
+<p class="rv-empty-text">No client has evidence. Import the first export of a client: its bar then shows the points it earns and what costs it the rest.</p>
+</div>
+{% endif %}
+<ul class="rv-drivers" id="rookery-list">
+{% for client in clients %}
+{% set split = client.drivers %}
+<li class="rv-driver{% if client.insufficient %} rv-driver-insufficient{% endif %}" data-client="{{ client.client_id }}" data-name="{{ client.name }}" data-score="{{ client.score_share }}" data-score-text="{{ client.score_text }}" data-band="{{ client.band }}" data-insufficient="{{ 'true' if client.insufficient else 'false' }}" data-evidence="{{ client.evidence }}" data-needs-work="{{ client.needs_work }}" data-size="{{ sizes.get(client.client_id, 0) }}" data-href="/clients/{{ client.client_id }}">
+<p class="rv-driver-head"><a class="rv-driver-name" href="/clients/{{ client.client_id }}">{{ client.name }}</a>{% if client.evidence %}<span class="rv-driver-score">{% if client.insufficient %}at least {% endif %}{{ client.score_text }}</span>{% endif %}<span class="rv-driver-band">{% if client.evidence %}{{ client.band }}{% else %}No evidence yet{% endif %}</span></p>
+{% if client.evidence and split %}
+{{ d.bar(split, client.name ~ ": " ~ split.label) }}
+{% set worst = split.biggest %}
+<p class="rv-driver-why">{% if worst %}Most points lost to {{ worst.driver.text|lower }}: {{ worst.text }}.{% else %}Every counted control earns its full weight.{% endif %}{% if split.cap_control %} Held at {{ split.cap_limit }} by the gate control <a href="/clients/{{ client.client_id }}/controls/{{ split.cap_control }}" data-drawer>{{ split.cap_control }}</a>.{% endif %}</p>
+{% if split.top %}
+<p class="rv-driver-top"><span class="rv-driver-top-label">Costs the most points:</span> {% for item in split.top %}<a href="/clients/{{ client.client_id }}/controls/{{ item.control_id }}" data-drawer{% if item.title %} title="{{ item.title }}"{% endif %}>{{ item.control_id }}</a> ({{ item.text }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+{% elif client.evidence %}
+<p class="rv-driver-why">Every control of this client is marked not applicable, so no point is counted.</p>
+{% else %}
+<p class="rv-driver-why">Nothing is imported, so every control is not checked. <a href="/imports?client_id={{ client.client_id }}">Import its exports</a> to see what earns its points.</p>
+{% endif %}
+<p class="rv-driver-meta">{% if client.evidence %}{{ client.needs_work }} control{% if client.needs_work != 1 %}s{% endif %} need{% if client.needs_work == 1 %}s{% endif %} work, evidence coverage {{ client.coverage_percent }}%. {% endif %}{{ client.change_text }}.</p>
+</li>
+{% endfor %}
+</ul>
+{#- The company card the street shows beside the office it chooses (scenes.js
+    clones it, never builds it). -#}
+{% for client in clients %}
+{{ cc.card(client, card_focus.get(client.client_id, []), card_refresh.get(client.client_id, 0), (card_missing or {}).get(client.client_id, 0)) }}
+{% endfor %}
+{% if portfolio %}
+<details class="rv-chart-data" id="drivers-data">
+<summary>Show the numbers</summary>
+<div class="rv-table-scroll">
+<table>
+<caption>Points of 100 earned and lost by driver, per client with evidence (one decimal, so a row can add up to 99.9 or 100.1)</caption>
+<thead><tr><th scope="col">Client</th><th scope="col" class="rv-numeric">Earned</th>{% for driver in drivers %}<th scope="col" class="rv-numeric">{{ driver.text }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for client in clients %}{% if client.evidence and client.drivers %}
+<tr>
+<th scope="row">{{ client.name }}</th>
+<td class="rv-numeric">{{ client.drivers.earned_text }}</td>
+{% for driver in drivers %}<td class="rv-numeric">{{ client.drivers.text_of(driver.key) }}</td>{% endfor %}
+</tr>
+{% endif %}{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endif %}
+</section>
+
+<div class="rv-dash-row">
+<section class="rv-card" id="domains" aria-labelledby="domains-title">
+<h2 id="domains-title" class="rv-card-title">Controls by domain</h2>
+<p class="rv-card-subtitle">Every control of every client, by its status today.</p>
+<ul class="rv-domains">
+{% for bar in domains %}
+<li class="rv-domain">
+<span class="rv-domain-name">{{ bar.name }}</span>
+<span class="rv-domain-sum">{% for label, count in bar.counts %}{% if label.key == "protected" %}{{ count }}{% endif %}{% endfor %} of {{ bar.total }} protected</span>
+<svg class="rv-bar" viewBox="0 0 100 10" preserveAspectRatio="none" role="group" aria-label="{{ bar.name }} by status" data-roving>{% for seg in bar.segments %}<a class="rv-seg-link" href="#domain-row-{{ bar.code }}" data-tip="{{ bar.name }}&#10;{{ seg.count }} {{ seg.label.text|lower }} of {{ bar.total }}"><title>{{ bar.name }}: {{ seg.count }} {{ seg.label.text|lower }} of {{ bar.total }}</title><rect class="rv-seg-{{ seg.label.key }}" x="{{ seg.x }}" y="0" width="{{ seg.width }}" height="10"/></a>{% endfor %}</svg>
+</li>
+{% endfor %}
+</ul>
+<ul class="rv-legend">
+{% for bar in domains[:1] %}{% for label, count in bar.counts %}
+<li><svg class="rv-swatch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect class="rv-seg-{{ label.key }}" width="12" height="12" rx="3"/></svg> {{ s.status(label) }}</li>
+{% endfor %}{% endfor %}
+</ul>
+<details class="rv-chart-data">
+<summary>Show the numbers</summary>
+<div class="rv-table-scroll">
+<table>
+<caption>Controls by domain and status across all clients</caption>
+<thead><tr><th scope="col">Domain</th><th scope="col" class="rv-numeric">Protected</th><th scope="col" class="rv-numeric">Needs attention</th><th scope="col" class="rv-numeric">Not protected</th><th scope="col" class="rv-numeric">Not checked</th><th scope="col" class="rv-numeric">All</th></tr></thead>
+<tbody>
+{% for bar in domains %}
+<tr id="domain-row-{{ bar.code }}" tabindex="-1">
+<th scope="row">{{ bar.name }}</th>
+{% for label, count in bar.counts %}<td class="rv-numeric">{{ count }}</td>{% endfor %}
+<td class="rv-numeric">{{ bar.total }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+</section>
+
+<section id="recent-changes" aria-labelledby="changes-title">
+<div class="rv-section-head">
+<h2 id="changes-title">Recent changes</h2>
+<p class="rv-section-note">Clients, evidence, reports and settings.</p>
+</div>
+{% if changes %}
+<ol class="rv-timeline">
+{% for line in changes %}
+<li class="rv-timeline-item">
+<span class="rv-timeline-dot" aria-hidden="true"></span>
+<p class="rv-timeline-what">{{ line.words }}{% if line.client_name %} for {% if line.path %}<a href="/{{ line.path }}">{{ line.client_name }}</a>{% else %}{{ line.client_name }}{% endif %}{% endif %}</p>
+<p class="rv-timeline-meta">{{ line.actor }}, <time datetime="{{ line.when_iso }}" title="{{ line.when_text }} UTC">{{ line.ago }}</time></p>
+</li>
+{% endfor %}
+</ol>
+{% else %}
+<p class="rv-text-secondary" id="changes-empty">Nothing has changed yet.</p>
+{% endif %}
+</section>
+</div>
+{% endif %}
+{% include "_drawer.html" %}
+{% endblock %}

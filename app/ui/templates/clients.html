@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% import "_status.html" as s %}
+{% import "_icons.html" as i %}
+{#- The filters in use: their stylesheet and script are linked here, not
+    in the shell, with their own digest as the `v` query. Without the script every
+    chip is still a plain link to the list without that filter. -#}
+{#- The bulk actions link their own two files the same way. Without the
+    script the selection stays hidden and every row keeps its own links. -#}
+{% block head %}<link rel="stylesheet" href="/static/css/filter-chips.css?v={{ filter_chips_version }}">
+<script src="/static/js/filter-chips.js?v={{ filter_chips_version }}" defer></script>
+<link rel="stylesheet" href="/static/css/bulk-actions.css?v={{ bulk_actions_version }}">
+<script src="/static/js/bulk-actions.js?v={{ bulk_actions_version }}" defer></script>{% endblock %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block content %}
+<div class="rv-page-header">
+<div><h1>Clients</h1><p class="rv-page-purpose">Every client, the posture of its last report and the age of its newest evidence.</p></div>
+<div class="rv-page-actions"><a role="button" href="#add-client">{{ i.icon("plus", "sm") }}<span>Add a client</span></a></div>
+</div>
+{% include "_errors.html" %}
+{% if total %}
+<form class="rv-toolbar" id="client-filters" method="get" action="/clients">
+{% if query.show != "all" %}<input type="hidden" name="show" value="{{ query.show }}">{% endif %}
+{% if query.sort != "name" %}<input type="hidden" name="sort" value="{{ query.sort }}">{% endif %}
+{% if query.order != "asc" %}<input type="hidden" name="order" value="{{ query.order }}">{% endif %}
+{% if query.density != "comfortable" %}<input type="hidden" name="density" value="{{ query.density }}">{% endif %}
+{% if query.band %}<input type="hidden" name="band" value="{{ query.band }}">{% endif %}
+<div class="rv-toolbar-search">
+<label for="q" class="rv-sr-only">Search clients by name</label>
+{{ i.icon("search", "sm") }}
+<input id="q" name="q" type="search" value="{{ query.q }}" placeholder="Search by name" maxlength="200" autocomplete="off" aria-keyshortcuts="/">
+<button type="submit" class="rv-button-quiet rv-button-small">Search</button>
+</div>
+<ul class="rv-chips" aria-label="Show">
+{% for key, label, count in filters %}
+<li><a class="rv-chip" href="/clients{{ query.params(show=key, page=1) }}"{% if query.show == key %} aria-current="true"{% endif %}>{{ label }} <span class="rv-chip-count">{{ count }}</span></a></li>
+{% endfor %}
+</ul>
+{#- "No report yet" is a chip of the row above; its band chip shows only while chosen. -#}
+<ul class="rv-chips rv-band-chips" id="bands" aria-label="Band of the last report">
+{% for item in bands %}{% if (item.count and item.key != "none") or query.band == item.key %}
+<li><a class="rv-chip" href="/clients{{ query.params(band=item.key, page=1) }}" title="{{ item.tip }}"{% if query.band == item.key %} aria-current="true"{% endif %}>{{ item.name }} <span class="rv-chip-count">{{ item.count }}</span></a></li>
+{% endif %}{% endfor %}
+</ul>
+<ul class="rv-chips rv-density" aria-label="Density">
+<li><a class="rv-chip" href="/clients{{ query.params(density='comfortable') }}"{% if query.density == "comfortable" %} aria-current="true"{% endif %}>Comfortable</a></li>
+<li><a class="rv-chip" href="/clients{{ query.params(density='compact') }}"{% if query.density == "compact" %} aria-current="true"{% endif %}>Compact</a></li>
+</ul>
+{#- The search, the filter and the band in use, each a link to the list without it
+    (static/js/filter-chips.js adds Delete and Backspace, the focus move and the
+    words of the live region below the form). -#}
+{% set active = query.active_filters %}
+{% if active %}
+<div class="rv-filters-active" id="filters-active">
+<p class="rv-filters-active-label" id="filters-active-label">Filtered by</p>
+<ul class="rv-chips" aria-labelledby="filters-active-label">
+{% for item in active %}
+<li><a class="rv-chip rv-chip-remove" href="/clients{{ item.params }}" data-filter-chip data-filter-text="{{ item.text }}"><span class="rv-sr-only">Remove filter: </span>{{ item.text }}{{ i.icon("cross", "sm") }}</a></li>
+{% endfor %}
+</ul>
+{% if active|length > 1 %}<a class="rv-filters-clear" href="/clients{{ query.without_filters }}" data-filter-clear>Clear all filters</a>{% endif %}
+</div>
+{% endif %}
+{% if bands.unclassified %}<p class="rv-toolbar-note" id="bands-unclassified">{{ bands.unclassified }} client{% if bands.unclassified != 1 %}s{% endif %} with a report from another ruleset {% if bands.unclassified != 1 %}are{% else %}is{% endif %} in no band.</p>{% endif %}
+</form>
+<p class="rv-sr-only" id="filter-status" role="status" aria-live="polite" data-shown="{% if rows %}{{ page.total }} client{% if page.total != 1 %}s{% endif %} shown.{% else %}No client matches.{% endif %}"></p>
+{% if rows %}
+{#- Bulk actions: the script reveals the select boxes and the bar, and
+    runs only actions the application already has, one client after another: make
+    a report (the report builder's own POST, the last full quarter) and delete (the
+    System page's POST, which still checks the name typed for each client). The
+    download is made in the browser from the rows on the page. -#}
+<div class="rv-bulk-select" id="bulk-select" hidden>
+<label class="rv-bulk-all"><input type="checkbox" id="bulk-all" data-bulk-all> Select every client on this page</label>
+</div>
+<table id="clients" class="rv-clients{% if query.density == "compact" %} rv-table-compact{% endif %}" data-bulk-table data-csrf="{{ csrf_token }}">
+<caption>{{ page.start }} to {{ page.end }} of {{ page.total }} client{% if page.total != 1 %}s{% endif %}{% if query.q %} matching "{{ query.q }}"{% endif %}{% for item in bands %}{% if query.band == item.key %}, {{ item.name|lower }}{% endif %}{% endfor %}, by {{ query.sort_words }}</caption>
+<thead>
+<tr>
+<th scope="col" class="rv-bulk-cell" data-bulk-cell hidden><span class="rv-sr-only">Select</span></th>
+<th scope="col"{% if query.aria_sort('name') %} aria-sort="{{ query.aria_sort('name') }}"{% endif %}><a class="rv-sort" href="/clients{{ query.params(sort='name', order=query.next_order('name'), page=1) }}">Client{% if query.sort == "name" %} <span class="rv-sort-mark" aria-hidden="true">{% if query.order == "asc" %}&#9650;{% else %}&#9660;{% endif %}</span>{% endif %}</a></th>
+<th scope="col"{% if query.aria_sort('score') %} aria-sort="{{ query.aria_sort('score') }}"{% endif %}><a class="rv-sort" href="/clients{{ query.params(sort='score', order=query.next_order('score'), page=1) }}">Last report{% if query.sort == "score" %} <span class="rv-sort-mark" aria-hidden="true">{% if query.order == "asc" %}&#9650;{% else %}&#9660;{% endif %}</span>{% endif %}</a></th>
+<th scope="col">Controls at last report</th>
+<th scope="col"{% if query.aria_sort('evidence') %} aria-sort="{{ query.aria_sort('evidence') }}"{% endif %}><a class="rv-sort" href="/clients{{ query.params(sort='evidence', order=query.next_order('evidence'), page=1) }}">Newest evidence{% if query.sort == "evidence" %} <span class="rv-sort-mark" aria-hidden="true">{% if query.order == "asc" %}&#9650;{% else %}&#9660;{% endif %}</span>{% endif %}</a></th>
+<th scope="col">Go to</th>
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr data-bulk-row="{{ row.id }}" data-name="{{ row.name }}" data-score="{% if row.report %}{{ row.report.score_text }}{% endif %}" data-band="{% if row.report %}{{ row.report.band }}{% endif %}" data-report-day="{% if row.report %}{{ row.report.as_of.date().isoformat() }}{% endif %}" data-newest="{% if row.newest %}{{ row.newest.date().isoformat() }}{% endif %}" data-exports="{{ row.exports }}" data-part="client-{{ row.id }}">
+<td class="rv-bulk-cell" data-bulk-cell hidden><input type="checkbox" id="bulk-{{ row.id }}" value="{{ row.id }}" data-bulk-pick aria-label="Select {{ row.name }}"></td>
+<th scope="row" data-label="Client"><a class="rv-client-name" href="/clients/{{ row.id }}">{{ row.name }}</a></th>
+<td data-label="Last report">
+{% if row.report %}
+<span class="rv-posture{% if row.report.insufficient %} rv-posture-insufficient{% endif %}">
+<svg class="rv-posture-ring" viewBox="0 0 72 72" width="40" height="40" role="img" aria-labelledby="ring-{{ row.id }}-title">
+<title id="ring-{{ row.id }}-title">{% if row.report.insufficient %}Insufficient evidence at the last report, lower bound {{ row.report.score_text }}{% else %}Score {{ row.report.score_text }} at the last report, {{ row.report.band }}{% endif %}</title>
+<circle class="rv-ring-track" cx="36" cy="36" r="30"/>
+{% if not row.report.insufficient %}<circle class="rv-ring-arc" cx="36" cy="36" r="30" stroke-dasharray="{{ row.report.ring_dash }}" transform="rotate(-90 36 36)"/>{% endif %}
+<text class="rv-ring-value" x="36" y="43" text-anchor="middle">{% if row.report.insufficient %}?{% else %}{{ row.report.score_text }}{% endif %}</text>
+</svg>
+<span class="rv-posture-text"><span class="rv-posture-score">{{ row.report.band }}</span><span class="rv-posture-note">{{ row.report.day }}</span></span>
+</span>
+{% else %}
+<span class="rv-cell-note">No report yet</span>
+{% endif %}
+</td>
+<td data-label="Controls at last report">
+{% if row.report %}
+<span class="rv-pills">{% for pill in row.report.pills %}{{ s.status(pill) }}{% endfor %}</span>
+{% else %}
+<span class="rv-cell-note">Make a report to see the controls by status</span>
+{% endif %}
+</td>
+<td data-label="Newest evidence">
+{% if row.newest %}
+<time datetime="{{ row.newest.isoformat() }}">{{ s.day(row.newest) }}</time>
+<span class="rv-cell-note">{{ row.age_text }}, {{ row.exports }} export{% if row.exports != 1 %}s{% endif %}</span>
+{% else %}
+{{ s.status(no_evidence) }}
+{% endif %}
+</td>
+{#- The name of the client already opens its page; each link names the client for a
+    screen reader, so no two links of the list share a name. -#}
+<td data-label="Go to" class="rv-row-actions"><a href="/clients/{{ row.id }}/checklist">Checklist<span class="rv-sr-only"> of {{ row.name }}</span></a> <a href="/clients/{{ row.id }}/evidence">Evidence<span class="rv-sr-only"> of {{ row.name }}</span></a> <a href="/clients/{{ row.id }}/reports">Reports<span class="rv-sr-only"> of {{ row.name }}</span></a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{#- The dock keeps the result of an action and the bar together at the foot of the
+    window, so what an action did is in view beside its buttons. -#}
+<div class="rv-bulk-dock">
+<div class="rv-bulk-result" id="bulk-result" role="status" aria-live="polite"></div>
+<div class="rv-bulk-bar" id="bulk-bar" role="region" aria-labelledby="bulk-count" hidden>
+<p class="rv-bulk-count" id="bulk-count">No client selected</p>
+<div class="rv-bulk-actions">
+<button type="button" class="rv-button-small" data-bulk-command="report">Make reports</button>
+<button type="button" class="rv-button-quiet rv-button-small" data-bulk-command="csv">Download as CSV</button>
+<button type="button" class="rv-button-danger rv-button-small" data-bulk-command="delete">Delete</button>
+<button type="button" class="rv-button-quiet rv-button-small" data-bulk-command="clear">Clear the selection</button>
+</div>
+</div>
+</div>
+{#- Cancel is a plain button, so Enter in a name field submits the confirm button,
+    which stays disabled until every name matches: Enter can confirm, never cancel. -#}
+<dialog class="rv-dialog rv-bulk-dialog" id="bulk-dialog" aria-labelledby="bulk-dialog-title" aria-describedby="bulk-dialog-text">
+<form method="dialog" class="rv-bulk-dialog-form">
+<h2 id="bulk-dialog-title"></h2>
+<p id="bulk-dialog-text"></p>
+<ul class="rv-bulk-dialog-list" id="bulk-dialog-list"></ul>
+<p class="rv-bulk-dialog-note" id="bulk-dialog-note" hidden></p>
+<div class="rv-dialog-actions">
+<button type="button" class="rv-button-quiet" data-bulk-cancel>Cancel</button>
+<button type="submit" value="confirm" data-bulk-confirm></button>
+</div>
+</form>
+</dialog>
+{% if page.pages > 1 %}
+<div class="rv-pager" role="navigation" aria-label="Pages of the list">
+<span class="rv-pager-status">Page {{ page.number }} of {{ page.pages }}</span>
+<span class="rv-pager-links">
+{% if page.number > 1 %}<a class="rv-chip" href="/clients{{ query.params(page=page.number - 1) }}">Previous</a>{% else %}<span class="rv-chip rv-chip-off">Previous</span>{% endif %}
+{% if page.number < page.pages %}<a class="rv-chip" href="/clients{{ query.params(page=page.number + 1) }}">Next</a>{% else %}<span class="rv-chip rv-chip-off">Next</span>{% endif %}
+</span>
+</div>
+{% endif %}
+{% else %}
+<div class="rv-empty" id="clients-none">
+{{ i.icon("search", "xl") }}
+<p class="rv-empty-title">No client matches</p>
+<p class="rv-empty-text">{% if query.q %}No client name contains "{{ query.q }}"{% if query.show != "all" %} under this filter{% endif %}.{% else %}No client is in this group right now.{% endif %}</p>
+<a role="button" class="rv-button-quiet" href="/clients">Show all clients</a>
+</div>
+{% endif %}
+{% else %}
+<div class="rv-empty" id="clients-empty">
+{{ i.icon("clients", "xl") }}
+<p class="rv-empty-title">Add the first client</p>
+<p class="rv-empty-text">A client is a company you look after. Add it below, import an export from a tool you already use, and its checklist, score and reports follow from that evidence.</p>
+</div>
+{% endif %}
+<section class="rv-card rv-add-client" id="add-client" aria-labelledby="add-client-title">
+<h2 id="add-client-title" class="rv-card-title">Add a client</h2>
+<p class="rv-card-subtitle">The name as it should appear on reports. You can import evidence right after.</p>
+<form method="post" action="/clients" class="rv-add-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="rv-field">
+<label for="name">Client name</label>
+<input id="name" name="name" type="text" maxlength="200" required value="{{ name }}" autocomplete="organization">
+</div>
+<button type="submit">Add client</button>
+</form>
+</section>
+{% endblock %}
