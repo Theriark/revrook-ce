@@ -1,7 +1,6 @@
 name: Release
 
-# One button (release standard): Gate 3 approval dispatches this workflow on
-# development with no inputs. It releases exactly what Stage runs and never rebuilds:
+# One button: a maintainer dispatches this workflow on development with no required input. It releases exactly what Stage runs and never rebuilds:
 # the stage branch head, the digest the Stage application runs and the release
 # candidate tag that seals both. In this order it makes (or finds, when a re-run
 # meets them already there) the GHCR tag <version> on the same digest, the annotated
@@ -10,10 +9,10 @@ name: Release
 # Production deployment. A re-run when everything exists succeeds and changes nothing.
 #
 # It never moves the stage or main branch: the Actions token may not move a branch to
-# a commit that changes workflow files. The gate script merges stage into main with
-# the operator token right before it dispatches this workflow, so a real run refuses,
-# before any write, when main lacks the stage head (a dry run only reports it). main
-# is never merged into development.
+# a commit that changes workflow files. A maintainer merges stage into main, with a
+# token that may push branches, before a real run, so a real run refuses, before any
+# write, when main lacks the stage head (a dry run only reports it). main is never
+# merged into development.
 #
 # dry_run=true checks every precondition, prints the version, commit, digest and
 # notes, and creates no tag, image tag or release. See docs/ci-cd.md.
@@ -49,8 +48,10 @@ jobs:
       packages: write
     env:
       IMAGE: ghcr.io/theriark/revrook-ce
-      STAGE_APPLICATION_ID: 7QVBrkTn6rzEcICxV9GTj
-      STAGE_HOST: ce-stg-revrook.theriark.dev
+      # Repository secrets (masked in the logs), not part of this public file; the
+      # mode step refuses to run when one is empty. No step prints them.
+      STAGE_APPLICATION_ID: ${{ secrets.DOKPLOY_APP_ID_STAGE }}
+      STAGE_HOST: ${{ secrets.STAGE_HOST }}
       DRY_RUN_INPUT: ${{ inputs.dry_run }}
       # In the workspace: runner.temp is not available at job level.
       NOTES: release-notes.md
@@ -72,6 +73,12 @@ jobs:
             echo "::error::Release runs from development, got ${GITHUB_REF}"
             exit 1
           }
+          for required in STAGE_APPLICATION_ID STAGE_HOST; do
+            [[ -n "${!required}" ]] || {
+              echo "::error::${required} is empty: set the repository secrets DOKPLOY_APP_ID_STAGE and STAGE_HOST"
+              exit 1
+            }
+          done
           echo "dry_run=${DRY_RUN_INPUT}" >> "${GITHUB_OUTPUT}"
 
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
@@ -108,7 +115,8 @@ jobs:
             echo "::error::Stage runs '${running}', not an immutable ${IMAGE}@sha256 digest"
             exit 1
           }
-          curl --fail --silent --show-error --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null
+          curl --fail --silent --max-time 15 "https://${STAGE_HOST}/healthz" >/dev/null 2>&1 ||
+            { echo "::error::the Stage site did not answer its health check"; exit 1; }
           # The digest is the one CI built once for the stage head, and the image
           # says so itself.
           published="$(docker buildx imagetools inspect "${IMAGE}:sha-${commit}" --format '{{.Manifest.Digest}}')"
@@ -120,13 +128,13 @@ jobs:
               (if has("config") then .config else ([.[]] | first | .config) end)
               | .Labels["org.opencontainers.image.revision"] // empty')"
           [[ "${revision}" == "${commit}" ]] || { echo "::error::the Stage image revision is '${revision}', not ${commit}"; exit 1; }
-          # The gate merges stage into main right before a real run, and this workflow
+          # A maintainer merges stage into main before a real run, and this workflow
           # never does. A real run refuses here, before any write, if main lacks the
-          # stage head; a dry run (before Gate 3, so before that merge) only reports it.
+          # stage head; a dry run (usually before that merge) only reports it.
           in_main=false
           if git merge-base --is-ancestor "${commit}" refs/remotes/origin/main; then in_main=true; fi
           if [[ "${in_main}" != "true" && "${DRY_RUN}" == "false" ]]; then
-            echo "::error::main ($(git rev-parse refs/remotes/origin/main)) does not contain the stage head ${commit}. The gate script merges stage into main before it runs this workflow; this workflow never moves main. Nothing was written."
+            echo "::error::main ($(git rev-parse refs/remotes/origin/main)) does not contain the stage head ${commit}. A maintainer merges stage into main before a real run; this workflow never moves main. Nothing was written."
             exit 1
           fi
           {
@@ -182,6 +190,28 @@ jobs:
             echo "image_exists=${image_exists}"
             echo "release_exists=${release_exists}"
           } >> "${GITHUB_OUTPUT}"
+
+      - name: Check the image version against the release
+        shell: bash
+        env:
+          DIGEST: ${{ steps.stage.outputs.digest }}
+          WANT: ${{ steps.rel.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The version label CI set at build time must be the version this run
+          # releases. Read only; checked in a dry run too, before any write.
+          version="$(docker buildx imagetools inspect "${IMAGE}@${DIGEST}" --format '{{json .Image}}' | jq -r '
+              (if has("config") then .config else ([.[]] | first | .config) end)
+              | .Labels["org.opencontainers.image.version"] // empty')"
+          [[ -n "${version}" ]] || {
+            echo "::error::${IMAGE}@${DIGEST} has no version label: the image predates the version label. A fresh Development build is needed (merge to development). Nothing was written."
+            exit 1
+          }
+          [[ "${version}" == "${WANT}" ]] || {
+            echo "::error::the image is version ${version}; the release is ${WANT}. Bump the version on development first. Nothing was written."
+            exit 1
+          }
+          echo "the image is version ${version} = the release"
 
       - name: Write the release notes
         id: notes
@@ -265,7 +295,7 @@ jobs:
             echo "- 1. GHCR tag \`${IMAGE}:${VERSION}\` on that digest: $(action "${IMAGE_EXISTS}")"
             echo "- 2. Annotated tag \`${STABLE}\` on \`${COMMIT}\`: $(action "${TAG_EXISTS}")"
             echo "- 3. GitHub Release \`${STABLE}\`: $(action "${RELEASE_EXISTS}")"
-            echo "- Branches: this workflow moves none. main \`${MAIN_SHA}\` contains the stage head: ${IN_MAIN} (the gate merges stage into main before a real run)"
+            echo "- Branches: this workflow moves none. main \`${MAIN_SHA}\` contains the stage head: ${IN_MAIN} (a maintainer merges stage into main before a real run)"
             echo "- No Production deployment (CE). development is not touched."
             echo
             echo "### Release notes"
@@ -288,7 +318,7 @@ jobs:
           [[ "${DRY_RUN}" == "false" ]] || { echo "::error::dry run: no step may write"; exit 1; }
           now="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/stage" --jq '.object.sha')"
           [[ "${now}" == "${COMMIT}" ]] || { echo "::error::stage moved to ${now} during the run"; exit 1; }
-          # main must still contain the stage head (read only; the gate merged it).
+          # main must still contain the stage head (read only; a maintainer merged it).
           status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${COMMIT}...main" --jq '.status')"
           [[ "${status}" == "identical" || "${status}" == "ahead" ]] || {
             echo "::error::main no longer contains the stage head ${COMMIT} (compare: ${status}); nothing was written"
