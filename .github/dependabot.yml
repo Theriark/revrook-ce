@@ -3,6 +3,7 @@ updates:
   # Keeps action versions current. Every action is pinned to a full commit SHA with
   # the major tag in a comment; Dependabot updates the SHA and that comment.
   - package-ecosystem: github-actions
+    target-branch: development
     directory: /
     schedule:
       interval: weekly
@@ -12,6 +13,7 @@ updates:
   # promote-stage.yml, carry the same digest and are moved with it by hand, see
   # docs/ci-cd.md).
   - package-ecosystem: docker-compose
+    target-branch: development
     directory: /
     schedule:
       interval: weekly
