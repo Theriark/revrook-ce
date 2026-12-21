@@ -520,7 +520,7 @@ See the [release notes](docs/release-notes.md), the [CHANGELOG](CHANGELOG.md), t
 
 ---
 
-# ⚠️ Known Limits
+# Known limits
 
 The release keeps these limits in the open
 ([release notes](docs/release-notes.md#known-limits)):
